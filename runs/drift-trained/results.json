@@ -1,0 +1,17 @@
+{
+ "sender": "L",
+ "fit positions": 31043,
+ "ridge": 0.01,
+ "validation": {
+  "from": "runs/pivot-a/writer-trained.pt"
+ },
+ "trained steps": 0,
+ "state weight": 0.0,
+ "start": {
+  "step": 0,
+  "held-out answer loss, written to Q": 0.3791612610220909,
+  "held-out state error": 0.18022048574251429,
+  "held-out state error, SmolLM2's depths": 0.18502931135396164
+ },
+ "done": true
+}

@@ -30,9 +30,9 @@ to a trained reader, not on this task, where the card holds everything the recei
 
 Medians per card on a laptop CPU, from `handoff.py`, which used the first trained maps.
 
-**Can a new model join?** LFM2-350M, from a third family, learned to write Qwen's memory format. Qwen reads it at
-75.0% (78.1% from the text), and SmolLM2, which never trained with LFM2, at 42.6%: half of what it gets from
-Qwen's real memory. Section 7 of the paper.
+**Can a new model join?** LFM2-350M, from a third family, learned to write Qwen's memory format, cut into
+Qwen's own pieces. Qwen reads it at 78.9% (78.1% from the text), and SmolLM2, which never trained with LFM2, at
+55.5% (51.0% from the text; 84.8% from Qwen's real memory). Section 7 of the paper.
 
 - [The paper](PAPER.md): method, all results, what failed, related work and limits.
 - [Lab notebook](NOTEBOOK.md): every experiment in the order it ran, dead ends included.

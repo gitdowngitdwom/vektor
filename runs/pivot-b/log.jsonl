@@ -1,0 +1,13 @@
+{"step": 0, "held-out answer loss, written to Q": 8.317743301391602, "held-out state error": 0.13083050826874873, "held-out state error, SmolLM2's depths": 0.1361320357459287}
+{"step": 25, "answer loss, written to Q": 5.127398458719253, "s_per_step": 4.387376966476441, "gradient norm": 11.603918075561523}
+{"step": 50, "answer loss, written to Q": 0.9807328936457634, "s_per_step": 4.368855257034301, "gradient norm": 13.965574264526367, "held-out answer loss, written to Q": 0.8276193737983704, "held-out state error": 0.14596178365172818, "held-out state error, SmolLM2's depths": 0.14978521994004648}
+{"step": 75, "answer loss, written to Q": 0.6620447267591953, "s_per_step": 4.502560011545817, "gradient norm": 11.057682037353516}
+{"step": 100, "answer loss, written to Q": 0.5136512572318316, "s_per_step": 4.470737340450287, "gradient norm": 7.59227991104126, "held-out answer loss, written to Q": 0.47203752398490906, "held-out state error": 0.1532463374702881, "held-out state error, SmolLM2's depths": 0.15641534343982738}
+{"step": 125, "answer loss, written to Q": 0.4343184222280979, "s_per_step": 4.5278722724914555, "gradient norm": 6.416292667388916}
+{"step": 150, "answer loss, written to Q": 0.41388516888022425, "s_per_step": 4.501848080952962, "gradient norm": 7.627005577087402, "held-out answer loss, written to Q": 0.41288990527391434, "held-out state error": 0.1568181659677066, "held-out state error, SmolLM2's depths": 0.15989802594607075}
+{"step": 175, "answer loss, written to Q": 0.3142781309783459, "s_per_step": 4.539503457205636, "gradient norm": 6.82582426071167}
+{"step": 200, "answer loss, written to Q": 0.25754444729536774, "s_per_step": 4.519600814580917, "gradient norm": 5.040762901306152, "held-out answer loss, written to Q": 0.35571084544062614, "held-out state error": 0.15874473979541412, "held-out state error, SmolLM2's depths": 0.16180832407747708}
+{"step": 225, "answer loss, written to Q": 0.26206791305914523, "s_per_step": 4.545775687959459, "gradient norm": 8.501873016357422}
+{"step": 250, "answer loss, written to Q": 0.26354622315615417, "s_per_step": 4.528850427627564, "gradient norm": 7.079325199127197, "held-out answer loss, written to Q": 0.3427659794688225, "held-out state error": 0.1592547066587334, "held-out state error, SmolLM2's depths": 0.16241873639325302}
+{"step": 275, "answer loss, written to Q": 0.21311554769054056, "s_per_step": 4.550145694559271, "gradient norm": 4.105958461761475}
+{"step": 300, "answer loss, written to Q": 0.21388956658542158, "s_per_step": 4.534583076635997, "gradient norm": 6.640989780426025, "held-out answer loss, written to Q": 0.3440050110220909, "held-out state error": 0.15953741816338152, "held-out state error, SmolLM2's depths": 0.16263326800738767}

@@ -1,0 +1,22 @@
+{
+ "sender": "L",
+ "fit positions": 31043,
+ "ridge": 0.01,
+ "validation": {
+  "from": "runs/pivot-a/writer.pt"
+ },
+ "trained steps": 0,
+ "state weight": 0.0,
+ "start": {
+  "step": 0,
+  "held-out answer loss, written to Q": 8.522815942764282,
+  "held-out state error": 0.15243314014514908,
+  "held-out state error, SmolLM2's depths": 0.1599217959679663
+ },
+ "noise": 0.185,
+ "written to S, original": 0.404296875,
+ "written to S, reworded": 0.3935546875,
+ "noisy Q via maps, original": 0.6640625,
+ "noisy Q via maps, reworded": 0.6533203125,
+ "done": true
+}

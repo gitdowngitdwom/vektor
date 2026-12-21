@@ -16,7 +16,11 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
-    ("stitch-sq", "The other direction: SmolLM2's memory read by Qwen, no card text on Qwen's side. 24 maps fitted on "
+    ("pivot-b", "One format for three models, written in the format's own pieces: LFM2 reads the card cut at Qwen's "
+                "piece boundaries (\"23\" as \"2\", \"3\") and writes one state per Qwen piece. Headline: SmolLM2's "
+                "share (pivot-a: 42.6% / 40.2%)",
+     "written to S, reworded"),
+    ("stitch-sq","The other direction: SmolLM2's memory read by Qwen, no card text on Qwen's side. 24 maps fitted on "
                   "1,000 drill cards, trained 400 steps on Qwen's answers. Scored in stitch-sq-eval: 81.1% / 78.9% "
                   "(Qwen from the text: 78.1% / 77.7%)",
      "stitched, reworded"),

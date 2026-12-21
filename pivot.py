@@ -17,6 +17,10 @@ takes, for each of its pieces, the Qwen piece holding its last character, as sti
 piece, and each reader gets exactly that many card positions, filled with plain " the" pieces whose keys and
 values are all replaced, so no reader sees the card's text or how its own pieces would split it. (The fit pairs
 each newcomer piece with the Qwen piece holding its last character.) --positions receiver aligns through the text.
+--positions pivot writes in the common format's own pieces: the newcomer reads the card cut at Qwen's piece
+boundaries (each Qwen piece's text through the newcomer's tokenizer alone, so LFM2 reads "23" as "2", "3"), and
+its state at the last of its pieces inside each Qwen piece is written as that piece's state: one per Qwen piece,
+the layout SmolLM2's maps were trained on. No reader sees the text.
 
 On pack.py's 64 held-out-word cards, each question in its own wording and in REWORDED's two:
   text Q, text S   each model reads the card as text
@@ -51,6 +55,14 @@ def main():
     p.add_argument("--rels", default="1e-3,1e-2,1e-1", help="ridge strengths to try (relative to the mean eigenvalue)")
     p.add_argument("--writer", help="start from this writer.pt instead of fitting")
     p.add_argument("--train-steps", type=int, default=0, help="then train the writer on Qwen's answers alone")
+    p.add_argument("--state-weight", type=float, default=0.0,
+                   help="while training, add this times the mean squared error between the written states and Qwen's "
+                        "own (root-mean-square normalized) states at the paired pieces, so that the writer keeps the "
+                        "whole format and not only what Qwen's own projections use")
+    p.add_argument("--noise", type=float, default=0.185,
+                   help="for the 'noisy Q via maps' condition: per-element variance of the Gaussian noise added to "
+                        "Qwen's own (root-mean-square normalized) states before SmolLM2's maps read them (0.185: the "
+                        "state error of pivot-a's trained writer at those depths)")
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--clip", type=float, default=1.0)
     p.add_argument("--batch", type=int, default=8)
@@ -58,9 +70,10 @@ def main():
     p.add_argument("--eval-every", type=int, default=50)
     p.add_argument("--conds-q", default="text Q,own Q,written to Q,other card")
     p.add_argument("--conds-s", default="text S,Q via maps,written to S")
-    p.add_argument("--positions", default="sender", choices=["sender", "receiver"],
+    p.add_argument("--positions", default="sender", choices=["sender", "receiver", "pivot"],
                    help="sender: the message keeps the newcomer's pieces and no reader sees the text; receiver: aligned "
-                        "to each reader's pieces through the text")
+                        "to each reader's pieces through the text; pivot: the newcomer reads the card cut at Qwen's piece "
+                        "boundaries and writes one state per Qwen piece, and no reader sees the text")
     p.add_argument("--cpu", action="store_true", help="float32 on the CPU (fast for these sizes)")
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args()
@@ -128,7 +141,25 @@ def main():
         owner = {c: j for j, (s, e) in enumerate(o_src) for c in range(s, e)}
         return [owner[e - 1] for s, e in o_dst]
 
-    clean = args.positions == "sender"
+    clean = args.positions in ("sender", "pivot")
+    cuts = {}
+
+    def cut(card):
+        """--positions pivot: the newcomer's ids for the card cut at Qwen's piece boundaries (each Qwen piece's text,
+        with any characters its offsets leave out before it, through the newcomer's tokenizer alone), and for each
+        Qwen piece the index of the last newcomer id inside it."""
+        if card not in cuts:
+            t = " " + card
+            spans = RQ.tok(t, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
+            ids, last, done = [], [], 0
+            for s, e in spans:
+                if e > done:
+                    ids += RW.ids(t[done:e])
+                    done = e
+                last.append(len(ids) - 1)
+            assert done == len(t) and min(last) >= 0
+            cuts[card] = (ids, last)
+        return cuts[card]
 
     def fill(R, n):
         """A card text of n plain " the" pieces in R's tokenizer: positions whose keys and values get replaced."""
@@ -138,22 +169,26 @@ def main():
 
     def w_rows(card):
         """The newcomer's pieces that the message carries, in order (all of them, or one per Qwen piece)."""
+        if args.positions == "pivot":
+            return cut(card)[1]
         return list(range(len(RW.ids(" " + card)))) if clean else align(card, RW, RQ)
 
     def q_rows(card):
         """Qwen's pieces whose states the fit pairs with those rows."""
+        if args.positions == "pivot":
+            return list(range(len(RQ.ids(" " + card))))
         return align(card, RQ, RW) if clean else list(range(len(RQ.ids(" " + card))))
 
     @torch.no_grad()
-    def states(R, card, depths):
+    def states(R, card, depths, ids=None):
         """R's residual stream over the card's pieces at the given depths, float32 [n, d] each."""
-        hs = R.model.model(inputs_embeds=R.embed(R.demo_pre_ids + R.ids(" " + card))[None], use_cache=False,
+        hs = R.model.model(inputs_embeds=R.embed(R.demo_pre_ids + (R.ids(" " + card) if ids is None else ids))[None], use_cache=False,
                            output_hidden_states=True).hidden_states
         P = len(R.demo_pre_ids)
         return {d: hs[d][0, P:].float() for d in depths}
 
     def w_states(card):
-        return {d: F.layer_norm(x, (Dw,)) for d, x in states(RW, card, wdepths).items()}
+        return {d: F.layer_norm(x, (Dw,)) for d, x in states(RW, card, wdepths, cut(card)[0] if args.positions == "pivot" else None).items()}
 
     def q_target(card):
         """Qwen's residual stream at each layer's input over the card, divided by its root mean square."""
@@ -279,6 +314,27 @@ def main():
         hq["rows"] = None
         return answer_ce(RQ, h, starts, [bl for _, bl in rows])
 
+    def state_loss(cards):
+        """Mean squared error between the written states and Qwen's own states (root-mean-square normalized) at
+        the Qwen piece each written row is paired with, averaged over Qwen's layers and the cards."""
+        tot = 0.0
+        for c in cards:
+            ys, t, b = write(c), q_target(c), q_rows(c)
+            tot = tot + sum(F.mse_loss(ys[l], t[l][b].to(ys[l].device, ys[l].dtype)) for l in range(nQ)) / nQ
+        return tot / len(cards)
+
+    def watch_state():
+        """Held-out state error of the written states (as in state_loss), over all of Qwen's layers and over the
+        depths SmolLM2's maps read."""
+        allq, sq = 0.0, 0.0
+        with torch.no_grad():
+            for e in watch:
+                ys, t, b = write(e.card), q_target(e.card), q_rows(e.card)
+                err = [F.mse_loss(ys[l], t[l][b].to(ys[l].device, ys[l].dtype)).item() for l in range(nQ)]
+                allq += sum(err) / nQ
+                sq += sum(err[d] for d in s_depths) / len(s_depths)
+        return {"held-out state error": allq / len(watch), "held-out state error, SmolLM2's depths": sq / len(watch)}
+
     watch_rows = qa_rows(RQ, watch)
 
     def watch_loss():
@@ -291,43 +347,54 @@ def main():
     log = open(out / "log.jsonl", "a")
     show = lambda row: print(" ".join(f"{a} {b:.3f}" if isinstance(b, float) else f"{a} {b}" for a, b in row.items()),
                              flush=True)
-    res = {"sender": args.sender, "fit positions": n, "ridge": rel, "validation": report, "trained steps": args.train_steps}
+    res = {"sender": args.sender, "fit positions": n, "ridge": rel, "validation": report, "trained steps": args.train_steps,
+           "state weight": args.state_weight}
+    row = {"step": 0, "held-out answer loss, written to Q": watch_loss(), **watch_state()}
+    show(row)
+    log.write(json.dumps(row) + "\n")
+    log.flush()
+    res["start"] = row
     if args.train_steps:
         opt = torch.optim.Adam(list(Wp) + list(bp), lr=args.lr)
         warm = min(50, args.train_steps)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda st: min(1.0, (st + 1) / warm) * (
             0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(st, args.train_steps) / args.train_steps))))
-        row = {"step": 0, "held-out answer loss, written to Q": watch_loss()}
         best = (row["held-out answer loss, written to Q"], 0, None)
-        show(row)
-        log.write(json.dumps(row) + "\n")
-        trng, t1, seen = random.Random(args.seed + 3), time.time(), []
+        trng, t1, seen, sseen = random.Random(args.seed + 3), time.time(), [], []
         for step in range(1, args.train_steps + 1):
             rows = qa_rows(RQ, [make_ex(trng, vals["train"], 2, 0.0) for _ in range(args.batch)], WORDINGS, trng)
             opt.zero_grad()
-            total = 0.0
+            total, stotal = 0.0, 0.0
             for m in range(0, len(rows), args.micro):
                 part = rows[m:m + args.micro]
                 loss = batch_loss(part) * len(part) / len(rows)
-                loss.backward()
                 total += loss.item()
+                if args.state_weight:
+                    sl = state_loss([c for c, _ in part]) * len(part) / len(rows)
+                    stotal += sl.item()
+                    loss = loss + args.state_weight * sl
+                loss.backward()
             norm = torch.nn.utils.clip_grad_norm_(list(Wp) + list(bp), args.clip).item() if args.clip > 0 else None
             opt.step()
             sched.step()
             seen.append(total)
+            sseen.append(stotal)
             if step % 25 == 0 or step == args.train_steps:
                 row = {"step": step, "answer loss, written to Q": sum(seen) / len(seen), "s_per_step": (time.time() - t1) / step}
+                if args.state_weight:
+                    row["state loss"] = sum(sseen) / len(sseen)
                 if norm is not None:
                     row["gradient norm"] = norm
                 if step % args.eval_every == 0 or step == args.train_steps:
                     row["held-out answer loss, written to Q"] = watch_loss()
+                    row.update(watch_state())
                     if row["held-out answer loss, written to Q"] < best[0]:
                         best = (row["held-out answer loss, written to Q"], step,
                                 ([w.detach().clone() for w in Wp], [b.detach().clone() for b in bp]))
                 show(row)
                 log.write(json.dumps(row) + "\n")
                 log.flush()
-                seen = []
+                seen, sseen = [], []
                 pack.free(RQ)
         if best[2] is not None:
             for l in range(nQ):
@@ -400,7 +467,18 @@ def main():
             kv.append((y[:, :mapsS["kd"]], y[:, mapsS["kd"]:]))
         return kv
 
-    conds_s = {"text S": None, "Q via maps": lambda c: s_kv(keep[c][1], c), "written to S": lambda c: s_kv(keep[c][0], c)}
+    noisy = {}
+
+    def noisy_q(c):
+        """Qwen's own states plus Gaussian noise (fixed per card), read by SmolLM2 through the maps."""
+        if c not in noisy:
+            g = torch.Generator().manual_seed(args.seed * 1000 + [e.card for e in test].index(c))
+            noisy[c] = {d: y + args.noise ** 0.5 * torch.randn(y.shape, generator=g) for d, y in keep[c][1].items()}
+        return s_kv(noisy[c], c)
+
+    res["noise"] = args.noise
+    conds_s = {"text S": None, "Q via maps": lambda c: s_kv(keep[c][1], c), "written to S": lambda c: s_kv(keep[c][0], c),
+               "noisy Q via maps": noisy_q}
     for name in [c for c in args.conds_s.split(",") if c]:
         score(RS, hs_, name, conds_s[name])
     res["done"] = True

@@ -2050,6 +2050,46 @@ not exist when Qwen reads: the text condition is named after the receiver), so t
 trained maps: stitch-sq-textq (`text Q`; run as `runs/stitch-sq-eval`, renamed; its `own Q` check needs
 the receiver's own positions and stopped there) and stitch-sq-eval (`stitched,other card`).
 
+**Why SmolLM2 reads LFM2's writing badly (drift-fit, drift-trained, fit-to-s).** pivot.py now reports a held-out
+state error (mean squared error between the written states and Qwen's own states, both divided by their root
+mean square, on the 16 watch cards) at step 0 and at every evaluation, and has a `noisy Q via maps` condition
+(Qwen's own states plus Gaussian noise, `--noise` variance per element). On pivot-a's two writers:
+
+| pivot-a writer | Qwen's held-out answer loss | state error, all layers | at SmolLM2's 15 depths | SmolLM2 reads |
+| --- | --- | --- | --- | --- |
+| fit alone (writer.pt) | 8.52 | 0.152 | 0.160 | 40.4% / 39.4% |
+| trained on Qwen's answers (writer-trained.pt) | 0.38 | 0.180 | 0.185 | 42.6% / 40.2% |
+
+Training on Qwen's answers moved the states only a little further from Qwen's own (+16%) and changed SmolLM2's
+reading by 2 points, so drift is not the problem. Qwen's own states with noise of the same size (0.185) are read
+at 66.4% / 65.3%: random error of this size costs 19 points, the writer's error 42. By kind of fact (both
+wordings): numbers 100% from Qwen's own states, 89.3% with noise, 19.5% (fit) and 20.3% (trained) from LFM2's
+writing; Qwen itself reads LFM2's numbers at 93.0%. The cause is the pieces: LFM2 writes "23" as one piece, Qwen
+and SmolLM2 as "2", "3". With `--positions sender` the message holds one state per LFM2 piece, so a number
+arrives as one state; Qwen learned that layout while training, SmolLM2's maps only know one state per digit.
+Words 56.2%, colors 49.2%, cities 38.3% from LFM2's writing, against 67.7%, 64.3%, 41.4% with noise.
+
+**pivot-b: write in the common format's own pieces (`--positions pivot`).** The newcomer reads the card cut at
+Qwen's piece boundaries (each Qwen piece's text through LFM2's tokenizer alone: "23" becomes "2", "3", and on
+the cards checked nothing else changes), and its state at the last of its pieces inside each Qwen piece is
+written for that piece: one state per Qwen piece, the layout SmolLM2's maps were trained on. Otherwise as
+pivot-a (fit on 400 drill cards, 300 steps on Qwen's answers, stitch-d's maps). The fit explains 78.6% of
+Qwen's states on validation cards (pivot-a: 75%); held-out state error 0.131 at step 0, 0.159 at the kept step
+250 (0.136 and 0.162 at SmolLM2's depths); held-out answer loss 8.32 to 0.343.
+
+| Reader | pivot-a (LFM2's pieces) | pivot-b (Qwen's pieces) | the card as text |
+| --- | --- | --- | --- |
+| Qwen | 75.0% / 73.9% | **78.9% / 79.1%** | 78.1% / 77.7% |
+| SmolLM2, through stitch-d's maps | 42.6% / 40.2% | **55.5% / 56.0%** | 51.0% / 44.9% |
+| Qwen, the next card's writing | 0.0% / 0.0% | 0.0% / 0.2% | |
+
+By kind (both wordings), SmolLM2: numbers 93.2% (pivot-a 20.3%), words 53.9% (56.2%), colors 41.1% (49.2%),
+cities 34.9% (38.3%); Qwen: numbers 96.9%, words 83.1%, colors 68.2%, cities 68.0%. Written in the format's own
+pieces, LFM2's memory reads as well as text for Qwen and better than text for SmolLM2, a model it never trained
+with. The remaining gap to Qwen's real memory (84.8%) is in words, colors and cities, below what SmolLM2 gets
+from Qwen's states with noise of the same size (67.7%, 64.3%, 41.4%): the writer's errors fall where SmolLM2's
+maps look. Colors fell 8 points from pivot-a (384 questions each, about 3 standard errors); not explained yet.
+
 **Does it make cowork faster? (`handoff.py`, handoff-a)** Five ways for SmolLM2 to get a card from
 Qwen, on the same 64 cards; times are medians per card on the CPU:
 
@@ -2405,6 +2445,10 @@ python3 -I pivot.py --out runs/pivot-a --cpu --sender L --train-steps 300 --maps
 python3 -I stitch.py --out runs/stitch-sq --cpu --sender S --receiver Q --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1
 python3 -I stitch.py --out runs/stitch-sq-eval --cpu --sender S --receiver Q --positions sender --maps runs/stitch-sq/maps-trained.pt --conds "text Q,own Q,stitched,other card"   # renamed stitch-sq-textq
 python3 -I stitch.py --out runs/stitch-sq-eval --cpu --sender S --receiver Q --positions sender --maps runs/stitch-sq/maps-trained.pt --conds "stitched,other card"
+python3 -I pivot.py --out runs/drift-fit --cpu --sender L --maps runs/stitch-d/maps-trained.pt --writer runs/pivot-a/writer.pt --conds-q "" --conds-s ""
+python3 -I pivot.py --out runs/drift-trained --cpu --sender L --maps runs/stitch-d/maps-trained.pt --writer runs/pivot-a/writer-trained.pt --conds-q "" --conds-s ""
+python3 -I pivot.py --out runs/fit-to-s --cpu --sender L --maps runs/stitch-d/maps-trained.pt --writer runs/pivot-a/writer.pt --conds-q "" --conds-s "written to S,noisy Q via maps"
+python3 -I pivot.py --out runs/pivot-b --cpu --sender L --positions pivot --train-steps 300 --maps runs/stitch-d/maps-trained.pt --conds-q "written to Q,other card" --conds-s "written to S"
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes
