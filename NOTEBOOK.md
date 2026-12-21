@@ -2012,12 +2012,70 @@ back the same way give exactly its text score). 64 held-out-word cards:
   map from one depth of Qwen cannot express. The bridges have to learn it.
 - stitch-a was run by the prototype of `stitch.py` (`runs/stitch-a/prototype.py`, the same method).
 
-**Next: bridge-b** (`bridge.py --anchor`) puts the packet into SmolLM2's residual stream in every
-layer through that dictionary plus a learned low-rank map per layer (rank 256; 15.3 million numbers),
-starting at SmolLM2's own mean and spread there; SmolLM2's own norm and projections then make the keys
-and values. It is scored before training too (the dictionary alone). pack-c, training now, goes on
-from pack-b with four of each card's facts also asked the other way round (`--reverse`: "Who lives in
-Hsinchu?", answered with the name), so the names must go into the packet.
+**pack-c and bridge-b.** pack-c (pack-b, plus four of each card's facts asked the other way round,
+`--reverse`: "Who lives in Hsinchu?") reads back at 42.6% (41.5% reworded), against pack-b's 41.4%, and
+answers the reverse questions at 34.4%: the names now travel in the packet. bridge-b (`--anchor`: the
+packet into SmolLM2's residual stream through that dictionary plus a learned low-rank map per layer)
+scores 0% before training and 14.5% (13.3%) after, below bridge-a's 18.9%, although its held-out loss
+is lower (1.47 against 2.24).
+
+**Training the memory maps (stitch-c, stitch-ss).** From stitch-b's maps, 400 steps of Adam on
+SmolLM2's answer loss (8 training-word cards a step, learning rate 0.0001, gradient norm clipped at 1;
+0.0003 diverged within 100 steps), both models frozen, about 40 minutes on the CPU:
+
+| SmolLM2 answering from | original wording | reworded |
+|---|---:|---:|
+| the card as text | 51.0% | 44.9% |
+| Qwen's memory, trained maps (stitch-c) | **83.6%** | **82.6%** |
+| its own memory, maps trained the same way (stitch-ss, the control) | 98.8% | 98.4% |
+| another card's memory, trained maps (stitch-c) | 0.4% | 0.3% |
+
+- **Training recovers what the fit could not express:** numbers 99.0% right, lucky words 87.8%, colors
+  76.0%, cities 69.0% (18.2% of city answers misspelled: names the two tokenizers split differently).
+- **The maps are mostly a reading adapter:** on SmolLM2's own memory they lift it from 51.0% to 98.8%.
+  The model boundary costs 15 points.
+
+**No card text on the receiver's side (stitch-d, `--positions sender`).** stitch-c's positions follow
+SmolLM2's own splitting of the card, a hint at spelling. With one position per Qwen piece instead, filled
+with " the" pieces whose keys and values are all replaced, stitch-c's maps give 82.8% (81.8%), and maps
+fitted and trained that way from the start give **84.8% (84.3%)**; another card's memory, 0.4% (0.3%).
+
+**Does it make cowork faster? (`handoff.py`, handoff-a)** Five ways for SmolLM2 to get a card from
+Qwen, on the same 64 cards; times are medians per card on the CPU:
+
+| route | time | original wording | reworded |
+|---|---:|---:|---:|
+| the card, forwarded as text | 119 ms | 51.0% | 44.9% |
+| the card, through stitch-ss's maps | 124 ms | 98.8% | 98.4% |
+| a note written by Qwen (120 pieces) | 5.7 s | 38.9% | 35.3% |
+| the note, through stitch-ss's maps | 5.7 s | 43.8% | 43.9% |
+| Qwen's memory through stitch-c's maps, no card text | 248 ms | **82.8%** | **81.8%** |
+
+- Writing the note is 97% of its route's time. Notes keep 53% of the card's values, open with
+  greetings and mix up who has what.
+- The memory payload is 1.78 MB (71 positions × 14 depths × 896 numbers in bfloat16), against 236
+  bytes of text.
+
+**Packets through the memory maps (bridge-c).** bridge-a's bridge, started from stitch-c's trained
+maps: 0% before training (a packet is not the state of a model reading a card) and **23.8% (24.5%)**
+after 1,000 steps, against bridge-a's 18.9%.
+
+**One format for three models (`pivot.py`, pivot-a).** LFM2 writes Qwen's memory: one ridge map per
+Qwen layer from LFM2's normalized residual stream (the best of three depths; R² 0.75 on validation
+cards), fitted on 400 drill cards, then 300 steps on Qwen's answers alone. The message sits at LFM2's
+own pieces, and each reader gets that many filler positions.
+
+| reader, reading | original wording | reworded |
+|---|---:|---:|
+| Qwen, the card as text | 78.1% | 77.7% |
+| Qwen, LFM2's written memory | **75.0%** | **73.9%** |
+| Qwen, the next card's written memory | 0.0% | 0.0% |
+| SmolLM2, Qwen's own memory (stitch-d's maps) | 84.8% | 84.2% |
+| SmolLM2, LFM2's written memory (the same maps, never trained with LFM2) | **42.6%** | **40.2%** |
+
+The writer learned what Qwen's own projections need; SmolLM2's maps, trained on Qwen's real states, read
+half as much from it. Next: train the writer on Qwen's states as well as its answers. All of this is
+written up in the paper (`PAPER.md` in the public repository).
 
 ### Babel: the English channel, with the card in another language (`babel.py`)
 
@@ -2328,6 +2386,12 @@ python3 -I lexicon.py --out runs/lexicon-a
 python3 -I stitch.py --out runs/stitch-b --cpu --fit-values drill --fit-cards 1000 --conds stitched
 python3 gpu_lock.py -- python3 -I -u pack.py --out runs/pack-c --ks 8 --lora 16 --init runs/pack-b --reverse --steps 1000 --micro 2 --lr 0.02 --lora-lr 3e-4 --no-baselines
 python3 gpu_lock.py -- python3 -I -u pack.py --out runs/pack-c --ks 8 --eval-only --reverse
+python3 -I stitch.py --out runs/stitch-c --cpu --maps runs/stitch-b/maps.pt --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched,other card"
+python3 -I stitch.py --out runs/stitch-ss --cpu --sender S --receiver S --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched,other card"
+python3 -I handoff.py --out runs/handoff-a --cpu
+python3 -I stitch.py --out runs/stitch-d --cpu --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched,other card"
+python3 gpu_lock.py -- python3 -I -u bridge.py --out runs/bridge-c --init runs/pack-b --k 8 --steps 1000 --stitch runs/stitch-c/maps-trained.pt --lr 1e-4 --clip 1
+python3 -I pivot.py --out runs/pivot-a --cpu --sender L --train-steps 300 --maps runs/stitch-d/maps-trained.pt
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes

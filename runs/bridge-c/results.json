@@ -1,5 +1,5 @@
 {
- "done": false,
+ "done": true,
  "cards": 64,
  "k": 8,
  "init": "pack-b",
@@ -9,5 +9,14 @@
  "stitch": "runs/stitch-c/maps-trained.pt",
  "qwen weight": 0.0,
  "stitched 8, original": 0.0,
- "stitched 8, reworded": 0.0
+ "stitched 8, reworded": 0.0,
+ "train minutes": 65.59022614558538,
+ "bridge 8, original": 0.23828125,
+ "bridge 8, reworded": 0.2451171875,
+ "other 8, original": 0.005859375,
+ "other 8, reworded": 0.0048828125,
+ "text S, original": 0.513671875,
+ "text S, reworded": 0.4443359375,
+ "blind S, original": 0.0,
+ "blind S, reworded": 0.0
 }

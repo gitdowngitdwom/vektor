@@ -12,7 +12,7 @@ SmolLM2-360M's key-value memory, and SmolLM2 answers questions about a card it n
 | --- | --- | --- |
 | the card, read as text | 51.0% | 44.9% |
 | Qwen's memory, through trained maps | 83.6% | 82.6% |
-| Qwen's memory, with no card text on SmolLM2's side | 82.8% | 81.8% |
+| Qwen's memory, with no card text on SmolLM2's side, maps trained for that | 84.8% | 84.3% |
 | its own memory, through maps trained the same way (control) | 98.8% | 98.4% |
 
 64 test cards whose words no fitting or training card contains, 512 questions per wording.
@@ -26,7 +26,11 @@ to a trained reader, not on this task, where the card holds everything the recei
 | A note written by Qwen | 5.7 s | 38.9% |
 | The card itself, through a trained reader | 0.12 s | 98.8% |
 
-Medians per card on a laptop CPU, from `handoff.py`.
+Medians per card on a laptop CPU, from `handoff.py`, which used the first trained maps.
+
+**Can a new model join?** LFM2-350M, from a third family, learned to write Qwen's memory format. Qwen reads it at
+75.0% (78.1% from the text), and SmolLM2, which never trained with LFM2, at 42.6%: half of what it gets from
+Qwen's real memory. Section 7 of the paper.
 
 - [The paper](PAPER.md): method, all results, what failed, related work and limits.
 - [Lab notebook](NOTEBOOK.md): every experiment in the order it ran, dead ends included.
@@ -55,8 +59,8 @@ used the Mac's GPU in bfloat16, one job at a time through `gpu_lock.py`.
 
 - `*.py`: one script per experiment, each described in its docstring. The ones in the paper: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
-  `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (a shared
-  format, in progress).
+  `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format
+  for three models).
 - `runs/<name>/`: the config, metrics, training log and answers of each run.
 - `figures/`: the paper's figures.
 

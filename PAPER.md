@@ -10,6 +10,8 @@ As a handoff between agents this is fast: 0.25 s per card on a laptop CPU, again
 
 A control puts that gain in proportion. Through the same kind of trained maps, SmolLM2's own memory of the card gives 98.8%, so crossing from one model to the other still costs about 15 points. Separately, one shared 512-number hub lines up the vocabularies of three model families at 97.5 to 98.6% exact.
 
+A third model, LFM2-350M, learned to write Qwen's memory format: Qwen reads that memory at 75.0%, close to its 78.1% from the text, and SmolLM2, which never trained with LFM2, at 42.6%.
+
 Everything ran on one laptop with 16 GB of memory. These are preliminary results on a synthetic task, shared to find collaborators.
 
 ## 1. The question
@@ -81,13 +83,14 @@ Trained linear maps let SmolLM2 read Qwen's working memory of a card at 83.6%, a
 | Qwen's memory, closed-form maps, 1,000 cards of broad vocabulary | 15.6% | 14.5% |
 | Qwen's memory, trained maps | 83.6% | 82.6% |
 | Qwen's memory, trained maps, no text on SmolLM2's side | 82.8% | 81.8% |
+| Qwen's memory, maps trained with no text on SmolLM2's side | 84.8% | 84.3% |
 | its own memory, trained maps (the control) | 98.8% | 98.4% |
 | the next card's memory, trained maps | 0.4% | 0.3% |
 
 - **The fit alone is not enough.** The closed-form maps explain 77% of the variance of SmolLM2's keys and values on validation cards, yet carry only a third of the answers. A broader vocabulary in the fit does not help, so the missing part is what one linear map from one depth cannot express. Training recovers it.
 - **What crosses:** with trained maps, 99.0% of number answers are right, 87.8% of lucky words, 76.0% of colors and 69.0% of cities. 18.2% of city answers are misspelled: long names that the two tokenizers split differently.
 - **The control:** the trained maps are mostly a reading adapter. On SmolLM2's own memory they take it from 51.0% to 98.8%. Qwen's memory, through maps trained the same way, gives 15 points less: that is the price of the model boundary here.
-- **No text at all:** the positions above follow SmolLM2's own splitting of the card, which hints at how its pieces spell each word. In the text-free variant, SmolLM2 gets one position per Qwen piece, filled with plain filler pieces whose keys and values are all replaced. The same maps then give 82.8% (81.8% reworded), so almost nothing depended on that hint.
+- **No text at all:** the positions above follow SmolLM2's own splitting of the card, which hints at how its pieces spell each word. In the text-free variant, SmolLM2 gets one position per Qwen piece, filled with plain filler pieces whose keys and values are all replaced. The same maps then give 82.8% (81.8% reworded), so almost nothing depended on that hint. Maps trained in that setting from the start give 84.8% (84.3% reworded).
 
 ## 5. Does it make cowork more efficient?
 
@@ -117,7 +120,7 @@ A trained reader adds 1.3 billion multiply-adds and about 6 ms to a route.
 
 ## 6. Packing a card into 8 vectors
 
-Qwen can pack a whole card into 8 vectors that frozen Qwen reads back at 41 to 43%, or 93.9% with one packet per person. SmolLM2 reads such packets at only 14.5 to 18.9%.
+Qwen can pack a whole card into 8 vectors that frozen Qwen reads back at 41 to 43%, or 93.9% with one packet per person. SmolLM2 reads such packets at only 14.5 to 23.8%.
 
 The packer is Qwen with low-rank adapters (rank 16 in every projection, 8.8 million weights) that act only at the card's positions and at 8 learned slots placed after it. The packet is the 8 slots' states. The reader sees its prefix, the 8 packet positions and the question, but never the card.
 
@@ -130,12 +133,33 @@ The packer is Qwen with low-rank adapters (rank 16 in every projection, 8.8 mill
 | split | pack-b's packer, one packet per person, each question routed to its person's packet | Qwen | 93.9% | 92.3% |
 | bridge-a | a bridge into SmolLM2's keys and values (18 million weights), packer frozen | SmolLM2 | 18.9% | 19.3% |
 | bridge-b | the same, through the dictionary of section 3 | SmolLM2 | 14.5% | 13.3% |
+| bridge-c | bridge-a, started from the memory maps of section 4 | SmolLM2 | 23.8% | 24.5% |
 
 - **Binding is the bottleneck.** In pack-b, 40.6% of answers are the other person's value of the same kind: the packet holds both people's facts but not who has which. One packet per person removes the problem and beats reading the card as text by 16 points.
 - **Reverse questions** ("Who lives in Hsinchu?") reach 34.4% in pack-c, so the names now travel in the packet too.
 - **Across models, meaning crosses but spelling does not.** Through bridge-a, SmolLM2 gets 38.3% of numbers and 25.3% of one-piece answers right, but 1.2% of answers that take two or more of its pieces. Its wrong colors are near in meaning to the right ones.
 
-## 7. What did not work
+## 7. One format for three models
+
+LFM2-350M can learn to write Qwen's memory of a card. Qwen reads that memory at 75.0%, 3 points below the text itself, and SmolLM2, which never trained with LFM2, at 42.6%.
+
+If every model could write and read one model's format, a new model would need one set of maps instead of one per partner. LFM2 is a convolution and attention hybrid with its own tokenizer, so it shares neither architecture nor vocabulary with Qwen.
+
+**Method.** For each of Qwen's 24 layers, one linear map takes LFM2's residual stream, normalized, at the best of three nearby depths, and gives Qwen's normalized residual stream at that layer's input. The maps are fitted in closed form on 400 cards, where they explain 75% of the variance on validation cards, then trained for 300 steps on Qwen's answers alone. The written memory sits at LFM2's own pieces: each reader gets that many positions of filler, whose keys and values are all replaced. Qwen reads the written states through its own projections, SmolLM2 through the maps of section 4 trained without card text.
+
+| Reader | What it reads | Own wording | Reworded |
+| --- | --- | --- | --- |
+| Qwen | the card, as text | 78.1% | 77.7% |
+| Qwen | LFM2's written memory | 75.0% | 73.9% |
+| Qwen | the next card's written memory | 0.0% | 0.0% |
+| SmolLM2 | the card, as text | 51.0% | 44.9% |
+| SmolLM2 | Qwen's own memory, through the maps | 84.8% | 84.2% |
+| SmolLM2 | LFM2's written memory, through the same maps | 42.6% | 40.2% |
+
+- **The writer learned the format its trainer needs.** Qwen reads LFM2's memory 3 to 4 points below the text itself.
+- **A reader it never met gets half.** SmolLM2 reads LFM2's memory at 42.6%, against 84.8% for Qwen's real memory. A likely reason: the writer learned only what Qwen's own projections use, while SmolLM2's maps were trained on Qwen's real states and read more of them.
+
+## 8. What did not work
 
 Most of what failed failed for one of two reasons: the receiver's states were mapped without training on the task, or two people's facts shared one packet.
 
@@ -150,8 +174,9 @@ Most of what failed failed for one of two reasons: the receiver's states were ma
 | Dictionary as an untrained packet bridge | 0% | Token-level alignment does not transfer to compressed states |
 | Dictionary as the trained bridge's anchor (bridge-b) | 14.5%, below bridge-a's 18.9% | A lower held-out loss (1.47 against 2.24) did not mean more right answers |
 | Training the memory maps at learning rate 0.0003 | diverged within 100 steps | 0.0001 with gradient clipping was stable |
+| Memory maps applied to packets, untrained | 0% | A packet is not the state of a model reading a card; as a starting point the maps still add 5 points (bridge-c) |
 
-## 8. Related work
+## 9. Related work
 
 Passing internal states between models instead of text has recent precedents. Vektor differs in three ways: the receiver never reads the input, the models come from different families with different tokenizers, and the test facts use words that no fitting or training card contains.
 
@@ -170,27 +195,27 @@ Passing internal states between models instead of text has recent precedents. Ve
 | [500xCompressor](https://arxiv.org/abs/2408.03094) (Li et al., ACL 2025) | Context compressed into as few as one token, read back through its keys and values | The packet layout (section 6) |
 | [Cramming](https://arxiv.org/abs/2502.13063) (Kuratov et al., ACL 2025) | Per-sample optimization fits up to 1,568 tokens into one input vector | How much a packet could hold |
 
-## 9. Limits
+## 10. Limits
 
 These results come from three models under 0.5 billion parameters and one synthetic task. They show that a working memory can cross between model families; they do not yet show that this helps real agents.
 
 - **One task.** Cards hold eight short facts. Reasoning, long documents, code and instructions are untested.
 - **A small test set.** 64 cards give 512 questions per wording, so differences under about 5 points are within noise.
-- **One set of maps per direction.** The trained maps serve Qwen to SmolLM2 only. Ten models would need 90 sets, unless every model can learn one shared format (the next step in section 10).
+- **One set of maps per direction.** The trained maps serve Qwen to SmolLM2 only. Ten models would need 90 sets, unless every model learns one shared format; a first try (section 7) reaches 42.6% between two models that never trained together.
 - **Large payloads.** A memory handoff carries 1.8 MB per card: 71 positions × 14 Qwen depths × 896 numbers in bfloat16. The card itself is 236 bytes of text. Within one machine this is cheap; across a network it would need compressing.
 - **One machine.** Both models ran in one process on one laptop. Times are medians for one card at a time on its CPU, without batching.
 - **Spelling.** City names that the two tokenizers split differently come out misspelled in 18% of city answers.
-- **Positions.** In the main condition SmolLM2 gets one position per piece of its own splitting of the card, which may hint at spelling. The text-free variant in section 4 removes that hint and still gets 82.8%, against 83.6%.
+- **Positions.** In the main condition SmolLM2 gets one position per piece of its own splitting of the card, which may hint at spelling. The text-free variant in section 4 removes that hint and gets 82.8%, or 84.8% with maps trained for it, against 83.6%.
 
-## 10. What next, and how to help
+## 11. What next, and how to help
 
-The next step is one shared format: if every model learns to write and read one model's internal format, a new model needs one set of maps instead of one per partner.
+The next step is a better shared format. Section 7 shows that a newcomer can learn Qwen's format well enough for Qwen, but only half as well for a reader it never met.
 
-Under way on this laptop:
+Next on this laptop:
 
-1. **A shared format.** LFM2 learns to write Qwen's normalized residual stream. SmolLM2 then reads LFM2's memory through the maps it already has for Qwen, without ever training with LFM2.
-2. **No text on the receiver's side.** Memory maps trained with one position per Qwen piece (section 4).
-3. **Packets through the memory maps.** The packet bridge of section 6, started from the trained memory maps.
+1. **A better shared format.** Train the writer to match Qwen's states as well as Qwen's answers, so that readers it never met can read it too.
+2. **Both directions.** Maps from SmolLM2's memory into Qwen, for a two-way channel.
+3. **A sender that does more than read.** A task where the sender's work is more than its input: a long document, a calculation or a plan.
 4. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
 
 Where help would make the biggest difference:
@@ -234,4 +259,8 @@ python3 -I pack.py --out runs/pack-b --ks 8 --eval-only   # one packet per perso
 python3 -I pack.py --out runs/pack-c --ks 8 --lora 16 --init runs/pack-b --reverse --steps 1000 --micro 2 --lr 0.02 --lora-lr 3e-4 --no-baselines
 python3 -I bridge.py --out runs/bridge-a --init runs/pack-b --k 8 --steps 1000
 python3 -I bridge.py --out runs/bridge-b --init runs/pack-b --k 8 --steps 1000 --anchor --lr 5e-4 --clip 1
+python3 -I bridge.py --out runs/bridge-c --init runs/pack-b --k 8 --steps 1000 --stitch runs/stitch-c/maps-trained.pt --lr 1e-4 --clip 1
+
+# Section 7: one format for three models
+python3 -I pivot.py --out runs/pivot-a --cpu --sender L --train-steps 300 --maps runs/stitch-d/maps-trained.pt
 ```
