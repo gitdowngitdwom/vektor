@@ -1,0 +1,1 @@
+{"step": 1, "s_per_step": 20.373, "recon:1 recon": 3.4078, "recon:2 recon": 3.4013, "recon:4 recon": 3.3927, "both:1 recon": 3.4206, "both:4 recon": 3.3857, "qa:1 qa": 11.747, "both:1 qa": 11.7698, "both:4 qa": 11.5119, "gpu_gib": 4.31}

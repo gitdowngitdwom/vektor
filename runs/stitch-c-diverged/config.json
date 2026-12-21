@@ -1,0 +1,18 @@
+{
+ "out": "runs/stitch-c",
+ "fit_cards": 400,
+ "val_cards": 20,
+ "test_cards": 64,
+ "rels": "1e-3,1e-2,1e-1",
+ "conds": "stitched",
+ "fit_values": "train",
+ "test_values": "test",
+ "maps": "runs/stitch-b/maps.pt",
+ "train_steps": 400,
+ "lr": 0.0003,
+ "batch": 8,
+ "micro": 2,
+ "eval_every": 50,
+ "cpu": true,
+ "seed": 0
+}

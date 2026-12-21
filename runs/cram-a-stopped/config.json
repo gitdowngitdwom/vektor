@@ -1,0 +1,12 @@
+{
+ "configs": "recon:1,recon:2,recon:4,qa:1,both:1,both:4",
+ "cards": 16,
+ "people": 2,
+ "words": "test",
+ "steps": 800,
+ "lr": 0.3,
+ "seed": 0,
+ "receiver": "Q",
+ "dtype": "bfloat16",
+ "out": "runs/cram-a"
+}

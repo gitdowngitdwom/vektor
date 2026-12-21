@@ -1,0 +1,38 @@
+{
+ "distinct_names": 8400,
+ "name_count_bits": 13.036173612553485,
+ "name_entropy_bits": 11.804820237218406,
+ "bits_per_value": {
+  "city": 4.0,
+  "color": 3.584962500721156,
+  "number": 6.491853096329675
+ },
+ "facts_per_person": 17280,
+ "unordered_name_pair_count_bits": 25.07217546547335,
+ "unordered_name_pair_entropy_bits": 22.609640474436812,
+ "values_bits": 28.153631194101663,
+ "sentence_order_bits": 9.491853096329674,
+ "facts_count_bits": 53.225806659575014,
+ "card_text_count_bits": 62.71765975590469,
+ "facts_entropy_bits": 50.76327166853848,
+ "card_text_entropy_bits": 60.25512476486816,
+ "value_words_needed": 236,
+ "value_word_bits": 7.882643049361842,
+ "per_vector_card_bits": 63.06114439489473,
+ "qa_bits_note": "answering any question needs the six values with their owners (values_bits) plus enough of the names to tell the asked person from the other: about 30 bits",
+ "english": {
+  "utf8_bytes": 164.7,
+  "utf8_bits": 1317.6,
+  "deflate_each_bits": 832.5866666666667,
+  "deflate_all_300_bits_per_card": 236.96,
+  "Q_tokens": 50.32666666666667,
+  "Q_vocab": 151665,
+  "Q_tokens_x_log2V_bits": 866.1485392880262,
+  "Q_distinct_name_last_pieces": 112,
+  "Q_name_last_piece_entropy_bits": 5.933887125695891,
+  "S_tokens": 51.556666666666665,
+  "S_vocab": 49152,
+  "S_tokens_x_log2V_bits": 803.5087166621804,
+  "qwen_code_length_bits (runs/bits-v15a/collect.json)": 202.55381141923806
+ }
+}

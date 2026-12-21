@@ -1,0 +1,40 @@
+{
+ "hub": "runs/t1-round-table",
+ "writers": [
+  "L",
+  "Q",
+  "S"
+ ],
+ "readers": [
+  "L",
+  "Q",
+  "S"
+ ],
+ "qwen_codes_match_bits_z": 1.0,
+ "same word L and Q": 0.6875,
+ "same word L and Q, chance": 0.0009588541666666667,
+ "same word L and Q: name": 0.5933333039283752,
+ "same word L and Q: city": 0.6683333516120911,
+ "same word L and Q: color": 0.6833333373069763,
+ "same word L and Q: number": 0.8050000071525574,
+ "code cosine L vs Q": 0.9809828996658325,
+ "same word S and Q": 0.6962500214576721,
+ "same word S and Q, chance": 0.0009574652777777778,
+ "same word S and Q: name": 0.550000011920929,
+ "same word S and Q: city": 0.75,
+ "same word S and Q: color": 0.6899999976158142,
+ "same word S and Q: number": 0.7950000166893005,
+ "code cosine S vs Q": 0.9808405041694641,
+ "Q>S continuous": 0.9633333333333334,
+ "Q>S codeword": 0.9633333333333334,
+ "Q>S codeword wrong": 0.05333333333333334,
+ "S>Q continuous": 0.8333333333333334,
+ "S>Q codeword": 0.85,
+ "S>Q codeword wrong": 0.03333333333333333,
+ "L>S continuous": 0.9133333333333333,
+ "L>S codeword": 0.9633333333333334,
+ "L>S codeword wrong": 0.05,
+ "L>Q continuous": 0.8633333333333333,
+ "L>Q codeword": 0.8766666666666667,
+ "L>Q codeword wrong": 0.03666666666666667
+}

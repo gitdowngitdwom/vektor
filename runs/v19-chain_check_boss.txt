@@ -1,0 +1,14 @@
+example: Draash lives in Oslo. Rutoka likes the color red. Vartori's lucky number is 84. Vartori likes the color orange. Vartori lives in Oslo. Rutoka lives in Riga. Draash's lucky number is 38. Rutoka's lucky number is 49. Draash likes the color brown. | Rutoka's boss is Draash. Vartori's boss is Rutoka. Draash's boss is Vartori. | What is the lucky number of the boss of the person who likes the color brown? -> 84 (Draash's boss Vartori)
+Qwen2.5-0.5B-Instruct    in one step: right 77, the person's own value 155, something else 68
+Qwen2.5-0.5B-Instruct    two rounds : round 1 names the right person 194/300 (another of the three 103, not a name 3); then right 87, the person's own value 150, something else 63
+Qwen2.5-0.5B-Instruct    name given : right 65, the person's own value 189, something else 46
+Qwen2.5-0.5B-Instruct    boss given the name: right 158/300, the person named 12, the third 124
+Qwen2.5-0.5B-Instruct    value given the boss's name: right 266, the person's own value 16, something else 18
+Qwen2.5-0.5B-Instruct    three rounds: round 2 names the right boss 136/300; then right 136, the person's own value 55, something else 109
+SmolLM2-360M-Instruct    in one step: right 110, the person's own value 105, something else 85
+SmolLM2-360M-Instruct    two rounds : round 1 names the right person 117/300 (another of the three 182, not a name 1); then right 119, the person's own value 99, something else 82
+SmolLM2-360M-Instruct    name given : right 104, the person's own value 120, something else 76
+SmolLM2-360M-Instruct    boss given the name: right 98/300, the person named 86, the third 115
+SmolLM2-360M-Instruct    value given the boss's name: right 159, the person's own value 72, something else 69
+SmolLM2-360M-Instruct    three rounds: round 2 names the right boss 89/300; then right 110, the person's own value 97, something else 93
+(the three-round lines come from a second run, chain_check.py --task boss --three, after a fix: the first run read round 2's answer with answer_words, which drops every name the notes hold)

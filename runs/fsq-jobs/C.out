@@ -1,0 +1,22 @@
+gpu_lock: waiting; slot 0: busy for 4 min: pid 18396: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1c-independent-recon
+slot 1: busy for 9 min: pid 16457: sh -c python3 -u bits.py speed; python3 -u bits.py eval --wait-fit 15 --max-minutes 17 --only "*" "pq-pca-M1@names" "pq-pca-M1@values" "pq-pca-M2@names" "pq-pca-M2@values" "vq-4096@names" "vq-4096@values"
+  waiting: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q S>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 23 --out run
+  waiting: python3 -u babel.py v15a --langs zh ja ar ko --conds vektor wrong message text qwen text --out runs/babel-v15a
+  waiting: python3 -u hub.py --fsq 5x8 --learn C --pairs Q>S --eval-pairs Q>S --align-steps 0 --recon-frac 0.25 --steps 300 --eval-
+  waiting: sh -c python3 -u esperanto.py smoke && touch runs/esp-smoke/PASSED; mkdir -p runs/esp-smoke; touch runs/esp-smoke/DONE
+  waiting: python3 -u babel.py twoway --run runs/v16c-both-step1250 --langs en de fr es ru --out runs/babel-v16c
+  waiting: sh -c for i in $(seq 450); do [ -f runs/esp-smoke/DONE ] && break; sleep 2; done; [ -f runs/esp-smoke/PASSED ] || { echo
+  waiting: sh -c for i in $(seq 450); do [ -f runs/esp-smoke/DONE ] && break; sleep 2; done; [ -f runs/esp-smoke/PASSED ] || { echo
+  waiting: python3 -u depth.py pilot --out runs/depth-pilot
+  waiting: sh -c for i in $(seq 450); do [ -f runs/esp-smoke/DONE ] && break; sleep 2; done; [ -f runs/esp-smoke/PASSED ] || { echo
+  waiting: sh -c for i in $(seq 450); do [ -f runs/esp-smoke/DONE ] && break; sleep 2; done; [ -f runs/esp-smoke/PASSED ] || { echo
+  waiting: sh runs/fsq-jobs/sweep.sh A
+  waiting: sh runs/fsq-jobs/sweep.sh B
+  waiting: sh runs/fsq-jobs/sweep.sh C
+gpu_lock: gave up after 14400s; slot 0: busy for 244 min: pid 18396: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1c-independent-recon
+slot 1: busy for 223 min: pid 25488: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q S>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 23 --out runs/h3-joint-recon
+  waiting: sh runs/fsq-jobs/sweep.sh C
+  waiting: sh runs/fsq-jobs/shared.sh 1
+  waiting: sh -c for i in $(seq 600); do [ -f runs/depth-go ] && break; sleep 2; done; [ -f runs/depth-go ] || { echo "no runs/dept
+  waiting: sh -c for i in $(seq 600); do [ -f runs/depth-go ] && break; sleep 2; done; [ -f runs/depth-go ] || { echo "no runs/dept
+  waiting: sh -c for i in $(seq 600); do [ -f runs/depth-go ] && break; sleep 2; done; [ -f runs/depth-go ] || { echo "no runs/dept

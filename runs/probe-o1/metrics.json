@@ -1,0 +1,110 @@
+{
+  "base": {
+    "vectors per message": 8,
+    "Q>S": 0.41,
+    "Q>S wrong": 0.043333333333333335,
+    "Q>S: city": 0.5,
+    "Q>S: color": 0.5540540540540541,
+    "Q>S: number": 0.22807017543859648,
+    "Q>S misses": {
+      "right": 123,
+      "other person's value": 101,
+      "off-card": 76
+    },
+    "code cosine L vs Q, same card": 0.6380996704101562,
+    "code cosine L vs Q, another card": 0.3202979564666748,
+    "code cosine L vs S, same card": 0.9829031229019165,
+    "code cosine L vs S, another card": 0.5755323171615601,
+    "code cosine Q vs S, same card": 0.6364046335220337,
+    "code cosine Q vs S, another card": 0.3220504820346832,
+    "minutes": 0.9610875725746155
+  },
+  "long3": {
+    "vectors per message": 12,
+    "Q>S": 0.23333333333333334,
+    "Q>S wrong": 0.03,
+    "Q>S: city": 0.32323232323232326,
+    "Q>S: color": 0.23,
+    "Q>S: number": 0.1485148514851485,
+    "Q>S misses": {
+      "right": 70,
+      "other person's value": 153,
+      "off-card": 77
+    },
+    "text S": 0.4266666666666667,
+    "text Q": 0.8,
+    "code cosine L vs Q, same card": 0.6288251280784607,
+    "code cosine L vs Q, another card": 0.3135946989059448,
+    "code cosine L vs S, same card": 0.978645920753479,
+    "code cosine L vs S, another card": 0.5823733806610107,
+    "code cosine Q vs S, same card": 0.6285582184791565,
+    "code cosine Q vs S, another card": 0.3150938153266907,
+    "minutes": 1.9839502016703288
+  },
+  "long4": {
+    "vectors per message": 16,
+    "Q>S": 0.24333333333333335,
+    "Q>S wrong": 0.05,
+    "Q>S: city": 0.24,
+    "Q>S: color": 0.34615384615384615,
+    "Q>S: number": 0.13541666666666666,
+    "Q>S misses": {
+      "right": 73,
+      "other person's value": 150,
+      "off-card": 77
+    },
+    "text S": 0.36,
+    "text Q": 0.7933333333333333,
+    "code cosine L vs Q, same card": 0.6234790086746216,
+    "code cosine L vs Q, another card": 0.30680760741233826,
+    "code cosine L vs S, same card": 0.9742218255996704,
+    "code cosine L vs S, another card": 0.586142361164093,
+    "code cosine Q vs S, same card": 0.6234434247016907,
+    "code cosine Q vs S, another card": 0.3098558187484741,
+    "minutes": 1.9416848023732503
+  },
+  "newwords": {
+    "vectors per message": 8,
+    "Q>S": 0.33666666666666667,
+    "Q>S wrong": 0.04,
+    "Q>S: city": 0.44642857142857145,
+    "Q>S: color": 0.3108108108108108,
+    "Q>S: number": 0.24561403508771928,
+    "Q>S misses": {
+      "right": 101,
+      "other person's value": 93,
+      "off-card": 106
+    },
+    "text S": 0.5033333333333333,
+    "text Q": 0.86,
+    "code cosine L vs Q, same card": 0.5743906497955322,
+    "code cosine L vs Q, another card": 0.3290529251098633,
+    "code cosine L vs S, same card": 0.9369915723800659,
+    "code cosine L vs S, another card": 0.5878669023513794,
+    "code cosine Q vs S, same card": 0.5828982591629028,
+    "code cosine Q vs S, another card": 0.33381029963493347,
+    "minutes": 1.5181713143984477
+  },
+  "newfacts": {
+    "vectors per message": 8,
+    "Q>S": 0.03,
+    "Q>S wrong": 0.01,
+    "Q>S: city": 0.029411764705882353,
+    "Q>S: job": 0.019417475728155338,
+    "Q>S: pet": 0.042105263157894736,
+    "Q>S misses": {
+      "right": 9,
+      "other person's value": 7,
+      "off-card": 284
+    },
+    "text S": 0.6266666666666667,
+    "text Q": 0.8533333333333334,
+    "code cosine L vs Q, same card": 0.5187134146690369,
+    "code cosine L vs Q, another card": 0.34478500485420227,
+    "code cosine L vs S, same card": 0.8533196449279785,
+    "code cosine L vs S, another card": 0.6637787818908691,
+    "code cosine Q vs S, same card": 0.5337793231010437,
+    "code cosine Q vs S, another card": 0.355714350938797,
+    "minutes": 1.3868012150128683
+  }
+}

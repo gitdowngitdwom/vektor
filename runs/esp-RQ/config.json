@@ -1,0 +1,22 @@
+{
+  "cmd": "reader",
+  "llm": "Q",
+  "std": "l6",
+  "cache": true,
+  "cache_dir": "runs/esp-cache",
+  "langs": [
+    "en"
+  ],
+  "depth": 0.67,
+  "align_steps": 300,
+  "steps": 2000,
+  "batch": 8,
+  "lr": 0.0005,
+  "warmup": 100,
+  "recon_frac": 0.25,
+  "eval_every": 500,
+  "eval_n": 300,
+  "seed": 30,
+  "out": "runs/esp-RQ",
+  "cache_sizes": null
+}

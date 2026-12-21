@@ -1,0 +1,82 @@
+{
+  "W_S ridge": {
+    "ridge": 0.1,
+    "ridge sweep (val cosine)": {
+      "0.01": 0.7994169592857361,
+      "0.1": 0.8259509801864624
+    },
+    "train cosine": 0.971419632434845,
+    "train cosine, names": 0.9734280705451965,
+    "train cosine, values": 0.9707502722740173,
+    "train cosine, another card": 0.2535609006881714,
+    "train nearest code is its own": 0.971875011920929,
+    "val cosine": 0.8259509801864624,
+    "val cosine, names": 0.5793135166168213,
+    "val cosine, values": 0.9081635475158691,
+    "val cosine, another card": 0.26707425713539124,
+    "val nearest code is its own": 0.6171875,
+    "eval cosine": 0.802168607711792,
+    "eval cosine, names": 0.49915385246276855,
+    "eval cosine, values": 0.9031735062599182,
+    "eval cosine, another card": 0.26430562138557434,
+    "eval nearest code is its own": 0.609375
+  },
+  "W_S mlp": {
+    "mlp val cosine (best epoch)": 0.4953061640262604,
+    "train cosine": 0.5059213638305664,
+    "train cosine, names": 0.36093324422836304,
+    "train cosine, values": 0.5542508363723755,
+    "train cosine, another card": 0.3826807141304016,
+    "train nearest code is its own": 0.01875000074505806,
+    "val cosine": 0.4953061640262604,
+    "val cosine, names": 0.3500925898551941,
+    "val cosine, values": 0.5437107682228088,
+    "val cosine, another card": 0.37812909483909607,
+    "val nearest code is its own": 0.0390625,
+    "eval cosine": 0.48392143845558167,
+    "eval cosine, names": 0.33598214387893677,
+    "eval cosine, values": 0.5332345366477966,
+    "eval cosine, another card": 0.3719816505908966,
+    "eval nearest code is its own": 0.09375
+  },
+  "W_Q ridge": {
+    "ridge": 0.1,
+    "ridge sweep (val cosine)": {
+      "0.01": 0.7880122661590576,
+      "0.1": 0.8219321966171265
+    },
+    "train cosine": 0.9725691676139832,
+    "train cosine, names": 0.9726815223693848,
+    "train cosine, values": 0.9725316166877747,
+    "train cosine, another card": 0.2519981265068054,
+    "train nearest code is its own": 0.9750000238418579,
+    "val cosine": 0.8219321370124817,
+    "val cosine, names": 0.5594609379768372,
+    "val cosine, values": 0.9094226360321045,
+    "val cosine, another card": 0.2577382028102875,
+    "val nearest code is its own": 0.59375,
+    "eval cosine": 0.8165953755378723,
+    "eval cosine, names": 0.5432376265525818,
+    "eval cosine, values": 0.9077146649360657,
+    "eval cosine, another card": 0.27607908844947815,
+    "eval nearest code is its own": 0.625
+  },
+  "W_Q mlp": {
+    "mlp val cosine (best epoch)": 0.511479377746582,
+    "train cosine": 0.5231527090072632,
+    "train cosine, names": 0.37800848484039307,
+    "train cosine, values": 0.5715342164039612,
+    "train cosine, another card": 0.3791707158088684,
+    "train nearest code is its own": 0.02187499962747097,
+    "val cosine": 0.511479377746582,
+    "val cosine, names": 0.3668915331363678,
+    "val cosine, values": 0.559675395488739,
+    "val cosine, another card": 0.3733935058116913,
+    "val nearest code is its own": 0.0390625,
+    "eval cosine": 0.5037159323692322,
+    "eval cosine, names": 0.3648427724838257,
+    "eval cosine, values": 0.5500069260597229,
+    "eval cosine, another card": 0.3706832826137543,
+    "eval nearest code is its own": 0.109375
+  }
+}

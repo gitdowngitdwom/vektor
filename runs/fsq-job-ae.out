@@ -1,0 +1,9 @@
+gpu_lock: waiting; slot 0: busy for 12 min: pid 58285: python3 -u hub.py --init-hub runs/h1c-independent-recon --rosetta-curve 10,30,100,300,1000,3000 --eval-pairs S>Q S>S --eval-n 300 --seed 22 --out runs/h2-rosetta-curve
+  waiting: python3 -u hub.py --init-hub runs/h1c-independent-recon --learn RQ --pairs S>Q --align-steps 0 --recon-frac 0.25 --steps
+  waiting: sh -c python3 -u hub.py --models Q S L --init-hub runs/h1c-independent-recon --learn WL RL --pairs 'L>S' 'Q>L' --clip pe
+  waiting: sh -c python3 -u hub.py --models Q S L --init-hub runs/n2-lfm2-rosetta --ws-init rosetta --rosetta-new S --rosetta-ref Q
+  waiting: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 4500 --seed 22 --code-noise 
+  waiting: python3 -u esperanto.py cross --hub runs/h3-joint-recon --writers runs/esp-writers-join --curve 30 3000 --out runs/esp-j
+  waiting: sh -c python3 -u depth.py pilot --out runs/depth-pilot && python3 -u depth.py train --layers 0 8 16 --out-prefix runs/de
+  waiting: sh -c python3 -u vektor_words.py aeeval 5x8 3x16 5x16 3x32 5x32 > runs/fsq-aeeval.log 2>&1; for L in 5x8 3x16 5x16 3x32;
+gpu_lock: got GPU slot 0 after 441.2 min

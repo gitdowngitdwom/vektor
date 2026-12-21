@@ -1,0 +1,3002 @@
+[
+ {
+  "card": "Rutoka's lucky number is 23. Draash lives in Mumbai. Draash's lucky number is 49. Rutoka likes the color beige. Draash likes the color teal. Rutoka lives in Sydney.",
+  "question": "What is Draash's lucky number?",
+  "answer": "49",
+  "kind": "number",
+  "Q>S": "23",
+  "Q>S wrong": "49",
+  "text S": "teal",
+  "text Q": "49"
+ },
+ {
+  "card": "Tomi lives in Boston. Tomi likes the color olive. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color navy. Kabelsel lives in Berlin.",
+  "question": "Where does Tomi live?",
+  "answer": "Boston",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Havana",
+  "text S": "Berlin",
+  "text Q": "Berlin"
+ },
+ {
+  "card": "Miquino lives in Havana. Fenpolash likes the color maroon. Fenpolash's lucky number is 39. Fenpolash lives in Santiago. Miquino likes the color cyan. Miquino's lucky number is 86.",
+  "question": "What is Fenpolash's lucky number?",
+  "answer": "39",
+  "kind": "number",
+  "Q>S": "96",
+  "Q>S wrong": "82",
+  "text S": "39",
+  "text Q": "39"
+ },
+ {
+  "card": "Belfenvar's lucky number is 52. Belfenvar lives in Denver. Ashsel lives in Prague. Ashsel's lucky number is 68. Ashsel likes the color gold. Belfenvar likes the color ivory.",
+  "question": "Where does Ashsel live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Havana",
+  "text S": "Prague",
+  "text Q": "Prague"
+ },
+ {
+  "card": "Zoqui likes the color indigo. Kaqui likes the color maroon. Kaqui lives in Havana. Zoqui lives in Manila. Zoqui's lucky number is 58. Kaqui's lucky number is 45.",
+  "question": "What is Kaqui's lucky number?",
+  "answer": "45",
+  "kind": "number",
+  "Q>S": "45",
+  "Q>S wrong": "49",
+  "text S": "maroon",
+  "text Q": "45"
+ },
+ {
+  "card": "Quiormi likes the color indigo. Vezo likes the color beige. Quiormi's lucky number is 42. Quiormi lives in Prague. Vezo lives in Accra. Vezo's lucky number is 49.",
+  "question": "What is Vezo's lucky number?",
+  "answer": "49",
+  "kind": "number",
+  "Q>S": "49",
+  "Q>S wrong": "59",
+  "text S": "49",
+  "text Q": "49"
+ },
+ {
+  "card": "Rutamru lives in Havana. Gutosel lives in Vienna. Gutosel likes the color olive. Rutamru likes the color beige. Rutamru's lucky number is 69. Gutosel's lucky number is 45.",
+  "question": "What is Rutamru's lucky number?",
+  "answer": "69",
+  "kind": "number",
+  "Q>S": "59",
+  "Q>S wrong": "45",
+  "text S": "69",
+  "text Q": "69"
+ },
+ {
+  "card": "Selno lives in Boston. Selno likes the color amber. Selno's lucky number is 20. Tamor likes the color teal. Tamor lives in Mumbai. Tamor's lucky number is 45.",
+  "question": "Where does Tamor live?",
+  "answer": "Mumbai",
+  "kind": "city",
+  "Q>S": "Mumbai",
+  "Q>S wrong": "Denver",
+  "text S": "Mumbai",
+  "text Q": "Mumbai"
+ },
+ {
+  "card": "Ashka's lucky number is 36. Ashka likes the color violet. Ridrafen likes the color gold. Ashka lives in Manila. Ridrafen lives in Denver. Ridrafen's lucky number is 78.",
+  "question": "What is Ashka's lucky number?",
+  "answer": "36",
+  "kind": "number",
+  "Q>S": "68",
+  "Q>S wrong": "29",
+  "text S": "36",
+  "text Q": "36"
+ },
+ {
+  "card": "Tonodra's lucky number is 29. Miqui's lucky number is 87. Tonodra likes the color maroon. Tonodra lives in Vienna. Miqui lives in Toronto. Miqui likes the color gold.",
+  "question": "What is Miqui's lucky number?",
+  "answer": "87",
+  "kind": "number",
+  "Q>S": "29",
+  "Q>S wrong": "17",
+  "text S": "gold",
+  "text Q": "87"
+ },
+ {
+  "card": "Vargu likes the color indigo. Vargu lives in Sydney. Nobel's lucky number is 74. Vargu's lucky number is 17. Nobel likes the color cyan. Nobel lives in Manila.",
+  "question": "Where does Vargu live?",
+  "answer": "Sydney",
+  "kind": "city",
+  "Q>S": "Sydney",
+  "Q>S wrong": "Memphis",
+  "text S": "Sydney",
+  "text Q": "Sydney"
+ },
+ {
+  "card": "Tamzoash likes the color gold. Tammi's lucky number is 66. Tamzoash's lucky number is 46. Tamzoash lives in Madrid. Tammi likes the color violet. Tammi lives in Athens.",
+  "question": "Which color does Tammi like?",
+  "answer": "violet",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "violet",
+  "text S": "violet",
+  "text Q": "violet"
+ },
+ {
+  "card": "Tammito likes the color violet. Dranogu's lucky number is 44. Dranogu likes the color olive. Dranogu lives in Vienna. Tammito's lucky number is 44. Tammito lives in Prague.",
+  "question": "Where does Tammito live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Vienna",
+  "Q>S wrong": "Madrid",
+  "text S": "Vienna",
+  "text Q": "Vienna"
+ },
+ {
+  "card": "Gubel's lucky number is 66. Gubel lives in Madrid. Tovetam's lucky number is 45. Tovetam lives in Sydney. Tovetam likes the color olive. Gubel likes the color teal.",
+  "question": "Where does Gubel live?",
+  "answer": "Madrid",
+  "kind": "city",
+  "Q>S": "Madrid",
+  "Q>S wrong": "Denver",
+  "text S": "Sydney",
+  "text Q": "Madrid"
+ },
+ {
+  "card": "Guri's lucky number is 32. Quiselvar likes the color gold. Guri lives in Denver. Quiselvar lives in Manila. Quiselvar's lucky number is 46. Guri likes the color beige.",
+  "question": "Where does Guri live?",
+  "answer": "Denver",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Berlin",
+  "text S": "Denver",
+  "text Q": "Denver"
+ },
+ {
+  "card": "Varzoka's lucky number is 60. Varzoka likes the color maroon. Tammi's lucky number is 96. Tammi lives in Berlin. Varzoka lives in Boston. Tammi likes the color amber.",
+  "question": "Where does Varzoka live?",
+  "answer": "Boston",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Havana",
+  "text S": "Berlin",
+  "text Q": "Boston"
+ },
+ {
+  "card": "Pollinve lives in Athens. Pollinve likes the color amber. Varfen's lucky number is 92. Pollinve's lucky number is 40. Varfen lives in Havana. Varfen likes the color gold.",
+  "question": "Where does Pollinve live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Havana",
+  "Q>S wrong": "Mumbai",
+  "text S": "Havana",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Zoquifen likes the color navy. Rulin likes the color gold. Rulin's lucky number is 28. Zoquifen's lucky number is 99. Rulin lives in Boston. Zoquifen lives in Mumbai.",
+  "question": "What is Rulin's lucky number?",
+  "answer": "28",
+  "kind": "number",
+  "Q>S": "89",
+  "Q>S wrong": "67",
+  "text S": "navy",
+  "text Q": "28"
+ },
+ {
+  "card": "Selvarve likes the color gold. Dradra likes the color ivory. Selvarve's lucky number is 77. Dradra's lucky number is 46. Dradra lives in Prague. Selvarve lives in Denver.",
+  "question": "Where does Selvarve live?",
+  "answer": "Denver",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Boston",
+  "text S": "Prague",
+  "text Q": "Denver"
+ },
+ {
+  "card": "Belbel's lucky number is 37. Belbel likes the color gold. Rivarri's lucky number is 18. Rivarri likes the color amber. Rivarri lives in Boston. Belbel lives in Prague.",
+  "question": "What is Belbel's lucky number?",
+  "answer": "37",
+  "kind": "number",
+  "Q>S": "17",
+  "Q>S wrong": "37",
+  "text S": "37",
+  "text Q": "37"
+ },
+ {
+  "card": "Orzoto likes the color ivory. Orzoto's lucky number is 50. Bellinvar likes the color olive. Orzoto lives in Boston. Bellinvar's lucky number is 37. Bellinvar lives in Santiago.",
+  "question": "Which color does Bellinvar like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "blue",
+  "text S": "olive",
+  "text Q": "olive"
+ },
+ {
+  "card": "Guvar lives in Sydney. Guvar's lucky number is 58. Tamru likes the color indigo. Tamru's lucky number is 33. Guvar likes the color coral. Tamru lives in Accra.",
+  "question": "Where does Tamru live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Soweto",
+  "Q>S wrong": "Zurich",
+  "text S": "Accra",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Veka's lucky number is 85. Veka likes the color coral. Zoquivar's lucky number is 32. Zoquivar likes the color amber. Veka lives in Zurich. Zoquivar lives in Santiago.",
+  "question": "What is Zoquivar's lucky number?",
+  "answer": "32",
+  "kind": "number",
+  "Q>S": "52",
+  "Q>S wrong": "93",
+  "text S": "32",
+  "text Q": "32"
+ },
+ {
+  "card": "Draqui's lucky number is 91. Belmiri likes the color beige. Belmiri lives in Berlin. Belmiri's lucky number is 73. Draqui lives in Athens. Draqui likes the color ivory.",
+  "question": "Where does Draqui live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Vienna",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Belve likes the color cyan. Tobeltam's lucky number is 94. Belve's lucky number is 79. Tobeltam likes the color amber. Belve lives in Vienna. Tobeltam lives in Accra.",
+  "question": "What is Tobeltam's lucky number?",
+  "answer": "94",
+  "kind": "number",
+  "Q>S": "94",
+  "Q>S wrong": "94",
+  "text S": "94",
+  "text Q": "94"
+ },
+ {
+  "card": "Orkave's lucky number is 94. Dralinvar's lucky number is 81. Orkave likes the color indigo. Dralinvar likes the color indigo. Dralinvar lives in Madrid. Orkave lives in Santiago.",
+  "question": "What is Orkave's lucky number?",
+  "answer": "94",
+  "kind": "number",
+  "Q>S": "94",
+  "Q>S wrong": "83",
+  "text S": "Orkave's lucky number is",
+  "text Q": "94"
+ },
+ {
+  "card": "Kato likes the color amber. Orbelmi lives in Zurich. Orbelmi likes the color olive. Orbelmi's lucky number is 88. Kato lives in Boston. Kato's lucky number is 43.",
+  "question": "What is Kato's lucky number?",
+  "answer": "43",
+  "kind": "number",
+  "Q>S": "38",
+  "Q>S wrong": "39",
+  "text S": "88",
+  "text Q": "43"
+ },
+ {
+  "card": "Linsel lives in Sydney. Nori lives in Denver. Nori's lucky number is 53. Nori likes the color maroon. Linsel likes the color beige. Linsel's lucky number is 29.",
+  "question": "Which color does Linsel like?",
+  "answer": "beige",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "gold",
+  "text S": "maroon",
+  "text Q": "beige"
+ },
+ {
+  "card": "Ashnove likes the color gold. Kafen's lucky number is 32. Ashnove's lucky number is 52. Kafen likes the color navy. Kafen lives in Santiago. Ashnove lives in Athens.",
+  "question": "Which color does Ashnove like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "ochre",
+  "text S": "gold",
+  "text Q": "gold"
+ },
+ {
+  "card": "Noqui's lucky number is 78. Noqui likes the color teal. Noqui lives in Berlin. Belvarsel lives in Sydney. Belvarsel likes the color maroon. Belvarsel's lucky number is 30.",
+  "question": "What is Belvarsel's lucky number?",
+  "answer": "30",
+  "kind": "number",
+  "Q>S": "30",
+  "Q>S wrong": "35",
+  "text S": "30",
+  "text Q": "30"
+ },
+ {
+  "card": "Vefensel's lucky number is 35. Vefensel likes the color coral. Kakaor's lucky number is 43. Kakaor lives in Santiago. Kakaor likes the color gold. Vefensel lives in Boston.",
+  "question": "What is Vefensel's lucky number?",
+  "answer": "35",
+  "kind": "number",
+  "Q>S": "35",
+  "Q>S wrong": "61",
+  "text S": "gold",
+  "text Q": "35"
+ },
+ {
+  "card": "Fenfen lives in Berlin. Fenfen likes the color maroon. Fenfen's lucky number is 41. Quiqui likes the color cyan. Quiqui's lucky number is 36. Quiqui lives in Denver.",
+  "question": "What is Quiqui's lucky number?",
+  "answer": "36",
+  "kind": "number",
+  "Q>S": "61",
+  "Q>S wrong": "30",
+  "text S": "36",
+  "text Q": "36"
+ },
+ {
+  "card": "Selashsel lives in Dhaka. Belrubel's lucky number is 30. Selashsel likes the color maroon. Belrubel lives in Berlin. Belrubel likes the color beige. Selashsel's lucky number is 83.",
+  "question": "Which color does Belrubel like?",
+  "answer": "beige",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "caucasian",
+  "text S": "beige",
+  "text Q": "beige"
+ },
+ {
+  "card": "Orriri lives in Berlin. Ashvesel's lucky number is 78. Orriri's lucky number is 99. Ashvesel lives in Toronto. Ashvesel likes the color cyan. Orriri likes the color beige.",
+  "question": "Where does Orriri live?",
+  "answer": "Berlin",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Sydney",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Belqui's lucky number is 73. Fenqui's lucky number is 29. Belqui likes the color amber. Fenqui lives in Sydney. Fenqui likes the color coral. Belqui lives in Mumbai.",
+  "question": "Where does Belqui live?",
+  "answer": "Mumbai",
+  "kind": "city",
+  "Q>S": "Sydney",
+  "Q>S wrong": "Kota Kalinga",
+  "text S": "Sydney",
+  "text Q": "Mumbai"
+ },
+ {
+  "card": "Rufenfen's lucky number is 50. Nomisel lives in Dhaka. Rufenfen likes the color navy. Rufenfen lives in Dhaka. Nomisel's lucky number is 79. Nomisel likes the color coral.",
+  "question": "What is Rufenfen's lucky number?",
+  "answer": "50",
+  "kind": "number",
+  "Q>S": "99",
+  "Q>S wrong": "26",
+  "text S": "79",
+  "text Q": "50"
+ },
+ {
+  "card": "Noorfen's lucky number is 13. Noorfen lives in Athens. Quifen's lucky number is 26. Noorfen likes the color amber. Quifen likes the color maroon. Quifen lives in Athens.",
+  "question": "What is Quifen's lucky number?",
+  "answer": "26",
+  "kind": "number",
+  "Q>S": "26",
+  "Q>S wrong": "66",
+  "text S": "maroon",
+  "text Q": "26"
+ },
+ {
+  "card": "Belbel lives in Prague. Fentoka likes the color cyan. Fentoka lives in Accra. Belbel's lucky number is 76. Belbel likes the color maroon. Fentoka's lucky number is 81.",
+  "question": "What is Fentoka's lucky number?",
+  "answer": "81",
+  "kind": "number",
+  "Q>S": "66",
+  "Q>S wrong": "96",
+  "text S": "81",
+  "text Q": "81"
+ },
+ {
+  "card": "Varri's lucky number is 76. Polvarpol likes the color indigo. Polvarpol lives in Accra. Varri likes the color cyan. Varri lives in Zurich. Polvarpol's lucky number is 86.",
+  "question": "What is Polvarpol's lucky number?",
+  "answer": "86",
+  "kind": "number",
+  "Q>S": "96",
+  "Q>S wrong": "90",
+  "text S": "76",
+  "text Q": "86"
+ },
+ {
+  "card": "Ruri's lucky number is 89. Selquipol's lucky number is 60. Selquipol lives in Toronto. Ruri lives in Accra. Selquipol likes the color beige. Ruri likes the color navy.",
+  "question": "Where does Ruri live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Athens",
+  "text S": "Toronto",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Nokano's lucky number is 68. Nokano lives in Sydney. Nonodra's lucky number is 48. Nokano likes the color gold. Nonodra likes the color indigo. Nonodra lives in Athens.",
+  "question": "What is Nonodra's lucky number?",
+  "answer": "48",
+  "kind": "number",
+  "Q>S": "38",
+  "Q>S wrong": "83",
+  "text S": "gold",
+  "text Q": "48"
+ },
+ {
+  "card": "Miorzo lives in Sydney. Fenbel likes the color maroon. Miorzo's lucky number is 58. Miorzo likes the color maroon. Fenbel lives in Manila. Fenbel's lucky number is 83.",
+  "question": "What is Fenbel's lucky number?",
+  "answer": "83",
+  "kind": "number",
+  "Q>S": "83",
+  "Q>S wrong": "97",
+  "text S": "83",
+  "text Q": "83"
+ },
+ {
+  "card": "Guor lives in Sydney. Rukazo's lucky number is 95. Rukazo lives in Denver. Guor likes the color navy. Rukazo likes the color cyan. Guor's lucky number is 97.",
+  "question": "Which color does Rukazo like?",
+  "answer": "cyan",
+  "kind": "color",
+  "Q>S": "navy",
+  "Q>S wrong": "ochre",
+  "text S": "navy",
+  "text Q": "cyan"
+ },
+ {
+  "card": "Gumigu likes the color ivory. Gumigu's lucky number is 54. Gumigu lives in Athens. Varto's lucky number is 47. Varto likes the color maroon. Varto lives in Madrid.",
+  "question": "Which color does Varto like?",
+  "answer": "maroon",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "beige",
+  "text S": "ivory",
+  "text Q": "maroon"
+ },
+ {
+  "card": "Varveve likes the color amber. Polgu's lucky number is 20. Polgu lives in Athens. Polgu likes the color beige. Varveve's lucky number is 44. Varveve lives in Manila.",
+  "question": "Where does Polgu live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Toronto",
+  "text S": "Manila",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Kasel's lucky number is 35. Kasel lives in Toronto. Fenash likes the color olive. Fenash's lucky number is 76. Kasel likes the color coral. Fenash lives in Dhaka.",
+  "question": "Which color does Fenash like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "orange",
+  "Q>S wrong": "violet",
+  "text S": "coral",
+  "text Q": "coral"
+ },
+ {
+  "card": "Kaor likes the color indigo. Kaor lives in Athens. Fendrato lives in Athens. Fendrato's lucky number is 49. Fendrato likes the color violet. Kaor's lucky number is 54.",
+  "question": "Where does Kaor live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Kigali",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Riash's lucky number is 56. Ashzo likes the color maroon. Ashzo lives in Zurich. Ashzo's lucky number is 50. Riash lives in Accra. Riash likes the color navy.",
+  "question": "Where does Riash live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Kinshasa",
+  "Q>S wrong": "Tokyo",
+  "text S": "Accra",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Zokafen likes the color violet. Zokafen's lucky number is 14. Zokafen lives in Toronto. Veashmi's lucky number is 17. Veashmi lives in Manila. Veashmi likes the color navy.",
+  "question": "Which color does Zokafen like?",
+  "answer": "violet",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "gold",
+  "text S": "navy",
+  "text Q": "navy"
+ },
+ {
+  "card": "Vegulin lives in Prague. Vegulin's lucky number is 21. Vegulin likes the color gold. Fenri likes the color beige. Fenri lives in Zurich. Fenri's lucky number is 40.",
+  "question": "Where does Vegulin live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Prague",
+  "Q>S wrong": "Havana",
+  "text S": "Prague",
+  "text Q": "Prague"
+ },
+ {
+  "card": "Tolin's lucky number is 85. Tolin lives in Havana. Tolin likes the color cyan. Tammibel's lucky number is 62. Tammibel lives in Santiago. Tammibel likes the color navy.",
+  "question": "Where does Tolin live?",
+  "answer": "Havana",
+  "kind": "city",
+  "Q>S": "Havana",
+  "Q>S wrong": "Denver",
+  "text S": "Havana",
+  "text Q": "Havana"
+ },
+ {
+  "card": "Nono's lucky number is 29. Nono lives in Denver. Ashka's lucky number is 55. Ashka likes the color coral. Ashka lives in Prague. Nono likes the color beige.",
+  "question": "What is Ashka's lucky number?",
+  "answer": "55",
+  "kind": "number",
+  "Q>S": "39",
+  "Q>S wrong": "48",
+  "text S": "beige",
+  "text Q": "55"
+ },
+ {
+  "card": "Tamfen likes the color navy. Tamfen lives in Santiago. Nobelbel lives in Athens. Nobelbel's lucky number is 44. Tamfen's lucky number is 88. Nobelbel likes the color teal.",
+  "question": "What is Tamfen's lucky number?",
+  "answer": "88",
+  "kind": "number",
+  "Q>S": "48",
+  "Q>S wrong": "18",
+  "text S": "88",
+  "text Q": "88"
+ },
+ {
+  "card": "Kafen's lucky number is 73. Kafen likes the color navy. Linvepol lives in Accra. Linvepol's lucky number is 18. Kafen lives in Toronto. Linvepol likes the color amber.",
+  "question": "Where does Linvepol live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Vienna",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Rilinru lives in Dhaka. Rilinru likes the color teal. Rilinru's lucky number is 56. Guvaror lives in Vienna. Guvaror likes the color gold. Guvaror's lucky number is 71.",
+  "question": "Which color does Rilinru like?",
+  "answer": "teal",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "violet",
+  "text S": "gold",
+  "text Q": "teal"
+ },
+ {
+  "card": "Polnori's lucky number is 78. Polmi likes the color violet. Polnori likes the color amber. Polnori lives in Boston. Polmi's lucky number is 77. Polmi lives in Havana.",
+  "question": "What is Polnori's lucky number?",
+  "answer": "78",
+  "kind": "number",
+  "Q>S": "77",
+  "Q>S wrong": "15",
+  "text S": "77",
+  "text Q": "78"
+ },
+ {
+  "card": "Ashveor lives in Mumbai. Ashveor likes the color coral. Belbel lives in Toronto. Ashveor's lucky number is 87. Belbel's lucky number is 15. Belbel likes the color amber.",
+  "question": "What is Ashveor's lucky number?",
+  "answer": "87",
+  "kind": "number",
+  "Q>S": "15",
+  "Q>S wrong": "40",
+  "text S": "87",
+  "text Q": "87"
+ },
+ {
+  "card": "Orru's lucky number is 71. Kanobel likes the color indigo. Kanobel lives in Mumbai. Orru lives in Denver. Orru likes the color indigo. Kanobel's lucky number is 50.",
+  "question": "What is Orru's lucky number?",
+  "answer": "71",
+  "kind": "number",
+  "Q>S": "40",
+  "Q>S wrong": "88",
+  "text S": "50",
+  "text Q": "71"
+ },
+ {
+  "card": "Vetamor lives in Zurich. Vetamor likes the color violet. Karuvar likes the color coral. Karuvar's lucky number is 41. Karuvar lives in Prague. Vetamor's lucky number is 68.",
+  "question": "Which color does Karuvar like?",
+  "answer": "coral",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "violet",
+  "text S": "violet",
+  "text Q": "violet"
+ },
+ {
+  "card": "Rufen likes the color violet. Tono's lucky number is 93. Tono lives in Athens. Rufen's lucky number is 57. Tono likes the color navy. Rufen lives in Zurich.",
+  "question": "Where does Tono live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Boston",
+  "text S": "Zurich",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Guto lives in Santiago. Guto likes the color beige. Vetamvar likes the color olive. Vetamvar's lucky number is 94. Vetamvar lives in Boston. Guto's lucky number is 36.",
+  "question": "Where does Guto live?",
+  "answer": "Santiago",
+  "kind": "city",
+  "Q>S": "Boston",
+  "Q>S wrong": "Toronto",
+  "text S": "Boston",
+  "text Q": "Boston"
+ },
+ {
+  "card": "Noorpol lives in Toronto. Ashlinsel's lucky number is 16. Ashlinsel lives in Toronto. Noorpol's lucky number is 41. Noorpol likes the color olive. Ashlinsel likes the color amber.",
+  "question": "Which color does Ashlinsel like?",
+  "answer": "amber",
+  "kind": "color",
+  "Q>S": "olive",
+  "Q>S wrong": "beige",
+  "text S": "olive",
+  "text Q": "amber"
+ },
+ {
+  "card": "Quikato's lucky number is 39. Nofen lives in Madrid. Quikato lives in Vienna. Nofen likes the color beige. Quikato likes the color beige. Nofen's lucky number is 33.",
+  "question": "What is Nofen's lucky number?",
+  "answer": "33",
+  "kind": "number",
+  "Q>S": "33",
+  "Q>S wrong": "81",
+  "text S": "33",
+  "text Q": "33"
+ },
+ {
+  "card": "Ruashri likes the color gold. Ruashri's lucky number is 71. Ruashri lives in Accra. Varorru likes the color olive. Varorru's lucky number is 88. Varorru lives in Toronto.",
+  "question": "Which color does Varorru like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "gold",
+  "text S": "olive",
+  "text Q": "olive"
+ },
+ {
+  "card": "Quidragu's lucky number is 60. Vekaru's lucky number is 71. Quidragu likes the color indigo. Vekaru lives in Boston. Quidragu lives in Zurich. Vekaru likes the color gold.",
+  "question": "Where does Vekaru live?",
+  "answer": "Boston",
+  "kind": "city",
+  "Q>S": "Boston",
+  "Q>S wrong": "Berlin",
+  "text S": "Boston",
+  "text Q": "Zurich"
+ },
+ {
+  "card": "Kaselor's lucky number is 47. Ashto likes the color violet. Ashto lives in Madrid. Kaselor lives in Berlin. Ashto's lucky number is 55. Kaselor likes the color gold.",
+  "question": "Which color does Kaselor like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "salmon",
+  "text S": "gold",
+  "text Q": "gold"
+ },
+ {
+  "card": "Zokari's lucky number is 51. Selzo's lucky number is 57. Selzo likes the color cyan. Zokari likes the color olive. Selzo lives in Boston. Zokari lives in Sydney.",
+  "question": "Which color does Zokari like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "orange",
+  "Q>S wrong": "ivory",
+  "text S": "olive",
+  "text Q": "olive"
+ },
+ {
+  "card": "Fenmiri's lucky number is 50. Veorfen's lucky number is 62. Veorfen lives in Accra. Fenmiri lives in Zurich. Veorfen likes the color coral. Fenmiri likes the color ivory.",
+  "question": "Which color does Fenmiri like?",
+  "answer": "ivory",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "turquoise",
+  "text S": "ivory",
+  "text Q": "ivory"
+ },
+ {
+  "card": "Selvar likes the color maroon. Fenri's lucky number is 62. Fenri likes the color teal. Selvar lives in Toronto. Selvar's lucky number is 73. Fenri lives in Berlin.",
+  "question": "Where does Selvar live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Kota",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Fentamka's lucky number is 24. Mikato's lucky number is 25. Fentamka lives in Boston. Mikato lives in Dhaka. Fentamka likes the color cyan. Mikato likes the color amber.",
+  "question": "Where does Mikato live?",
+  "answer": "Dhaka",
+  "kind": "city",
+  "Q>S": "Kuala Lumpur",
+  "Q>S wrong": "Toronto",
+  "text S": "Boston",
+  "text Q": "Dhaka"
+ },
+ {
+  "card": "Dragusel lives in Zurich. Dragusel likes the color amber. Noselno lives in Toronto. Dragusel's lucky number is 43. Noselno's lucky number is 41. Noselno likes the color maroon.",
+  "question": "Where does Noselno live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Vienna",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Ripol's lucky number is 88. Linash lives in Vienna. Linash likes the color ivory. Ripol lives in Dhaka. Linash's lucky number is 47. Ripol likes the color navy.",
+  "question": "Which color does Linash like?",
+  "answer": "ivory",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "violet",
+  "text S": "navy",
+  "text Q": "navy"
+ },
+ {
+  "card": "Gufenri likes the color violet. Lindra likes the color navy. Lindra's lucky number is 10. Lindra lives in Dhaka. Gufenri's lucky number is 38. Gufenri lives in Prague.",
+  "question": "What is Gufenri's lucky number?",
+  "answer": "38",
+  "kind": "number",
+  "Q>S": "10",
+  "Q>S wrong": "99",
+  "text S": "navy",
+  "text Q": "38"
+ },
+ {
+  "card": "Kasel lives in Accra. Kasel's lucky number is 99. Kasel likes the color gold. Varri lives in Madrid. Varri's lucky number is 49. Varri likes the color ivory.",
+  "question": "What is Varri's lucky number?",
+  "answer": "49",
+  "kind": "number",
+  "Q>S": "99",
+  "Q>S wrong": "79",
+  "text S": "49",
+  "text Q": "49"
+ },
+ {
+  "card": "Rika's lucky number is 86. Belsel's lucky number is 89. Rika lives in Mumbai. Belsel lives in Madrid. Belsel likes the color beige. Rika likes the color amber.",
+  "question": "What is Belsel's lucky number?",
+  "answer": "89",
+  "kind": "number",
+  "Q>S": "96",
+  "Q>S wrong": "22",
+  "text S": "beige",
+  "text Q": "89"
+ },
+ {
+  "card": "Ashkaru lives in Dhaka. Ashkaru's lucky number is 75. Selgu's lucky number is 22. Selgu likes the color navy. Selgu lives in Prague. Ashkaru likes the color olive.",
+  "question": "Where does Selgu live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Prague",
+  "Q>S wrong": "Berlin",
+  "text S": "Prague",
+  "text Q": "Prague"
+ },
+ {
+  "card": "Seltoka lives in Berlin. Seltoka likes the color cyan. Linve likes the color maroon. Seltoka's lucky number is 40. Linve lives in Berlin. Linve's lucky number is 48.",
+  "question": "Where does Linve live?",
+  "answer": "Berlin",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Athens",
+  "text S": "Berlin",
+  "text Q": "Berlin"
+ },
+ {
+  "card": "Ashgu likes the color gold. Selmi's lucky number is 56. Selmi lives in Athens. Ashgu's lucky number is 21. Selmi likes the color amber. Ashgu lives in Athens.",
+  "question": "Which color does Ashgu like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "gold",
+  "text S": "amber",
+  "text Q": "amber"
+ },
+ {
+  "card": "Guash likes the color gold. Guqui likes the color olive. Guqui lives in Accra. Guqui's lucky number is 29. Guash's lucky number is 97. Guash lives in Dhaka.",
+  "question": "Which color does Guqui like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "cyan",
+  "text S": "olive",
+  "text Q": "olive"
+ },
+ {
+  "card": "Ruash likes the color indigo. Ruash lives in Manila. Ruash's lucky number is 62. Quivar lives in Berlin. Quivar likes the color cyan. Quivar's lucky number is 53.",
+  "question": "What is Quivar's lucky number?",
+  "answer": "53",
+  "kind": "number",
+  "Q>S": "73",
+  "Q>S wrong": "81",
+  "text S": "53",
+  "text Q": "53"
+ },
+ {
+  "card": "Mirilin's lucky number is 91. Mirilin lives in Manila. Riorgu lives in Madrid. Riorgu likes the color maroon. Riorgu's lucky number is 64. Mirilin likes the color beige.",
+  "question": "Where does Mirilin live?",
+  "answer": "Manila",
+  "kind": "city",
+  "Q>S": "Madrid",
+  "Q>S wrong": "Hanoa",
+  "text S": "Manila",
+  "text Q": "Manila"
+ },
+ {
+  "card": "Katam's lucky number is 79. Bellin's lucky number is 90. Bellin likes the color cyan. Bellin lives in Havana. Katam lives in Dhaka. Katam likes the color cyan.",
+  "question": "Which color does Bellin like?",
+  "answer": "cyan",
+  "kind": "color",
+  "Q>S": "blue",
+  "Q>S wrong": "ochre",
+  "text S": "cyan",
+  "text Q": "cyan"
+ },
+ {
+  "card": "Orfengu lives in Prague. Linveka likes the color olive. Linveka lives in Denver. Orfengu's lucky number is 54. Linveka's lucky number is 36. Orfengu likes the color maroon.",
+  "question": "Which color does Orfengu like?",
+  "answer": "maroon",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "olive",
+  "text S": "maroon",
+  "text Q": "maroon"
+ },
+ {
+  "card": "Ordrazo's lucky number is 67. Ordrazo lives in Madrid. Beldraqui lives in Vienna. Ordrazo likes the color olive. Beldraqui's lucky number is 62. Beldraqui likes the color teal.",
+  "question": "Where does Ordrazo live?",
+  "answer": "Madrid",
+  "kind": "city",
+  "Q>S": "Vienna",
+  "Q>S wrong": "Denver",
+  "text S": "Vienna",
+  "text Q": "Madrid"
+ },
+ {
+  "card": "Linash likes the color indigo. Vemi likes the color ivory. Vemi's lucky number is 37. Linash lives in Santiago. Vemi lives in Denver. Linash's lucky number is 13.",
+  "question": "Where does Linash live?",
+  "answer": "Santiago",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Havana",
+  "text S": "Santiago",
+  "text Q": "Santiago"
+ },
+ {
+  "card": "Mive's lucky number is 82. Zovarfen lives in Dhaka. Zovarfen's lucky number is 91. Zovarfen likes the color cyan. Mive likes the color olive. Mive lives in Havana.",
+  "question": "Which color does Mive like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "olive",
+  "Q>S wrong": "turquoise",
+  "text S": "olive",
+  "text Q": "olive"
+ },
+ {
+  "card": "Zoorto likes the color indigo. Guvarto likes the color teal. Guvarto lives in Boston. Zoorto lives in Toronto. Zoorto's lucky number is 13. Guvarto's lucky number is 33.",
+  "question": "Which color does Guvarto like?",
+  "answer": "teal",
+  "kind": "color",
+  "Q>S": "turquoise",
+  "Q>S wrong": "golden",
+  "text S": "indigo",
+  "text Q": "indigo"
+ },
+ {
+  "card": "Drapolvar likes the color gold. Drapolvar lives in Athens. Linormi lives in Dhaka. Drapolvar's lucky number is 25. Linormi's lucky number is 63. Linormi likes the color coral.",
+  "question": "Where does Linormi live?",
+  "answer": "Dhaka",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Toronto",
+  "text S": "Dhaka",
+  "text Q": "Dhaka"
+ },
+ {
+  "card": "Ashno lives in Dhaka. Nogu likes the color coral. Nogu's lucky number is 98. Ashno's lucky number is 50. Ashno likes the color violet. Nogu lives in Toronto.",
+  "question": "Which color does Nogu like?",
+  "answer": "coral",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "ivory",
+  "text S": "violet",
+  "text Q": "violet"
+ },
+ {
+  "card": "Ridra's lucky number is 90. Selnolin likes the color ivory. Ridra lives in Athens. Selnolin lives in Dhaka. Ridra likes the color beige. Selnolin's lucky number is 51.",
+  "question": "Where does Ridra live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Boston",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Ashashpol's lucky number is 45. Ashashpol lives in Berlin. Ashashpol likes the color violet. Ashkari likes the color gold. Ashkari's lucky number is 92. Ashkari lives in Boston.",
+  "question": "Which color does Ashashpol like?",
+  "answer": "violet",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "gold",
+  "text S": "violet",
+  "text Q": "violet"
+ },
+ {
+  "card": "Linru's lucky number is 41. Katamtam lives in Zurich. Katamtam likes the color ivory. Linru lives in Toronto. Linru likes the color gold. Katamtam's lucky number is 37.",
+  "question": "What is Katamtam's lucky number?",
+  "answer": "37",
+  "kind": "number",
+  "Q>S": "77",
+  "Q>S wrong": "65",
+  "text S": "gold",
+  "text Q": "37"
+ },
+ {
+  "card": "Belorto lives in Accra. Belorto likes the color gold. Linfento likes the color cyan. Linfento lives in Madrid. Linfento's lucky number is 75. Belorto's lucky number is 83.",
+  "question": "Which color does Linfento like?",
+  "answer": "cyan",
+  "kind": "color",
+  "Q>S": "golden",
+  "Q>S wrong": "olive",
+  "text S": "gold",
+  "text Q": "gold"
+ },
+ {
+  "card": "Tamtamqui's lucky number is 59. Selvarsel lives in Manila. Tamtamqui lives in Santiago. Selvarsel likes the color olive. Selvarsel's lucky number is 85. Tamtamqui likes the color teal.",
+  "question": "What is Selvarsel's lucky number?",
+  "answer": "85",
+  "kind": "number",
+  "Q>S": "95",
+  "Q>S wrong": "18",
+  "text S": "85",
+  "text Q": "85"
+ },
+ {
+  "card": "Tozori's lucky number is 18. Polnobel lives in Denver. Tozori likes the color ivory. Polnobel likes the color beige. Polnobel's lucky number is 71. Tozori lives in Sydney.",
+  "question": "What is Tozori's lucky number?",
+  "answer": "18",
+  "kind": "number",
+  "Q>S": "18",
+  "Q>S wrong": "22",
+  "text S": "71",
+  "text Q": "18"
+ },
+ {
+  "card": "Polquitam's lucky number is 27. Todradra's lucky number is 22. Polquitam likes the color ivory. Todradra lives in Havana. Todradra likes the color violet. Polquitam lives in Mumbai.",
+  "question": "What is Todradra's lucky number?",
+  "answer": "22",
+  "kind": "number",
+  "Q>S": "22",
+  "Q>S wrong": "17",
+  "text S": "polquitam",
+  "text Q": "22"
+ },
+ {
+  "card": "Rito lives in Zurich. Selgutam likes the color teal. Rito's lucky number is 17. Rito likes the color coral. Selgutam's lucky number is 95. Selgutam lives in Berlin.",
+  "question": "Where does Selgutam live?",
+  "answer": "Berlin",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Sydney",
+  "text S": "Berlin",
+  "text Q": "Berlin"
+ },
+ {
+  "card": "Tamqui lives in Sydney. Kaveve's lucky number is 41. Tamqui's lucky number is 89. Tamqui likes the color coral. Kaveve lives in Denver. Kaveve likes the color amber.",
+  "question": "Where does Kaveve live?",
+  "answer": "Denver",
+  "kind": "city",
+  "Q>S": "Seattle",
+  "Q>S wrong": "Vienna",
+  "text S": "Sydney",
+  "text Q": "Denver"
+ },
+ {
+  "card": "Veno's lucky number is 81. Linve likes the color navy. Linve's lucky number is 62. Linve lives in Vienna. Veno likes the color olive. Veno lives in Vienna.",
+  "question": "What is Linve's lucky number?",
+  "answer": "62",
+  "kind": "number",
+  "Q>S": "82",
+  "Q>S wrong": "27",
+  "text S": "olive",
+  "text Q": "62"
+ },
+ {
+  "card": "Quikazo's lucky number is 97. Ashgusel's lucky number is 31. Quikazo likes the color amber. Ashgusel likes the color olive. Ashgusel lives in Mumbai. Quikazo lives in Denver.",
+  "question": "What is Quikazo's lucky number?",
+  "answer": "97",
+  "kind": "number",
+  "Q>S": "27",
+  "Q>S wrong": "81",
+  "text S": "97",
+  "text Q": "97"
+ },
+ {
+  "card": "Fenka's lucky number is 46. Varvar lives in Madrid. Varvar likes the color gold. Fenka likes the color beige. Fenka lives in Athens. Varvar's lucky number is 81.",
+  "question": "Where does Varvar live?",
+  "answer": "Madrid",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Mumbai",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Tamor lives in Mumbai. Novarfen lives in Mumbai. Tamor's lucky number is 45. Novarfen's lucky number is 93. Novarfen likes the color coral. Tamor likes the color indigo.",
+  "question": "Where does Tamor live?",
+  "answer": "Mumbai",
+  "kind": "city",
+  "Q>S": "Mumbai",
+  "Q>S wrong": "Toronto",
+  "text S": "Mumbai",
+  "text Q": "Mumbai"
+ },
+ {
+  "card": "Runo likes the color gold. Runo's lucky number is 26. Runo lives in Toronto. Togu likes the color navy. Togu lives in Havana. Togu's lucky number is 69.",
+  "question": "Where does Togu live?",
+  "answer": "Havana",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Sango",
+  "text S": "Havana",
+  "text Q": "Havana"
+ },
+ {
+  "card": "Bellin lives in Santiago. Poltopol likes the color amber. Bellin's lucky number is 58. Bellin likes the color violet. Poltopol lives in Accra. Poltopol's lucky number is 80.",
+  "question": "What is Poltopol's lucky number?",
+  "answer": "80",
+  "kind": "number",
+  "Q>S": "80",
+  "Q>S wrong": "27",
+  "text S": "80",
+  "text Q": "80"
+ },
+ {
+  "card": "Polruzo lives in Berlin. Veve lives in Athens. Polruzo likes the color teal. Veve's lucky number is 34. Polruzo's lucky number is 27. Veve likes the color amber.",
+  "question": "Where does Veve live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Toronto",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Draguor's lucky number is 20. Draguor lives in Accra. Fenve likes the color gold. Fenve lives in Toronto. Draguor likes the color teal. Fenve's lucky number is 21.",
+  "question": "Which color does Draguor like?",
+  "answer": "teal",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "beaarda",
+  "text S": "gold",
+  "text Q": "teal"
+ },
+ {
+  "card": "Polsel lives in Toronto. Polsel's lucky number is 34. Rumimi lives in Athens. Rumimi likes the color beige. Polsel likes the color amber. Rumimi's lucky number is 82.",
+  "question": "Which color does Polsel like?",
+  "answer": "amber",
+  "kind": "color",
+  "Q>S": "beaarda",
+  "Q>S wrong": "cobalo",
+  "text S": "beige",
+  "text Q": "amber"
+ },
+ {
+  "card": "Zokagu likes the color coral. Kato's lucky number is 51. Kato lives in Accra. Zokagu's lucky number is 36. Kato likes the color indigo. Zokagu lives in Toronto.",
+  "question": "Where does Zokagu live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Prague",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Mizo lives in Havana. Zoash's lucky number is 85. Zoash likes the color cyan. Zoash lives in Prague. Mizo's lucky number is 30. Mizo likes the color ivory.",
+  "question": "What is Mizo's lucky number?",
+  "answer": "30",
+  "kind": "number",
+  "Q>S": "30",
+  "Q>S wrong": "55",
+  "text S": "85",
+  "text Q": "30"
+ },
+ {
+  "card": "Belbelor likes the color ivory. Toqui likes the color teal. Toqui's lucky number is 45. Belbelor lives in Zurich. Belbelor's lucky number is 97. Toqui lives in Sydney.",
+  "question": "What is Belbelor's lucky number?",
+  "answer": "97",
+  "kind": "number",
+  "Q>S": "55",
+  "Q>S wrong": "13",
+  "text S": "97",
+  "text Q": "97"
+ },
+ {
+  "card": "Veve likes the color coral. Tamfenpol's lucky number is 33. Tamfenpol likes the color violet. Veve's lucky number is 10. Veve lives in Santiago. Tamfenpol lives in Toronto.",
+  "question": "Where does Veve live?",
+  "answer": "Santiago",
+  "kind": "city",
+  "Q>S": "Santiago",
+  "Q>S wrong": "Manila",
+  "text S": "Toronto",
+  "text Q": "Santiago"
+ },
+ {
+  "card": "Mizono's lucky number is 12. Mizono lives in Manila. Sellin likes the color cyan. Sellin lives in Dhaka. Sellin's lucky number is 47. Mizono likes the color coral.",
+  "question": "Which color does Sellin like?",
+  "answer": "cyan",
+  "kind": "color",
+  "Q>S": "cacum",
+  "Q>S wrong": "violet",
+  "text S": "coral",
+  "text Q": "cyan"
+ },
+ {
+  "card": "Tamrizo's lucky number is 21. Tamrizo likes the color violet. Torusel's lucky number is 70. Tamrizo lives in Sydney. Torusel likes the color cyan. Torusel lives in Prague.",
+  "question": "Where does Torusel live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Sydney",
+  "Q>S wrong": "Sapporo",
+  "text S": "Sydney",
+  "text Q": "Sydney"
+ },
+ {
+  "card": "Miorka's lucky number is 38. Veashno lives in Santiago. Miorka lives in Mumbai. Veashno likes the color cyan. Veashno's lucky number is 11. Miorka likes the color teal.",
+  "question": "Where does Veashno live?",
+  "answer": "Santiago",
+  "kind": "city",
+  "Q>S": "Miyagi",
+  "Q>S wrong": "Boston",
+  "text S": "Mumbai",
+  "text Q": "Mumbai"
+ },
+ {
+  "card": "Guriru's lucky number is 83. Kapol likes the color violet. Guriru likes the color ivory. Kapol's lucky number is 87. Kapol lives in Boston. Guriru lives in Athens.",
+  "question": "Where does Guriru live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Boston",
+  "Q>S wrong": "Mumbai",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Polno lives in Santiago. Vefenfen likes the color beige. Polno's lucky number is 36. Vefenfen lives in Mumbai. Polno likes the color cyan. Vefenfen's lucky number is 66.",
+  "question": "What is Polno's lucky number?",
+  "answer": "36",
+  "kind": "number",
+  "Q>S": "66",
+  "Q>S wrong": "14",
+  "text S": "66",
+  "text Q": "36"
+ },
+ {
+  "card": "Poltam lives in Havana. Linvaror lives in Accra. Poltam likes the color gold. Linvaror likes the color ivory. Linvaror's lucky number is 79. Poltam's lucky number is 14.",
+  "question": "What is Poltam's lucky number?",
+  "answer": "14",
+  "kind": "number",
+  "Q>S": "14",
+  "Q>S wrong": "45",
+  "text S": "ivory",
+  "text Q": "14"
+ },
+ {
+  "card": "Drakami lives in Manila. Kabelash likes the color indigo. Drakami likes the color teal. Kabelash lives in Zurich. Kabelash's lucky number is 36. Drakami's lucky number is 35.",
+  "question": "What is Kabelash's lucky number?",
+  "answer": "36",
+  "kind": "number",
+  "Q>S": "45",
+  "Q>S wrong": "191",
+  "text S": "35",
+  "text Q": "36"
+ },
+ {
+  "card": "Polsel's lucky number is 19. Tamkaka likes the color violet. Tamkaka lives in Denver. Tamkaka's lucky number is 91. Polsel lives in Athens. Polsel likes the color teal.",
+  "question": "Which color does Tamkaka like?",
+  "answer": "violet",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "carmel",
+  "text S": "violet",
+  "text Q": "violet"
+ },
+ {
+  "card": "Kalin likes the color coral. Kalin lives in Berlin. Kalin's lucky number is 25. Ritobel likes the color beige. Ritobel's lucky number is 65. Ritobel lives in Boston.",
+  "question": "Where does Kalin live?",
+  "answer": "Berlin",
+  "kind": "city",
+  "Q>S": "Baltimore",
+  "Q>S wrong": "Athens",
+  "text S": "Boston",
+  "text Q": "Berlin"
+ },
+ {
+  "card": "Polvesel's lucky number is 73. Polvesel lives in Athens. Katam likes the color indigo. Polvesel likes the color olive. Katam lives in Toronto. Katam's lucky number is 40.",
+  "question": "Where does Katam live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Mumbai",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Seltono's lucky number is 62. Seltono likes the color maroon. Seltono lives in Boston. Totamno likes the color ivory. Totamno lives in Mumbai. Totamno's lucky number is 29.",
+  "question": "Which color does Seltono like?",
+  "answer": "maroon",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "orange",
+  "text S": "ivory",
+  "text Q": "ivory"
+ },
+ {
+  "card": "Rizove's lucky number is 50. Gubeltam likes the color olive. Gubeltam lives in Santiago. Rizove lives in Prague. Gubeltam's lucky number is 19. Rizove likes the color coral.",
+  "question": "What is Rizove's lucky number?",
+  "answer": "50",
+  "kind": "number",
+  "Q>S": "19",
+  "Q>S wrong": "61",
+  "text S": "19",
+  "text Q": "50"
+ },
+ {
+  "card": "Tovar likes the color amber. Selquipol's lucky number is 76. Tovar lives in Athens. Selquipol likes the color beige. Tovar's lucky number is 41. Selquipol lives in Prague.",
+  "question": "What is Selquipol's lucky number?",
+  "answer": "76",
+  "kind": "number",
+  "Q>S": "61",
+  "Q>S wrong": "29",
+  "text S": "41",
+  "text Q": "76"
+ },
+ {
+  "card": "Quifen's lucky number is 47. Quifen lives in Athens. Fensel likes the color violet. Fensel lives in Havana. Fensel's lucky number is 29. Quifen likes the color amber.",
+  "question": "What is Fensel's lucky number?",
+  "answer": "29",
+  "kind": "number",
+  "Q>S": "27",
+  "Q>S wrong": "87",
+  "text S": "amber",
+  "text Q": "29"
+ },
+ {
+  "card": "Polvar lives in Santiago. Orru likes the color beige. Polvar likes the color navy. Orru's lucky number is 78. Polvar's lucky number is 87. Orru lives in Mumbai.",
+  "question": "Which color does Polvar like?",
+  "answer": "navy",
+  "kind": "color",
+  "Q>S": "navy",
+  "Q>S wrong": "ivory",
+  "text S": "navy",
+  "text Q": "navy"
+ },
+ {
+  "card": "Ashorve lives in Zurich. Drato's lucky number is 90. Ashorve's lucky number is 82. Drato likes the color ivory. Drato lives in Havana. Ashorve likes the color coral.",
+  "question": "What is Ashorve's lucky number?",
+  "answer": "82",
+  "kind": "number",
+  "Q>S": "92",
+  "Q>S wrong": "87",
+  "text S": "coral",
+  "text Q": "82"
+ },
+ {
+  "card": "Varvar lives in Zurich. Gufen likes the color olive. Gufen's lucky number is 47. Varvar likes the color maroon. Gufen lives in Zurich. Varvar's lucky number is 80.",
+  "question": "Where does Gufen live?",
+  "answer": "Zurich",
+  "kind": "city",
+  "Q>S": "Zurich",
+  "Q>S wrong": "Prague",
+  "text S": "Zurich",
+  "text Q": "Zurich"
+ },
+ {
+  "card": "Tamkafen likes the color indigo. Tamkafen lives in Sydney. Tamkafen's lucky number is 22. Polsel's lucky number is 97. Polsel lives in Prague. Polsel likes the color ivory.",
+  "question": "Which color does Tamkafen like?",
+  "answer": "indigo",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "navy",
+  "text S": "ivory",
+  "text Q": "indigo"
+ },
+ {
+  "card": "Tamselbel's lucky number is 60. Tamselbel likes the color cyan. Notori lives in Athens. Tamselbel lives in Madrid. Notori's lucky number is 96. Notori likes the color navy.",
+  "question": "Which color does Tamselbel like?",
+  "answer": "cyan",
+  "kind": "color",
+  "Q>S": "navy",
+  "Q>S wrong": "violet",
+  "text S": "navy",
+  "text Q": "navy"
+ },
+ {
+  "card": "Belgu's lucky number is 94. Midra's lucky number is 30. Midra lives in Accra. Belgu likes the color gold. Belgu lives in Athens. Midra likes the color violet.",
+  "question": "What is Belgu's lucky number?",
+  "answer": "94",
+  "kind": "number",
+  "Q>S": "30",
+  "Q>S wrong": "66",
+  "text S": "94",
+  "text Q": "94"
+ },
+ {
+  "card": "Quiguri's lucky number is 86. Quiguri likes the color cyan. Poltogu lives in Sydney. Quiguri lives in Athens. Poltogu likes the color beige. Poltogu's lucky number is 83.",
+  "question": "Where does Poltogu live?",
+  "answer": "Sydney",
+  "kind": "city",
+  "Q>S": "Sydney",
+  "Q>S wrong": "Vienna",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Linru lives in Sydney. Fentam's lucky number is 22. Fentam lives in Vienna. Linru likes the color indigo. Linru's lucky number is 88. Fentam likes the color coral.",
+  "question": "Where does Linru live?",
+  "answer": "Sydney",
+  "kind": "city",
+  "Q>S": "Vienna",
+  "Q>S wrong": "Zurich",
+  "text S": "Vienna",
+  "text Q": "Sydney"
+ },
+ {
+  "card": "Quitofen likes the color ivory. Quitofen's lucky number is 68. Guto's lucky number is 24. Guto likes the color indigo. Guto lives in Zurich. Quitofen lives in Toronto.",
+  "question": "What is Guto's lucky number?",
+  "answer": "24",
+  "kind": "number",
+  "Q>S": "24",
+  "Q>S wrong": "26",
+  "text S": "68",
+  "text Q": "24"
+ },
+ {
+  "card": "Linkazo's lucky number is 79. Zodrari lives in Vienna. Zodrari likes the color navy. Linkazo lives in Accra. Linkazo likes the color indigo. Zodrari's lucky number is 26.",
+  "question": "What is Linkazo's lucky number?",
+  "answer": "79",
+  "kind": "number",
+  "Q>S": "26",
+  "Q>S wrong": "93",
+  "text S": "indigo",
+  "text Q": "79"
+ },
+ {
+  "card": "Milin lives in Accra. Drari lives in Zurich. Drari likes the color coral. Drari's lucky number is 61. Milin likes the color coral. Milin's lucky number is 93.",
+  "question": "Where does Milin live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Rozhdestvenskaya",
+  "Q>S wrong": "Sydney",
+  "text S": "Accra",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Zobelri likes the color coral. Kakapol likes the color gold. Zobelri lives in Athens. Zobelri's lucky number is 46. Kakapol's lucky number is 20. Kakapol lives in Sydney.",
+  "question": "Where does Kakapol live?",
+  "answer": "Sydney",
+  "kind": "city",
+  "Q>S": "Sydney",
+  "Q>S wrong": "Budapest",
+  "text S": "Sydney",
+  "text Q": "Sydney"
+ },
+ {
+  "card": "Polrizo lives in Boston. Polrizo likes the color coral. Gutove likes the color coral. Gutove's lucky number is 28. Polrizo's lucky number is 86. Gutove lives in Zurich.",
+  "question": "What is Polrizo's lucky number?",
+  "answer": "86",
+  "kind": "number",
+  "Q>S": "88",
+  "Q>S wrong": "98",
+  "text S": "86",
+  "text Q": "86"
+ },
+ {
+  "card": "Tozosel's lucky number is 42. Tozosel likes the color navy. Tozosel lives in Santiago. Tamnovar lives in Santiago. Tamnovar likes the color indigo. Tamnovar's lucky number is 98.",
+  "question": "What is Tozosel's lucky number?",
+  "answer": "42",
+  "kind": "number",
+  "Q>S": "98",
+  "Q>S wrong": "26",
+  "text S": "42",
+  "text Q": "42"
+ },
+ {
+  "card": "Selsel's lucky number is 50. Dratamsel likes the color amber. Selsel likes the color ivory. Dratamsel lives in Toronto. Dratamsel's lucky number is 26. Selsel lives in Toronto.",
+  "question": "Where does Dratamsel live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Athens",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Belquidra lives in Mumbai. Miselor lives in Athens. Miselor likes the color teal. Miselor's lucky number is 95. Belquidra likes the color gold. Belquidra's lucky number is 21.",
+  "question": "Where does Belquidra live?",
+  "answer": "Mumbai",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Denver",
+  "text S": "Mumbai",
+  "text Q": "Mumbai"
+ },
+ {
+  "card": "Katam lives in Zurich. Guguto likes the color coral. Guguto's lucky number is 97. Katam likes the color maroon. Katam's lucky number is 34. Guguto lives in Denver.",
+  "question": "Where does Guguto live?",
+  "answer": "Denver",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Berlin",
+  "text S": "Denver",
+  "text Q": "Denver"
+ },
+ {
+  "card": "Fenbelmi's lucky number is 56. Fenbelmi likes the color navy. Mimi lives in Berlin. Fenbelmi lives in Accra. Mimi's lucky number is 76. Mimi likes the color maroon.",
+  "question": "Where does Mimi live?",
+  "answer": "Berlin",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Prague",
+  "text S": "Accra",
+  "text Q": "Berlin"
+ },
+ {
+  "card": "Vevar's lucky number is 21. Tolin's lucky number is 67. Tolin likes the color maroon. Vevar likes the color ivory. Vevar lives in Prague. Tolin lives in Dhaka.",
+  "question": "What is Vevar's lucky number?",
+  "answer": "21",
+  "kind": "number",
+  "Q>S": "21",
+  "Q>S wrong": "25",
+  "text S": "ivory",
+  "text Q": "21"
+ },
+ {
+  "card": "Vedra likes the color amber. Rugu lives in Madrid. Rugu likes the color indigo. Rugu's lucky number is 25. Vedra's lucky number is 78. Vedra lives in Athens.",
+  "question": "Where does Vedra live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Amsterdam",
+  "Q>S wrong": "Denver",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Sellin lives in Denver. Guvarqui lives in Accra. Guvarqui likes the color teal. Guvarqui's lucky number is 61. Sellin likes the color maroon. Sellin's lucky number is 29.",
+  "question": "Where does Guvarqui live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Los Angeles",
+  "text S": "Denver",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Mibelzo lives in Manila. Mibelzo's lucky number is 58. Vargu's lucky number is 70. Mibelzo likes the color coral. Vargu lives in Manila. Vargu likes the color cyan.",
+  "question": "Where does Vargu live?",
+  "answer": "Manila",
+  "kind": "city",
+  "Q>S": "Los Angeles",
+  "Q>S wrong": "Berlin",
+  "text S": "Manila",
+  "text Q": "Manila"
+ },
+ {
+  "card": "Norutam lives in Sydney. Rudra's lucky number is 48. Norutam's lucky number is 53. Rudra likes the color beige. Rudra lives in Berlin. Norutam likes the color teal.",
+  "question": "What is Norutam's lucky number?",
+  "answer": "53",
+  "kind": "number",
+  "Q>S": "58",
+  "Q>S wrong": "62",
+  "text S": "48",
+  "text Q": "53"
+ },
+ {
+  "card": "Vargu lives in Sydney. Vargu likes the color ivory. Vargu's lucky number is 32. Tofen likes the color teal. Tofen lives in Dhaka. Tofen's lucky number is 96.",
+  "question": "What is Vargu's lucky number?",
+  "answer": "32",
+  "kind": "number",
+  "Q>S": "62",
+  "Q>S wrong": "74",
+  "text S": "32",
+  "text Q": "32"
+ },
+ {
+  "card": "Gumi lives in Havana. Gumi's lucky number is 52. Tamorru's lucky number is 74. Tamorru likes the color indigo. Gumi likes the color cyan. Tamorru lives in Berlin.",
+  "question": "What is Gumi's lucky number?",
+  "answer": "52",
+  "kind": "number",
+  "Q>S": "44",
+  "Q>S wrong": "10",
+  "text S": "74",
+  "text Q": "52"
+ },
+ {
+  "card": "Kaka likes the color maroon. Fenno lives in Madrid. Kaka lives in Santiago. Fenno's lucky number is 92. Fenno likes the color beige. Kaka's lucky number is 10.",
+  "question": "What is Kaka's lucky number?",
+  "answer": "10",
+  "kind": "number",
+  "Q>S": "10",
+  "Q>S wrong": "30",
+  "text S": "10",
+  "text Q": "10"
+ },
+ {
+  "card": "Selashzo likes the color maroon. Polkagu lives in Athens. Polkagu likes the color ivory. Polkagu's lucky number is 57. Selashzo's lucky number is 30. Selashzo lives in Havana.",
+  "question": "What is Polkagu's lucky number?",
+  "answer": "57",
+  "kind": "number",
+  "Q>S": "30",
+  "Q>S wrong": "35",
+  "text S": "ivory",
+  "text Q": "57"
+ },
+ {
+  "card": "Veruri's lucky number is 35. Ashveno lives in Boston. Veruri lives in Berlin. Veruri likes the color amber. Ashveno's lucky number is 76. Ashveno likes the color gold.",
+  "question": "Where does Ashveno live?",
+  "answer": "Boston",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Baltimore",
+  "text S": "Berlin",
+  "text Q": "Berlin"
+ },
+ {
+  "card": "Riqui likes the color indigo. Riqui lives in Accra. Riqui's lucky number is 18. Gukaru's lucky number is 19. Gukaru likes the color gold. Gukaru lives in Boston.",
+  "question": "What is Gukaru's lucky number?",
+  "answer": "19",
+  "kind": "number",
+  "Q>S": "19",
+  "Q>S wrong": "22",
+  "text S": "gold",
+  "text Q": "19"
+ },
+ {
+  "card": "Zozo's lucky number is 32. Polvarno lives in Denver. Polvarno likes the color indigo. Polvarno's lucky number is 42. Zozo lives in Berlin. Zozo likes the color amber.",
+  "question": "Where does Zozo live?",
+  "answer": "Berlin",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Boston",
+  "text S": "Berlin",
+  "text Q": "Berlin"
+ },
+ {
+  "card": "Rusel likes the color olive. Mitam's lucky number is 62. Mitam likes the color gold. Mitam lives in Boston. Rusel lives in Accra. Rusel's lucky number is 30.",
+  "question": "Which color does Mitam like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "olive",
+  "Q>S wrong": "navy",
+  "text S": "olive",
+  "text Q": "gold"
+ },
+ {
+  "card": "Kariri lives in Sydney. Polru likes the color coral. Polru's lucky number is 47. Kariri's lucky number is 61. Polru lives in Prague. Kariri likes the color navy.",
+  "question": "Where does Polru live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "St. Louis",
+  "Q>S wrong": "Zurich",
+  "text S": "Prague",
+  "text Q": "Prague"
+ },
+ {
+  "card": "Fentopol's lucky number is 50. Quiqui's lucky number is 97. Quiqui likes the color olive. Fentopol lives in Zurich. Quiqui lives in Toronto. Fentopol likes the color olive.",
+  "question": "Where does Fentopol live?",
+  "answer": "Zurich",
+  "kind": "city",
+  "Q>S": "Zurich",
+  "Q>S wrong": "Hanoa",
+  "text S": "Zurich",
+  "text Q": "Zurich"
+ },
+ {
+  "card": "Ashtam likes the color gold. Ashtam's lucky number is 31. Draruno's lucky number is 23. Draruno likes the color maroon. Draruno lives in Dhaka. Ashtam lives in Havana.",
+  "question": "Where does Draruno live?",
+  "answer": "Dhaka",
+  "kind": "city",
+  "Q>S": "Hanoa",
+  "Q>S wrong": "Baltimore",
+  "text S": "Ashtam",
+  "text Q": "Dhaka"
+ },
+ {
+  "card": "Belto likes the color cyan. Belto lives in Mumbai. Selzo's lucky number is 96. Selzo likes the color navy. Belto's lucky number is 60. Selzo lives in Boston.",
+  "question": "Where does Selzo live?",
+  "answer": "Boston",
+  "kind": "city",
+  "Q>S": "Boston",
+  "Q>S wrong": "Madrid",
+  "text S": "Boston",
+  "text Q": "Boston"
+ },
+ {
+  "card": "Orselno's lucky number is 64. Orselno likes the color teal. Orselno lives in Madrid. Selpol lives in Madrid. Selpol's lucky number is 55. Selpol likes the color gold.",
+  "question": "What is Selpol's lucky number?",
+  "answer": "55",
+  "kind": "number",
+  "Q>S": "54",
+  "Q>S wrong": "93",
+  "text S": "55",
+  "text Q": "55"
+ },
+ {
+  "card": "Polve likes the color amber. Kalin's lucky number is 29. Polve lives in Prague. Kalin lives in Athens. Polve's lucky number is 93. Kalin likes the color cyan.",
+  "question": "Where does Kalin live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Athens",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Tobelri's lucky number is 93. Tobelri lives in Athens. Rigutam lives in Madrid. Rigutam's lucky number is 47. Rigutam likes the color indigo. Tobelri likes the color gold.",
+  "question": "Where does Tobelri live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Prague",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Tambel lives in Boston. Ashguto's lucky number is 71. Tambel likes the color beige. Ashguto likes the color gold. Ashguto lives in Prague. Tambel's lucky number is 68.",
+  "question": "What is Tambel's lucky number?",
+  "answer": "68",
+  "kind": "number",
+  "Q>S": "88",
+  "Q>S wrong": "66",
+  "text S": "68",
+  "text Q": "68"
+ },
+ {
+  "card": "Orpolka's lucky number is 56. Orpolka lives in Accra. Ashvar's lucky number is 93. Ashvar lives in Toronto. Ashvar likes the color coral. Orpolka likes the color amber.",
+  "question": "Where does Orpolka live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Kinsale",
+  "Q>S wrong": "Denver",
+  "text S": "Toronto",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Seldra's lucky number is 15. Ormizo lives in Santiago. Ormizo likes the color coral. Seldra likes the color navy. Seldra lives in Denver. Ormizo's lucky number is 92.",
+  "question": "What is Seldra's lucky number?",
+  "answer": "15",
+  "kind": "number",
+  "Q>S": "15",
+  "Q>S wrong": "18",
+  "text S": "navy",
+  "text Q": "15"
+ },
+ {
+  "card": "Draselfen lives in Mumbai. Veselfen's lucky number is 18. Veselfen lives in Vienna. Draselfen's lucky number is 27. Veselfen likes the color violet. Draselfen likes the color teal.",
+  "question": "What is Draselfen's lucky number?",
+  "answer": "27",
+  "kind": "number",
+  "Q>S": "18",
+  "Q>S wrong": "64",
+  "text S": "27",
+  "text Q": "27"
+ },
+ {
+  "card": "Zolin lives in Havana. Nori lives in Vienna. Zolin likes the color amber. Nori likes the color maroon. Nori's lucky number is 84. Zolin's lucky number is 86.",
+  "question": "What is Nori's lucky number?",
+  "answer": "84",
+  "kind": "number",
+  "Q>S": "64",
+  "Q>S wrong": "25",
+  "text S": "maroon",
+  "text Q": "84"
+ },
+ {
+  "card": "Selrigu lives in Mumbai. Rino's lucky number is 25. Selrigu's lucky number is 84. Selrigu likes the color cyan. Rino lives in Santiago. Rino likes the color maroon.",
+  "question": "Where does Selrigu live?",
+  "answer": "Mumbai",
+  "kind": "city",
+  "Q>S": "Santiago",
+  "Q>S wrong": "Madrid",
+  "text S": "Mumbai",
+  "text Q": "Mumbai"
+ },
+ {
+  "card": "Mior likes the color amber. Mior lives in Madrid. Veru lives in Sydney. Veru's lucky number is 30. Mior's lucky number is 58. Veru likes the color gold.",
+  "question": "Where does Mior live?",
+  "answer": "Madrid",
+  "kind": "city",
+  "Q>S": "Sydney",
+  "Q>S wrong": "Kano",
+  "text S": "Sydney",
+  "text Q": "Madrid"
+ },
+ {
+  "card": "Gupollin lives in Accra. Miash likes the color cyan. Miash's lucky number is 64. Gupollin likes the color olive. Gupollin's lucky number is 18. Miash lives in Accra.",
+  "question": "Where does Gupollin live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Kano",
+  "Q>S wrong": "Berlin",
+  "text S": "Accra",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Belnofen's lucky number is 62. Belnofen likes the color gold. Miru's lucky number is 99. Belnofen lives in Berlin. Miru likes the color navy. Miru lives in Manila.",
+  "question": "Where does Miru live?",
+  "answer": "Manila",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Mumbai",
+  "text S": "Berlin",
+  "text Q": "Manila"
+ },
+ {
+  "card": "Selvar likes the color coral. Zoka's lucky number is 27. Selvar lives in Mumbai. Zoka likes the color maroon. Zoka lives in Prague. Selvar's lucky number is 38.",
+  "question": "Which color does Selvar like?",
+  "answer": "coral",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "navy",
+  "text S": "maroon",
+  "text Q": "coral"
+ },
+ {
+  "card": "Veashbel's lucky number is 75. Mirive likes the color navy. Mirive's lucky number is 98. Mirive lives in Havana. Veashbel lives in Toronto. Veashbel likes the color coral.",
+  "question": "Where does Veashbel live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Denver",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Dramigu's lucky number is 43. Lintam lives in Denver. Dramigu likes the color ivory. Lintam's lucky number is 45. Dramigu lives in Toronto. Lintam likes the color violet.",
+  "question": "Which color does Lintam like?",
+  "answer": "violet",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "indigo",
+  "text S": "violet",
+  "text Q": "ivory"
+ },
+ {
+  "card": "Quizo lives in Boston. Linrilin likes the color indigo. Quizo likes the color cyan. Linrilin lives in Manila. Quizo's lucky number is 57. Linrilin's lucky number is 39.",
+  "question": "What is Quizo's lucky number?",
+  "answer": "57",
+  "kind": "number",
+  "Q>S": "49",
+  "Q>S wrong": "85",
+  "text S": "39",
+  "text Q": "57"
+ },
+ {
+  "card": "Nori lives in Denver. Polbel lives in Denver. Polbel likes the color amber. Nori's lucky number is 38. Polbel's lucky number is 85. Nori likes the color navy.",
+  "question": "What is Nori's lucky number?",
+  "answer": "38",
+  "kind": "number",
+  "Q>S": "85",
+  "Q>S wrong": "81",
+  "text S": "navy",
+  "text Q": "38"
+ },
+ {
+  "card": "Quito lives in Santiago. Linve likes the color beige. Linve's lucky number is 51. Quito's lucky number is 58. Linve lives in Prague. Quito likes the color maroon.",
+  "question": "Which color does Linve like?",
+  "answer": "beige",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "blue",
+  "text S": "maroon",
+  "text Q": "beige"
+ },
+ {
+  "card": "Varashor's lucky number is 86. Varashor likes the color teal. Belve lives in Zurich. Varashor lives in Toronto. Belve likes the color indigo. Belve's lucky number is 69.",
+  "question": "Where does Varashor live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Paris",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Ashru likes the color ivory. Nokadra likes the color coral. Nokadra's lucky number is 58. Nokadra lives in Prague. Ashru's lucky number is 13. Ashru lives in Madrid.",
+  "question": "What is Nokadra's lucky number?",
+  "answer": "58",
+  "kind": "number",
+  "Q>S": "38",
+  "Q>S wrong": "13",
+  "text S": "58",
+  "text Q": "58"
+ },
+ {
+  "card": "Ortamzo likes the color ivory. Gubel's lucky number is 53. Gubel lives in Zurich. Ortamzo lives in Berlin. Ortamzo's lucky number is 21. Gubel likes the color violet.",
+  "question": "Where does Ortamzo live?",
+  "answer": "Berlin",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Denver",
+  "text S": "Berlin",
+  "text Q": "Berlin"
+ },
+ {
+  "card": "Beltamqui lives in Prague. Beltamqui likes the color violet. Beltamqui's lucky number is 75. Quibelpol lives in Denver. Quibelpol's lucky number is 25. Quibelpol likes the color navy.",
+  "question": "Where does Quibelpol live?",
+  "answer": "Denver",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Brooklyn",
+  "text S": "Denver",
+  "text Q": "Denver"
+ },
+ {
+  "card": "Orpol likes the color coral. Orpol lives in Boston. Orrivar likes the color coral. Orrivar lives in Prague. Orrivar's lucky number is 21. Orpol's lucky number is 41.",
+  "question": "Which color does Orrivar like?",
+  "answer": "coral",
+  "kind": "color",
+  "Q>S": "coral",
+  "Q>S wrong": "amber",
+  "text S": "coral",
+  "text Q": "coral"
+ },
+ {
+  "card": "Gudra likes the color olive. Miorto's lucky number is 14. Gudra's lucky number is 28. Gudra lives in Vienna. Miorto lives in Accra. Miorto likes the color amber.",
+  "question": "What is Miorto's lucky number?",
+  "answer": "14",
+  "kind": "number",
+  "Q>S": "28",
+  "Q>S wrong": "65",
+  "text S": "14",
+  "text Q": "14"
+ },
+ {
+  "card": "Nobel lives in Prague. Nobel's lucky number is 75. Riquino's lucky number is 96. Riquino lives in Athens. Nobel likes the color amber. Riquino likes the color amber.",
+  "question": "Which color does Riquino like?",
+  "answer": "amber",
+  "kind": "color",
+  "Q>S": "amber",
+  "Q>S wrong": "gold",
+  "text S": "amber",
+  "text Q": "amber"
+ },
+ {
+  "card": "Veash's lucky number is 61. Tamash likes the color violet. Veash lives in Dhaka. Tamash's lucky number is 24. Tamash lives in Accra. Veash likes the color gold.",
+  "question": "Which color does Tamash like?",
+  "answer": "violet",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "teal",
+  "text S": "gold",
+  "text Q": "gold"
+ },
+ {
+  "card": "Vegubel likes the color teal. Rubellin likes the color maroon. Vegubel lives in Manila. Rubellin lives in Zurich. Vegubel's lucky number is 23. Rubellin's lucky number is 25.",
+  "question": "What is Rubellin's lucky number?",
+  "answer": "25",
+  "kind": "number",
+  "Q>S": "25",
+  "Q>S wrong": "19",
+  "text S": "25",
+  "text Q": "25"
+ },
+ {
+  "card": "Fenbelqui's lucky number is 10. Guquibel's lucky number is 89. Fenbelqui likes the color olive. Guquibel likes the color coral. Fenbelqui lives in Denver. Guquibel lives in Sydney.",
+  "question": "Which color does Fenbelqui like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "orange",
+  "Q>S wrong": "salmon",
+  "text S": "olive",
+  "text Q": "olive"
+ },
+ {
+  "card": "Linbellin likes the color cyan. Noorvar lives in Athens. Noorvar's lucky number is 79. Noorvar likes the color gold. Linbellin lives in Sydney. Linbellin's lucky number is 66.",
+  "question": "Where does Noorvar live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Sydney",
+  "Q>S wrong": "Boston",
+  "text S": "Sydney",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Belru's lucky number is 60. Belru lives in Sydney. Belru likes the color navy. Gulin lives in Boston. Gulin's lucky number is 58. Gulin likes the color gold.",
+  "question": "What is Gulin's lucky number?",
+  "answer": "58",
+  "kind": "number",
+  "Q>S": "80",
+  "Q>S wrong": "45",
+  "text S": "gold",
+  "text Q": "58"
+ },
+ {
+  "card": "Gumisel's lucky number is 24. Gumi lives in Sydney. Gumisel likes the color beige. Gumisel lives in Havana. Gumi likes the color maroon. Gumi's lucky number is 65.",
+  "question": "Which color does Gumisel like?",
+  "answer": "beige",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "gold",
+  "text S": "maroon",
+  "text Q": "beige"
+ },
+ {
+  "card": "Dradra lives in Manila. Quibeltam likes the color gold. Quibeltam's lucky number is 70. Quibeltam lives in Toronto. Dradra's lucky number is 65. Dradra likes the color teal.",
+  "question": "Which color does Quibeltam like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "coral",
+  "text S": "teal",
+  "text Q": "gold"
+ },
+ {
+  "card": "Selvarvar's lucky number is 38. Orkaka lives in Mumbai. Orkaka likes the color coral. Selvarvar lives in Accra. Orkaka's lucky number is 61. Selvarvar likes the color indigo.",
+  "question": "Where does Selvarvar live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Mombasa",
+  "Q>S wrong": "Denver",
+  "text S": "Accra",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Ashfenve's lucky number is 56. Selkabel lives in Denver. Ashfenve lives in Zurich. Selkabel's lucky number is 95. Selkabel likes the color indigo. Ashfenve likes the color maroon.",
+  "question": "Where does Selkabel live?",
+  "answer": "Denver",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Havana",
+  "text S": "Zurich",
+  "text Q": "Denver"
+ },
+ {
+  "card": "Zoash likes the color cyan. Zoash lives in Manila. Belfenka likes the color indigo. Belfenka's lucky number is 36. Belfenka lives in Havana. Zoash's lucky number is 45.",
+  "question": "Which color does Zoash like?",
+  "answer": "cyan",
+  "kind": "color",
+  "Q>S": "blue",
+  "Q>S wrong": "violet",
+  "text S": "cyan",
+  "text Q": "indigo"
+ },
+ {
+  "card": "Seldra lives in Madrid. Seldragu's lucky number is 97. Seldra's lucky number is 28. Seldra likes the color coral. Seldragu likes the color violet. Seldragu lives in Havana.",
+  "question": "What is Seldra's lucky number?",
+  "answer": "28",
+  "kind": "number",
+  "Q>S": "28",
+  "Q>S wrong": "33",
+  "text S": "28",
+  "text Q": "97"
+ },
+ {
+  "card": "Veru likes the color olive. Veru's lucky number is 70. Guzoka lives in Prague. Guzoka's lucky number is 33. Veru lives in Mumbai. Guzoka likes the color navy.",
+  "question": "Which color does Veru like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "navy",
+  "Q>S wrong": "navy",
+  "text S": "navy",
+  "text Q": "navy"
+ },
+ {
+  "card": "Quinotam's lucky number is 74. Selzo's lucky number is 71. Quinotam lives in Dhaka. Quinotam likes the color navy. Selzo likes the color coral. Selzo lives in Prague.",
+  "question": "What is Quinotam's lucky number?",
+  "answer": "74",
+  "kind": "number",
+  "Q>S": "71",
+  "Q>S wrong": "13",
+  "text S": "navy",
+  "text Q": "74"
+ },
+ {
+  "card": "Quiashvar's lucky number is 13. Quiashvar likes the color navy. Quiashvar lives in Vienna. Polto's lucky number is 13. Polto lives in Havana. Polto likes the color olive.",
+  "question": "Where does Quiashvar live?",
+  "answer": "Vienna",
+  "kind": "city",
+  "Q>S": "Vienna",
+  "Q>S wrong": "Kota Kota",
+  "text S": "Vienna",
+  "text Q": "Vienna"
+ },
+ {
+  "card": "Tamzo's lucky number is 89. Belbel's lucky number is 36. Belbel lives in Dhaka. Tamzo lives in Dhaka. Tamzo likes the color maroon. Belbel likes the color gold.",
+  "question": "Where does Belbel live?",
+  "answer": "Dhaka",
+  "kind": "city",
+  "Q>S": "Kota Kambling",
+  "Q>S wrong": "Madrid",
+  "text S": "Dhaka",
+  "text Q": "Dhaka"
+ },
+ {
+  "card": "Linvarzo lives in Santiago. Nolinka lives in Madrid. Nolinka likes the color indigo. Linvarzo likes the color violet. Linvarzo's lucky number is 54. Nolinka's lucky number is 95.",
+  "question": "Where does Nolinka live?",
+  "answer": "Madrid",
+  "kind": "city",
+  "Q>S": "Madrid",
+  "Q>S wrong": "Biafra",
+  "text S": "Santiago",
+  "text Q": "Madrid"
+ },
+ {
+  "card": "Quimi's lucky number is 40. Lindra likes the color teal. Quimi likes the color indigo. Quimi lives in Boston. Lindra's lucky number is 18. Lindra lives in Accra.",
+  "question": "What is Lindra's lucky number?",
+  "answer": "18",
+  "kind": "number",
+  "Q>S": "18",
+  "Q>S wrong": "49",
+  "text S": "18",
+  "text Q": "18"
+ },
+ {
+  "card": "Guvar lives in Sydney. Mino likes the color violet. Guvar likes the color cyan. Guvar's lucky number is 64. Mino lives in Havana. Mino's lucky number is 49.",
+  "question": "Where does Mino live?",
+  "answer": "Havana",
+  "kind": "city",
+  "Q>S": "Havana",
+  "Q>S wrong": "Mumbai",
+  "text S": "Havana",
+  "text Q": "Havana"
+ },
+ {
+  "card": "Fenselbel likes the color gold. Linzo's lucky number is 42. Linzo lives in Boston. Linzo likes the color olive. Fenselbel's lucky number is 36. Fenselbel lives in Mumbai.",
+  "question": "Which color does Fenselbel like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "olive",
+  "Q>S wrong": "blue",
+  "text S": "olive",
+  "text Q": "olive"
+ },
+ {
+  "card": "Gumi likes the color indigo. Rutozo's lucky number is 96. Gumi's lucky number is 50. Rutozo likes the color teal. Gumi lives in Athens. Rutozo lives in Vienna.",
+  "question": "What is Gumi's lucky number?",
+  "answer": "50",
+  "kind": "number",
+  "Q>S": "60",
+  "Q>S wrong": "83",
+  "text S": "50",
+  "text Q": "50"
+ },
+ {
+  "card": "Ruvarash's lucky number is 58. Ruvarash likes the color navy. Miri's lucky number is 73. Miri lives in Boston. Ruvarash lives in Denver. Miri likes the color violet.",
+  "question": "Which color does Ruvarash like?",
+  "answer": "navy",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "blue",
+  "text S": "violet",
+  "text Q": "violet"
+ },
+ {
+  "card": "Pollinor lives in Athens. Vardradra's lucky number is 75. Pollinor likes the color beige. Vardradra lives in Havana. Vardradra likes the color indigo. Pollinor's lucky number is 17.",
+  "question": "Which color does Vardradra like?",
+  "answer": "indigo",
+  "kind": "color",
+  "Q>S": "blue",
+  "Q>S wrong": "cobalo",
+  "text S": "indigo",
+  "text Q": "indigo"
+ },
+ {
+  "card": "Tokagu's lucky number is 82. Tokagu lives in Santiago. Tokagu likes the color cyan. Totovar's lucky number is 98. Totovar lives in Prague. Totovar likes the color coral.",
+  "question": "What is Totovar's lucky number?",
+  "answer": "98",
+  "kind": "number",
+  "Q>S": "92",
+  "Q>S wrong": "62",
+  "text S": "coral",
+  "text Q": "98"
+ },
+ {
+  "card": "Fenveor likes the color amber. Zove's lucky number is 62. Zove lives in Berlin. Zove likes the color gold. Fenveor lives in Vienna. Fenveor's lucky number is 46.",
+  "question": "What is Fenveor's lucky number?",
+  "answer": "46",
+  "kind": "number",
+  "Q>S": "62",
+  "Q>S wrong": "29",
+  "text S": "46",
+  "text Q": "46"
+ },
+ {
+  "card": "Drabel likes the color amber. Nodra's lucky number is 12. Drabel's lucky number is 69. Drabel lives in Zurich. Nodra likes the color navy. Nodra lives in Mumbai.",
+  "question": "Where does Nodra live?",
+  "answer": "Mumbai",
+  "kind": "city",
+  "Q>S": "Mumbai",
+  "Q>S wrong": "Alexandria",
+  "text S": "Mumbai",
+  "text Q": "Mumbai"
+ },
+ {
+  "card": "Rumiru likes the color gold. Rumiru lives in Madrid. Poltori's lucky number is 40. Poltori likes the color ivory. Poltori lives in Athens. Rumiru's lucky number is 62.",
+  "question": "What is Rumiru's lucky number?",
+  "answer": "62",
+  "kind": "number",
+  "Q>S": "42",
+  "Q>S wrong": "81",
+  "text S": "62",
+  "text Q": "62"
+ },
+ {
+  "card": "Linru likes the color gold. Linru's lucky number is 31. Quika likes the color navy. Quika lives in Manila. Quika's lucky number is 58. Linru lives in Boston.",
+  "question": "What is Linru's lucky number?",
+  "answer": "31",
+  "kind": "number",
+  "Q>S": "81",
+  "Q>S wrong": "80",
+  "text S": "navy",
+  "text Q": "31"
+ },
+ {
+  "card": "Miorbel lives in Denver. Miorbel likes the color coral. Miorbel's lucky number is 80. Miquilin lives in Havana. Miquilin's lucky number is 75. Miquilin likes the color navy.",
+  "question": "What is Miquilin's lucky number?",
+  "answer": "75",
+  "kind": "number",
+  "Q>S": "80",
+  "Q>S wrong": "49",
+  "text S": "navy",
+  "text Q": "75"
+ },
+ {
+  "card": "Linorzo likes the color maroon. Belmi likes the color maroon. Belmi lives in Athens. Belmi's lucky number is 79. Linorzo's lucky number is 54. Linorzo lives in Dhaka.",
+  "question": "Which color does Linorzo like?",
+  "answer": "maroon",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "amber",
+  "text S": "maroon",
+  "text Q": "maroon"
+ },
+ {
+  "card": "Nopol's lucky number is 82. Ripolsel lives in Denver. Nopol likes the color maroon. Nopol lives in Sydney. Ripolsel's lucky number is 71. Ripolsel likes the color amber.",
+  "question": "Where does Nopol live?",
+  "answer": "Sydney",
+  "kind": "city",
+  "Q>S": "Sydney",
+  "Q>S wrong": "Berlin",
+  "text S": "Sydney",
+  "text Q": "Sydney"
+ },
+ {
+  "card": "Quibel likes the color beige. Rugu lives in Athens. Rugu likes the color beige. Rugu's lucky number is 99. Quibel lives in Berlin. Quibel's lucky number is 26.",
+  "question": "What is Quibel's lucky number?",
+  "answer": "26",
+  "kind": "number",
+  "Q>S": "69",
+  "Q>S wrong": "66",
+  "text S": "99",
+  "text Q": "26"
+ },
+ {
+  "card": "Tamto lives in Sydney. Tamto likes the color indigo. Tamto's lucky number is 76. Rivarlin likes the color navy. Rivarlin's lucky number is 43. Rivarlin lives in Madrid.",
+  "question": "What is Rivarlin's lucky number?",
+  "answer": "43",
+  "kind": "number",
+  "Q>S": "66",
+  "Q>S wrong": "85",
+  "text S": "navy",
+  "text Q": "43"
+ },
+ {
+  "card": "Toridra's lucky number is 50. Toridra likes the color coral. Zove likes the color navy. Zove's lucky number is 65. Zove lives in Sydney. Toridra lives in Zurich.",
+  "question": "What is Toridra's lucky number?",
+  "answer": "50",
+  "kind": "number",
+  "Q>S": "85",
+  "Q>S wrong": "21",
+  "text S": "navy",
+  "text Q": "50"
+ },
+ {
+  "card": "Draveno's lucky number is 21. Kave's lucky number is 98. Kave lives in Prague. Kave likes the color violet. Draveno lives in Denver. Draveno likes the color navy.",
+  "question": "Which color does Draveno like?",
+  "answer": "navy",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "navy",
+  "text S": "navy",
+  "text Q": "navy"
+ },
+ {
+  "card": "Miselzo likes the color indigo. Miselzo lives in Athens. Polvebel lives in Berlin. Miselzo's lucky number is 72. Polvebel likes the color navy. Polvebel's lucky number is 58.",
+  "question": "Where does Miselzo live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Lima",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Notam lives in Dhaka. Ruve's lucky number is 31. Ruve likes the color maroon. Notam likes the color teal. Notam's lucky number is 77. Ruve lives in Santiago.",
+  "question": "What is Ruve's lucky number?",
+  "answer": "31",
+  "kind": "number",
+  "Q>S": "11",
+  "Q>S wrong": "99",
+  "text S": "31",
+  "text Q": "31"
+ },
+ {
+  "card": "Linselbel lives in Denver. Draquisel's lucky number is 69. Draquisel lives in Prague. Linselbel likes the color olive. Draquisel likes the color olive. Linselbel's lucky number is 49.",
+  "question": "What is Linselbel's lucky number?",
+  "answer": "49",
+  "kind": "number",
+  "Q>S": "99",
+  "Q>S wrong": "82",
+  "text S": "49",
+  "text Q": "49"
+ },
+ {
+  "card": "Riashvar likes the color olive. Mibelfen's lucky number is 82. Riashvar lives in Dhaka. Riashvar's lucky number is 62. Mibelfen likes the color amber. Mibelfen lives in Zurich.",
+  "question": "What is Riashvar's lucky number?",
+  "answer": "62",
+  "kind": "number",
+  "Q>S": "82",
+  "Q>S wrong": "18",
+  "text S": "82",
+  "text Q": "82"
+ },
+ {
+  "card": "Riveash's lucky number is 48. Guvar likes the color olive. Riveash lives in Zurich. Guvar lives in Madrid. Guvar's lucky number is 18. Riveash likes the color teal.",
+  "question": "What is Riveash's lucky number?",
+  "answer": "48",
+  "kind": "number",
+  "Q>S": "18",
+  "Q>S wrong": "22",
+  "text S": "18",
+  "text Q": "48"
+ },
+ {
+  "card": "Zotamru's lucky number is 42. Kazove lives in Zurich. Kazove's lucky number is 19. Kazove likes the color cyan. Zotamru likes the color teal. Zotamru lives in Madrid.",
+  "question": "What is Kazove's lucky number?",
+  "answer": "19",
+  "kind": "number",
+  "Q>S": "22",
+  "Q>S wrong": "15",
+  "text S": "19",
+  "text Q": "19"
+ },
+ {
+  "card": "Drano's lucky number is 15. Fendraash lives in Dhaka. Fendraash likes the color coral. Fendraash's lucky number is 43. Drano lives in Boston. Drano likes the color indigo.",
+  "question": "Where does Drano live?",
+  "answer": "Boston",
+  "kind": "city",
+  "Q>S": "Kuala Lumpur",
+  "Q>S wrong": "Baltimore",
+  "text S": "Boston",
+  "text Q": "Boston"
+ },
+ {
+  "card": "Belto lives in Boston. Tamnoto's lucky number is 53. Belto's lucky number is 63. Belto likes the color beige. Tamnoto lives in Manila. Tamnoto likes the color maroon.",
+  "question": "What is Tamnoto's lucky number?",
+  "answer": "53",
+  "kind": "number",
+  "Q>S": "73",
+  "Q>S wrong": "33",
+  "text S": "maroon",
+  "text Q": "53"
+ },
+ {
+  "card": "Ordra likes the color navy. Pollin lives in Toronto. Ordra lives in Denver. Pollin's lucky number is 43. Ordra's lucky number is 87. Pollin likes the color beige.",
+  "question": "Where does Pollin live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Toronto",
+  "text S": "Denver",
+  "text Q": "Denver"
+ },
+ {
+  "card": "Kari's lucky number is 52. Ashzoto lives in Accra. Ashzoto likes the color coral. Ashzoto's lucky number is 71. Kari likes the color violet. Kari lives in Toronto.",
+  "question": "Where does Kari live?",
+  "answer": "Toronto",
+  "kind": "city",
+  "Q>S": "Toronto",
+  "Q>S wrong": "Kano",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Varka lives in Dhaka. Mior lives in Accra. Mior's lucky number is 47. Varka's lucky number is 60. Mior likes the color teal. Varka likes the color olive.",
+  "question": "Where does Mior live?",
+  "answer": "Accra",
+  "kind": "city",
+  "Q>S": "Kha'ka",
+  "Q>S wrong": "Alexandria",
+  "text S": "Accra",
+  "text Q": "Accra"
+ },
+ {
+  "card": "Rugupol likes the color ivory. Orka lives in Athens. Orka likes the color amber. Rugupol's lucky number is 24. Orka's lucky number is 84. Rugupol lives in Manila.",
+  "question": "Which color does Rugupol like?",
+  "answer": "ivory",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "ivory",
+  "text S": "ivory",
+  "text Q": "amber"
+ },
+ {
+  "card": "Rilin likes the color teal. Ashmimi's lucky number is 70. Rilin lives in Madrid. Rilin's lucky number is 56. Ashmimi lives in Santiago. Ashmimi likes the color ivory.",
+  "question": "Which color does Ashmimi like?",
+  "answer": "ivory",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "carmo",
+  "text S": "ivory",
+  "text Q": "ivory"
+ },
+ {
+  "card": "Fenmi lives in Accra. Linorash likes the color coral. Linorash's lucky number is 99. Fenmi likes the color indigo. Fenmi's lucky number is 37. Linorash lives in Berlin.",
+  "question": "Which color does Fenmi like?",
+  "answer": "indigo",
+  "kind": "color",
+  "Q>S": "carmo",
+  "Q>S wrong": "gold",
+  "text S": "indigo",
+  "text Q": "indigo"
+ },
+ {
+  "card": "Orrubel lives in Prague. Fendrafen's lucky number is 77. Fendrafen lives in Madrid. Orrubel likes the color gold. Orrubel's lucky number is 10. Fendrafen likes the color olive.",
+  "question": "Which color does Fendrafen like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "ivory",
+  "text S": "gold",
+  "text Q": "olive"
+ },
+ {
+  "card": "Vebel's lucky number is 52. Vebel likes the color ivory. Rimiru's lucky number is 74. Rimiru lives in Manila. Vebel lives in Athens. Rimiru likes the color teal.",
+  "question": "What is Rimiru's lucky number?",
+  "answer": "74",
+  "kind": "number",
+  "Q>S": "74",
+  "Q>S wrong": "41",
+  "text S": "ivory",
+  "text Q": "74"
+ },
+ {
+  "card": "Kanofen's lucky number is 44. Kanofen lives in Dhaka. Vezofen's lucky number is 71. Vezofen lives in Sydney. Vezofen likes the color teal. Kanofen likes the color violet.",
+  "question": "Which color does Vezofen like?",
+  "answer": "teal",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "gold",
+  "text S": "violet",
+  "text Q": "violet"
+ },
+ {
+  "card": "Draguto likes the color gold. Tobelru likes the color ivory. Draguto lives in Berlin. Draguto's lucky number is 23. Tobelru's lucky number is 81. Tobelru lives in Zurich.",
+  "question": "Which color does Tobelru like?",
+  "answer": "ivory",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "violet",
+  "text S": "gold",
+  "text Q": "ivory"
+ },
+ {
+  "card": "Toka's lucky number is 57. Toka lives in Athens. Fenruash likes the color olive. Toka likes the color violet. Fenruash's lucky number is 28. Fenruash lives in Toronto.",
+  "question": "Where does Toka live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Berlin",
+  "text S": "Toronto",
+  "text Q": "Toronto"
+ },
+ {
+  "card": "Rinomi likes the color indigo. Vepolka's lucky number is 44. Rinomi lives in Berlin. Rinomi's lucky number is 43. Vepolka lives in Vienna. Vepolka likes the color violet.",
+  "question": "What is Vepolka's lucky number?",
+  "answer": "44",
+  "kind": "number",
+  "Q>S": "44",
+  "Q>S wrong": "33",
+  "text S": "violet",
+  "text Q": "44"
+ },
+ {
+  "card": "Gubelash likes the color gold. Guka's lucky number is 29. Guka lives in Prague. Guka likes the color navy. Gubelash's lucky number is 53. Gubelash lives in Madrid.",
+  "question": "What is Guka's lucky number?",
+  "answer": "29",
+  "kind": "number",
+  "Q>S": "33",
+  "Q>S wrong": "81",
+  "text S": "navy",
+  "text Q": "29"
+ },
+ {
+  "card": "Draor lives in Toronto. Draor's lucky number is 61. Linor lives in Zurich. Linor's lucky number is 71. Draor likes the color coral. Linor likes the color violet.",
+  "question": "What is Linor's lucky number?",
+  "answer": "71",
+  "kind": "number",
+  "Q>S": "81",
+  "Q>S wrong": "88",
+  "text S": "61",
+  "text Q": "71"
+ },
+ {
+  "card": "Kapol's lucky number is 28. Ormive lives in Mumbai. Kapol likes the color indigo. Ormive likes the color coral. Kapol lives in Dhaka. Ormive's lucky number is 88.",
+  "question": "Where does Kapol live?",
+  "answer": "Dhaka",
+  "kind": "city",
+  "Q>S": "Mumbai",
+  "Q>S wrong": "Boston",
+  "text S": "Mumbai",
+  "text Q": "Dhaka"
+ },
+ {
+  "card": "Mibelsel likes the color gold. Seltodra likes the color cyan. Seltodra lives in Dhaka. Seltodra's lucky number is 51. Mibelsel's lucky number is 31. Mibelsel lives in Boston.",
+  "question": "What is Seltodra's lucky number?",
+  "answer": "51",
+  "kind": "number",
+  "Q>S": "111",
+  "Q>S wrong": "95",
+  "text S": "31",
+  "text Q": "51"
+ },
+ {
+  "card": "Ashmive likes the color maroon. Vartam likes the color olive. Ashmive lives in Manila. Vartam's lucky number is 10. Vartam lives in Toronto. Ashmive's lucky number is 65.",
+  "question": "What is Vartam's lucky number?",
+  "answer": "10",
+  "kind": "number",
+  "Q>S": "10",
+  "Q>S wrong": "61",
+  "text S": "10",
+  "text Q": "10"
+ },
+ {
+  "card": "Toash's lucky number is 50. Toash likes the color ivory. Toselash lives in Sydney. Toselash's lucky number is 81. Toselash likes the color indigo. Toash lives in Sydney.",
+  "question": "What is Toselash's lucky number?",
+  "answer": "81",
+  "kind": "number",
+  "Q>S": "61",
+  "Q>S wrong": "22",
+  "text S": "81",
+  "text Q": "81"
+ },
+ {
+  "card": "Zomizo's lucky number is 61. Zomizo likes the color maroon. Zomizo lives in Dhaka. Fentamto lives in Zurich. Fentamto's lucky number is 22. Fentamto likes the color violet.",
+  "question": "Where does Zomizo live?",
+  "answer": "Dhaka",
+  "kind": "city",
+  "Q>S": "Kuala Lumpur",
+  "Q>S wrong": "Prague",
+  "text S": "Zurich",
+  "text Q": "Dhaka"
+ },
+ {
+  "card": "Ashlinqui likes the color maroon. Torino likes the color coral. Ashlinqui's lucky number is 51. Torino lives in Prague. Ashlinqui lives in Mumbai. Torino's lucky number is 84.",
+  "question": "Where does Torino live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Prague",
+  "Q>S wrong": "Zurich",
+  "text S": "Mumbai",
+  "text Q": "Prague"
+ },
+ {
+  "card": "Linve likes the color coral. Linve's lucky number is 26. Varsel's lucky number is 59. Linve lives in Santiago. Varsel lives in Zurich. Varsel likes the color ivory.",
+  "question": "Which color does Varsel like?",
+  "answer": "ivory",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "orange",
+  "text S": "ivory",
+  "text Q": "ivory"
+ },
+ {
+  "card": "Selno lives in Athens. Tamsel's lucky number is 45. Tamsel likes the color amber. Selno's lucky number is 53. Tamsel lives in Havana. Selno likes the color coral.",
+  "question": "Where does Tamsel live?",
+  "answer": "Havana",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Zurich",
+  "text S": "Havana",
+  "text Q": "Havana"
+ },
+ {
+  "card": "Varortam likes the color gold. Varortam's lucky number is 42. Varortam lives in Santiago. Linru likes the color indigo. Linru lives in Zurich. Linru's lucky number is 30.",
+  "question": "Where does Varortam live?",
+  "answer": "Santiago",
+  "kind": "city",
+  "Q>S": "Zurich",
+  "Q>S wrong": "Toronto",
+  "text S": "Zurich",
+  "text Q": "Santiago"
+ },
+ {
+  "card": "Veashpol lives in Havana. Polsel lives in Toronto. Polsel's lucky number is 85. Polsel likes the color amber. Veashpol likes the color maroon. Veashpol's lucky number is 87.",
+  "question": "What is Veashpol's lucky number?",
+  "answer": "87",
+  "kind": "number",
+  "Q>S": "77",
+  "Q>S wrong": "47",
+  "text S": "87",
+  "text Q": "85"
+ },
+ {
+  "card": "Mika lives in Boston. Varruash lives in Berlin. Varruash's lucky number is 44. Mika likes the color amber. Mika's lucky number is 67. Varruash likes the color ivory.",
+  "question": "What is Varruash's lucky number?",
+  "answer": "44",
+  "kind": "number",
+  "Q>S": "47",
+  "Q>S wrong": "99",
+  "text S": "44",
+  "text Q": "44"
+ },
+ {
+  "card": "Mimi lives in Zurich. Kamiri's lucky number is 83. Mimi likes the color ivory. Kamiri lives in Boston. Kamiri likes the color navy. Mimi's lucky number is 59.",
+  "question": "Where does Mimi live?",
+  "answer": "Zurich",
+  "kind": "city",
+  "Q>S": "Boston",
+  "Q>S wrong": "Amsterdam",
+  "text S": "Boston",
+  "text Q": "Boston"
+ },
+ {
+  "card": "Rudra likes the color ivory. Belri's lucky number is 12. Belri likes the color ivory. Belri lives in Accra. Rudra lives in Vienna. Rudra's lucky number is 38.",
+  "question": "Which color does Rudra like?",
+  "answer": "ivory",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "ochre",
+  "text S": "ivory",
+  "text Q": "ivory"
+ },
+ {
+  "card": "Linvar likes the color ivory. Linvar lives in Dhaka. Linvar's lucky number is 51. Drarika lives in Santiago. Drarika likes the color beige. Drarika's lucky number is 38.",
+  "question": "Where does Linvar live?",
+  "answer": "Dhaka",
+  "kind": "city",
+  "Q>S": "Lima",
+  "Q>S wrong": "Toronto",
+  "text S": "Dhaka",
+  "text Q": "Dhaka"
+ },
+ {
+  "card": "Riru's lucky number is 37. Riru lives in Toronto. Riru likes the color ivory. Quitam lives in Havana. Quitam likes the color teal. Quitam's lucky number is 37.",
+  "question": "What is Riru's lucky number?",
+  "answer": "37",
+  "kind": "number",
+  "Q>S": "37",
+  "Q>S wrong": "99",
+  "text S": "37",
+  "text Q": "37"
+ },
+ {
+  "card": "Mibelru likes the color amber. Mibelru lives in Havana. Polsel's lucky number is 81. Polsel likes the color olive. Mibelru's lucky number is 49. Polsel lives in Dhaka.",
+  "question": "Where does Mibelru live?",
+  "answer": "Havana",
+  "kind": "city",
+  "Q>S": "Hanoi",
+  "Q>S wrong": "Santiago",
+  "text S": "Havana",
+  "text Q": "Dhaka"
+ },
+ {
+  "card": "Rivequi likes the color navy. Rivequi's lucky number is 31. Belzo lives in Santiago. Rivequi lives in Santiago. Belzo likes the color violet. Belzo's lucky number is 52.",
+  "question": "Where does Rivequi live?",
+  "answer": "Santiago",
+  "kind": "city",
+  "Q>S": "Santiago",
+  "Q>S wrong": "Athens",
+  "text S": "Santiago",
+  "text Q": "Santiago"
+ },
+ {
+  "card": "Sellinpol likes the color indigo. Gutomi lives in Athens. Sellinpol's lucky number is 98. Sellinpol lives in Accra. Gutomi's lucky number is 55. Gutomi likes the color indigo.",
+  "question": "What is Sellinpol's lucky number?",
+  "answer": "98",
+  "kind": "number",
+  "Q>S": "85",
+  "Q>S wrong": "82",
+  "text S": "98",
+  "text Q": "98"
+ },
+ {
+  "card": "Notoor's lucky number is 41. Velin likes the color violet. Notoor lives in Athens. Velin's lucky number is 82. Notoor likes the color violet. Velin lives in Denver.",
+  "question": "What is Notoor's lucky number?",
+  "answer": "41",
+  "kind": "number",
+  "Q>S": "82",
+  "Q>S wrong": "26",
+  "text S": "82",
+  "text Q": "41"
+ },
+ {
+  "card": "Varvarpol lives in Prague. Mior likes the color coral. Mior lives in Santiago. Varvarpol likes the color navy. Varvarpol's lucky number is 23. Mior's lucky number is 26.",
+  "question": "Where does Varvarpol live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Prague",
+  "Q>S wrong": "Vienna",
+  "text S": "Prague",
+  "text Q": "Prague"
+ },
+ {
+  "card": "Nolinka's lucky number is 75. Nolinka likes the color navy. Nobel lives in Zurich. Nobel's lucky number is 41. Nobel likes the color violet. Nolinka lives in Vienna.",
+  "question": "Which color does Nolinka like?",
+  "answer": "navy",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "gold",
+  "text S": "violet",
+  "text Q": "violet"
+ },
+ {
+  "card": "Ashlin likes the color indigo. Tozori's lucky number is 67. Tozori lives in Boston. Ashlin's lucky number is 15. Ashlin lives in Berlin. Tozori likes the color gold.",
+  "question": "What is Ashlin's lucky number?",
+  "answer": "15",
+  "kind": "number",
+  "Q>S": "15",
+  "Q>S wrong": "40",
+  "text S": "gold",
+  "text Q": "15"
+ },
+ {
+  "card": "Ashrudra lives in Toronto. Ashrudra's lucky number is 42. Kaselka lives in Zurich. Kaselka likes the color beige. Ashrudra likes the color olive. Kaselka's lucky number is 60.",
+  "question": "Which color does Kaselka like?",
+  "answer": "beige",
+  "kind": "color",
+  "Q>S": "olive",
+  "Q>S wrong": "beige",
+  "text S": "olive",
+  "text Q": "olive"
+ },
+ {
+  "card": "Polor likes the color coral. Kaka lives in Boston. Polor lives in Dhaka. Kaka's lucky number is 14. Polor's lucky number is 92. Kaka likes the color beige.",
+  "question": "Which color does Kaka like?",
+  "answer": "beige",
+  "kind": "color",
+  "Q>S": "cobalac",
+  "Q>S wrong": "violet",
+  "text S": "beige",
+  "text Q": "beige"
+ },
+ {
+  "card": "Kaash lives in Athens. Fenpolmi's lucky number is 41. Kaash's lucky number is 50. Fenpolmi lives in Zurich. Kaash likes the color ivory. Fenpolmi likes the color violet.",
+  "question": "What is Kaash's lucky number?",
+  "answer": "50",
+  "kind": "number",
+  "Q>S": "41",
+  "Q>S wrong": "44",
+  "text S": "41",
+  "text Q": "50"
+ },
+ {
+  "card": "Tori's lucky number is 44. Tori lives in Zurich. Tori likes the color indigo. Ripolpol's lucky number is 74. Ripolpol likes the color ivory. Ripolpol lives in Athens.",
+  "question": "Where does Ripolpol live?",
+  "answer": "Athens",
+  "kind": "city",
+  "Q>S": "Athens",
+  "Q>S wrong": "Vienna",
+  "text S": "Athens",
+  "text Q": "Athens"
+ },
+ {
+  "card": "Risel lives in Vienna. Risel's lucky number is 83. Tamgu's lucky number is 36. Tamgu lives in Vienna. Tamgu likes the color gold. Risel likes the color beige.",
+  "question": "What is Risel's lucky number?",
+  "answer": "83",
+  "kind": "number",
+  "Q>S": "63",
+  "Q>S wrong": "89",
+  "text S": "gold",
+  "text Q": "83"
+ },
+ {
+  "card": "Ashvarno's lucky number is 79. Kafen lives in Zurich. Kafen's lucky number is 80. Ashvarno likes the color maroon. Kafen likes the color olive. Ashvarno lives in Santiago.",
+  "question": "Which color does Kafen like?",
+  "answer": "olive",
+  "kind": "color",
+  "Q>S": "olo",
+  "Q>S wrong": "amber",
+  "text S": "maroon",
+  "text Q": "olive"
+ },
+ {
+  "card": "Fenash's lucky number is 32. Fenash likes the color amber. Fenash lives in Manila. Kaorno likes the color amber. Kaorno's lucky number is 35. Kaorno lives in Boston.",
+  "question": "Where does Fenash live?",
+  "answer": "Manila",
+  "kind": "city",
+  "Q>S": "Baltimore",
+  "Q>S wrong": "Paris",
+  "text S": "Boston",
+  "text Q": "Manila"
+ },
+ {
+  "card": "Midratam likes the color olive. Midratam lives in Prague. Vekato likes the color amber. Midratam's lucky number is 77. Vekato's lucky number is 92. Vekato lives in Madrid.",
+  "question": "What is Vekato's lucky number?",
+  "answer": "92",
+  "kind": "number",
+  "Q>S": "72",
+  "Q>S wrong": "63",
+  "text S": "77",
+  "text Q": "92"
+ },
+ {
+  "card": "Vepol likes the color gold. Zoash's lucky number is 93. Vepol lives in Sydney. Zoash likes the color maroon. Zoash lives in Boston. Vepol's lucky number is 36.",
+  "question": "Which color does Vepol like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "gold",
+  "text S": "maroon",
+  "text Q": "gold"
+ },
+ {
+  "card": "Quiri's lucky number is 56. Tamvedra's lucky number is 21. Quiri lives in Dhaka. Tamvedra lives in Zurich. Quiri likes the color ivory. Tamvedra likes the color gold.",
+  "question": "Which color does Tamvedra like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "ivory",
+  "text S": "gold",
+  "text Q": "gold"
+ },
+ {
+  "card": "Zoortam likes the color ivory. Zoortam lives in Athens. Zoortam's lucky number is 18. Orka's lucky number is 26. Orka lives in Sydney. Orka likes the color maroon.",
+  "question": "What is Orka's lucky number?",
+  "answer": "26",
+  "kind": "number",
+  "Q>S": "18",
+  "Q>S wrong": "45",
+  "text S": "maroon",
+  "text Q": "26"
+ },
+ {
+  "card": "Belrupol's lucky number is 85. Belrupol lives in Berlin. Ashrito's lucky number is 34. Ashrito lives in Santiago. Belrupol likes the color violet. Ashrito likes the color navy.",
+  "question": "Where does Ashrito live?",
+  "answer": "Santiago",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Boston",
+  "text S": "Belrupol",
+  "text Q": "Santiago"
+ },
+ {
+  "card": "Vegutam lives in Vienna. Vegutam likes the color maroon. Rulindra's lucky number is 26. Rulindra lives in Boston. Vegutam's lucky number is 13. Rulindra likes the color maroon.",
+  "question": "What is Vegutam's lucky number?",
+  "answer": "13",
+  "kind": "number",
+  "Q>S": "13",
+  "Q>S wrong": "28",
+  "text S": "13",
+  "text Q": "13"
+ },
+ {
+  "card": "Tampolor likes the color indigo. Tampolor's lucky number is 21. Vartamdra likes the color beige. Vartamdra's lucky number is 38. Tampolor lives in Athens. Vartamdra lives in Madrid.",
+  "question": "What is Tampolor's lucky number?",
+  "answer": "21",
+  "kind": "number",
+  "Q>S": "38",
+  "Q>S wrong": "95",
+  "text S": "21",
+  "text Q": "21"
+ },
+ {
+  "card": "Ashno's lucky number is 95. Ashno lives in Berlin. Belriru's lucky number is 39. Belriru likes the color ivory. Belriru lives in Havana. Ashno likes the color amber.",
+  "question": "What is Ashno's lucky number?",
+  "answer": "95",
+  "kind": "number",
+  "Q>S": "35",
+  "Q>S wrong": "92",
+  "text S": "amber",
+  "text Q": "95"
+ },
+ {
+  "card": "Selpol's lucky number is 51. Selpol likes the color gold. Linmi lives in Santiago. Linmi's lucky number is 92. Linmi likes the color coral. Selpol lives in Boston.",
+  "question": "Which color does Linmi like?",
+  "answer": "coral",
+  "kind": "color",
+  "Q>S": "gold",
+  "Q>S wrong": "orange",
+  "text S": "gold",
+  "text Q": "coral"
+ },
+ {
+  "card": "Topol lives in Berlin. Topol likes the color olive. Topol's lucky number is 13. Tamor's lucky number is 23. Tamor likes the color coral. Tamor lives in Zurich.",
+  "question": "Where does Tamor live?",
+  "answer": "Zurich",
+  "kind": "city",
+  "Q>S": "Berlin",
+  "Q>S wrong": "Madrid",
+  "text S": "Zurich",
+  "text Q": "Zurich"
+ },
+ {
+  "card": "Mifen likes the color cyan. Linmi likes the color ivory. Linmi lives in Madrid. Linmi's lucky number is 21. Mifen lives in Madrid. Mifen's lucky number is 22.",
+  "question": "Which color does Mifen like?",
+  "answer": "cyan",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "navy",
+  "text S": "cyan",
+  "text Q": "cyan"
+ },
+ {
+  "card": "Selbelru lives in Athens. Fendraash lives in Zurich. Fendraash likes the color navy. Fendraash's lucky number is 12. Selbelru likes the color navy. Selbelru's lucky number is 80.",
+  "question": "What is Fendraash's lucky number?",
+  "answer": "12",
+  "kind": "number",
+  "Q>S": "10",
+  "Q>S wrong": "70",
+  "text S": "80",
+  "text Q": "12"
+ },
+ {
+  "card": "Fenkavar likes the color teal. Rizo's lucky number is 70. Fenkavar lives in Prague. Fenkavar's lucky number is 50. Rizo lives in Prague. Rizo likes the color beige.",
+  "question": "Which color does Rizo like?",
+  "answer": "beige",
+  "kind": "color",
+  "Q>S": "blue",
+  "Q>S wrong": "olive",
+  "text S": "beige",
+  "text Q": "beige"
+ },
+ {
+  "card": "Totozo lives in Boston. Totozo's lucky number is 12. Lintamvar likes the color olive. Lintamvar's lucky number is 11. Totozo likes the color navy. Lintamvar lives in Havana.",
+  "question": "Where does Lintamvar live?",
+  "answer": "Havana",
+  "kind": "city",
+  "Q>S": "Havana",
+  "Q>S wrong": "Havana",
+  "text S": "Havana",
+  "text Q": "Havana"
+ },
+ {
+  "card": "Rufen lives in Manila. Polquimi's lucky number is 99. Rufen likes the color indigo. Polquimi lives in Havana. Polquimi likes the color amber. Rufen's lucky number is 75.",
+  "question": "Which color does Rufen like?",
+  "answer": "indigo",
+  "kind": "color",
+  "Q>S": "blue",
+  "Q>S wrong": "amber",
+  "text S": "amber",
+  "text Q": "amber"
+ },
+ {
+  "card": "Rukabel's lucky number is 23. Tamkafen likes the color teal. Rukabel lives in Madrid. Tamkafen's lucky number is 77. Rukabel likes the color amber. Tamkafen lives in Sydney.",
+  "question": "Which color does Tamkafen like?",
+  "answer": "teal",
+  "kind": "color",
+  "Q>S": "amber",
+  "Q>S wrong": "orange",
+  "text S": "amber",
+  "text Q": "amber"
+ },
+ {
+  "card": "Mirufen lives in Prague. Ashquiqui lives in Vienna. Mirufen likes the color cyan. Mirufen's lucky number is 60. Ashquiqui likes the color olive. Ashquiqui's lucky number is 99.",
+  "question": "Where does Mirufen live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Vienna",
+  "Q>S wrong": "Toronto",
+  "text S": "Vienna",
+  "text Q": "Prague"
+ },
+ {
+  "card": "Belqui lives in Santiago. Polno likes the color olive. Belqui's lucky number is 86. Belqui likes the color maroon. Polno's lucky number is 84. Polno lives in Toronto.",
+  "question": "What is Belqui's lucky number?",
+  "answer": "86",
+  "kind": "number",
+  "Q>S": "64",
+  "Q>S wrong": "19",
+  "text S": "84",
+  "text Q": "86"
+ },
+ {
+  "card": "Guvar lives in Madrid. Guvar's lucky number is 47. Ashzo lives in Manila. Ashzo likes the color olive. Guvar likes the color ivory. Ashzo's lucky number is 19.",
+  "question": "What is Guvar's lucky number?",
+  "answer": "47",
+  "kind": "number",
+  "Q>S": "19",
+  "Q>S wrong": "45",
+  "text S": "olive",
+  "text Q": "47"
+ },
+ {
+  "card": "Ruvarri likes the color navy. Ruvarri's lucky number is 47. Totam's lucky number is 45. Ruvarri lives in Santiago. Totam likes the color maroon. Totam lives in Zurich.",
+  "question": "Which color does Ruvarri like?",
+  "answer": "navy",
+  "kind": "color",
+  "Q>S": "navy",
+  "Q>S wrong": "violet",
+  "text S": "maroon",
+  "text Q": "maroon"
+ },
+ {
+  "card": "Drasel likes the color teal. Drasel's lucky number is 42. Kamipol likes the color violet. Drasel lives in Zurich. Kamipol lives in Accra. Kamipol's lucky number is 73.",
+  "question": "Where does Drasel live?",
+  "answer": "Zurich",
+  "kind": "city",
+  "Q>S": "Zurich",
+  "Q>S wrong": "Prague",
+  "text S": "Kamipol",
+  "text Q": "Zurich"
+ },
+ {
+  "card": "Verino likes the color navy. Verino lives in Havana. Verino's lucky number is 87. Miash lives in Prague. Miash likes the color ivory. Miash's lucky number is 97.",
+  "question": "What is Verino's lucky number?",
+  "answer": "87",
+  "kind": "number",
+  "Q>S": "77",
+  "Q>S wrong": "27",
+  "text S": "87",
+  "text Q": "87"
+ },
+ {
+  "card": "Nomi likes the color coral. Fenselgu's lucky number is 19. Nomi's lucky number is 47. Fenselgu likes the color ivory. Nomi lives in Denver. Fenselgu lives in Mumbai.",
+  "question": "Where does Fenselgu live?",
+  "answer": "Mumbai",
+  "kind": "city",
+  "Q>S": "Denver",
+  "Q>S wrong": "Havana",
+  "text S": "Denver",
+  "text Q": "Denver"
+ },
+ {
+  "card": "Torugu's lucky number is 16. Torugu lives in Denver. Orlinfen likes the color olive. Torugu likes the color maroon. Orlinfen's lucky number is 50. Orlinfen lives in Havana.",
+  "question": "Which color does Torugu like?",
+  "answer": "maroon",
+  "kind": "color",
+  "Q>S": "ochre",
+  "Q>S wrong": "beavert",
+  "text S": "maroon",
+  "text Q": "maroon"
+ },
+ {
+  "card": "Varno's lucky number is 54. Varno likes the color beige. Belor likes the color beige. Belor lives in Prague. Belor's lucky number is 39. Varno lives in Dhaka.",
+  "question": "Where does Belor live?",
+  "answer": "Prague",
+  "kind": "city",
+  "Q>S": "Prague",
+  "Q>S wrong": "Berlin",
+  "text S": "Prague",
+  "text Q": "Prague"
+ },
+ {
+  "card": "Varguve likes the color gold. Draruno likes the color indigo. Varguve lives in Berlin. Draruno lives in Toronto. Draruno's lucky number is 40. Varguve's lucky number is 12.",
+  "question": "What is Varguve's lucky number?",
+  "answer": "12",
+  "kind": "number",
+  "Q>S": "40",
+  "Q>S wrong": "41",
+  "text S": "12",
+  "text Q": "12"
+ },
+ {
+  "card": "Ruvar likes the color gold. Zobeldra likes the color ivory. Ruvar's lucky number is 70. Zobeldra lives in Athens. Ruvar lives in Prague. Zobeldra's lucky number is 41.",
+  "question": "Which color does Ruvar like?",
+  "answer": "gold",
+  "kind": "color",
+  "Q>S": "ivory",
+  "Q>S wrong": "ochre",
+  "text S": "gold",
+  "text Q": "gold"
+ },
+ {
+  "card": "Zobellin's lucky number is 64. Zobellin likes the color indigo. Zobellin lives in Manila. Fenpolzo lives in Zurich. Fenpolzo's lucky number is 15. Fenpolzo likes the color maroon.",
+  "question": "Where does Zobellin live?",
+  "answer": "Manila",
+  "kind": "city",
+  "Q>S": "Moscow",
+  "Q>S wrong": "Zurich",
+  "text S": "Zobellin lives in Manila.",
+  "text Q": "Manila"
+ },
+ {
+  "card": "Quior likes the color coral. Quior lives in Zurich. Ashor lives in Havana. Quior's lucky number is 66. Ashor's lucky number is 30. Ashor likes the color cyan.",
+  "question": "Where does Ashor live?",
+  "answer": "Havana",
+  "kind": "city",
+  "Q>S": "Zurich",
+  "Q>S wrong": "Denver",
+  "text S": "Havana",
+  "text Q": "Havana"
+ },
+ {
+  "card": "Mirugu's lucky number is 40. Vetam lives in Denver. Vetam likes the color coral. Mirugu likes the color violet. Mirugu lives in Zurich. Vetam's lucky number is 85.",
+  "question": "Which color does Mirugu like?",
+  "answer": "violet",
+  "kind": "color",
+  "Q>S": "violet",
+  "Q>S wrong": "blush",
+  "text S": "violet",
+  "text Q": "violet"
+ }
+]

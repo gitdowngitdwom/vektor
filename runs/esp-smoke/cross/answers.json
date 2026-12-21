@@ -1,0 +1,198 @@
+{
+ "part1-ridge": [
+  {
+   "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+   "question": "What is Draash's lucky number?",
+   "answer": "49",
+   "kind": "number",
+   "Q>S (ridge)": "",
+   "Q>S (ridge) wrong": "Draash's lucky number is 1",
+   "Q>S (ridge) mean": "",
+   "S>Q (ridge)": "Draash's lucky number is 1",
+   "S>Q (ridge) wrong": "Draash's lucky number is 1",
+   "S>Q (ridge) mean": "Draash's lucky number is 1"
+  },
+  {
+   "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+   "question": "Where does Tomi live?",
+   "answer": "Lima",
+   "kind": "city",
+   "Q>S (ridge)": "Tomi lives in the city.",
+   "Q>S (ridge) wrong": "",
+   "Q>S (ridge) mean": "",
+   "S>Q (ridge)": "Tomi lives in a small town called",
+   "S>Q (ridge) wrong": "Tomi lives in a small town called",
+   "S>Q (ridge) mean": "Tomi lives in a small village called"
+  },
+  {
+   "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+   "question": "What is Fenpolash's lucky number?",
+   "answer": "39",
+   "kind": "number",
+   "Q>S (ridge)": "",
+   "Q>S (ridge) wrong": "",
+   "Q>S (ridge) mean": "",
+   "S>Q (ridge)": "Fenpolash's lucky number is",
+   "S>Q (ridge) wrong": "Fenpolash's lucky number is",
+   "S>Q (ridge) mean": "Fenpolash's lucky number is"
+  },
+  {
+   "card": "Belfenvar's lucky number is 52. Belfenvar lives in Perth. Ashsel lives in Kyoto. Ashsel's lucky number is 68. Ashsel likes the color black. Belfenvar likes the color pink.",
+   "question": "Where does Ashsel live?",
+   "answer": "Kyoto",
+   "kind": "city",
+   "Q>S (ridge)": "Ashsel is a town in the county",
+   "Q>S (ridge) wrong": "Ashsel is a small town in the",
+   "Q>S (ridge) mean": "",
+   "S>Q (ridge)": "Ashsel lives in the city of Ash",
+   "S>Q (ridge) wrong": "Ashsel lives in the city of Ash",
+   "S>Q (ridge) mean": "Ashsel lives in the city of Ash"
+  },
+  {
+   "card": "Zoqui likes the color gray. Kaqui likes the color blue. Kaqui lives in Dublin. Zoqui lives in Hanoi. Zoqui's lucky number is 58. Kaqui's lucky number is 45.",
+   "question": "What is Kaqui's lucky number?",
+   "answer": "45",
+   "kind": "number",
+   "Q>S (ridge)": "Kaqui's lucky number is",
+   "Q>S (ridge) wrong": "",
+   "Q>S (ridge) mean": "",
+   "S>Q (ridge)": "Kaqui's lucky number is 1",
+   "S>Q (ridge) wrong": "Kaqui's lucky number is 1",
+   "S>Q (ridge) mean": "Kaqui's lucky number is 1"
+  },
+  {
+   "card": "Quiormi likes the color gray. Vezo likes the color green. Quiormi's lucky number is 42. Quiormi lives in Kyoto. Vezo lives in Cairo. Vezo's lucky number is 49.",
+   "question": "What is Vezo's lucky number?",
+   "answer": "49",
+   "kind": "number",
+   "Q>S (ridge)": "Vezo's lucky number is 1",
+   "Q>S (ridge) wrong": "",
+   "Q>S (ridge) mean": "",
+   "S>Q (ridge)": "Vezo's lucky number is",
+   "S>Q (ridge) wrong": "Vezo's lucky number is",
+   "S>Q (ridge) mean": "Vezo's lucky number is"
+  },
+  {
+   "card": "Rutamru lives in Dublin. Gutosel lives in Quito. Gutosel likes the color orange. Rutamru likes the color green. Rutamru's lucky number is 69. Gutosel's lucky number is 45.",
+   "question": "What is Rutamru's lucky number?",
+   "answer": "69",
+   "kind": "number",
+   "Q>S (ridge)": "",
+   "Q>S (ridge) wrong": "",
+   "Q>S (ridge) mean": "",
+   "S>Q (ridge)": "Rutamru's lucky number is",
+   "S>Q (ridge) wrong": "Rutamru's lucky number is",
+   "S>Q (ridge) mean": "Rutamru's lucky number is"
+  },
+  {
+   "card": "Selno lives in Lima. Selno likes the color silver. Selno's lucky number is 20. Tamor likes the color red. Tamor lives in Riga. Tamor's lucky number is 45.",
+   "question": "Where does Tamor live?",
+   "answer": "Riga",
+   "kind": "city",
+   "Q>S (ridge)": "Tamor lives in the city of New",
+   "Q>S (ridge) wrong": "",
+   "Q>S (ridge) mean": "",
+   "S>Q (ridge)": "Tamor is a fictional character from the",
+   "S>Q (ridge) wrong": "Tamor is a fictional character from the",
+   "S>Q (ridge) mean": "Tamor is a fictional character from the"
+  }
+ ],
+ "part1-mlp": [
+  {
+   "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+   "question": "What is Draash's lucky number?",
+   "answer": "49",
+   "kind": "number",
+   "Q>S (mlp)": "",
+   "Q>S (mlp) wrong": "",
+   "Q>S (mlp) mean": "",
+   "S>Q (mlp)": "Draash's lucky number is 1",
+   "S>Q (mlp) wrong": "Draash's lucky number is 1",
+   "S>Q (mlp) mean": "Draash's lucky number is 1"
+  },
+  {
+   "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+   "question": "Where does Tomi live?",
+   "answer": "Lima",
+   "kind": "city",
+   "Q>S (mlp)": "",
+   "Q>S (mlp) wrong": "",
+   "Q>S (mlp) mean": "",
+   "S>Q (mlp)": "Tomi lives in a small town called",
+   "S>Q (mlp) wrong": "Tomi lives in a house in the",
+   "S>Q (mlp) mean": "Tomi lives in a house in the"
+  },
+  {
+   "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+   "question": "What is Fenpolash's lucky number?",
+   "answer": "39",
+   "kind": "number",
+   "Q>S (mlp)": "",
+   "Q>S (mlp) wrong": "",
+   "Q>S (mlp) mean": "Fenpolash's lucky number is",
+   "S>Q (mlp)": "Fenpolash's lucky number is",
+   "S>Q (mlp) wrong": "Fenpolash's lucky number is",
+   "S>Q (mlp) mean": "Fenpolash's lucky number is"
+  },
+  {
+   "card": "Belfenvar's lucky number is 52. Belfenvar lives in Perth. Ashsel lives in Kyoto. Ashsel's lucky number is 68. Ashsel likes the color black. Belfenvar likes the color pink.",
+   "question": "Where does Ashsel live?",
+   "answer": "Kyoto",
+   "kind": "city",
+   "Q>S (mlp)": "",
+   "Q>S (mlp) wrong": "",
+   "Q>S (mlp) mean": "Ashsel is located in the North West",
+   "S>Q (mlp)": "Ashsel lives in the United States.",
+   "S>Q (mlp) wrong": "Ashsel lives in the United States.",
+   "S>Q (mlp) mean": "Ashsel lives in the United States."
+  },
+  {
+   "card": "Zoqui likes the color gray. Kaqui likes the color blue. Kaqui lives in Dublin. Zoqui lives in Hanoi. Zoqui's lucky number is 58. Kaqui's lucky number is 45.",
+   "question": "What is Kaqui's lucky number?",
+   "answer": "45",
+   "kind": "number",
+   "Q>S (mlp)": "",
+   "Q>S (mlp) wrong": "",
+   "Q>S (mlp) mean": "Kaqui's lucky number is",
+   "S>Q (mlp)": "Kaqui's lucky number is 1",
+   "S>Q (mlp) wrong": "Kaqui's lucky number is 1",
+   "S>Q (mlp) mean": "Kaqui's lucky number is 1"
+  },
+  {
+   "card": "Quiormi likes the color gray. Vezo likes the color green. Quiormi's lucky number is 42. Quiormi lives in Kyoto. Vezo lives in Cairo. Vezo's lucky number is 49.",
+   "question": "What is Vezo's lucky number?",
+   "answer": "49",
+   "kind": "number",
+   "Q>S (mlp)": "",
+   "Q>S (mlp) wrong": "",
+   "Q>S (mlp) mean": "",
+   "S>Q (mlp)": "Vezo's lucky number is",
+   "S>Q (mlp) wrong": "Vezo's lucky number is",
+   "S>Q (mlp) mean": "Vezo's lucky number is"
+  },
+  {
+   "card": "Rutamru lives in Dublin. Gutosel lives in Quito. Gutosel likes the color orange. Rutamru likes the color green. Rutamru's lucky number is 69. Gutosel's lucky number is 45.",
+   "question": "What is Rutamru's lucky number?",
+   "answer": "69",
+   "kind": "number",
+   "Q>S (mlp)": "Rutamru's lucky number is",
+   "Q>S (mlp) wrong": "",
+   "Q>S (mlp) mean": "Rutamru's lucky number is",
+   "S>Q (mlp)": "Rutamru's lucky number is",
+   "S>Q (mlp) wrong": "Rutamru's lucky number is",
+   "S>Q (mlp) mean": "Rutamru's lucky number is"
+  },
+  {
+   "card": "Selno lives in Lima. Selno likes the color silver. Selno's lucky number is 20. Tamor likes the color red. Tamor lives in Riga. Tamor's lucky number is 45.",
+   "question": "Where does Tamor live?",
+   "answer": "Riga",
+   "kind": "city",
+   "Q>S (mlp)": "",
+   "Q>S (mlp) wrong": "",
+   "Q>S (mlp) mean": "Tamor lives in the city of Tam",
+   "S>Q (mlp)": "Tamor is a fictional character from the",
+   "S>Q (mlp) wrong": "Tamor is a fictional character from the",
+   "S>Q (mlp) mean": "Tamor is a fictional character from the"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "configs": "many:1,many:10,state:1,state:10",
+ "cards": 8,
+ "people": 2,
+ "words": "test",
+ "steps": 500,
+ "lr": 0.3,
+ "state_weight": 1.0,
+ "seed": 0,
+ "receiver": "Q",
+ "dtype": "bfloat16",
+ "out": "runs/cram-c"
+}

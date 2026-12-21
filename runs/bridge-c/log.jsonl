@@ -1,0 +1,8 @@
+{"step": 0, "held-out answer loss, bridge 8": 5.4947028160095215, "held-out answer loss reworded, bridge 8": 5.580020308494568}
+{"step": 25, "answer loss, bridge 8": 4.314452509880066, "s_per_step": 3.9730827522277834}
+{"step": 50, "answer loss, bridge 8": 3.2285798239707946, "s_per_step": 3.9385778951644896}
+{"step": 75, "answer loss, bridge 8": 2.467165961265564, "s_per_step": 3.906874237060547}
+{"step": 100, "answer loss, bridge 8": 2.0423196732997893, "s_per_step": 3.905899078845978, "held-out answer loss, bridge 8": 2.067034900188446, "held-out answer loss reworded, bridge 8": 2.08061146736145}
+{"step": 125, "answer loss, bridge 8": 1.7997839915752412, "s_per_step": 3.9521728134155274}
+{"step": 150, "answer loss, bridge 8": 1.640959439277649, "s_per_step": 3.950324018796285}
+{"step": 175, "answer loss, bridge 8": 1.5528505623340607, "s_per_step": 3.9429222788129534}

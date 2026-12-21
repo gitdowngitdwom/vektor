@@ -1,0 +1,72 @@
+
+runs/fsq-vq4096: levels [4096], vocabulary 4,096 words (12.00 bits per vector)
+
+== writer Q: 1440 distinct words in the 300 held-out cards (4096 with the extra cards), word entropy 10.21 bits
+kind   | n | values | words | H(word) | H(word|value) | commonest-word share | H(value|word) | I(word;owner1st|value) [shuffled] | I(word;owner_alpha|value) [shuffled] | I(word;slot|value) [shuffled]
+name   | 6600 | 111 | 2380 | 10.90 | 4.97 | 10.0% | 0.01 | 0.99 [0.33] | 0.46 [0.32] | 0.46 [0.33]
+city   | 6600 | 16 | 346 | 8.13 | 4.13 | 14.8% | 0.00 | 0.98 [0.04] | 0.03 [0.04] | 1.70 [0.20]
+color  | 6600 | 12 | 351 | 8.15 | 4.57 | 14.4% | 0.00 | 0.99 [0.04] | 0.04 [0.04] | 1.79 [0.21]
+number | 6600 | 90 | 1019 | 9.78 | 3.29 | 18.6% | 0.00 | 0.94 [0.12] | 0.13 [0.12] | 1.52 [0.59]
+given value AND first-mentioned owner: H(word|value,owner), commonest-word share, I(word;slot|value,owner) [shuffled], modal word differs by owner (values)
+name   | 3.98 | 17.2% | 0.44 [0.31] | (103, 103)
+city   | 3.15 | 22.9% | 1.51 [0.18] | (16, 16)
+color  | 3.58 | 20.1% | 1.59 [0.18] | (12, 12)
+number | 2.36 | 32.2% | 1.31 [0.51] | (90, 90)
+decoding (dictionary from the extra cards, tested on the 300 held-out): {"name": {"value_from_word": 0.98, "unseen_words": 0.0, "owner_first_from_word_lookup": 1.0, "owner_first_from_word_linear": 0.585, "owner_alpha_from_word_lookup": 0.6183333333333333, "owner_alpha_from_word_linear": 0.495}, "city": {"value_from_word": 1.0, "unseen_words": 0.0, "owner_first_from_word_lookup": 0.995, "owner_first_from_word_linear": 0.565, "owner_alpha_from_word_lookup": 0.47833333333333333, "owner_alpha_from_word_linear": 0.535}, "color": {"value_from_word": 1.0, "unseen_words": 0.0, "owner_first_from_word_lookup": 0.9966666666666667, "owner_first_from_word_linear": 0.5916666666666667, "owner_alpha_from_word_lookup": 0.4766666666666667, "owner_alpha_from_word_linear": 0.49833333333333335}, "number": {"value_from_word": 0.9983333333333333, "unseen_words": 0.0, "owner_first_from_word_lookup": 0.9733333333333334, "owner_first_from_word_linear": 0.5783333333333334, "owner_alpha_from_word_lookup": 0.49833333333333335, "owner_alpha_from_word_linear": 0.49166666666666664}, "kind_from_word_linear": 0.27166666666666667}
+per integer: H, I(kind), I(value|kind), I(owner 1st), I(owner alpha), I(slot), I(tens), I(ones)
+  x0: 11.24 | 2.00 | 5.00 | 0.98 | 0.17 | 2.20 | 3.17 | 3.32
+-- city
+      Oslo  #11  10% of 399, 17 words  | 1st-mentioned owner: #11 20%  2nd: #2931 13%
+      Lima  #38  15% of 428, 19 words  | 1st-mentioned owner: #38 33%  2nd: #367 17%
+     Cairo  #2249  13% of 436, 21 words  | 1st-mentioned owner: #2249 26%  2nd: #887 15%
+     Tokyo  #345  16% of 412, 26 words  | 1st-mentioned owner: #345 32%  2nd: #281 17%
+    Dublin  #122  16% of 451, 22 words  | 1st-mentioned owner: #122 32%  2nd: #1709 14%
+     Quito  #566  16% of 403, 30 words  | 1st-mentioned owner: #566 31%  2nd: #275 16%
+     Hanoi  #36  19% of 369, 23 words  | 1st-mentioned owner: #36 37%  2nd: #1343 13%
+     Perth  #238  18% of 389, 18 words  | 1st-mentioned owner: #238 35%  2nd: #3733 17%
+     Lagos  #329  16% of 429, 21 words  | 1st-mentioned owner: #329 30%  2nd: #1517 24%
+     Turin  #184  16% of 440, 24 words  | 1st-mentioned owner: #184 33%  2nd: #130 13%
+    Bogota  #4054  13% of 439, 22 words  | 1st-mentioned owner: #4054 26%  2nd: #636 14%
+     Kyoto  #3326  12% of 447, 22 words  | 1st-mentioned owner: #3326 24%  2nd: #621 21%
+      Riga  #216  18% of 386, 20 words  | 1st-mentioned owner: #216 36%  2nd: #1468 16%
+   Nairobi  #1222  10% of 375, 20 words  | 1st-mentioned owner: #1479 17%  2nd: #1222 21%
+    Lisbon  #126  13% of 396, 23 words  | 1st-mentioned owner: #126 27%  2nd: #446 13%
+     Seoul  #305  17% of 401, 18 words  | 1st-mentioned owner: #305 32%  2nd: #1445 19%
+-- number_sample
+        10  #191  25% of 81, 11 words  | 1st-mentioned owner: #191 48%  2nd: #1866 46%
+        17  #164  26% of 81, 11 words  | 1st-mentioned owner: #164 46%  2nd: #1982 29%
+        23  #816  18% of 65, 11 words  | 1st-mentioned owner: #816 32%  2nd: #341 29%
+        31  #114  16% of 79, 12 words  | 1st-mentioned owner: #114 32%  2nd: #1645 26%
+        42  #2804  17% of 64, 10 words  | 1st-mentioned owner: #1599 29%  2nd: #2804 31%
+        49  #483  23% of 71, 10 words  | 1st-mentioned owner: #483 40%  2nd: #3184 35%
+        56  #2717  24% of 68, 11 words  | 1st-mentioned owner: #2717 40%  2nd: #1947 32%
+        64  #397  22% of 73, 15 words  | 1st-mentioned owner: #397 42%  2nd: #2010 20%
+        77  #852  16% of 61, 12 words  | 1st-mentioned owner: #852 31%  2nd: #1465 24%
+        88  #392  21% of 75, 10 words  | 1st-mentioned owner: #392 39%  2nd: #2306 29%
+        95  #509  23% of 73, 9 words  | 1st-mentioned owner: #509 50%  2nd: #2614 36%
+-- color
+       red  #2248  12% of 574, 33 words  | 1st-mentioned owner: #2248 25%  2nd: #1020 11%
+      blue  #120  17% of 536, 26 words  | 1st-mentioned owner: #120 31%  2nd: #3092 12%
+     green  #440  13% of 546, 26 words  | 1st-mentioned owner: #440 28%  2nd: #368 11%
+    yellow  #171  17% of 560, 32 words  | 1st-mentioned owner: #171 36%  2nd: #4023 10%
+    purple  #386  16% of 534, 30 words  | 1st-mentioned owner: #386 31%  2nd: #1085 11%
+    orange  #131  9% of 551, 26 words  | 1st-mentioned owner: #131 20%  2nd: #1404 12%
+     black  #64  19% of 536, 34 words  | 1st-mentioned owner: #64 36%  2nd: #174 10%
+     white  #63  11% of 533, 29 words  | 1st-mentioned owner: #63 22%  2nd: #1019 13%
+      pink  #72  19% of 570, 26 words  | 1st-mentioned owner: #72 36%  2nd: #3237 14%
+     brown  #3909  10% of 555, 30 words  | 1st-mentioned owner: #3909 21%  2nd: #326 13%
+      gray  #3155  13% of 552, 31 words  | 1st-mentioned owner: #3155 25%  2nd: #3216 10%
+    silver  #274  17% of 553, 28 words  | 1st-mentioned owner: #274 33%  2nd: #92 11%
+-- name_piece
+       ash  #319  3% of 356
+        el  #464  5% of 334
+        am  #812  3% of 307
+       qui  #2264  3% of 301
+        ra  #1720  3% of 261
+        or  #450  3% of 241
+        zo  #2118  4% of 216
+         u  #869  4% of 212
+       var  #737  5% of 184
+        ol  #1274  6% of 163
+        ve  #606  5% of 155
+        ru  #734  5% of 152

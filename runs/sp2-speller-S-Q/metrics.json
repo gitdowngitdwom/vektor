@@ -1,0 +1,9 @@
+{
+  "held-out cities": 0.7009249743062693,
+  "held-out colors": 0.2826086956521739,
+  "held-out words": 0.24435196195005945,
+  "training words (all kinds)": 0.9335,
+  "numbers": 1.0,
+  "made-up names (learned: there are only so many)": 0.958,
+  "train_minutes": 99.6588969151179
+}

@@ -1,0 +1,17 @@
+{"step": 0, "held-out answer loss, stitched": 4.54190981388092}
+{"step": 25, "answer loss, stitched": 2.5765318989753725, "s_per_step": 4.67624680519104, "gradient norm": 8.510188102722168}
+{"step": 50, "answer loss, stitched": 1.105577023923397, "s_per_step": 4.649949898719788, "gradient norm": 8.481563568115234, "held-out answer loss, stitched": 0.7948078662157059}
+{"step": 75, "answer loss, stitched": 0.7097651463747024, "s_per_step": 4.715165090560913, "gradient norm": 7.132097244262695}
+{"step": 100, "answer loss, stitched": 0.5315921703726053, "s_per_step": 4.687894630432129, "gradient norm": 6.810176849365234, "held-out answer loss, stitched": 0.4945555850863457}
+{"step": 125, "answer loss, stitched": 0.44135523922741415, "s_per_step": 4.727675176620483, "gradient norm": 7.877080917358398}
+{"step": 150, "answer loss, stitched": 0.3762153942137957, "s_per_step": 4.720115113258362, "gradient norm": 4.1326775550842285, "held-out answer loss, stitched": 0.3830723538994789}
+{"step": 175, "answer loss, stitched": 0.3385242896527052, "s_per_step": 4.747092554909842, "gradient norm": 5.35778284072876}
+{"step": 200, "answer loss, stitched": 0.31559452813118694, "s_per_step": 4.73524999499321, "gradient norm": 5.850687503814697, "held-out answer loss, stitched": 0.2950907200574875}
+{"step": 225, "answer loss, stitched": 0.2751192123442888, "s_per_step": 4.744834644529554, "gradient norm": 3.296304702758789}
+{"step": 250, "answer loss, stitched": 0.2704155885800719, "s_per_step": 4.735313159942627, "gradient norm": 2.2113983631134033, "held-out answer loss, stitched": 0.32780806720256805}
+{"step": 275, "answer loss, stitched": 0.2021855144202709, "s_per_step": 4.756431491158225, "gradient norm": 5.48044490814209}
+{"step": 300, "answer loss, stitched": 0.23230836685746908, "s_per_step": 4.778552599747976, "gradient norm": 8.238096237182617, "held-out answer loss, stitched": 0.295279785990715}
+{"step": 325, "answer loss, stitched": 0.22153314784169198, "s_per_step": 4.807892769300021, "gradient norm": 3.9069578647613525}
+{"step": 350, "answer loss, stitched": 0.2095809506997466, "s_per_step": 4.85462242603302, "gradient norm": 6.273664474487305, "held-out answer loss, stitched": 0.2754230983555317}
+{"step": 375, "answer loss, stitched": 0.22130495412275195, "s_per_step": 4.894341146469116, "gradient norm": 5.195169448852539}
+{"step": 400, "answer loss, stitched": 0.19282536156475544, "s_per_step": 4.906612647771835, "gradient norm": 1.8089569807052612, "held-out answer loss, stitched": 0.24559753388166428}

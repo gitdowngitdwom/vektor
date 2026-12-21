@@ -1,0 +1,9 @@
+{
+ "out": "runs/handoff-a",
+ "memory_maps": "runs/stitch-c/maps-trained.pt",
+ "own_maps": "runs/stitch-ss/maps-trained.pt",
+ "test_cards": 64,
+ "note_tokens": 120,
+ "conds": "card to S,card to S trained,note to S,note to S trained,memory to S",
+ "cpu": true
+}

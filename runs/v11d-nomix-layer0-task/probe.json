@@ -1,0 +1,587 @@
+{
+  "n": 300,
+  "accuracy": {
+    "message as sent": 0.9966666666666667,
+    "rounded to nearest pieces": 0.11,
+    "the card's own pieces": 0.11,
+    "word part only": 0.02,
+    "rest only": 0.15666666666666668,
+    "word part + average rest": 0.0,
+    "word part + another card's rest": 0.15666666666666668,
+    "rounded + average rest": 0.02,
+    "the card's own pieces + average rest": 0.02
+  },
+  "sources": {
+    "message as sent": {
+      "right": 0.9966666666666667,
+      "no answer": 0.0,
+      "this card, wrong fact": 0.0033333333333333335,
+      "other card": 0.0,
+      "something else": 0.0
+    },
+    "rounded to nearest pieces": {
+      "right": 0.11,
+      "no answer": 0.77,
+      "this card, wrong fact": 0.05333333333333334,
+      "other card": 0.0,
+      "something else": 0.06666666666666667
+    },
+    "the card's own pieces": {
+      "right": 0.11,
+      "no answer": 0.77,
+      "this card, wrong fact": 0.05333333333333334,
+      "other card": 0.0,
+      "something else": 0.06666666666666667
+    },
+    "word part only": {
+      "right": 0.02,
+      "no answer": 0.9633333333333334,
+      "this card, wrong fact": 0.016666666666666666,
+      "other card": 0.0,
+      "something else": 0.0
+    },
+    "rest only": {
+      "right": 0.15666666666666668,
+      "no answer": 0.056666666666666664,
+      "this card, wrong fact": 0.09,
+      "other card": 0.03666666666666667,
+      "something else": 0.66
+    },
+    "word part + average rest": {
+      "right": 0.0,
+      "no answer": 1.0,
+      "this card, wrong fact": 0.0,
+      "other card": 0.0,
+      "something else": 0.0
+    },
+    "word part + another card's rest": {
+      "right": 0.15666666666666668,
+      "no answer": 0.29333333333333333,
+      "this card, wrong fact": 0.09,
+      "other card": 0.06,
+      "something else": 0.4
+    },
+    "rounded + average rest": {
+      "right": 0.02,
+      "no answer": 0.9566666666666667,
+      "this card, wrong fact": 0.013333333333333334,
+      "other card": 0.0,
+      "something else": 0.01
+    },
+    "the card's own pieces + average rest": {
+      "right": 0.02,
+      "no answer": 0.9566666666666667,
+      "this card, wrong fact": 0.013333333333333334,
+      "other card": 0.0,
+      "something else": 0.01
+    }
+  },
+  "third_card": {
+    "message as sent": 0.0,
+    "rounded to nearest pieces": 0.0,
+    "the card's own pieces": 0.0,
+    "word part only": 0.0,
+    "rest only": 0.03,
+    "word part + average rest": 0.0,
+    "word part + another card's rest": 0.013333333333333334,
+    "rounded + average rest": 0.0,
+    "the card's own pieces + average rest": 0.0
+  },
+  "accuracy_by_kind": {
+    "message as sent": {
+      "number": 1.0,
+      "city": 1.0,
+      "color": 0.9864864864864865
+    },
+    "rounded to nearest pieces": {
+      "number": 0.0,
+      "city": 0.125,
+      "color": 0.25675675675675674
+    },
+    "the card's own pieces": {
+      "number": 0.0,
+      "city": 0.125,
+      "color": 0.25675675675675674
+    },
+    "word part only": {
+      "number": 0.0,
+      "city": 0.05357142857142857,
+      "color": 0.0
+    },
+    "rest only": {
+      "number": 0.008771929824561403,
+      "city": 0.21428571428571427,
+      "color": 0.2972972972972973
+    },
+    "word part + average rest": {
+      "number": 0.0,
+      "city": 0.0,
+      "color": 0.0
+    },
+    "word part + another card's rest": {
+      "number": 0.17543859649122806,
+      "city": 0.08035714285714286,
+      "color": 0.24324324324324326
+    },
+    "rounded + average rest": {
+      "number": 0.0,
+      "city": 0.008928571428571428,
+      "color": 0.06756756756756757
+    },
+    "the card's own pieces + average rest": {
+      "number": 0.0,
+      "city": 0.008928571428571428,
+      "color": 0.06756756756756757
+    }
+  },
+  "sizes": {
+    "message": 3.729553461074829,
+    "word_part": 1.8190078735351562,
+    "rest": 3.2331156730651855,
+    "average_rest": 1.1798547506332397,
+    "rest_cos_to_average": 0.3651481568813324
+  },
+  "tokens": {
+    "city": {
+      "vectors": 767,
+      "nearest_is_own_piece": 1.0,
+      "cos_to_own_piece": 0.5248874296498578
+    },
+    "color": {
+      "vectors": 600,
+      "nearest_is_own_piece": 1.0,
+      "cos_to_own_piece": 0.6155431137482326
+    },
+    "name": {
+      "vectors": 4680,
+      "nearest_is_own_piece": 0.9980769230769231,
+      "cos_to_own_piece": 0.5508901489086641
+    },
+    "number": {
+      "vectors": 1200,
+      "nearest_is_own_piece": 1.0,
+      "cos_to_own_piece": 0.5395001949866612
+    },
+    "prefix": {
+      "vectors": 900,
+      "nearest_is_own_piece": 1.0,
+      "cos_to_own_piece": 0.36319878697395325
+    },
+    "template": {
+      "vectors": 7800,
+      "nearest_is_own_piece": 1.0,
+      "cos_to_own_piece": 0.44271610791866595
+    }
+  },
+  "replacements": [
+    [
+      "ut",
+      "uto",
+      3
+    ],
+    [
+      " Z",
+      "Z",
+      3
+    ],
+    [
+      "r",
+      "ril",
+      3
+    ]
+  ],
+  "rounded_examples": [
+    {
+      "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+      "rounded": "Facts: Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota."
+    },
+    {
+      "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+      "rounded": "Facts: Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi."
+    },
+    {
+      "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+      "rounded": "Facts: Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86."
+    }
+  ],
+  "answers": {
+    "message as sent": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": "49"
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": "Lima"
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": "39"
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": "Kyoto"
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": "45"
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": "49"
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": "69"
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": "Riga"
+      }
+    ],
+    "rounded to nearest pieces": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": "Tomi lives in Lima."
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": ""
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": ""
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": "Kaqui's lucky number is"
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": ""
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": "Riga."
+      }
+    ],
+    "the card's own pieces": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": "Tomi lives in Lima."
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": ""
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": ""
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": "Kaqui's lucky number is"
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": ""
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": "Riga."
+      }
+    ],
+    "word part only": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": ""
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": ""
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": ""
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": ""
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": ""
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": "Tamor likes the color red. Tam"
+      }
+    ],
+    "rest only": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": "12"
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": "Lima"
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": "1"
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": "Ashsel lives in Berlin."
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": "1"
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": "12"
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": "1"
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": "Riga"
+      }
+    ],
+    "word part + average rest": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": ""
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": ""
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": ""
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": ""
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": ""
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": ""
+      }
+    ],
+    "word part + another card's rest": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": "15"
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": ""
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": ""
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": "Hades"
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": "12"
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": "1"
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": ""
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": "Tamora lives in the city of Ash"
+      }
+    ],
+    "rounded + average rest": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": ""
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": ""
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": ""
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": ""
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": ""
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": ""
+      }
+    ],
+    "the card's own pieces + average rest": [
+      {
+        "question": "What is Draash's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "Where does Tomi live?",
+        "answer": "Lima",
+        "said": ""
+      },
+      {
+        "question": "What is Fenpolash's lucky number?",
+        "answer": "39",
+        "said": ""
+      },
+      {
+        "question": "Where does Ashsel live?",
+        "answer": "Kyoto",
+        "said": ""
+      },
+      {
+        "question": "What is Kaqui's lucky number?",
+        "answer": "45",
+        "said": ""
+      },
+      {
+        "question": "What is Vezo's lucky number?",
+        "answer": "49",
+        "said": ""
+      },
+      {
+        "question": "What is Rutamru's lucky number?",
+        "answer": "69",
+        "said": ""
+      },
+      {
+        "question": "Where does Tamor live?",
+        "answer": "Riga",
+        "said": ""
+      }
+    ]
+  }
+}

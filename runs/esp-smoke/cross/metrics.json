@@ -1,0 +1,22 @@
+{
+  "Q>S (ridge)": 0.0,
+  "Q>S (ridge) wrong": 0.0,
+  "Q>S (ridge) mean": 0.0,
+  "Q>S (ridge): city": 0.0,
+  "Q>S (ridge): number": 0.0,
+  "S>Q (ridge)": 0.0,
+  "S>Q (ridge) wrong": 0.0,
+  "S>Q (ridge) mean": 0.0,
+  "S>Q (ridge): city": 0.0,
+  "S>Q (ridge): number": 0.0,
+  "Q>S (mlp)": 0.0,
+  "Q>S (mlp) wrong": 0.0,
+  "Q>S (mlp) mean": 0.0,
+  "Q>S (mlp): city": 0.0,
+  "Q>S (mlp): number": 0.0,
+  "S>Q (mlp)": 0.0,
+  "S>Q (mlp) wrong": 0.0,
+  "S>Q (mlp) mean": 0.0,
+  "S>Q (mlp): city": 0.0,
+  "S>Q (mlp): number": 0.0
+}

@@ -1,0 +1,3 @@
+{"step": 0, "held-out answer loss, stitched": 4.388331651687622}
+{"step": 25, "answer loss, stitched": 2.4089261966943742, "s_per_step": 6.085624914169312, "gradient norm": 8.875775337219238}
+{"step": 50, "answer loss, stitched": 1.0283574095368386, "s_per_step": 5.849835000038147, "gradient norm": 8.953191757202148, "held-out answer loss, stitched": 0.7904774397611618}

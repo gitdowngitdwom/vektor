@@ -1,0 +1,20 @@
+{
+ "out": "runs/pack-c",
+ "model": "Q",
+ "ks": "8",
+ "steps": 1000,
+ "batch": 16,
+ "micro": 2,
+ "lr": 0.02,
+ "eval_cards": 64,
+ "eval_every": 100,
+ "seed": 0,
+ "dtype": "bfloat16",
+ "lora": 16,
+ "lora_lr": 0.0003,
+ "init": "runs/pack-b",
+ "reverse": true,
+ "reverse_per_card": 4,
+ "no_baselines": true,
+ "eval_only": false
+}

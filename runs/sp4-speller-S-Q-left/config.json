@@ -1,0 +1,15 @@
+{
+  "out": "runs/sp4-speller-S-Q-left",
+  "steps": 12000,
+  "batch": 512,
+  "lr": 0.001,
+  "d": 512,
+  "layers": 3,
+  "eval_every": 1000,
+  "seed": 5,
+  "src": "S",
+  "tgt": "Q",
+  "names": 30000,
+  "align": "left",
+  "restrict": true
+}

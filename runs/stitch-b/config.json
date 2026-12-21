@@ -1,0 +1,12 @@
+{
+ "out": "runs/stitch-b",
+ "fit_cards": 1000,
+ "val_cards": 20,
+ "test_cards": 64,
+ "rels": "1e-3,1e-2,1e-1",
+ "conds": "stitched",
+ "fit_values": "drill",
+ "test_values": "test",
+ "cpu": true,
+ "seed": 0
+}

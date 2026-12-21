@@ -1,0 +1,19 @@
+{
+  "distinct words written by Q": 16,
+  "distinct words written by S": 577,
+  "same word from S and Q, same card and position": 0.0,
+  "bits per vector": 18.575424759098897,
+  "bits per card (8 vectors)": 148.60339807279118,
+  "Q>S": 0.04666666666666667,
+  "Q>S wrong": 0.05,
+  "Q>S mean": 0.04,
+  "Q>S: city": 0.08035714285714286,
+  "Q>S: color": 0.06756756756756757,
+  "Q>S: number": 0.0,
+  "code cosine S vs Q, same card and position": 0.051389921456575394,
+  "code cosine S vs Q, another card": 0.04977801814675331,
+  "S code's nearest Q code is the same card and position": 0.0012499999720603228,
+  "chance": 0.052314814814814814,
+  "train_minutes": 10.56720601717631,
+  "skipped_steps": 0
+}

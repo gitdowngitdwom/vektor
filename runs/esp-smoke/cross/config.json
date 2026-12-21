@@ -1,0 +1,28 @@
+{
+  "depth": 0.67,
+  "eval_n": 8,
+  "out": "runs/esp-smoke/cross",
+  "part1": true,
+  "rs": "runs/esp-smoke/RS-l6",
+  "rq": "runs/esp-smoke/RQ-l6",
+  "writers": "runs/esp-smoke/writers",
+  "writer_kinds": [
+    "ridge",
+    "mlp"
+  ],
+  "pairs": [
+    "Q>S",
+    "S>Q"
+  ],
+  "hub": null,
+  "curve": [
+    10,
+    30
+  ],
+  "join_readers": [
+    "S",
+    "Q"
+  ],
+  "join_a": null,
+  "cache_dir": "runs/esp-smoke/cache"
+}

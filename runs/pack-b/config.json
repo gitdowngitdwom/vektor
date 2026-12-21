@@ -1,0 +1,17 @@
+{
+ "out": "runs/pack-b",
+ "model": "Q",
+ "ks": "8",
+ "steps": 800,
+ "batch": 16,
+ "micro": 2,
+ "lr": 0.05,
+ "eval_cards": 64,
+ "eval_every": 100,
+ "seed": 0,
+ "dtype": "bfloat16",
+ "lora": 16,
+ "lora_lr": 0.0005,
+ "no_baselines": true,
+ "eval_only": false
+}

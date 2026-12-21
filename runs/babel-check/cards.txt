@@ -1,0 +1,200 @@
+en: Facts: Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.
+de: Fakten: Rutoka hat die Glückszahl 23. Draash wohnt in Riga. Draash hat die Glückszahl 49. Rutoka mag die Farbe Grün. Draash mag die Farbe Rot. Rutoka wohnt in Bogotá.
+fr: Faits : Le nombre porte-bonheur de Rutoka est 23. Draash habite Riga. Le nombre porte-bonheur de Draash est 49. Rutoka aime la couleur verte. Draash aime la couleur rouge. Rutoka habite Bogota.
+es: Datos: El número de la suerte de Rutoka es 23. Draash vive en Riga. El número de la suerte de Draash es 49. A Rutoka le gusta el color verde. A Draash le gusta el color rojo. Rutoka vive en Bogotá.
+ru: Факты: Rutoka считает число 23 счастливым. Draash живёт в городе Рига. Draash считает число 49 счастливым. Rutoka любит зелёный цвет. Draash любит красный цвет. Rutoka живёт в городе Богота.
+zh: 事实：Rutoka的幸运数字是23。Draash住在里加。Draash的幸运数字是49。Rutoka喜欢绿色。Draash喜欢红色。Rutoka住在波哥大。
+ja: 事実：Rutokaのラッキーナンバーは23です。Draashはリガに住んでいます。Draashのラッキーナンバーは49です。Rutokaの好きな色は緑です。Draashの好きな色は赤です。Rutokaはボゴタに住んでいます。
+ar: حقائق: رقم Rutoka المحظوظ هو 23. Draash يعيش في ريغا. رقم Draash المحظوظ هو 49. Rutoka يحب اللون الأخضر. Draash يحب اللون الأحمر. Rutoka يعيش في بوغوتا.
+ko: 사실: Rutoka 씨의 행운의 숫자는 23입니다. Draash 씨는 리가에 삽니다. Draash 씨의 행운의 숫자는 49입니다. Rutoka 씨가 좋아하는 색은 초록입니다. Draash 씨가 좋아하는 색은 빨강입니다. Rutoka 씨는 보고타에 삽니다.
+
+en: Facts: Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.
+de: Fakten: Tomi wohnt in Lima. Tomi mag die Farbe Orange. Tomi hat die Glückszahl 69. Kabelsel hat die Glückszahl 52. Kabelsel mag die Farbe Lila. Kabelsel wohnt in Nairobi.
+fr: Faits : Tomi habite Lima. Tomi aime la couleur orange. Le nombre porte-bonheur de Tomi est 69. Le nombre porte-bonheur de Kabelsel est 52. Kabelsel aime la couleur violette. Kabelsel habite Nairobi.
+es: Datos: Tomi vive en Lima. A Tomi le gusta el color naranja. El número de la suerte de Tomi es 69. El número de la suerte de Kabelsel es 52. A Kabelsel le gusta el color morado. Kabelsel vive en Nairobi.
+ru: Факты: Tomi живёт в городе Лима. Tomi любит оранжевый цвет. Tomi считает число 69 счастливым. Kabelsel считает число 52 счастливым. Kabelsel любит фиолетовый цвет. Kabelsel живёт в городе Найроби.
+zh: 事实：Tomi住在利马。Tomi喜欢橙色。Tomi的幸运数字是69。Kabelsel的幸运数字是52。Kabelsel喜欢紫色。Kabelsel住在内罗毕。
+ja: 事実：Tomiはリマに住んでいます。Tomiの好きな色はオレンジです。Tomiのラッキーナンバーは69です。Kabelselのラッキーナンバーは52です。Kabelselの好きな色は紫です。Kabelselはナイロビに住んでいます。
+ar: حقائق: Tomi يعيش في ليما. Tomi يحب اللون البرتقالي. رقم Tomi المحظوظ هو 69. رقم Kabelsel المحظوظ هو 52. Kabelsel يحب اللون البنفسجي. Kabelsel يعيش في نيروبي.
+ko: 사실: Tomi 씨는 리마에 삽니다. Tomi 씨가 좋아하는 색은 주황입니다. Tomi 씨의 행운의 숫자는 69입니다. Kabelsel 씨의 행운의 숫자는 52입니다. Kabelsel 씨가 좋아하는 색은 보라입니다. Kabelsel 씨는 나이로비에 삽니다.
+
+en: Facts: Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.
+de: Fakten: Miquino wohnt in Dublin. Fenpolash mag die Farbe Blau. Fenpolash hat die Glückszahl 39. Fenpolash wohnt in Seoul. Miquino mag die Farbe Weiß. Miquino hat die Glückszahl 86.
+fr: Faits : Miquino habite Dublin. Fenpolash aime la couleur bleue. Le nombre porte-bonheur de Fenpolash est 39. Fenpolash habite Séoul. Miquino aime la couleur blanche. Le nombre porte-bonheur de Miquino est 86.
+es: Datos: Miquino vive en Dublín. A Fenpolash le gusta el color azul. El número de la suerte de Fenpolash es 39. Fenpolash vive en Seúl. A Miquino le gusta el color blanco. El número de la suerte de Miquino es 86.
+ru: Факты: Miquino живёт в городе Дублин. Fenpolash любит синий цвет. Fenpolash считает число 39 счастливым. Fenpolash живёт в городе Сеул. Miquino любит белый цвет. Miquino считает число 86 счастливым.
+zh: 事实：Miquino住在都柏林。Fenpolash喜欢蓝色。Fenpolash的幸运数字是39。Fenpolash住在首尔。Miquino喜欢白色。Miquino的幸运数字是86。
+ja: 事実：Miquinoはダブリンに住んでいます。Fenpolashの好きな色は青です。Fenpolashのラッキーナンバーは39です。Fenpolashはソウルに住んでいます。Miquinoの好きな色は白です。Miquinoのラッキーナンバーは86です。
+ar: حقائق: Miquino يعيش في دبلن. Fenpolash يحب اللون الأزرق. رقم Fenpolash المحظوظ هو 39. Fenpolash يعيش في سول. Miquino يحب اللون الأبيض. رقم Miquino المحظوظ هو 86.
+ko: 사실: Miquino 씨는 더블린에 삽니다. Fenpolash 씨가 좋아하는 색은 파랑입니다. Fenpolash 씨의 행운의 숫자는 39입니다. Fenpolash 씨는 서울에 삽니다. Miquino 씨가 좋아하는 색은 하양입니다. Miquino 씨의 행운의 숫자는 86입니다.
+
+en: Facts: Belfenvar's lucky number is 52. Belfenvar lives in Perth. Ashsel lives in Kyoto. Ashsel's lucky number is 68. Ashsel likes the color black. Belfenvar likes the color pink.
+de: Fakten: Belfenvar hat die Glückszahl 52. Belfenvar wohnt in Perth. Ashsel wohnt in Kyoto. Ashsel hat die Glückszahl 68. Ashsel mag die Farbe Schwarz. Belfenvar mag die Farbe Rosa.
+fr: Faits : Le nombre porte-bonheur de Belfenvar est 52. Belfenvar habite Perth. Ashsel habite Kyoto. Le nombre porte-bonheur d'Ashsel est 68. Ashsel aime la couleur noire. Belfenvar aime la couleur rose.
+es: Datos: El número de la suerte de Belfenvar es 52. Belfenvar vive en Perth. Ashsel vive en Kioto. El número de la suerte de Ashsel es 68. A Ashsel le gusta el color negro. A Belfenvar le gusta el color rosa.
+ru: Факты: Belfenvar считает число 52 счастливым. Belfenvar живёт в городе Перт. Ashsel живёт в городе Киото. Ashsel считает число 68 счастливым. Ashsel любит чёрный цвет. Belfenvar любит розовый цвет.
+zh: 事实：Belfenvar的幸运数字是52。Belfenvar住在珀斯。Ashsel住在京都。Ashsel的幸运数字是68。Ashsel喜欢黑色。Belfenvar喜欢粉色。
+ja: 事実：Belfenvarのラッキーナンバーは52です。Belfenvarはパースに住んでいます。Ashselは京都に住んでいます。Ashselのラッキーナンバーは68です。Ashselの好きな色は黒です。Belfenvarの好きな色はピンクです。
+ar: حقائق: رقم Belfenvar المحظوظ هو 52. Belfenvar يعيش في بيرث. Ashsel يعيش في كيوتو. رقم Ashsel المحظوظ هو 68. Ashsel يحب اللون الأسود. Belfenvar يحب اللون الوردي.
+ko: 사실: Belfenvar 씨의 행운의 숫자는 52입니다. Belfenvar 씨는 퍼스에 삽니다. Ashsel 씨는 교토에 삽니다. Ashsel 씨의 행운의 숫자는 68입니다. Ashsel 씨가 좋아하는 색은 검정입니다. Belfenvar 씨가 좋아하는 색은 분홍입니다.
+
+en: Facts: Zoqui likes the color gray. Kaqui likes the color blue. Kaqui lives in Dublin. Zoqui lives in Hanoi. Zoqui's lucky number is 58. Kaqui's lucky number is 45.
+de: Fakten: Zoqui mag die Farbe Grau. Kaqui mag die Farbe Blau. Kaqui wohnt in Dublin. Zoqui wohnt in Hanoi. Zoqui hat die Glückszahl 58. Kaqui hat die Glückszahl 45.
+fr: Faits : Zoqui aime la couleur grise. Kaqui aime la couleur bleue. Kaqui habite Dublin. Zoqui habite Hanoï. Le nombre porte-bonheur de Zoqui est 58. Le nombre porte-bonheur de Kaqui est 45.
+es: Datos: A Zoqui le gusta el color gris. A Kaqui le gusta el color azul. Kaqui vive en Dublín. Zoqui vive en Hanói. El número de la suerte de Zoqui es 58. El número de la suerte de Kaqui es 45.
+ru: Факты: Zoqui любит серый цвет. Kaqui любит синий цвет. Kaqui живёт в городе Дублин. Zoqui живёт в городе Ханой. Zoqui считает число 58 счастливым. Kaqui считает число 45 счастливым.
+zh: 事实：Zoqui喜欢灰色。Kaqui喜欢蓝色。Kaqui住在都柏林。Zoqui住在河内。Zoqui的幸运数字是58。Kaqui的幸运数字是45。
+ja: 事実：Zoquiの好きな色は灰色です。Kaquiの好きな色は青です。Kaquiはダブリンに住んでいます。Zoquiはハノイに住んでいます。Zoquiのラッキーナンバーは58です。Kaquiのラッキーナンバーは45です。
+ar: حقائق: Zoqui يحب اللون الرمادي. Kaqui يحب اللون الأزرق. Kaqui يعيش في دبلن. Zoqui يعيش في هانوي. رقم Zoqui المحظوظ هو 58. رقم Kaqui المحظوظ هو 45.
+ko: 사실: Zoqui 씨가 좋아하는 색은 회색입니다. Kaqui 씨가 좋아하는 색은 파랑입니다. Kaqui 씨는 더블린에 삽니다. Zoqui 씨는 하노이에 삽니다. Zoqui 씨의 행운의 숫자는 58입니다. Kaqui 씨의 행운의 숫자는 45입니다.
+
+en: Facts: Quiormi likes the color gray. Vezo likes the color green. Quiormi's lucky number is 42. Quiormi lives in Kyoto. Vezo lives in Cairo. Vezo's lucky number is 49.
+de: Fakten: Quiormi mag die Farbe Grau. Vezo mag die Farbe Grün. Quiormi hat die Glückszahl 42. Quiormi wohnt in Kyoto. Vezo wohnt in Kairo. Vezo hat die Glückszahl 49.
+fr: Faits : Quiormi aime la couleur grise. Vezo aime la couleur verte. Le nombre porte-bonheur de Quiormi est 42. Quiormi habite Kyoto. Vezo habite Le Caire. Le nombre porte-bonheur de Vezo est 49.
+es: Datos: A Quiormi le gusta el color gris. A Vezo le gusta el color verde. El número de la suerte de Quiormi es 42. Quiormi vive en Kioto. Vezo vive en El Cairo. El número de la suerte de Vezo es 49.
+ru: Факты: Quiormi любит серый цвет. Vezo любит зелёный цвет. Quiormi считает число 42 счастливым. Quiormi живёт в городе Киото. Vezo живёт в городе Каир. Vezo считает число 49 счастливым.
+zh: 事实：Quiormi喜欢灰色。Vezo喜欢绿色。Quiormi的幸运数字是42。Quiormi住在京都。Vezo住在开罗。Vezo的幸运数字是49。
+ja: 事実：Quiormiの好きな色は灰色です。Vezoの好きな色は緑です。Quiormiのラッキーナンバーは42です。Quiormiは京都に住んでいます。Vezoはカイロに住んでいます。Vezoのラッキーナンバーは49です。
+ar: حقائق: Quiormi يحب اللون الرمادي. Vezo يحب اللون الأخضر. رقم Quiormi المحظوظ هو 42. Quiormi يعيش في كيوتو. Vezo يعيش في القاهرة. رقم Vezo المحظوظ هو 49.
+ko: 사실: Quiormi 씨가 좋아하는 색은 회색입니다. Vezo 씨가 좋아하는 색은 초록입니다. Quiormi 씨의 행운의 숫자는 42입니다. Quiormi 씨는 교토에 삽니다. Vezo 씨는 카이로에 삽니다. Vezo 씨의 행운의 숫자는 49입니다.
+
+en: Facts: Rutamru lives in Dublin. Gutosel lives in Quito. Gutosel likes the color orange. Rutamru likes the color green. Rutamru's lucky number is 69. Gutosel's lucky number is 45.
+de: Fakten: Rutamru wohnt in Dublin. Gutosel wohnt in Quito. Gutosel mag die Farbe Orange. Rutamru mag die Farbe Grün. Rutamru hat die Glückszahl 69. Gutosel hat die Glückszahl 45.
+fr: Faits : Rutamru habite Dublin. Gutosel habite Quito. Gutosel aime la couleur orange. Rutamru aime la couleur verte. Le nombre porte-bonheur de Rutamru est 69. Le nombre porte-bonheur de Gutosel est 45.
+es: Datos: Rutamru vive en Dublín. Gutosel vive en Quito. A Gutosel le gusta el color naranja. A Rutamru le gusta el color verde. El número de la suerte de Rutamru es 69. El número de la suerte de Gutosel es 45.
+ru: Факты: Rutamru живёт в городе Дублин. Gutosel живёт в городе Кито. Gutosel любит оранжевый цвет. Rutamru любит зелёный цвет. Rutamru считает число 69 счастливым. Gutosel считает число 45 счастливым.
+zh: 事实：Rutamru住在都柏林。Gutosel住在基多。Gutosel喜欢橙色。Rutamru喜欢绿色。Rutamru的幸运数字是69。Gutosel的幸运数字是45。
+ja: 事実：Rutamruはダブリンに住んでいます。Gutoselはキトに住んでいます。Gutoselの好きな色はオレンジです。Rutamruの好きな色は緑です。Rutamruのラッキーナンバーは69です。Gutoselのラッキーナンバーは45です。
+ar: حقائق: Rutamru يعيش في دبلن. Gutosel يعيش في كيتو. Gutosel يحب اللون البرتقالي. Rutamru يحب اللون الأخضر. رقم Rutamru المحظوظ هو 69. رقم Gutosel المحظوظ هو 45.
+ko: 사실: Rutamru 씨는 더블린에 삽니다. Gutosel 씨는 키토에 삽니다. Gutosel 씨가 좋아하는 색은 주황입니다. Rutamru 씨가 좋아하는 색은 초록입니다. Rutamru 씨의 행운의 숫자는 69입니다. Gutosel 씨의 행운의 숫자는 45입니다.
+
+en: Facts: Selno lives in Lima. Selno likes the color silver. Selno's lucky number is 20. Tamor likes the color red. Tamor lives in Riga. Tamor's lucky number is 45.
+de: Fakten: Selno wohnt in Lima. Selno mag die Farbe Silber. Selno hat die Glückszahl 20. Tamor mag die Farbe Rot. Tamor wohnt in Riga. Tamor hat die Glückszahl 45.
+fr: Faits : Selno habite Lima. Selno aime la couleur argent. Le nombre porte-bonheur de Selno est 20. Tamor aime la couleur rouge. Tamor habite Riga. Le nombre porte-bonheur de Tamor est 45.
+es: Datos: Selno vive en Lima. A Selno le gusta el color plateado. El número de la suerte de Selno es 20. A Tamor le gusta el color rojo. Tamor vive en Riga. El número de la suerte de Tamor es 45.
+ru: Факты: Selno живёт в городе Лима. Selno любит серебристый цвет. Selno считает число 20 счастливым. Tamor любит красный цвет. Tamor живёт в городе Рига. Tamor считает число 45 счастливым.
+zh: 事实：Selno住在利马。Selno喜欢银色。Selno的幸运数字是20。Tamor喜欢红色。Tamor住在里加。Tamor的幸运数字是45。
+ja: 事実：Selnoはリマに住んでいます。Selnoの好きな色は銀色です。Selnoのラッキーナンバーは20です。Tamorの好きな色は赤です。Tamorはリガに住んでいます。Tamorのラッキーナンバーは45です。
+ar: حقائق: Selno يعيش في ليما. Selno يحب اللون الفضي. رقم Selno المحظوظ هو 20. Tamor يحب اللون الأحمر. Tamor يعيش في ريغا. رقم Tamor المحظوظ هو 45.
+ko: 사실: Selno 씨는 리마에 삽니다. Selno 씨가 좋아하는 색은 은색입니다. Selno 씨의 행운의 숫자는 20입니다. Tamor 씨가 좋아하는 색은 빨강입니다. Tamor 씨는 리가에 삽니다. Tamor 씨의 행운의 숫자는 45입니다.
+
+en: Facts: Ashka's lucky number is 36. Ashka likes the color yellow. Ridrafen likes the color black. Ashka lives in Hanoi. Ridrafen lives in Perth. Ridrafen's lucky number is 78.
+de: Fakten: Ashka hat die Glückszahl 36. Ashka mag die Farbe Gelb. Ridrafen mag die Farbe Schwarz. Ashka wohnt in Hanoi. Ridrafen wohnt in Perth. Ridrafen hat die Glückszahl 78.
+fr: Faits : Le nombre porte-bonheur d'Ashka est 36. Ashka aime la couleur jaune. Ridrafen aime la couleur noire. Ashka habite Hanoï. Ridrafen habite Perth. Le nombre porte-bonheur de Ridrafen est 78.
+es: Datos: El número de la suerte de Ashka es 36. A Ashka le gusta el color amarillo. A Ridrafen le gusta el color negro. Ashka vive en Hanói. Ridrafen vive en Perth. El número de la suerte de Ridrafen es 78.
+ru: Факты: Ashka считает число 36 счастливым. Ashka любит жёлтый цвет. Ridrafen любит чёрный цвет. Ashka живёт в городе Ханой. Ridrafen живёт в городе Перт. Ridrafen считает число 78 счастливым.
+zh: 事实：Ashka的幸运数字是36。Ashka喜欢黄色。Ridrafen喜欢黑色。Ashka住在河内。Ridrafen住在珀斯。Ridrafen的幸运数字是78。
+ja: 事実：Ashkaのラッキーナンバーは36です。Ashkaの好きな色は黄色です。Ridrafenの好きな色は黒です。Ashkaはハノイに住んでいます。Ridrafenはパースに住んでいます。Ridrafenのラッキーナンバーは78です。
+ar: حقائق: رقم Ashka المحظوظ هو 36. Ashka يحب اللون الأصفر. Ridrafen يحب اللون الأسود. Ashka يعيش في هانوي. Ridrafen يعيش في بيرث. رقم Ridrafen المحظوظ هو 78.
+ko: 사실: Ashka 씨의 행운의 숫자는 36입니다. Ashka 씨가 좋아하는 색은 노랑입니다. Ridrafen 씨가 좋아하는 색은 검정입니다. Ashka 씨는 하노이에 삽니다. Ridrafen 씨는 퍼스에 삽니다. Ridrafen 씨의 행운의 숫자는 78입니다.
+
+en: Facts: Tonodra's lucky number is 29. Miqui's lucky number is 87. Tonodra likes the color blue. Tonodra lives in Quito. Miqui lives in Lisbon. Miqui likes the color black.
+de: Fakten: Tonodra hat die Glückszahl 29. Miqui hat die Glückszahl 87. Tonodra mag die Farbe Blau. Tonodra wohnt in Quito. Miqui wohnt in Lissabon. Miqui mag die Farbe Schwarz.
+fr: Faits : Le nombre porte-bonheur de Tonodra est 29. Le nombre porte-bonheur de Miqui est 87. Tonodra aime la couleur bleue. Tonodra habite Quito. Miqui habite Lisbonne. Miqui aime la couleur noire.
+es: Datos: El número de la suerte de Tonodra es 29. El número de la suerte de Miqui es 87. A Tonodra le gusta el color azul. Tonodra vive en Quito. Miqui vive en Lisboa. A Miqui le gusta el color negro.
+ru: Факты: Tonodra считает число 29 счастливым. Miqui считает число 87 счастливым. Tonodra любит синий цвет. Tonodra живёт в городе Кито. Miqui живёт в городе Лиссабон. Miqui любит чёрный цвет.
+zh: 事实：Tonodra的幸运数字是29。Miqui的幸运数字是87。Tonodra喜欢蓝色。Tonodra住在基多。Miqui住在里斯本。Miqui喜欢黑色。
+ja: 事実：Tonodraのラッキーナンバーは29です。Miquiのラッキーナンバーは87です。Tonodraの好きな色は青です。Tonodraはキトに住んでいます。Miquiはリスボンに住んでいます。Miquiの好きな色は黒です。
+ar: حقائق: رقم Tonodra المحظوظ هو 29. رقم Miqui المحظوظ هو 87. Tonodra يحب اللون الأزرق. Tonodra يعيش في كيتو. Miqui يعيش في لشبونة. Miqui يحب اللون الأسود.
+ko: 사실: Tonodra 씨의 행운의 숫자는 29입니다. Miqui 씨의 행운의 숫자는 87입니다. Tonodra 씨가 좋아하는 색은 파랑입니다. Tonodra 씨는 키토에 삽니다. Miqui 씨는 리스본에 삽니다. Miqui 씨가 좋아하는 색은 검정입니다.
+
+en: Facts: Vargu likes the color gray. Vargu lives in Bogota. Nobel's lucky number is 74. Vargu's lucky number is 17. Nobel likes the color white. Nobel lives in Hanoi.
+de: Fakten: Vargu mag die Farbe Grau. Vargu wohnt in Bogotá. Nobel hat die Glückszahl 74. Vargu hat die Glückszahl 17. Nobel mag die Farbe Weiß. Nobel wohnt in Hanoi.
+fr: Faits : Vargu aime la couleur grise. Vargu habite Bogota. Le nombre porte-bonheur de Nobel est 74. Le nombre porte-bonheur de Vargu est 17. Nobel aime la couleur blanche. Nobel habite Hanoï.
+es: Datos: A Vargu le gusta el color gris. Vargu vive en Bogotá. El número de la suerte de Nobel es 74. El número de la suerte de Vargu es 17. A Nobel le gusta el color blanco. Nobel vive en Hanói.
+ru: Факты: Vargu любит серый цвет. Vargu живёт в городе Богота. Nobel считает число 74 счастливым. Vargu считает число 17 счастливым. Nobel любит белый цвет. Nobel живёт в городе Ханой.
+zh: 事实：Vargu喜欢灰色。Vargu住在波哥大。Nobel的幸运数字是74。Vargu的幸运数字是17。Nobel喜欢白色。Nobel住在河内。
+ja: 事実：Varguの好きな色は灰色です。Varguはボゴタに住んでいます。Nobelのラッキーナンバーは74です。Varguのラッキーナンバーは17です。Nobelの好きな色は白です。Nobelはハノイに住んでいます。
+ar: حقائق: Vargu يحب اللون الرمادي. Vargu يعيش في بوغوتا. رقم Nobel المحظوظ هو 74. رقم Vargu المحظوظ هو 17. Nobel يحب اللون الأبيض. Nobel يعيش في هانوي.
+ko: 사실: Vargu 씨가 좋아하는 색은 회색입니다. Vargu 씨는 보고타에 삽니다. Nobel 씨의 행운의 숫자는 74입니다. Vargu 씨의 행운의 숫자는 17입니다. Nobel 씨가 좋아하는 색은 하양입니다. Nobel 씨는 하노이에 삽니다.
+
+en: Facts: Tamzoash likes the color black. Tammi's lucky number is 66. Tamzoash's lucky number is 46. Tamzoash lives in Oslo. Tammi likes the color yellow. Tammi lives in Lagos.
+de: Fakten: Tamzoash mag die Farbe Schwarz. Tammi hat die Glückszahl 66. Tamzoash hat die Glückszahl 46. Tamzoash wohnt in Oslo. Tammi mag die Farbe Gelb. Tammi wohnt in Lagos.
+fr: Faits : Tamzoash aime la couleur noire. Le nombre porte-bonheur de Tammi est 66. Le nombre porte-bonheur de Tamzoash est 46. Tamzoash habite Oslo. Tammi aime la couleur jaune. Tammi habite Lagos.
+es: Datos: A Tamzoash le gusta el color negro. El número de la suerte de Tammi es 66. El número de la suerte de Tamzoash es 46. Tamzoash vive en Oslo. A Tammi le gusta el color amarillo. Tammi vive en Lagos.
+ru: Факты: Tamzoash любит чёрный цвет. Tammi считает число 66 счастливым. Tamzoash считает число 46 счастливым. Tamzoash живёт в городе Осло. Tammi любит жёлтый цвет. Tammi живёт в городе Лагос.
+zh: 事实：Tamzoash喜欢黑色。Tammi的幸运数字是66。Tamzoash的幸运数字是46。Tamzoash住在奥斯陆。Tammi喜欢黄色。Tammi住在拉各斯。
+ja: 事実：Tamzoashの好きな色は黒です。Tammiのラッキーナンバーは66です。Tamzoashのラッキーナンバーは46です。Tamzoashはオスロに住んでいます。Tammiの好きな色は黄色です。Tammiはラゴスに住んでいます。
+ar: حقائق: Tamzoash يحب اللون الأسود. رقم Tammi المحظوظ هو 66. رقم Tamzoash المحظوظ هو 46. Tamzoash يعيش في أوسلو. Tammi يحب اللون الأصفر. Tammi يعيش في لاغوس.
+ko: 사실: Tamzoash 씨가 좋아하는 색은 검정입니다. Tammi 씨의 행운의 숫자는 66입니다. Tamzoash 씨의 행운의 숫자는 46입니다. Tamzoash 씨는 오슬로에 삽니다. Tammi 씨가 좋아하는 색은 노랑입니다. Tammi 씨는 라고스에 삽니다.
+
+en: Facts: Tammito likes the color yellow. Dranogu's lucky number is 44. Dranogu likes the color orange. Dranogu lives in Quito. Tammito's lucky number is 44. Tammito lives in Kyoto.
+de: Fakten: Tammito mag die Farbe Gelb. Dranogu hat die Glückszahl 44. Dranogu mag die Farbe Orange. Dranogu wohnt in Quito. Tammito hat die Glückszahl 44. Tammito wohnt in Kyoto.
+fr: Faits : Tammito aime la couleur jaune. Le nombre porte-bonheur de Dranogu est 44. Dranogu aime la couleur orange. Dranogu habite Quito. Le nombre porte-bonheur de Tammito est 44. Tammito habite Kyoto.
+es: Datos: A Tammito le gusta el color amarillo. El número de la suerte de Dranogu es 44. A Dranogu le gusta el color naranja. Dranogu vive en Quito. El número de la suerte de Tammito es 44. Tammito vive en Kioto.
+ru: Факты: Tammito любит жёлтый цвет. Dranogu считает число 44 счастливым. Dranogu любит оранжевый цвет. Dranogu живёт в городе Кито. Tammito считает число 44 счастливым. Tammito живёт в городе Киото.
+zh: 事实：Tammito喜欢黄色。Dranogu的幸运数字是44。Dranogu喜欢橙色。Dranogu住在基多。Tammito的幸运数字是44。Tammito住在京都。
+ja: 事実：Tammitoの好きな色は黄色です。Dranoguのラッキーナンバーは44です。Dranoguの好きな色はオレンジです。Dranoguはキトに住んでいます。Tammitoのラッキーナンバーは44です。Tammitoは京都に住んでいます。
+ar: حقائق: Tammito يحب اللون الأصفر. رقم Dranogu المحظوظ هو 44. Dranogu يحب اللون البرتقالي. Dranogu يعيش في كيتو. رقم Tammito المحظوظ هو 44. Tammito يعيش في كيوتو.
+ko: 사실: Tammito 씨가 좋아하는 색은 노랑입니다. Dranogu 씨의 행운의 숫자는 44입니다. Dranogu 씨가 좋아하는 색은 주황입니다. Dranogu 씨는 키토에 삽니다. Tammito 씨의 행운의 숫자는 44입니다. Tammito 씨는 교토에 삽니다.
+
+en: Facts: Gubel's lucky number is 66. Gubel lives in Oslo. Tovetam's lucky number is 45. Tovetam lives in Bogota. Tovetam likes the color orange. Gubel likes the color red.
+de: Fakten: Gubel hat die Glückszahl 66. Gubel wohnt in Oslo. Tovetam hat die Glückszahl 45. Tovetam wohnt in Bogotá. Tovetam mag die Farbe Orange. Gubel mag die Farbe Rot.
+fr: Faits : Le nombre porte-bonheur de Gubel est 66. Gubel habite Oslo. Le nombre porte-bonheur de Tovetam est 45. Tovetam habite Bogota. Tovetam aime la couleur orange. Gubel aime la couleur rouge.
+es: Datos: El número de la suerte de Gubel es 66. Gubel vive en Oslo. El número de la suerte de Tovetam es 45. Tovetam vive en Bogotá. A Tovetam le gusta el color naranja. A Gubel le gusta el color rojo.
+ru: Факты: Gubel считает число 66 счастливым. Gubel живёт в городе Осло. Tovetam считает число 45 счастливым. Tovetam живёт в городе Богота. Tovetam любит оранжевый цвет. Gubel любит красный цвет.
+zh: 事实：Gubel的幸运数字是66。Gubel住在奥斯陆。Tovetam的幸运数字是45。Tovetam住在波哥大。Tovetam喜欢橙色。Gubel喜欢红色。
+ja: 事実：Gubelのラッキーナンバーは66です。Gubelはオスロに住んでいます。Tovetamのラッキーナンバーは45です。Tovetamはボゴタに住んでいます。Tovetamの好きな色はオレンジです。Gubelの好きな色は赤です。
+ar: حقائق: رقم Gubel المحظوظ هو 66. Gubel يعيش في أوسلو. رقم Tovetam المحظوظ هو 45. Tovetam يعيش في بوغوتا. Tovetam يحب اللون البرتقالي. Gubel يحب اللون الأحمر.
+ko: 사실: Gubel 씨의 행운의 숫자는 66입니다. Gubel 씨는 오슬로에 삽니다. Tovetam 씨의 행운의 숫자는 45입니다. Tovetam 씨는 보고타에 삽니다. Tovetam 씨가 좋아하는 색은 주황입니다. Gubel 씨가 좋아하는 색은 빨강입니다.
+
+en: Facts: Guri's lucky number is 32. Quiselvar likes the color black. Guri lives in Perth. Quiselvar lives in Hanoi. Quiselvar's lucky number is 46. Guri likes the color green.
+de: Fakten: Guri hat die Glückszahl 32. Quiselvar mag die Farbe Schwarz. Guri wohnt in Perth. Quiselvar wohnt in Hanoi. Quiselvar hat die Glückszahl 46. Guri mag die Farbe Grün.
+fr: Faits : Le nombre porte-bonheur de Guri est 32. Quiselvar aime la couleur noire. Guri habite Perth. Quiselvar habite Hanoï. Le nombre porte-bonheur de Quiselvar est 46. Guri aime la couleur verte.
+es: Datos: El número de la suerte de Guri es 32. A Quiselvar le gusta el color negro. Guri vive en Perth. Quiselvar vive en Hanói. El número de la suerte de Quiselvar es 46. A Guri le gusta el color verde.
+ru: Факты: Guri считает число 32 счастливым. Quiselvar любит чёрный цвет. Guri живёт в городе Перт. Quiselvar живёт в городе Ханой. Quiselvar считает число 46 счастливым. Guri любит зелёный цвет.
+zh: 事实：Guri的幸运数字是32。Quiselvar喜欢黑色。Guri住在珀斯。Quiselvar住在河内。Quiselvar的幸运数字是46。Guri喜欢绿色。
+ja: 事実：Guriのラッキーナンバーは32です。Quiselvarの好きな色は黒です。Guriはパースに住んでいます。Quiselvarはハノイに住んでいます。Quiselvarのラッキーナンバーは46です。Guriの好きな色は緑です。
+ar: حقائق: رقم Guri المحظوظ هو 32. Quiselvar يحب اللون الأسود. Guri يعيش في بيرث. Quiselvar يعيش في هانوي. رقم Quiselvar المحظوظ هو 46. Guri يحب اللون الأخضر.
+ko: 사실: Guri 씨의 행운의 숫자는 32입니다. Quiselvar 씨가 좋아하는 색은 검정입니다. Guri 씨는 퍼스에 삽니다. Quiselvar 씨는 하노이에 삽니다. Quiselvar 씨의 행운의 숫자는 46입니다. Guri 씨가 좋아하는 색은 초록입니다.
+
+en: Facts: Varzoka's lucky number is 60. Varzoka likes the color blue. Tammi's lucky number is 96. Tammi lives in Nairobi. Varzoka lives in Lima. Tammi likes the color silver.
+de: Fakten: Varzoka hat die Glückszahl 60. Varzoka mag die Farbe Blau. Tammi hat die Glückszahl 96. Tammi wohnt in Nairobi. Varzoka wohnt in Lima. Tammi mag die Farbe Silber.
+fr: Faits : Le nombre porte-bonheur de Varzoka est 60. Varzoka aime la couleur bleue. Le nombre porte-bonheur de Tammi est 96. Tammi habite Nairobi. Varzoka habite Lima. Tammi aime la couleur argent.
+es: Datos: El número de la suerte de Varzoka es 60. A Varzoka le gusta el color azul. El número de la suerte de Tammi es 96. Tammi vive en Nairobi. Varzoka vive en Lima. A Tammi le gusta el color plateado.
+ru: Факты: Varzoka считает число 60 счастливым. Varzoka любит синий цвет. Tammi считает число 96 счастливым. Tammi живёт в городе Найроби. Varzoka живёт в городе Лима. Tammi любит серебристый цвет.
+zh: 事实：Varzoka的幸运数字是60。Varzoka喜欢蓝色。Tammi的幸运数字是96。Tammi住在内罗毕。Varzoka住在利马。Tammi喜欢银色。
+ja: 事実：Varzokaのラッキーナンバーは60です。Varzokaの好きな色は青です。Tammiのラッキーナンバーは96です。Tammiはナイロビに住んでいます。Varzokaはリマに住んでいます。Tammiの好きな色は銀色です。
+ar: حقائق: رقم Varzoka المحظوظ هو 60. Varzoka يحب اللون الأزرق. رقم Tammi المحظوظ هو 96. Tammi يعيش في نيروبي. Varzoka يعيش في ليما. Tammi يحب اللون الفضي.
+ko: 사실: Varzoka 씨의 행운의 숫자는 60입니다. Varzoka 씨가 좋아하는 색은 파랑입니다. Tammi 씨의 행운의 숫자는 96입니다. Tammi 씨는 나이로비에 삽니다. Varzoka 씨는 리마에 삽니다. Tammi 씨가 좋아하는 색은 은색입니다.
+
+en: Facts: Pollinve lives in Lagos. Pollinve likes the color silver. Varfen's lucky number is 92. Pollinve's lucky number is 40. Varfen lives in Dublin. Varfen likes the color black.
+de: Fakten: Pollinve wohnt in Lagos. Pollinve mag die Farbe Silber. Varfen hat die Glückszahl 92. Pollinve hat die Glückszahl 40. Varfen wohnt in Dublin. Varfen mag die Farbe Schwarz.
+fr: Faits : Pollinve habite Lagos. Pollinve aime la couleur argent. Le nombre porte-bonheur de Varfen est 92. Le nombre porte-bonheur de Pollinve est 40. Varfen habite Dublin. Varfen aime la couleur noire.
+es: Datos: Pollinve vive en Lagos. A Pollinve le gusta el color plateado. El número de la suerte de Varfen es 92. El número de la suerte de Pollinve es 40. Varfen vive en Dublín. A Varfen le gusta el color negro.
+ru: Факты: Pollinve живёт в городе Лагос. Pollinve любит серебристый цвет. Varfen считает число 92 счастливым. Pollinve считает число 40 счастливым. Varfen живёт в городе Дублин. Varfen любит чёрный цвет.
+zh: 事实：Pollinve住在拉各斯。Pollinve喜欢银色。Varfen的幸运数字是92。Pollinve的幸运数字是40。Varfen住在都柏林。Varfen喜欢黑色。
+ja: 事実：Pollinveはラゴスに住んでいます。Pollinveの好きな色は銀色です。Varfenのラッキーナンバーは92です。Pollinveのラッキーナンバーは40です。Varfenはダブリンに住んでいます。Varfenの好きな色は黒です。
+ar: حقائق: Pollinve يعيش في لاغوس. Pollinve يحب اللون الفضي. رقم Varfen المحظوظ هو 92. رقم Pollinve المحظوظ هو 40. Varfen يعيش في دبلن. Varfen يحب اللون الأسود.
+ko: 사실: Pollinve 씨는 라고스에 삽니다. Pollinve 씨가 좋아하는 색은 은색입니다. Varfen 씨의 행운의 숫자는 92입니다. Pollinve 씨의 행운의 숫자는 40입니다. Varfen 씨는 더블린에 삽니다. Varfen 씨가 좋아하는 색은 검정입니다.
+
+en: Facts: Zoquifen likes the color purple. Rulin likes the color black. Rulin's lucky number is 28. Zoquifen's lucky number is 99. Rulin lives in Lima. Zoquifen lives in Riga.
+de: Fakten: Zoquifen mag die Farbe Lila. Rulin mag die Farbe Schwarz. Rulin hat die Glückszahl 28. Zoquifen hat die Glückszahl 99. Rulin wohnt in Lima. Zoquifen wohnt in Riga.
+fr: Faits : Zoquifen aime la couleur violette. Rulin aime la couleur noire. Le nombre porte-bonheur de Rulin est 28. Le nombre porte-bonheur de Zoquifen est 99. Rulin habite Lima. Zoquifen habite Riga.
+es: Datos: A Zoquifen le gusta el color morado. A Rulin le gusta el color negro. El número de la suerte de Rulin es 28. El número de la suerte de Zoquifen es 99. Rulin vive en Lima. Zoquifen vive en Riga.
+ru: Факты: Zoquifen любит фиолетовый цвет. Rulin любит чёрный цвет. Rulin считает число 28 счастливым. Zoquifen считает число 99 счастливым. Rulin живёт в городе Лима. Zoquifen живёт в городе Рига.
+zh: 事实：Zoquifen喜欢紫色。Rulin喜欢黑色。Rulin的幸运数字是28。Zoquifen的幸运数字是99。Rulin住在利马。Zoquifen住在里加。
+ja: 事実：Zoquifenの好きな色は紫です。Rulinの好きな色は黒です。Rulinのラッキーナンバーは28です。Zoquifenのラッキーナンバーは99です。Rulinはリマに住んでいます。Zoquifenはリガに住んでいます。
+ar: حقائق: Zoquifen يحب اللون البنفسجي. Rulin يحب اللون الأسود. رقم Rulin المحظوظ هو 28. رقم Zoquifen المحظوظ هو 99. Rulin يعيش في ليما. Zoquifen يعيش في ريغا.
+ko: 사실: Zoquifen 씨가 좋아하는 색은 보라입니다. Rulin 씨가 좋아하는 색은 검정입니다. Rulin 씨의 행운의 숫자는 28입니다. Zoquifen 씨의 행운의 숫자는 99입니다. Rulin 씨는 리마에 삽니다. Zoquifen 씨는 리가에 삽니다.
+
+en: Facts: Selvarve likes the color black. Dradra likes the color pink. Selvarve's lucky number is 77. Dradra's lucky number is 46. Dradra lives in Kyoto. Selvarve lives in Perth.
+de: Fakten: Selvarve mag die Farbe Schwarz. Dradra mag die Farbe Rosa. Selvarve hat die Glückszahl 77. Dradra hat die Glückszahl 46. Dradra wohnt in Kyoto. Selvarve wohnt in Perth.
+fr: Faits : Selvarve aime la couleur noire. Dradra aime la couleur rose. Le nombre porte-bonheur de Selvarve est 77. Le nombre porte-bonheur de Dradra est 46. Dradra habite Kyoto. Selvarve habite Perth.
+es: Datos: A Selvarve le gusta el color negro. A Dradra le gusta el color rosa. El número de la suerte de Selvarve es 77. El número de la suerte de Dradra es 46. Dradra vive en Kioto. Selvarve vive en Perth.
+ru: Факты: Selvarve любит чёрный цвет. Dradra любит розовый цвет. Selvarve считает число 77 счастливым. Dradra считает число 46 счастливым. Dradra живёт в городе Киото. Selvarve живёт в городе Перт.
+zh: 事实：Selvarve喜欢黑色。Dradra喜欢粉色。Selvarve的幸运数字是77。Dradra的幸运数字是46。Dradra住在京都。Selvarve住在珀斯。
+ja: 事実：Selvarveの好きな色は黒です。Dradraの好きな色はピンクです。Selvarveのラッキーナンバーは77です。Dradraのラッキーナンバーは46です。Dradraは京都に住んでいます。Selvarveはパースに住んでいます。
+ar: حقائق: Selvarve يحب اللون الأسود. Dradra يحب اللون الوردي. رقم Selvarve المحظوظ هو 77. رقم Dradra المحظوظ هو 46. Dradra يعيش في كيوتو. Selvarve يعيش في بيرث.
+ko: 사실: Selvarve 씨가 좋아하는 색은 검정입니다. Dradra 씨가 좋아하는 색은 분홍입니다. Selvarve 씨의 행운의 숫자는 77입니다. Dradra 씨의 행운의 숫자는 46입니다. Dradra 씨는 교토에 삽니다. Selvarve 씨는 퍼스에 삽니다.
+
+en: Facts: Belbel's lucky number is 37. Belbel likes the color black. Rivarri's lucky number is 18. Rivarri likes the color silver. Rivarri lives in Lima. Belbel lives in Kyoto.
+de: Fakten: Belbel hat die Glückszahl 37. Belbel mag die Farbe Schwarz. Rivarri hat die Glückszahl 18. Rivarri mag die Farbe Silber. Rivarri wohnt in Lima. Belbel wohnt in Kyoto.
+fr: Faits : Le nombre porte-bonheur de Belbel est 37. Belbel aime la couleur noire. Le nombre porte-bonheur de Rivarri est 18. Rivarri aime la couleur argent. Rivarri habite Lima. Belbel habite Kyoto.
+es: Datos: El número de la suerte de Belbel es 37. A Belbel le gusta el color negro. El número de la suerte de Rivarri es 18. A Rivarri le gusta el color plateado. Rivarri vive en Lima. Belbel vive en Kioto.
+ru: Факты: Belbel считает число 37 счастливым. Belbel любит чёрный цвет. Rivarri считает число 18 счастливым. Rivarri любит серебристый цвет. Rivarri живёт в городе Лима. Belbel живёт в городе Киото.
+zh: 事实：Belbel的幸运数字是37。Belbel喜欢黑色。Rivarri的幸运数字是18。Rivarri喜欢银色。Rivarri住在利马。Belbel住在京都。
+ja: 事実：Belbelのラッキーナンバーは37です。Belbelの好きな色は黒です。Rivarriのラッキーナンバーは18です。Rivarriの好きな色は銀色です。Rivarriはリマに住んでいます。Belbelは京都に住んでいます。
+ar: حقائق: رقم Belbel المحظوظ هو 37. Belbel يحب اللون الأسود. رقم Rivarri المحظوظ هو 18. Rivarri يحب اللون الفضي. Rivarri يعيش في ليما. Belbel يعيش في كيوتو.
+ko: 사실: Belbel 씨의 행운의 숫자는 37입니다. Belbel 씨가 좋아하는 색은 검정입니다. Rivarri 씨의 행운의 숫자는 18입니다. Rivarri 씨가 좋아하는 색은 은색입니다. Rivarri 씨는 리마에 삽니다. Belbel 씨는 교토에 삽니다.
+

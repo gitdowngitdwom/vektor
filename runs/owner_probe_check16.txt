@@ -1,0 +1,10 @@
+2 people per card: 10000 training facts, 4000 test facts; 50.0% = nothing about the owner
+
+at the value's last piece
+layer     spelled  name alone     in card  other card
+   16       0.576       0.643       0.992       0.989
+
+at the period after the value
+layer     spelled  name alone     in card  other card
+   16       0.674       0.712       0.994       0.989
+

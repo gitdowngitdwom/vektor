@@ -1,0 +1,196 @@
+{
+ "metrics": {
+  "vektor": {
+   "right": 10,
+   "n": 16,
+   "other_person": 0,
+   "local": 0,
+   "wrong_but_a_value": 0,
+   "right_where_local_differs": [
+    3,
+    9
+   ],
+   "city": [
+    2,
+    8
+   ],
+   "city local": 0,
+   "city wrong but a value": 0,
+   "color": [
+    1,
+    1
+   ],
+   "color local": 0,
+   "color wrong but a value": 0,
+   "number": [
+    7,
+    7
+   ],
+   "number local": 0,
+   "number wrong but a value": 0
+  },
+  "wrong message": {
+   "right": 1,
+   "n": 16,
+   "other_person": 1,
+   "local": 0,
+   "wrong_but_a_value": 10,
+   "right_where_local_differs": [
+    1,
+    9
+   ],
+   "city": [
+    0,
+    8
+   ],
+   "city local": 0,
+   "city wrong but a value": 3,
+   "color": [
+    1,
+    1
+   ],
+   "color local": 0,
+   "color wrong but a value": 0,
+   "number": [
+    0,
+    7
+   ],
+   "number local": 0,
+   "number wrong but a value": 7
+  },
+  "text": {
+   "right": 4,
+   "n": 16,
+   "other_person": 1,
+   "local": 3,
+   "wrong_but_a_value": 1,
+   "right_where_local_differs": [
+    0,
+    9
+   ],
+   "city": [
+    0,
+    8
+   ],
+   "city local": 3,
+   "city wrong but a value": 0,
+   "color": [
+    0,
+    1
+   ],
+   "color local": 0,
+   "color wrong but a value": 0,
+   "number": [
+    4,
+    7
+   ],
+   "number local": 0,
+   "number wrong but a value": 1
+  },
+  "qwen text": {
+   "right": 7,
+   "n": 16,
+   "other_person": 1,
+   "local": 5,
+   "wrong_but_a_value": 1,
+   "right_where_local_differs": [
+    1,
+    9
+   ],
+   "city": [
+    0,
+    8
+   ],
+   "city local": 5,
+   "city wrong but a value": 0,
+   "color": [
+    1,
+    1
+   ],
+   "color local": 0,
+   "color wrong but a value": 0,
+   "number": [
+    6,
+    7
+   ],
+   "number local": 0,
+   "number wrong but a value": 1
+  },
+  "mean message": {
+   "right": 0,
+   "n": 16,
+   "other_person": 0,
+   "local": 0,
+   "wrong_but_a_value": 7,
+   "right_where_local_differs": [
+    0,
+    9
+   ],
+   "city": [
+    0,
+    8
+   ],
+   "city local": 0,
+   "city wrong but a value": 0,
+   "color": [
+    0,
+    1
+   ],
+   "color local": 0,
+   "color wrong but a value": 0,
+   "number": [
+    0,
+    7
+   ],
+   "number local": 0,
+   "number wrong but a value": 7
+  },
+  "vektor, centered": {
+   "right": 10,
+   "n": 16,
+   "other_person": 1,
+   "local": 0,
+   "wrong_but_a_value": 1,
+   "right_where_local_differs": [
+    3,
+    9
+   ],
+   "city": [
+    2,
+    8
+   ],
+   "city local": 0,
+   "city wrong but a value": 1,
+   "color": [
+    1,
+    1
+   ],
+   "color local": 0,
+   "color wrong but a value": 0,
+   "number": [
+    7,
+    7
+   ],
+   "number local": 0,
+   "number wrong but a value": 0
+  }
+ },
+ "checkpoint": "runs/v15a-last-pieces/translator.pt",
+ "sender_layer": 16,
+ "prefix": "事实：",
+ "mean_tokens": 47.8125,
+ "seconds": 15.284649133682251,
+ "straddles": {
+  "names": 0,
+  "values": 0,
+  "spans": 128,
+  "ambiguous": 0
+ },
+ "mean_message_norm_ratio": 0.9129722118377686,
+ "centering_shift_norm": {
+  "name": 3.8064284324645996,
+  "value": 5.6945905685424805,
+  "name_state_norm": 16.847740173339844,
+  "value_state_norm": 16.955015182495117
+ }
+}

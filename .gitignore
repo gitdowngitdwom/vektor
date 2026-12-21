@@ -1,0 +1,7 @@
+__pycache__/
+*.pt
+*.npz
+*.log
+data/
+.gpu.*
+.DS_Store

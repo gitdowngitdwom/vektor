@@ -1,0 +1,20 @@
+== v14z-3people-from-v13c: vektor 0.693  guessing ceiling 0.353
+   right person              197  0.657
+   right (shared value)       11  0.037
+   other person               91  0.303
+   same card, wrong kind       0  0.000
+   something else              1  0.003
+   picks the right person when it names one of the people's different values: 197/281 = 0.701
+     position decides                 107/154 = 0.695
+     position cannot                   90/127 = 0.709
+     a reader with only positions would pick the right person 0.750 of the time
+== v14a-3people: vektor 0.977  guessing ceiling 0.353
+   right person              276  0.920
+   right (shared value)       17  0.057
+   other person                7  0.023
+   same card, wrong kind       0  0.000
+   something else              0  0.000
+   picks the right person when it names one of the people's different values: 276/282 = 0.979
+     position decides                 154/155 = 0.994
+     position cannot                  122/127 = 0.961
+     a reader with only positions would pick the right person 0.750 of the time

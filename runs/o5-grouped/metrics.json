@@ -1,0 +1,186 @@
+{
+  "train_minutes": 33.6,
+  "words per role": {
+    "train": {
+      "city": 3681,
+      "color": 193,
+      "word": 6237,
+      "number": 90
+    },
+    "test": {
+      "city": 973,
+      "color": 46,
+      "word": 1682,
+      "number": 90
+    }
+  },
+  "held-out words, 2 people: spelling, pieces nearest the right one": 0.7710689819977696,
+  "held-out words, 2 people: spelling, words with every slot right": 0.708,
+  "held-out words, 2 people: Q>S": 0.61,
+  "held-out words, 2 people: Q>S wrong": 0.0,
+  "held-out words, 2 people: Q>S city": 0.40540540540540543,
+  "held-out words, 2 people: Q>S color": 0.27380952380952384,
+  "held-out words, 2 people: Q>S number": 1.0,
+  "held-out words, 2 people: Q>S word": 0.8095238095238095,
+  "held-out words, 2 people: Q>S by the answer's length in SmolLM2 tokens": {
+    "city, 1 tokens": "0.000 of 2",
+    "city, 2 tokens": "0.682 of 22",
+    "city, 3 tokens": "0.355 of 31",
+    "city, 4+ tokens": "0.211 of 19",
+    "color, 1 tokens": "0.452 of 42",
+    "color, 2 tokens": "0.174 of 23",
+    "color, 3 tokens": "0.000 of 18",
+    "color, 4+ tokens": "0.000 of 1",
+    "word, 1 tokens": "0.925 of 53",
+    "word, 2 tokens": "0.167 of 6",
+    "word, 3 tokens": "0.250 of 4"
+  },
+  "held-out words, 2 people: Q>S misses": {
+    "right": 183,
+    "other person's value": 0,
+    "off-card": 117
+  },
+  "held-out words, 2 people: text S": 0.5633333333333334,
+  "held-out words, 2 people: text Q": 0.7933333333333333,
+  "training words, 2 people: spelling, pieces nearest the right one": 0.9884726224783862,
+  "training words, 2 people: spelling, words with every slot right": 0.979,
+  "training words, 2 people: Q>S": 0.9233333333333333,
+  "training words, 2 people: Q>S wrong": 0.0033333333333333335,
+  "training words, 2 people: Q>S city": 0.9036144578313253,
+  "training words, 2 people: Q>S color": 0.9404761904761905,
+  "training words, 2 people: Q>S number": 0.9848484848484849,
+  "training words, 2 people: Q>S word": 0.8656716417910447,
+  "training words, 2 people: Q>S by the answer's length in SmolLM2 tokens": {
+    "city, 1 tokens": "1.000 of 6",
+    "city, 2 tokens": "1.000 of 28",
+    "city, 3 tokens": "0.889 of 36",
+    "city, 4+ tokens": "0.692 of 13",
+    "color, 1 tokens": "0.950 of 40",
+    "color, 2 tokens": "0.963 of 27",
+    "color, 3 tokens": "0.929 of 14",
+    "color, 4+ tokens": "0.667 of 3",
+    "word, 1 tokens": "0.962 of 53",
+    "word, 2 tokens": "0.583 of 12",
+    "word, 3 tokens": "0.000 of 1",
+    "word, 4+ tokens": "0.000 of 1"
+  },
+  "training words, 2 people: Q>S misses": {
+    "right": 277,
+    "other person's value": 2,
+    "off-card": 21
+  },
+  "held-out words, 3 people: spelling, pieces nearest the right one": 0.7756123535676251,
+  "held-out words, 3 people: spelling, words with every slot right": 0.7033333333333334,
+  "held-out words, 3 people: Q>S": 0.5966666666666667,
+  "held-out words, 3 people: Q>S wrong": 0.006666666666666667,
+  "held-out words, 3 people: Q>S city": 0.4810126582278481,
+  "held-out words, 3 people: Q>S color": 0.3411764705882353,
+  "held-out words, 3 people: Q>S number": 0.9855072463768116,
+  "held-out words, 3 people: Q>S word": 0.6567164179104478,
+  "held-out words, 3 people: Q>S by the answer's length in SmolLM2 tokens": {
+    "city, 1 tokens": "0.500 of 4",
+    "city, 2 tokens": "0.696 of 23",
+    "city, 3 tokens": "0.500 of 34",
+    "city, 4+ tokens": "0.167 of 18",
+    "color, 1 tokens": "0.542 of 48",
+    "color, 2 tokens": "0.136 of 22",
+    "color, 3 tokens": "0.000 of 13",
+    "color, 4+ tokens": "0.000 of 2",
+    "word, 1 tokens": "0.894 of 47",
+    "word, 2 tokens": "0.118 of 17",
+    "word, 3 tokens": "0.000 of 3"
+  },
+  "held-out words, 3 people: Q>S misses": {
+    "right": 179,
+    "other person's value": 6,
+    "off-card": 115
+  },
+  "held-out words, 4 people: spelling, pieces nearest the right one": 0.7808780958507558,
+  "held-out words, 4 people: spelling, words with every slot right": 0.7075,
+  "held-out words, 4 people: Q>S": 0.5766666666666667,
+  "held-out words, 4 people: Q>S wrong": 0.016666666666666666,
+  "held-out words, 4 people: Q>S city": 0.38235294117647056,
+  "held-out words, 4 people: Q>S color": 0.2976190476190476,
+  "held-out words, 4 people: Q>S number": 0.9866666666666667,
+  "held-out words, 4 people: Q>S word": 0.6575342465753424,
+  "held-out words, 4 people: Q>S by the answer's length in SmolLM2 tokens": {
+    "city, 1 tokens": "0.500 of 4",
+    "city, 2 tokens": "0.571 of 21",
+    "city, 3 tokens": "0.333 of 27",
+    "city, 4+ tokens": "0.188 of 16",
+    "color, 1 tokens": "0.449 of 49",
+    "color, 2 tokens": "0.167 of 18",
+    "color, 3 tokens": "0.000 of 14",
+    "color, 4+ tokens": "0.000 of 3",
+    "word, 1 tokens": "0.767 of 60",
+    "word, 2 tokens": "0.182 of 11",
+    "word, 3 tokens": "0.000 of 2"
+  },
+  "held-out words, 4 people: Q>S misses": {
+    "right": 173,
+    "other person's value": 17,
+    "off-card": 110
+  },
+  "the old cards: spelling, pieces nearest the right one": 0.9983724715182516,
+  "the old cards: spelling, words with every slot right": 0.9970833333333333,
+  "the old cards: Q>S": 0.9966666666666667,
+  "the old cards: Q>S wrong": 0.05,
+  "the old cards: Q>S city": 1.0,
+  "the old cards: Q>S color": 0.9864864864864865,
+  "the old cards: Q>S number": 1.0,
+  "the old cards: Q>S by the answer's length in SmolLM2 tokens": {
+    "city, 1 tokens": "1.000 of 74",
+    "city, 2 tokens": "1.000 of 33",
+    "city, 3 tokens": "1.000 of 5",
+    "color, 1 tokens": "0.986 of 74"
+  },
+  "the old cards: Q>S misses": {
+    "right": 299,
+    "other person's value": 1,
+    "off-card": 0
+  },
+  "hub_probe's new cities and colors: spelling, pieces nearest the right one": 0.8702791461412152,
+  "hub_probe's new cities and colors: spelling, words with every slot right": 0.8254166666666667,
+  "hub_probe's new cities and colors: Q>S": 0.8,
+  "hub_probe's new cities and colors: Q>S wrong": 0.03,
+  "hub_probe's new cities and colors: Q>S city": 0.8392857142857143,
+  "hub_probe's new cities and colors: Q>S color": 0.43243243243243246,
+  "hub_probe's new cities and colors: Q>S number": 1.0,
+  "hub_probe's new cities and colors: Q>S by the answer's length in SmolLM2 tokens": {
+    "city, 1 tokens": "0.916 of 95",
+    "city, 2 tokens": "0.412 of 17",
+    "color, 1 tokens": "0.561 of 57",
+    "color, 2 tokens": "0.000 of 17"
+  },
+  "hub_probe's new cities and colors: Q>S misses": {
+    "right": 240,
+    "other person's value": 1,
+    "off-card": 59
+  },
+  "held-out words, 2 people, spelling as sent (not snapped): spelling, pieces nearest the right one": 0.7710689819977696,
+  "held-out words, 2 people, spelling as sent (not snapped): spelling, words with every slot right": 0.708,
+  "held-out words, 2 people, spelling as sent (not snapped): Q>S": 0.48333333333333334,
+  "held-out words, 2 people, spelling as sent (not snapped): Q>S wrong": 0.0,
+  "held-out words, 2 people, spelling as sent (not snapped): Q>S city": 0.1891891891891892,
+  "held-out words, 2 people, spelling as sent (not snapped): Q>S color": 0.27380952380952384,
+  "held-out words, 2 people, spelling as sent (not snapped): Q>S number": 0.9873417721518988,
+  "held-out words, 2 people, spelling as sent (not snapped): Q>S word": 0.47619047619047616,
+  "held-out words, 2 people, spelling as sent (not snapped): Q>S by the answer's length in SmolLM2 tokens": {
+    "city, 1 tokens": "0.000 of 2",
+    "city, 2 tokens": "0.273 of 22",
+    "city, 3 tokens": "0.194 of 31",
+    "city, 4+ tokens": "0.105 of 19",
+    "color, 1 tokens": "0.429 of 42",
+    "color, 2 tokens": "0.087 of 23",
+    "color, 3 tokens": "0.167 of 18",
+    "color, 4+ tokens": "0.000 of 1",
+    "word, 1 tokens": "0.566 of 53",
+    "word, 2 tokens": "0.000 of 6",
+    "word, 3 tokens": "0.000 of 4"
+  },
+  "held-out words, 2 people, spelling as sent (not snapped): Q>S misses": {
+    "right": 145,
+    "other person's value": 1,
+    "off-card": 154
+  }
+}

@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 8028.54it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7475.97it/s]
+== v13c-names-values-more: vektor 0.993  guessing ceiling 0.525
+   right person              283  0.943
+   right (shared value)       15  0.050
+   other person                1  0.003
+   same card, wrong kind       0  0.000
+   something else              1  0.003
+   picks the right person when it names one of the two different values: 283/284 = 0.996
+     the first sentence's kind         96/ 96 = 1.000
+     other kinds, position decides    101/102 = 0.990
+     other kinds, position cannot      86/ 86 = 1.000

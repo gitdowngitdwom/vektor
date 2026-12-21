@@ -1,0 +1,26 @@
+{
+  "depth": 0.67,
+  "batch": 2,
+  "lr": 0.0005,
+  "warmup": 2,
+  "recon_frac": 0.25,
+  "eval_every": 2,
+  "seed": 30,
+  "cache_dir": "runs/esp-smoke/cache",
+  "cache_sizes": {
+    "train": 40,
+    "val": 16,
+    "eval": 8
+  },
+  "llm": "S",
+  "std": "l6",
+  "cache": true,
+  "langs": [
+    "en",
+    "de"
+  ],
+  "align_steps": 2,
+  "steps": 3,
+  "eval_n": 8,
+  "out": "runs/esp-smoke/RS-l6"
+}

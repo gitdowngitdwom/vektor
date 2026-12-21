@@ -1,0 +1,98 @@
+{
+  "train_minutes": 54.98155256509781,
+  "words per role": {
+    "train": {
+      "city": 3681,
+      "color": 193,
+      "word": 6237,
+      "number": 90
+    },
+    "test": {
+      "city": 973,
+      "color": 46,
+      "word": 1682,
+      "number": 90
+    }
+  },
+  "held-out words, 2 people: Q>S": 0.23,
+  "held-out words, 2 people: Q>S wrong": 0.0,
+  "held-out words, 2 people: Q>S city": 0.013513513513513514,
+  "held-out words, 2 people: Q>S color": 0.19047619047619047,
+  "held-out words, 2 people: Q>S number": 0.2911392405063291,
+  "held-out words, 2 people: Q>S word": 0.4603174603174603,
+  "held-out words, 2 people: Q>S by the answer's length in SmolLM2 tokens": {
+    "1": "0.423 of 97",
+    "2": "0.078 of 51",
+    "3+": "0.158 of 152"
+  },
+  "held-out words, 2 people: Q>S misses": {
+    "right": 69,
+    "other person's value": 56,
+    "off-card": 175
+  },
+  "held-out words, 2 people: text S": 0.5633333333333334,
+  "held-out words, 2 people: text Q": 0.7933333333333333,
+  "training words, 2 people: Q>S": 0.2833333333333333,
+  "training words, 2 people: Q>S wrong": 0.0,
+  "training words, 2 people: Q>S city": 0.0963855421686747,
+  "training words, 2 people: Q>S color": 0.4523809523809524,
+  "training words, 2 people: Q>S number": 0.24242424242424243,
+  "training words, 2 people: Q>S word": 0.34328358208955223,
+  "training words, 2 people: Q>S by the answer's length in SmolLM2 tokens": {
+    "1": "0.576 of 99",
+    "2": "0.119 of 67",
+    "3+": "0.149 of 134"
+  },
+  "training words, 2 people: Q>S misses": {
+    "right": 85,
+    "other person's value": 69,
+    "off-card": 146
+  },
+  "held-out words, 3 people: Q>S": 0.14333333333333334,
+  "held-out words, 3 people: Q>S wrong": 0.0,
+  "held-out words, 3 people: Q>S city": 0.012658227848101266,
+  "held-out words, 3 people: Q>S color": 0.11764705882352941,
+  "held-out words, 3 people: Q>S number": 0.2463768115942029,
+  "held-out words, 3 people: Q>S word": 0.22388059701492538,
+  "held-out words, 3 people: Q>S by the answer's length in SmolLM2 tokens": {
+    "1": "0.212 of 99",
+    "2": "0.065 of 62",
+    "3+": "0.129 of 139"
+  },
+  "held-out words, 3 people: Q>S misses": {
+    "right": 43,
+    "other person's value": 74,
+    "off-card": 183
+  },
+  "held-out words, 4 people: Q>S": 0.09666666666666666,
+  "held-out words, 4 people: Q>S wrong": 0.006666666666666667,
+  "held-out words, 4 people: Q>S city": 0.0,
+  "held-out words, 4 people: Q>S color": 0.08333333333333333,
+  "held-out words, 4 people: Q>S number": 0.06666666666666667,
+  "held-out words, 4 people: Q>S word": 0.2328767123287671,
+  "held-out words, 4 people: Q>S by the answer's length in SmolLM2 tokens": {
+    "1": "0.212 of 113",
+    "2": "0.000 of 50",
+    "3+": "0.036 of 137"
+  },
+  "held-out words, 4 people: Q>S misses": {
+    "right": 29,
+    "other person's value": 76,
+    "off-card": 195
+  },
+  "the old cards: Q>S": 0.41,
+  "the old cards: Q>S wrong": 0.043333333333333335,
+  "the old cards: Q>S city": 0.5,
+  "the old cards: Q>S color": 0.5540540540540541,
+  "the old cards: Q>S number": 0.22807017543859648,
+  "the old cards: Q>S by the answer's length in SmolLM2 tokens": {
+    "1": "0.601 of 148",
+    "2": "0.152 of 33",
+    "3+": "0.244 of 119"
+  },
+  "the old cards: Q>S misses": {
+    "right": 123,
+    "other person's value": 101,
+    "off-card": 76
+  }
+}

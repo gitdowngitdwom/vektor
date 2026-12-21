@@ -1,0 +1,9 @@
+10000 training facts, 4000 test facts; 50% = nothing about the owner
+
+                                     in card  other card
+Qwen's states, layer 0                 0.493       0.483
+Qwen's states, layer 16                0.992       0.989
+v11a-nomix-align (layer 16)            0.581       0.511
+v13a-names-values (layer 16)           0.965       0.961
+v13c-names-values-more (layer 16)      0.990       0.987
+v13b-names-values-layer0 (layer 0)     0.475       0.492

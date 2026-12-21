@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7084.89it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7378.20it/s]
+continuing from runs/v13c-names-values-more/translator.pt
+device=mps sender layer 16/24 (896d) -> the two names, then one vector per value piece -> receiver (960d); translator 1.0M params
+final evaluation ...
+{
+  "vektor": 0.6933333333333334,
+  "wrong_message": 0.07333333333333333,
+  "vektor_demo": 0.56,
+  "text": 0.4266666666666667,
+  "vektor_city": 0.7272727272727273,
+  "vektor_color": 0.67,
+  "vektor_number": 0.6831683168316832,
+  "vektor_demo_city": 0.5757575757575758,
+  "vektor_demo_color": 0.61,
+  "vektor_demo_number": 0.49504950495049505,
+  "message_vectors": 20.723333333333333,
+  "align_acc": 0.07678732530851114,
+  "align_cos": 0.16721276782060923,
+  "recon_word_overlap": 0.45535714285714285,
+  "chance": 0.052314814814814814,
+  "avg_card_tokens_receiver": 77.0,
+  "train_minutes": 2.511643882592519,
+  "skipped_steps": 0
+}

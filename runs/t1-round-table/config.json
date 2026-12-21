@@ -1,0 +1,51 @@
+{
+  "models": [
+    "Q",
+    "S",
+    "L"
+  ],
+  "learn": [
+    "WS",
+    "RQ"
+  ],
+  "pairs": [
+    "S>S",
+    "Q>Q"
+  ],
+  "eval_pairs": [
+    "Q>Q",
+    "Q>S",
+    "Q>L",
+    "S>Q",
+    "S>S",
+    "S>L",
+    "L>Q",
+    "L>S",
+    "L>L"
+  ],
+  "v15a": "runs/v15a-last-pieces/translator.pt",
+  "init_hub": "runs/n2-lfm2-rosetta",
+  "ws_init": "rosetta",
+  "rosetta_new": "S",
+  "rosetta_ref": "Q",
+  "rosetta_cards": 3000,
+  "rosetta_curve": null,
+  "align_steps": 300,
+  "align_weight": 0.0,
+  "clip": "global",
+  "code_noise": 0.0,
+  "match_codes": 0.0,
+  "match_ref": "Q",
+  "match_cards": 2000,
+  "fsq": null,
+  "depth": 0.67,
+  "steps": 0,
+  "batch": 8,
+  "lr": 0.0005,
+  "warmup": 100,
+  "recon_frac": 0.0,
+  "eval_every": 500,
+  "eval_n": 300,
+  "seed": 40,
+  "out": "runs/t1-round-table"
+}

@@ -1,0 +1,13 @@
+Qwen reading the question as words, plain: 18/300 right (2 give the other person's value)  city 15/112  color 2/74  number 1/114
+   e.g. [("What is Draash's lucky number?", 'To answer this question, we should know'), ('Where does Tomi live?', 'To answer this question, we should know'), ("What is Fenpolash's lucky number?", 'To answer this question, we should know')]
+Qwen reading the question as words, demo : 285/300 right (15 give the other person's value)  city 109/112  color 65/74  number 111/114
+   e.g. [("What is Draash's lucky number?", '49'), ('Where does Tomi live?', 'Lima'), ("What is Fenpolash's lucky number?", '39')]
+Qwen reading the question as words, chat : 266/300 right (12 give the other person's value)  city 108/112  color 68/74  number 90/114
+   e.g. [("What is Draash's lucky number?", '49'), ('Where does Tomi live?', 'Lima'), ("What is Fenpolash's lucky number?", '39')]
+
+linear probes on Qwen's state at the last piece of the demo prompt (1,000 test questions)
+  layer  8: city 33% (other person 103)  color 29% (other person 70)  number 1% (other person 9)
+  layer 12: city 44% (other person 106)  color 46% (other person 145)  number 8% (other person 20)
+  layer 16: city 89% (other person 32)  color 83% (other person 56)  number 59% (other person 26)
+  layer 20: city 100% (other person 0)  color 97% (other person 11)  number 76% (other person 11)
+  layer 23: city 98% (other person 5)  color 97% (other person 10)  number 60% (other person 13)

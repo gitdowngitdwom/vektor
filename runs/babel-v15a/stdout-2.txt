@@ -1,0 +1,47 @@
+gpu_lock: waiting; slot 0: busy for 289 min: pid 18396: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1c-independent-recon
+slot 1: busy for 268 min: pid 25488: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q S>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 23 --out runs/h3-joint-recon
+  waiting: python3 -c 
+import os, torch
+x = torch.zeros(1, device='mps')
+print('child env:', os.environ['PYTORCH_MPS_LOW_WATERMARK_
+  waiting: python3 -u telepathy.py --steps 1200 --distill 5 --eval-every 200 --out runs/telepathy-b
+  waiting: sh -c python3 -u bits.py eval --max-minutes 15 --only "*" "pq-pca-M1@names" "pq-pca-M1@values" "pq-pca-M2@names" "pq-pca
+  waiting: sh -c python3 -u esperanto.py smoke && python3 -u esperanto.py reader --llm S --cache --langs en de --out runs/esp-RS
+  waiting: sh -c test -f runs/esp-smoke/PASSED && python3 -u esperanto.py reader --llm Q --cache --out runs/esp-RQ && python3 -u es
+  waiting: sh -c test -f runs/esp-smoke/PASSED && python3 -u esperanto.py reader --llm S --std ml --cache --langs en de fr es ru zh
+  waiting: python3 -u babel.py v15a --langs zh ja ar ko --conds vektor wrong message text qwen text --out runs/babel-v15a
+gpu_lock: got GPU slot 0 after 217.4 min
+device=mps; sender layer 16; translator runs/v15a-last-pieces/translator.pt ({'src_dim': 896, 'tgt_dim': 960, 'width': 512, 'depth': 0, 'heads': 8, 'tgt_norm': 3.72955322265625}); models loaded in 2s
+zh: vektor 216/300 (local 0; 52/59/105)  wrong message 14/300 (local 0; 5/6/3)  text 67/300 (local 57; 0/21/46)  qwen text 121/300 (local 94; 8/26/87)  [102s]
+ja: vektor 135/300 (local 0; 22/47/66)  wrong message 13/300 (local 0; 2/8/3)  text 79/300 (local 11; 6/15/58)  qwen text 122/300 (local 105; 13/9/100)  [117s]
+ar: vektor 109/300 (local 0; 11/6/92)  wrong message 7/300 (local 0; 0/4/3)  text 57/300 (local 25; 1/0/56)  qwen text 99/300 (local 128; 0/2/97)  [112s]
+ko: vektor 79/300 (local 0; 14/5/60)  wrong message 8/300 (local 0; 3/2/3)  text 68/300 (local 26; 1/0/67)  qwen text 114/300 (local 104; 4/1/109)  [140s]
+# babel-v15a
+
+right answers (the English value) out of 300; 'local' = answers that give the value as the card wrote it in that language instead
+
+| language | vektor | wrong message | text | qwen text | vektor: local | text: local | qwen text: local |
+|---|---|---|---|---|---|---|---|
+| en | 288/300 | 12/300 | 168/300 | 288/300 | 0 | 0 | 0 |
+| de | 212/300 | 7/300 | 144/300 | 167/300 | 0 | 32 | 67 |
+| fr | 203/300 | 8/300 | 147/300 | 183/300 | 0 | 38 | 68 |
+| es | 216/300 | 12/300 | 116/300 | 161/300 | 0 | 60 | 105 |
+| ru | 136/300 | 8/300 | 69/300 | 111/300 | 0 | 37 | 142 |
+| zh | 216/300 | 14/300 | 67/300 | 121/300 | 0 | 57 | 94 |
+| ja | 135/300 | 13/300 | 79/300 | 122/300 | 0 | 11 | 105 |
+| ar | 109/300 | 7/300 | 57/300 | 99/300 | 0 | 25 | 128 |
+| ko | 79/300 | 8/300 | 68/300 | 114/300 | 0 | 26 | 104 |
+
+by kind (right / questions of that kind): city, color, number
+
+| language | vektor | wrong message | text | qwen text |
+|---|---|---|---|---|
+| en | 110/112 / 73/74 / 105/114 | 5/112 / 6/74 / 1/114 | 69/112 / 35/74 / 64/114 | 110/112 / 66/74 / 112/114 |
+| de | 92/112 / 30/74 / 90/114 | 4/112 / 1/74 / 2/114 | 59/112 / 13/74 / 72/114 | 70/112 / 9/74 / 88/114 |
+| fr | 88/112 / 35/74 / 80/114 | 4/112 / 3/74 / 1/114 | 57/112 / 18/74 / 72/114 | 74/112 / 9/74 / 100/114 |
+| es | 89/112 / 32/74 / 95/114 | 3/112 / 8/74 / 1/114 | 42/112 / 6/74 / 68/114 | 56/112 / 1/74 / 104/114 |
+| ru | 34/112 / 21/74 / 81/114 | 1/112 / 5/74 / 2/114 | 0/112 / 2/74 / 67/114 | 2/112 / 6/74 / 103/114 |
+| zh | 52/112 / 59/74 / 105/114 | 5/112 / 6/74 / 3/114 | 0/112 / 21/74 / 46/114 | 8/112 / 26/74 / 87/114 |
+| ja | 22/112 / 47/74 / 66/114 | 2/112 / 8/74 / 3/114 | 6/112 / 15/74 / 58/114 | 13/112 / 9/74 / 100/114 |
+| ar | 11/112 / 6/74 / 92/114 | 0/112 / 4/74 / 3/114 | 1/112 / 0/74 / 56/114 | 0/112 / 2/74 / 97/114 |
+| ko | 14/112 / 5/74 / 60/114 | 3/112 / 2/74 / 3/114 | 1/112 / 0/74 / 67/114 | 4/112 / 1/74 / 109/114 |

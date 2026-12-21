@@ -1,0 +1,58 @@
+en: render(card, 'en') == card on 2000 random cards (seed 1234) and the 300 held-out ones; last_pieces == cards.message_tokens(tok, card, 'last-pieces') on all 2000 for both tokenizers
+
+Last pieces that also cover characters outside their span (a leading space not counted), on 2000 random cards: names (first mentions) / values, and how many are ambiguous
+  en qwen    : names 0/4000  values 0/12000  ambiguous 0  (53.3 pieces per card with prefix)
+  en smollm2 : names 0/4000  values 0/12000  ambiguous 0  (53.5 pieces per card with prefix)
+  de qwen    : names 0/4000  values 0/12000  ambiguous 0  (64.2 pieces per card with prefix)
+  de smollm2 : names 0/4000  values 0/12000  ambiguous 0  (69.4 pieces per card with prefix)
+  fr qwen    : names 0/4000  values 0/12000  ambiguous 0  (65.7 pieces per card with prefix)
+  fr smollm2 : names 0/4000  values 0/12000  ambiguous 0  (77.8 pieces per card with prefix)
+  es qwen    : names 0/4000  values 0/12000  ambiguous 0  (67.2 pieces per card with prefix)
+      city/color last pieces shared by several values: 'ado': purple, silver; 'ín': Dublin, Turin
+  es smollm2 : names 0/4000  values 0/12000  ambiguous 0  (82.2 pieces per card with prefix)
+  ru qwen    : names 0/4000  values 0/12000  ambiguous 0  (72.8 pieces per card with prefix)
+      city/color last pieces shared by several values: 'а': Bogota, Lima, Riga; 'ный': black, green, red; 'о': Kyoto, Quito, Tokyo; 'овый': pink, purple; 'ый': brown, gray, orange, silver, white, yellow
+  ru smollm2 : names 0/4000  values 0/12000  ambiguous 0  (141.5 pieces per card with prefix)
+  zh qwen    : names 0/4000  values 0/12000  ambiguous 0  (47.1 pieces per card with prefix)
+      city/color last pieces shared by several values: '斯': Lagos, Perth; '色': orange, silver
+  zh smollm2 : names 0/4000  values 0/12000  ambiguous 0  (88.6 pieces per card with prefix)
+  ja qwen    : names 0/4000  values 0/12000  ambiguous 0  (77.8 pieces per card with prefix)
+      city/color last pieces shared by several values: 'ロ': Cairo, Oslo; '色': brown, silver
+  ja smollm2 : names 0/4000  values 0/12000  ambiguous 0  (146.8 pieces per card with prefix)
+  ar qwen    : names 0/4000  values 0/12000  ambiguous 0  (65.7 pieces per card with prefix)
+      city/color last pieces shared by several values: 'تو': Kyoto, Quito; 'و': Oslo, Tokyo, Turin
+  ar smollm2 : names 0/4000  values 0/12000  ambiguous 0  (124.2 pieces per card with prefix)
+  ko qwen    : names 0/4000  values 0/12000  ambiguous 0  (99.7 pieces per card with prefix)
+      city/color last pieces shared by several values: '랑': blue, yellow; '로': Cairo, Oslo; '색': brown, gray, silver; '스': Lagos, Perth; '토': Kyoto, Quito
+  ko smollm2 : names 0/4000  values 0/12000  ambiguous 0  (209.7 pieces per card with prefix)
+
+No ambiguous last piece in any language, for either tokenizer.
+
+The first held-out card in every language (Qwen's last pieces marked [..]):
+  en: Facts: Rut[oka]'s lucky number is 2[3]. Dra[ash] lives in R[iga]. Draash's lucky number is 4[9]. Rutoka likes the color[ green]. Draash likes the color[ red]. Rutoka lives in Bog[ota].
+  de: Fakten: Rut[oka] hat die Glückszahl 2[3]. Dra[ash] wohnt in R[iga]. Draash hat die Glückszahl 4[9]. Rutoka mag die Farbe Gr[ün]. Draash mag die Farbe[ Rot]. Rutoka wohnt in Bogot[á].
+  fr: Faits : Le nombre porte-bonheur de Rut[oka] est 2[3]. Dra[ash] habite R[iga]. Le nombre porte-bonheur de Draash est 4[9]. Rutoka aime la couleur[ verte]. Draash aime la couleur[ rouge]. Rutoka habite Bog[ota].
+  es: Datos: El número de la suerte de Rut[oka] es 2[3]. Dra[ash] vive en R[iga]. El número de la suerte de Draash es 4[9]. A Rutoka le gusta el color[ verde]. A Draash le gusta el color ro[jo]. Rutoka vive en Bogot[á].
+  ru: Факты: Rut[oka] считает число 2[3] счастливым. Dra[ash] живёт в городе Риг[а]. Draash считает число 4[9] счастливым. Rutoka любит зелё[ный] цвет. Draash любит крас[ный] цвет. Rutoka живёт в городе Богот[а].
+  zh: 事实：Rut[oka]的幸运数字是2[3]。Dra[ash]住在里[加]。Draash的幸运数字是4[9]。Rutoka喜欢[绿色]。Draash喜欢[红色]。Rutoka住在波哥[大]。
+  ja: 事実：Rut[oka]のラッキーナンバーは2[3]です。Dra[ash]はリ[ガ]に住んでいます。Draashのラッキーナンバーは4[9]です。Rutokaの好きな色は[緑]です。Draashの好きな色は[赤]です。Rutokaはボゴ[タ]に住んでいます。
+  ar: حقائق: رقم Rut[oka] المحظوظ هو 2[3]. Dra[ash] يعيش في ري[غا]. رقم Draash المحظوظ هو 4[9]. Rutoka يحب اللون الأخ[ضر]. Draash يحب اللون الأح[مر]. Rutoka يعيش في بوغوت[ا].
+  ko: 사실: Rut[oka] 씨의 행운의 숫자는 2[3]입니다. Dra[ash] 씨는 리[가]에 삽니다. Draash 씨의 행운의 숫자는 4[9]입니다. Rutoka 씨가 좋아하는 색은 초[록]입니다. Draash 씨가 좋아하는 색은 빨[강]입니다. Rutoka 씨는 보고[타]에 삽니다.
+
+Every city and color:
+  de: Oslo=Oslo, Lima=Lima, Cairo=Kairo, Tokyo=Tokio, Dublin=Dublin, Quito=Quito, Hanoi=Hanoi, Perth=Perth, Lagos=Lagos, Turin=Turin, Bogota=Bogotá, Kyoto=Kyoto, Riga=Riga, Nairobi=Nairobi, Lisbon=Lissabon, Seoul=Seoul
+  de: red=Rot, blue=Blau, green=Grün, yellow=Gelb, purple=Lila, orange=Orange, black=Schwarz, white=Weiß, pink=Rosa, brown=Braun, gray=Grau, silver=Silber
+  fr: Oslo=Oslo, Lima=Lima, Cairo=Le Caire, Tokyo=Tokyo, Dublin=Dublin, Quito=Quito, Hanoi=Hanoï, Perth=Perth, Lagos=Lagos, Turin=Turin, Bogota=Bogota, Kyoto=Kyoto, Riga=Riga, Nairobi=Nairobi, Lisbon=Lisbonne, Seoul=Séoul
+  fr: red=rouge, blue=bleue, green=verte, yellow=jaune, purple=violette, orange=orange, black=noire, white=blanche, pink=rose, brown=marron, gray=grise, silver=argent
+  es: Oslo=Oslo, Lima=Lima, Cairo=El Cairo, Tokyo=Tokio, Dublin=Dublín, Quito=Quito, Hanoi=Hanói, Perth=Perth, Lagos=Lagos, Turin=Turín, Bogota=Bogotá, Kyoto=Kioto, Riga=Riga, Nairobi=Nairobi, Lisbon=Lisboa, Seoul=Seúl
+  es: red=rojo, blue=azul, green=verde, yellow=amarillo, purple=morado, orange=naranja, black=negro, white=blanco, pink=rosa, brown=marrón, gray=gris, silver=plateado
+  ru: Oslo=Осло, Lima=Лима, Cairo=Каир, Tokyo=Токио, Dublin=Дублин, Quito=Кито, Hanoi=Ханой, Perth=Перт, Lagos=Лагос, Turin=Турин, Bogota=Богота, Kyoto=Киото, Riga=Рига, Nairobi=Найроби, Lisbon=Лиссабон, Seoul=Сеул
+  ru: red=красный, blue=синий, green=зелёный, yellow=жёлтый, purple=фиолетовый, orange=оранжевый, black=чёрный, white=белый, pink=розовый, brown=коричневый, gray=серый, silver=серебристый
+  zh: Oslo=奥斯陆, Lima=利马, Cairo=开罗, Tokyo=东京, Dublin=都柏林, Quito=基多, Hanoi=河内, Perth=珀斯, Lagos=拉各斯, Turin=都灵, Bogota=波哥大, Kyoto=京都, Riga=里加, Nairobi=内罗毕, Lisbon=里斯本, Seoul=首尔
+  zh: red=红色, blue=蓝色, green=绿色, yellow=黄色, purple=紫色, orange=橙色, black=黑色, white=白色, pink=粉色, brown=棕色, gray=灰色, silver=银色
+  ja: Oslo=オスロ, Lima=リマ, Cairo=カイロ, Tokyo=東京, Dublin=ダブリン, Quito=キト, Hanoi=ハノイ, Perth=パース, Lagos=ラゴス, Turin=トリノ, Bogota=ボゴタ, Kyoto=京都, Riga=リガ, Nairobi=ナイロビ, Lisbon=リスボン, Seoul=ソウル
+  ja: red=赤, blue=青, green=緑, yellow=黄色, purple=紫, orange=オレンジ, black=黒, white=白, pink=ピンク, brown=茶色, gray=灰色, silver=銀色
+  ar: Oslo=أوسلو, Lima=ليما, Cairo=القاهرة, Tokyo=طوكيو, Dublin=دبلن, Quito=كيتو, Hanoi=هانوي, Perth=بيرث, Lagos=لاغوس, Turin=تورينو, Bogota=بوغوتا, Kyoto=كيوتو, Riga=ريغا, Nairobi=نيروبي, Lisbon=لشبونة, Seoul=سول
+  ar: red=الأحمر, blue=الأزرق, green=الأخضر, yellow=الأصفر, purple=البنفسجي, orange=البرتقالي, black=الأسود, white=الأبيض, pink=الوردي, brown=البني, gray=الرمادي, silver=الفضي
+  ko: Oslo=오슬로, Lima=리마, Cairo=카이로, Tokyo=도쿄, Dublin=더블린, Quito=키토, Hanoi=하노이, Perth=퍼스, Lagos=라고스, Turin=토리노, Bogota=보고타, Kyoto=교토, Riga=리가, Nairobi=나이로비, Lisbon=리스본, Seoul=서울
+  ko: red=빨강, blue=파랑, green=초록, yellow=노랑, purple=보라, orange=주황, black=검정, white=하양, pink=분홍, brown=갈색, gray=회색, silver=은색

@@ -1,0 +1,19 @@
+{
+  "vektor": 0.43,
+  "r1 for the other job": 0.42333333333333334,
+  "r1 from another card": 0.42,
+  "name in words": 0.9466666666666667,
+  "round 1 in words": 0.41333333333333333,
+  "vektor: city": 0.4777777777777778,
+  "vektor: color": 0.5368421052631579,
+  "vektor: number": 0.30434782608695654,
+  "r1 for the other job: gives the other person's value": 0.3724137931034483,
+  "Qwen's own answer, round 1: the name": 0.25666666666666665,
+  "Qwen's own answer, round 2: the value": 0.44,
+  "r1 nearest the name's first piece": 0.0,
+  "round 2 query at r1's place nearest the name's first piece": 0.0,
+  "the receiver reads r1: the name": 0.0,
+  "the receiver reads r1 for the other job: the other name": 0.0,
+  "train_minutes": 62.426126384735106,
+  "skipped_steps": 0
+}

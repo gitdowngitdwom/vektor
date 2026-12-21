@@ -1,0 +1,1 @@
+{"note": "made by prototype.py (the prototype of stitch.py, same method): 400 training-word fit cards, 20 validation cards, 64 held-out-word test cards, ridge 1e-3,1e-2,1e-1, CPU float32"}

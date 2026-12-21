@@ -1,0 +1,13 @@
+{
+ "done": false,
+ "cards": 64,
+ "k": 8,
+ "init": "pack-b",
+ "bridge numbers": 18427904,
+ "packer learns": false,
+ "bridge": "stitched",
+ "stitch": "runs/stitch-c/maps-trained.pt",
+ "qwen weight": 0.0,
+ "stitched 8, original": 0.0,
+ "stitched 8, reworded": 0.0
+}

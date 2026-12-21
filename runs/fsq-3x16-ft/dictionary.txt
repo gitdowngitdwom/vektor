@@ -1,0 +1,88 @@
+words from z.npz equal hub.evaluate's saved words for 100.0% of held-out vectors
+
+runs/fsq-3x16-ft: levels [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], vocabulary 43,046,721 words (25.36 bits per vector)
+
+== writer Q: 1655 distinct words in the 300 held-out cards (7550 with the extra cards), word entropy 10.43 bits
+kind   | n | values | words | H(word) | H(word|value) | commonest-word share | H(value|word) | I(word;owner1st|value) [shuffled] | I(word;owner_alpha|value) [shuffled] | I(word;slot|value) [shuffled]
+name   | 6600 | 111 | 3161 | 11.17 | 5.55 | 9.8% | 0.33 | 0.99 [0.55] | 0.64 [0.54] | 0.64 [0.54]
+city   | 6600 | 16 | 1176 | 9.14 | 5.14 | 11.6% | 0.00 | 0.96 [0.16] | 0.17 [0.16] | 1.55 [0.60]
+color  | 6600 | 12 | 887 | 8.60 | 5.02 | 12.3% | 0.00 | 0.98 [0.12] | 0.12 [0.12] | 1.54 [0.46]
+number | 6600 | 90 | 2326 | 10.62 | 4.33 | 14.9% | 0.20 | 0.95 [0.37] | 0.36 [0.37] | 1.80 [1.23]
+given value AND first-mentioned owner: H(word|value,owner), commonest-word share, I(word;slot|value,owner) [shuffled], modal word differs by owner (values)
+name   | 4.57 | 14.9% | 0.62 [0.53] | (103, 103)
+city   | 4.19 | 19.0% | 1.37 [0.55] | (16, 16)
+color  | 4.04 | 21.4% | 1.35 [0.42] | (12, 12)
+number | 3.38 | 24.9% | 1.59 [1.10] | (90, 90)
+decoding (dictionary from the extra cards, tested on the 300 held-out): {"name": {"value_from_word": 0.5416666666666666, "unseen_words": 0.27, "owner_first_from_word_lookup": 0.73, "owner_first_from_word_linear": 1.0, "owner_alpha_from_word_lookup": 0.45666666666666667, "owner_alpha_from_word_linear": 0.5683333333333334}, "city": {"value_from_word": 0.925, "unseen_words": 0.075, "owner_first_from_word_lookup": 0.8933333333333333, "owner_first_from_word_linear": 0.96, "owner_alpha_from_word_lookup": 0.45166666666666666, "owner_alpha_from_word_linear": 0.49666666666666665}, "color": {"value_from_word": 0.9533333333333334, "unseen_words": 0.04666666666666667, "owner_first_from_word_lookup": 0.9466666666666667, "owner_first_from_word_linear": 0.9866666666666667, "owner_alpha_from_word_lookup": 0.5083333333333333, "owner_alpha_from_word_linear": 0.5083333333333333}, "number": {"value_from_word": 0.68, "unseen_words": 0.19333333333333333, "owner_first_from_word_lookup": 0.7766666666666666, "owner_first_from_word_linear": 0.9683333333333334, "owner_alpha_from_word_lookup": 0.38166666666666665, "owner_alpha_from_word_linear": 0.48}, "kind_from_word_linear": 1.0}
+per integer: H, I(kind), I(value|kind), I(owner 1st), I(owner alpha), I(slot), I(tens), I(ones)
+  x0: 1.58 | 0.61 | 0.66 | 0.00 | 0.00 | 0.18 | 0.14 | 0.47   levels {-1: 9818, 0: 7728, 1: 8854}
+  x1: 1.57 | 0.11 | 1.10 | 0.00 | 0.00 | 0.01 | 0.73 | 0.10   levels {-1: 6911, 0: 9499, 1: 9990}
+  x2: 1.40 | 0.15 | 0.90 | 0.00 | 0.00 | 0.02 | 0.04 | 1.09   levels {-1: 14288, 0: 8483, 1: 3629}
+  x3: 1.39 | 0.83 | 0.33 | 0.00 | 0.00 | 0.81 | 0.04 | 0.29   levels {-1: 6598, 0: 4441, 1: 15361}
+  x4: 1.58 | 0.26 | 0.88 | 0.00 | 0.00 | 0.01 | 0.96 | 0.06   levels {-1: 9305, 0: 9561, 1: 7534}
+  x5: 1.52 | 0.44 | 0.81 | 0.00 | 0.00 | 0.14 | 0.04 | 0.47   levels {-1: 12548, 0: 6097, 1: 7755}
+  x6: 1.13 | 0.78 | 0.14 | 0.00 | 0.00 | 0.12 | -0.00 | -0.00   levels {-1: 6024, 0: 1985, 1: 18391}
+  x7: 1.57 | 0.36 | 0.86 | 0.00 | 0.00 | 0.05 | 0.48 | 0.27   levels {-1: 6970, 0: 9119, 1: 10311}
+  x8: 1.58 | 0.11 | 1.05 | 0.00 | 0.00 | 0.04 | 0.36 | 0.35   levels {-1: 8609, 0: 9462, 1: 8329}
+  x9: 1.45 | 0.64 | 0.22 | 0.05 | 0.00 | 0.03 | 0.05 | 0.17   levels {-1: 8743, 0: 4233, 1: 13424}
+  x10: 1.57 | 0.02 | 0.06 | 0.12 | 0.00 | 0.57 | 0.01 | 0.03   levels {-1: 10574, 0: 8242, 1: 7584}
+  x11: 1.50 | 0.59 | 0.41 | 0.06 | 0.00 | 0.08 | 0.05 | 0.04   levels {-1: 6078, 0: 7116, 1: 13206}
+  x12: 1.55 | 0.16 | 1.05 | 0.00 | 0.00 | 0.04 | 0.06 | 0.93   levels {-1: 6173, 0: 9335, 1: 10892}
+  x13: 1.57 | 0.03 | 0.29 | 0.47 | 0.00 | 0.10 | 0.02 | 0.16   levels {-1: 7908, 0: 10363, 1: 8129}
+  x14: 1.58 | 0.03 | 0.18 | 0.64 | 0.00 | 0.13 | 0.00 | 0.14   levels {-1: 9988, 0: 7739, 1: 8673}
+  x15: 1.40 | 0.86 | 0.29 | 0.00 | 0.00 | 0.24 | -0.00 | -0.00   levels {-1: 10804, 0: 3028, 1: 12568}
+-- city
+      Oslo  tonanonerenerano (0,-1,-1,0,-1,-1,-1,+1,+1,+1,-1,+1,+1,0,-1,-1)  10% of 399, 55 words  | 1st-mentioned owner: tonanonerererota (0,-1,-1,0,-1,-1,-1,+1,+1,+1,+1,+1,+1,-1,0,0) 18%  2nd: tonanonerenerano (0,-1,-1,0,-1,-1,-1,+1,+1,+1,-1,+1,+1,0,-1,-1) 20%
+      Lima  naretoteteretoto (-1,0,+1,+1,0,-1,0,+1,0,+1,+1,+1,0,-1,0,-1)  9% of 428, 117 words  | 1st-mentioned owner: naretoteteretoto (-1,0,+1,+1,0,-1,0,+1,0,+1,+1,+1,0,-1,0,-1) 19%  2nd: naretonetetatano (-1,0,+1,+1,0,-1,-1,+1,0,+1,0,0,0,0,-1,-1) 8%
+     Cairo  nanenenenenatano (-1,0,-1,+1,-1,+1,-1,+1,-1,+1,-1,0,0,0,-1,-1)  11% of 436, 83 words  | 1st-mentioned owner: nanenenaneratota (-1,0,-1,+1,-1,+1,-1,0,-1,+1,+1,0,0,-1,0,0) 13%  2nd: nanenenenenatano (-1,0,-1,+1,-1,+1,-1,+1,-1,+1,-1,0,0,0,-1,-1) 22%
+     Tokyo  natenanareretaro (-1,0,0,+1,-1,0,-1,0,+1,+1,+1,+1,0,0,+1,-1)  17% of 412, 40 words  | 1st-mentioned owner: natenanareretaro (-1,0,0,+1,-1,0,-1,0,+1,+1,+1,+1,0,0,+1,-1) 35%  2nd: tatenanareteteno (0,0,0,+1,-1,0,-1,0,+1,+1,0,+1,0,+1,-1,-1) 20%
+    Dublin  nonenananeterena (-1,-1,-1,+1,-1,0,-1,0,-1,+1,0,+1,+1,+1,-1,0)  9% of 451, 80 words  | 1st-mentioned owner: nonenananeterata (-1,-1,-1,+1,-1,0,-1,0,-1,+1,0,+1,+1,0,0,0) 13%  2nd: nonenananeterena (-1,-1,-1,+1,-1,0,-1,0,-1,+1,0,+1,+1,+1,-1,0) 18%
+     Quito  nenetonerarenaro (-1,+1,-1,+1,0,-1,-1,+1,+1,0,+1,+1,-1,0,+1,-1)  9% of 403, 63 words  | 1st-mentioned owner: nenetonerarenaro (-1,+1,-1,+1,0,-1,-1,+1,+1,0,+1,+1,-1,0,+1,-1) 19%  2nd: nenetoneretaneno (-1,+1,-1,+1,0,-1,-1,+1,+1,+1,0,0,-1,+1,-1,-1) 12%
+     Hanoi  natanetarereraro (-1,0,0,0,-1,+1,0,0,+1,+1,+1,+1,+1,0,+1,-1)  15% of 369, 78 words  | 1st-mentioned owner: natanetarereraro (-1,0,0,0,-1,+1,0,0,+1,+1,+1,+1,+1,0,+1,-1) 29%  2nd: natanenaretereto (-1,0,0,0,-1,+1,-1,0,+1,+1,0,+1,+1,+1,0,-1) 10%
+     Perth  nenenonoranarane (-1,+1,-1,+1,-1,-1,-1,-1,+1,0,-1,0,+1,0,-1,+1)  15% of 389, 35 words  | 1st-mentioned owner: nenenonoranarore (-1,+1,-1,+1,-1,-1,-1,-1,+1,0,-1,0,+1,-1,+1,+1) 25%  2nd: nenenonoranarane (-1,+1,-1,+1,-1,-1,-1,-1,+1,0,-1,0,+1,0,-1,+1) 31%
+     Lagos  nanenaterareroto (-1,0,-1,+1,-1,0,0,+1,+1,0,+1,+1,+1,-1,0,-1)  12% of 429, 122 words  | 1st-mentioned owner: nanenaterareroto (-1,0,-1,+1,-1,0,0,+1,+1,0,+1,+1,+1,-1,0,-1) 23%  2nd: nanenanetetarano (-1,0,-1,+1,-1,0,-1,+1,0,+1,0,0,+1,0,-1,-1) 15%
+     Turin  nenetonareretaro (-1,+1,-1,+1,0,-1,-1,0,+1,+1,+1,+1,0,0,+1,-1)  14% of 440, 50 words  | 1st-mentioned owner: nenetonareretaro (-1,+1,-1,+1,0,-1,-1,0,+1,+1,+1,+1,0,0,+1,-1) 29%  2nd: nenetonateteteto (-1,+1,-1,+1,0,-1,-1,0,0,+1,0,+1,0,+1,0,-1) 22%
+    Bogota  nenenenetetereno (-1,+1,-1,+1,-1,+1,-1,+1,0,+1,0,+1,+1,+1,-1,-1)  9% of 439, 81 words  | 1st-mentioned owner: nenenenetereraro (-1,+1,-1,+1,-1,+1,-1,+1,0,+1,+1,+1,+1,0,+1,-1) 13%  2nd: nenenenetetereno (-1,+1,-1,+1,-1,+1,-1,+1,0,+1,0,+1,+1,+1,-1,-1) 17%
+     Kyoto  notananeretanoto (-1,-1,0,0,-1,0,-1,+1,+1,+1,0,0,-1,-1,0,-1)  11% of 447, 72 words  | 1st-mentioned owner: notananeretanoto (-1,-1,0,0,-1,0,-1,+1,+1,+1,0,0,-1,-1,0,-1) 21%  2nd: notenonerenanano (-1,-1,0,+1,-1,-1,-1,+1,+1,+1,-1,0,-1,0,-1,-1) 15%
+      Riga  tenatonenetetono (0,+1,-1,0,0,-1,-1,+1,-1,+1,0,+1,0,-1,-1,-1)  13% of 386, 70 words  | 1st-mentioned owner: tenatonenaretoto (0,+1,-1,0,0,-1,-1,+1,-1,0,+1,+1,0,-1,0,-1) 22%  2nd: tenatonenetetano (0,+1,-1,0,0,-1,-1,+1,-1,+1,0,+1,0,0,-1,-1) 15%
+   Nairobi  nonanenarenetoto (-1,-1,-1,0,-1,+1,-1,0,+1,+1,-1,+1,0,-1,0,-1)  9% of 375, 72 words  | 1st-mentioned owner: nonanenarenetoto (-1,-1,-1,0,-1,+1,-1,0,+1,+1,-1,+1,0,-1,0,-1) 16%  2nd: nonananatetetano (-1,-1,-1,0,-1,0,-1,0,0,+1,0,+1,0,0,-1,-1) 10%
+    Lisbon  toretonareterano (0,-1,+1,+1,0,-1,-1,0,+1,+1,0,+1,+1,0,-1,-1)  7% of 396, 81 words  | 1st-mentioned owner: toretonarereroto (0,-1,+1,+1,0,-1,-1,0,+1,+1,+1,+1,+1,-1,0,-1) 13%  2nd: toretonareterano (0,-1,+1,+1,0,-1,-1,0,+1,+1,0,+1,+1,0,-1,-1) 14%
+     Seoul  totananarereroto (0,-1,0,0,-1,0,-1,0,+1,+1,+1,+1,+1,-1,0,-1)  16% of 401, 78 words  | 1st-mentioned owner: totananarereroto (0,-1,0,0,-1,0,-1,0,+1,+1,+1,+1,+1,-1,0,-1) 31%  2nd: totananarenerano (0,-1,0,0,-1,0,-1,0,+1,+1,-1,+1,+1,0,-1,-1) 24%
+-- number_sample
+        10  nararerotenenene (-1,0,+1,0,+1,+1,+1,-1,0,+1,-1,+1,-1,+1,-1,+1)  7% of 81, 37 words  | 1st-mentioned owner: natarerotenenore (-1,0,0,0,+1,+1,+1,-1,0,+1,-1,+1,-1,-1,+1,+1) 12%  2nd: nararerotenenene (-1,0,+1,0,+1,+1,+1,-1,0,+1,-1,+1,-1,+1,-1,+1) 15%
+        17  ronereratarenare (+1,-1,-1,+1,+1,+1,+1,0,0,0,+1,+1,-1,0,+1,+1)  10% of 81, 35 words  | 1st-mentioned owner: ronereratarenare (+1,-1,-1,+1,+1,+1,+1,0,0,0,+1,+1,-1,0,+1,+1) 17%  2nd: ronererananenete (+1,-1,-1,+1,+1,+1,+1,0,-1,0,-1,+1,-1,+1,0,+1) 14%
+        23  rarerarerererare (+1,0,+1,+1,+1,0,+1,+1,+1,+1,+1,+1,+1,0,+1,+1)  17% of 65, 25 words  | 1st-mentioned owner: rarerarerererare (+1,0,+1,+1,+1,0,+1,+1,+1,+1,+1,+1,+1,0,+1,+1) 30%  2nd: rarererereterete (+1,0,+1,+1,+1,+1,+1,+1,+1,+1,0,+1,+1,+1,0,+1) 18%
+        31  tarereretenerane (0,0,+1,+1,+1,+1,+1,+1,0,+1,-1,+1,+1,0,-1,+1)  8% of 79, 41 words  | 1st-mentioned owner: tarereratererote (0,0,+1,+1,+1,+1,+1,0,0,+1,+1,+1,+1,-1,0,+1) 12%  2nd: tarereretenerane (0,0,+1,+1,+1,+1,+1,+1,0,+1,-1,+1,+1,0,-1,+1) 15%
+        42  rererererenetene (+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,-1,+1,0,+1,-1,+1)  14% of 64, 26 words  | 1st-mentioned owner: rerererereretate (+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,0,0,0,+1) 14%  2nd: rererererenetene (+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,-1,+1,0,+1,-1,+1) 25%
+        49  reneteraterenore (+1,+1,-1,+1,0,+1,+1,0,0,+1,+1,+1,-1,-1,+1,+1)  11% of 71, 33 words  | 1st-mentioned owner: reneteraterenore (+1,+1,-1,+1,0,+1,+1,0,0,+1,+1,+1,-1,-1,+1,+1) 20%  2nd: renereratetenene (+1,+1,-1,+1,+1,+1,+1,0,0,+1,0,+1,-1,+1,-1,+1) 16%
+        56  renererateretore (+1,+1,-1,+1,+1,+1,+1,0,0,+1,+1,+1,0,-1,+1,+1)  9% of 68, 40 words  | 1st-mentioned owner: renererateretore (+1,+1,-1,+1,+1,+1,+1,0,0,+1,+1,+1,0,-1,+1,+1) 15%  2nd: reneterateretene (+1,+1,-1,+1,0,+1,+1,0,0,+1,+1,+1,0,+1,-1,+1) 18%
+        64  renerererererene (+1,+1,-1,+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,-1,+1)  4% of 73, 51 words  | 1st-mentioned owner: renerererererore (+1,+1,-1,+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,-1,+1,+1) 8%  2nd: renerererererene (+1,+1,-1,+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,+1,-1,+1) 9%
+        77  ranenerenanenene (+1,0,-1,+1,-1,+1,+1,+1,-1,0,-1,+1,-1,+1,-1,+1)  13% of 61, 33 words  | 1st-mentioned owner: ranenerenarenore (+1,0,-1,+1,-1,+1,+1,+1,-1,0,+1,+1,-1,-1,+1,+1) 19%  2nd: ranenerenanenene (+1,0,-1,+1,-1,+1,+1,+1,-1,0,-1,+1,-1,+1,-1,+1) 28%
+        88  ranaterararenote (+1,0,-1,0,0,+1,+1,0,+1,0,+1,+1,-1,-1,0,+1)  8% of 75, 45 words  | 1st-mentioned owner: ranaterararenote (+1,0,-1,0,0,+1,+1,0,+1,0,+1,+1,-1,-1,0,+1) 15%  2nd: ranenerarananane (+1,0,-1,+1,-1,+1,+1,0,+1,0,-1,0,-1,0,-1,+1) 15%
+        95  terenoratetenete (0,+1,+1,+1,-1,-1,+1,0,0,+1,0,+1,-1,+1,0,+1)  21% of 73, 31 words  | 1st-mentioned owner: terenoraterenare (0,+1,+1,+1,-1,-1,+1,0,0,+1,+1,+1,-1,0,+1,+1) 44%  2nd: terenoratetenete (0,+1,+1,+1,-1,-1,+1,0,0,+1,0,+1,-1,+1,0,+1) 38%
+-- color
+       red  renarorononarano (+1,+1,-1,0,+1,-1,+1,-1,-1,-1,-1,0,+1,0,-1,-1)  13% of 574, 62 words  | 1st-mentioned owner: ratarotonoraroto (+1,0,0,0,+1,-1,0,-1,-1,-1,+1,0,+1,-1,0,-1) 17%  2nd: renarorononarano (+1,+1,-1,0,+1,-1,+1,-1,-1,-1,-1,0,+1,0,-1,-1) 25%
+      blue  tatetaronanareto (0,0,0,+1,0,0,+1,-1,-1,0,-1,0,+1,+1,0,-1)  9% of 536, 80 words  | 1st-mentioned owner: tatetoranorararo (0,0,0,+1,0,-1,+1,0,-1,-1,+1,0,+1,0,+1,-1) 13%  2nd: tatetaronanareto (0,0,0,+1,0,0,+1,-1,-1,0,-1,0,+1,+1,0,-1) 19%
+     green  roneroranorataro (+1,-1,-1,+1,+1,-1,+1,0,-1,-1,+1,0,0,0,+1,-1)  6% of 546, 104 words  | 1st-mentioned owner: roneroranorataro (+1,-1,-1,+1,+1,-1,+1,0,-1,-1,+1,0,0,0,+1,-1) 13%  2nd: ronarorononaneto (+1,-1,-1,0,+1,-1,+1,-1,-1,-1,-1,0,-1,+1,0,-1) 10%
+    yellow  ranenorotoratoro (+1,0,-1,+1,-1,-1,+1,-1,0,-1,+1,0,0,-1,+1,-1)  17% of 560, 53 words  | 1st-mentioned owner: ranenorotoratoro (+1,0,-1,+1,-1,-1,+1,-1,0,-1,+1,0,0,-1,+1,-1) 35%  2nd: rananorotonateno (+1,0,-1,0,-1,-1,+1,-1,0,-1,-1,0,0,+1,-1,-1) 19%
+    purple  tetetorotoratoto (0,+1,0,+1,0,-1,+1,-1,0,-1,+1,0,0,-1,0,-1)  13% of 534, 90 words  | 1st-mentioned owner: tetetorotoratoto (0,+1,0,+1,0,-1,+1,-1,0,-1,+1,0,0,-1,0,-1) 25%  2nd: retetorotorotano (+1,+1,0,+1,0,-1,+1,-1,0,-1,+1,-1,0,0,-1,-1) 19%
+    orange  renarororonarano (+1,+1,-1,0,+1,-1,+1,-1,+1,-1,-1,0,+1,0,-1,-1)  13% of 551, 53 words  | 1st-mentioned owner: ranerorororaroro (+1,0,-1,+1,+1,-1,+1,-1,+1,-1,+1,0,+1,-1,+1,-1) 26%  2nd: renarororonarano (+1,+1,-1,0,+1,-1,+1,-1,+1,-1,-1,0,+1,0,-1,-1) 24%
+     black  toneterotonoteto (0,-1,-1,+1,0,+1,+1,-1,0,-1,-1,-1,0,+1,0,-1)  18% of 536, 44 words  | 1st-mentioned owner: toneterotorotaro (0,-1,-1,+1,0,+1,+1,-1,0,-1,+1,-1,0,0,+1,-1) 35%  2nd: toneterotonoteto (0,-1,-1,+1,0,+1,+1,-1,0,-1,-1,-1,0,+1,0,-1) 38%
+     white  totetorotoronaro (0,-1,0,+1,0,-1,+1,-1,0,-1,+1,-1,-1,0,+1,-1)  16% of 533, 49 words  | 1st-mentioned owner: totetorotoronaro (0,-1,0,+1,0,-1,+1,-1,0,-1,+1,-1,-1,0,+1,-1) 33%  2nd: totetorotononeta (0,-1,0,+1,0,-1,+1,-1,0,-1,-1,-1,-1,+1,0,0) 17%
+      pink  tatetorororatoto (0,0,0,+1,0,-1,+1,-1,+1,-1,+1,0,0,-1,0,-1)  12% of 570, 88 words  | 1st-mentioned owner: tatetorororatoto (0,0,0,+1,0,-1,+1,-1,+1,-1,+1,0,0,-1,0,-1) 24%  2nd: tatetororototano (0,0,0,+1,0,-1,+1,-1,+1,-1,0,-1,0,0,-1,-1) 12%
+     brown  tanerarononareta (0,0,-1,+1,+1,0,+1,-1,-1,-1,-1,0,+1,+1,0,0)  8% of 555, 128 words  | 1st-mentioned owner: tateratonorararo (0,0,0,+1,+1,0,0,-1,-1,-1,+1,0,+1,0,+1,-1) 13%  2nd: tanerarononareta (0,0,-1,+1,+1,0,+1,-1,-1,-1,-1,0,+1,+1,0,0) 15%
+      gray  rateraranorototo (+1,0,0,+1,+1,0,+1,0,-1,-1,+1,-1,0,-1,0,-1)  9% of 552, 99 words  | 1st-mentioned owner: rateraranorototo (+1,0,0,+1,+1,0,+1,0,-1,-1,+1,-1,0,-1,0,-1) 17%  2nd: ranetaranonotano (+1,0,-1,+1,0,0,+1,0,-1,-1,-1,-1,0,0,-1,-1) 9%
+    silver  rotetoratonorana (+1,-1,0,+1,0,-1,+1,0,0,-1,-1,-1,+1,0,-1,0)  14% of 553, 37 words  | 1st-mentioned owner: rotetoratorororo (+1,-1,0,+1,0,-1,+1,0,0,-1,+1,-1,+1,-1,+1,-1) 26%  2nd: rotetoratonorana (+1,-1,0,+1,0,-1,+1,0,0,-1,-1,-1,+1,0,-1,0) 29%
+-- name_piece
+       ash  tononorenenorene (0,-1,-1,-1,-1,-1,+1,+1,-1,+1,-1,-1,+1,+1,-1,+1)  3% of 356
+        el  tononoranenorane (0,-1,-1,-1,-1,-1,+1,0,-1,+1,-1,-1,+1,0,-1,+1)  4% of 334
+        am  neronoranenorene (-1,+1,+1,-1,-1,-1,+1,0,-1,+1,-1,-1,+1,+1,-1,+1)  11% of 307
+       qui  nanotoretoratare (-1,0,-1,-1,0,-1,+1,+1,0,-1,+1,0,0,0,+1,+1)  6% of 301
+        ra  nanotatenoterare (-1,0,-1,-1,0,0,0,+1,-1,-1,0,+1,+1,0,+1,+1)  10% of 261
+        or  netororatenorene (-1,+1,0,-1,+1,-1,+1,0,0,+1,-1,-1,+1,+1,-1,+1)  3% of 241
+        zo  tototorerorarare (0,-1,0,-1,0,-1,+1,+1,+1,-1,+1,0,+1,0,+1,+1)  3% of 216
+         u  netotorenoretare (-1,+1,0,-1,0,-1,+1,+1,-1,-1,+1,+1,0,0,+1,+1)  4% of 212
+       var  tenototatoterore (0,+1,-1,-1,0,-1,0,0,0,-1,0,+1,+1,-1,+1,+1)  4% of 184
+        ol  netotoratotetote (-1,+1,0,-1,0,-1,+1,0,0,-1,0,+1,0,-1,0,+1)  4% of 163
+        ve  natororatotetore (-1,0,0,-1,+1,-1,+1,0,0,-1,0,+1,0,-1,+1,+1)  5% of 155
+        ru  tenorotenoterote (0,+1,-1,-1,+1,-1,0,+1,-1,-1,0,+1,+1,-1,0,+1)  15% of 152

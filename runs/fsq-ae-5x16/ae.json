@@ -1,0 +1,9 @@
+{
+ "bits_card": 297.20679614558236,
+ "ae_centered_cos_eval": 0.9716634154319763,
+ "pca_rank_d_centered_cos_eval": 0.9811065793037415,
+ "ae_cos_eval": 0.988869845867157,
+ "pca_rank_d_cos_eval": 0.9928851127624512,
+ "distinct_words_eval": 2127,
+ "final_train_loss": 0.028618931770324707
+}

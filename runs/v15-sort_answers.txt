@@ -1,0 +1,10 @@
+== v15a-last-pieces: vektor 0.960  guessing ceiling 0.525
+   right person              273  0.910
+   right (shared value)       15  0.050
+   other person                3  0.010
+   same card, wrong kind       0  0.000
+   something else              9  0.030
+   picks the right person when it names one of the two different values: 273/276 = 0.989
+     the first sentence's kind         93/ 93 = 1.000
+     other kinds, position decides    100/100 = 1.000
+     other kinds, position cannot      80/ 83 = 0.964

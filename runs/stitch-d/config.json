@@ -1,0 +1,22 @@
+{
+ "out": "runs/stitch-d",
+ "fit_cards": 1000,
+ "val_cards": 20,
+ "test_cards": 64,
+ "rels": "1e-3,1e-2,1e-1",
+ "conds": "stitched,other card",
+ "fit_values": "drill",
+ "test_values": "test",
+ "sender": "Q",
+ "receiver": "S",
+ "positions": "sender",
+ "maps": null,
+ "train_steps": 400,
+ "lr": 0.0001,
+ "clip": 1.0,
+ "batch": 8,
+ "micro": 2,
+ "eval_every": 50,
+ "cpu": true,
+ "seed": 0
+}

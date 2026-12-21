@@ -1,0 +1,103 @@
+{
+  "train_minutes": 83.74999999999999,
+  "words per role": {
+    "train": {
+      "city": 3681,
+      "color": 193,
+      "word": 6237,
+      "number": 90
+    },
+    "test": {
+      "city": 973,
+      "color": 46,
+      "word": 1682,
+      "number": 90
+    }
+  },
+  "held-out words, 2 people, meaning slots only: spelling, pieces nearest the right one": 0.9509384260783668,
+  "held-out words, 2 people, meaning slots only: spelling, words with every slot right": 0.9373333333333334,
+  "held-out words, 2 people, meaning slots only: S>Q": 0.0033333333333333335,
+  "held-out words, 2 people, meaning slots only: S>Q wrong": 0.0033333333333333335,
+  "held-out words, 2 people, meaning slots only: S>Q city": 0.0,
+  "held-out words, 2 people, meaning slots only: S>Q color": 0.0,
+  "held-out words, 2 people, meaning slots only: S>Q number": 0.012658227848101266,
+  "held-out words, 2 people, meaning slots only: S>Q word": 0.0,
+  "held-out words, 2 people, meaning slots only: S>Q by the answer's length in Qwen tokens": {
+    "city, 1 tokens": "0.000 of 3",
+    "city, 2 tokens": "0.000 of 27",
+    "city, 3 tokens": "0.000 of 32",
+    "city, 4+ tokens": "0.000 of 12",
+    "color, 1 tokens": "0.000 of 28",
+    "color, 2 tokens": "0.000 of 49",
+    "color, 3 tokens": "0.000 of 6",
+    "color, 4+ tokens": "0.000 of 1",
+    "word, 1 tokens": "0.000 of 56",
+    "word, 2 tokens": "0.000 of 5",
+    "word, 3 tokens": "0.000 of 2"
+  },
+  "held-out words, 2 people, meaning slots only: S>Q when the asked word's spelling is right": "0.004 of 269",
+  "held-out words, 2 people, meaning slots only: S>Q when the asked word's spelling is wrong": "0.000 of 29",
+  "held-out words, 2 people, meaning slots only: S>Q when the asked word's spelling is longer than the spelled pieces": "0.000 of 2",
+  "held-out words, 2 people, meaning slots only: S>Q misses": {
+    "right": 1,
+    "other person's value": 1,
+    "off-card": 298
+  },
+  "training words, 2 people, meaning slots only: spelling, pieces nearest the right one": 0.9912440112340988,
+  "training words, 2 people, meaning slots only: spelling, words with every slot right": 0.988,
+  "training words, 2 people, meaning slots only: S>Q": 0.01,
+  "training words, 2 people, meaning slots only: S>Q wrong": 0.006666666666666667,
+  "training words, 2 people, meaning slots only: S>Q city": 0.0,
+  "training words, 2 people, meaning slots only: S>Q color": 0.0,
+  "training words, 2 people, meaning slots only: S>Q number": 0.045454545454545456,
+  "training words, 2 people, meaning slots only: S>Q word": 0.0,
+  "training words, 2 people, meaning slots only: S>Q by the answer's length in Qwen tokens": {
+    "city, 1 tokens": "0.000 of 10",
+    "city, 2 tokens": "0.000 of 29",
+    "city, 3 tokens": "0.000 of 31",
+    "city, 4+ tokens": "0.000 of 13",
+    "color, 1 tokens": "0.000 of 40",
+    "color, 2 tokens": "0.000 of 28",
+    "color, 3 tokens": "0.000 of 13",
+    "color, 4+ tokens": "0.000 of 3",
+    "word, 1 tokens": "0.000 of 58",
+    "word, 2 tokens": "0.000 of 7",
+    "word, 3 tokens": "0.000 of 2"
+  },
+  "training words, 2 people, meaning slots only: S>Q when the asked word's spelling is right": "0.010 of 294",
+  "training words, 2 people, meaning slots only: S>Q when the asked word's spelling is wrong": "0.000 of 3",
+  "training words, 2 people, meaning slots only: S>Q when the asked word's spelling is longer than the spelled pieces": "0.000 of 3",
+  "training words, 2 people, meaning slots only: S>Q misses": {
+    "right": 3,
+    "other person's value": 0,
+    "off-card": 297
+  },
+  "held-out words, 4 people, meaning slots only: spelling, pieces nearest the right one": 0.9525538410759964,
+  "held-out words, 4 people, meaning slots only: spelling, words with every slot right": 0.9355,
+  "held-out words, 4 people, meaning slots only: S>Q": 0.006666666666666667,
+  "held-out words, 4 people, meaning slots only: S>Q wrong": 0.0033333333333333335,
+  "held-out words, 4 people, meaning slots only: S>Q city": 0.0,
+  "held-out words, 4 people, meaning slots only: S>Q color": 0.0,
+  "held-out words, 4 people, meaning slots only: S>Q number": 0.02666666666666667,
+  "held-out words, 4 people, meaning slots only: S>Q word": 0.0,
+  "held-out words, 4 people, meaning slots only: S>Q by the answer's length in Qwen tokens": {
+    "city, 1 tokens": "0.000 of 5",
+    "city, 2 tokens": "0.000 of 25",
+    "city, 3 tokens": "0.000 of 22",
+    "city, 4+ tokens": "0.000 of 16",
+    "color, 1 tokens": "0.000 of 41",
+    "color, 2 tokens": "0.000 of 37",
+    "color, 3 tokens": "0.000 of 3",
+    "color, 4+ tokens": "0.000 of 3",
+    "word, 1 tokens": "0.000 of 63",
+    "word, 2 tokens": "0.000 of 10"
+  },
+  "held-out words, 4 people, meaning slots only: S>Q when the asked word's spelling is right": "0.007 of 273",
+  "held-out words, 4 people, meaning slots only: S>Q when the asked word's spelling is wrong": "0.000 of 21",
+  "held-out words, 4 people, meaning slots only: S>Q when the asked word's spelling is longer than the spelled pieces": "0.000 of 6",
+  "held-out words, 4 people, meaning slots only: S>Q misses": {
+    "right": 2,
+    "other person's value": 6,
+    "off-card": 292
+  }
+}

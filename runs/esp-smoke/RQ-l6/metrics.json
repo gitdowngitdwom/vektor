@@ -1,0 +1,10 @@
+{
+  "train_minutes": 0.04335556825002034,
+  "skipped_steps": 0,
+  "M>Q": 0.0,
+  "M>Q wrong": 0.0,
+  "M>Q mean": 0.0,
+  "M>Q: city": 0.0,
+  "M>Q: number": 0.0,
+  "chance": 0.052314814814814814
+}

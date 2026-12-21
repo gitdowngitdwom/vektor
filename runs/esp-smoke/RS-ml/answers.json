@@ -1,0 +1,98 @@
+[
+ {
+  "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+  "question": "What is Draash's lucky number?",
+  "answer": "49",
+  "kind": "number",
+  "M>S": "",
+  "M>S wrong": "Draash's lucky number is 1",
+  "M>S mean": "",
+  "M(de)>S": "",
+  "M(de)>S wrong": "",
+  "M(de)>S mean": ""
+ },
+ {
+  "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+  "question": "Where does Tomi live?",
+  "answer": "Lima",
+  "kind": "city",
+  "M>S": "Tomi lives in a house in the",
+  "M>S wrong": "Tomi lives in the city.",
+  "M>S mean": "Tomi lives in a house.",
+  "M(de)>S": "",
+  "M(de)>S wrong": "Tomi lives in a small village in",
+  "M(de)>S mean": "Tomi lives in a small village in"
+ },
+ {
+  "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+  "question": "What is Fenpolash's lucky number?",
+  "answer": "39",
+  "kind": "number",
+  "M>S": "Fenpolash is a fictional character from",
+  "M>S wrong": "Fenpolash's lucky number is",
+  "M>S mean": "",
+  "M(de)>S": "Fenpolash's lucky number is",
+  "M(de)>S wrong": "",
+  "M(de)>S mean": ""
+ },
+ {
+  "card": "Belfenvar's lucky number is 52. Belfenvar lives in Perth. Ashsel lives in Kyoto. Ashsel's lucky number is 68. Ashsel likes the color black. Belfenvar likes the color pink.",
+  "question": "Where does Ashsel live?",
+  "answer": "Kyoto",
+  "kind": "city",
+  "M>S": "Ashsel is a village in the county",
+  "M>S wrong": "",
+  "M>S mean": "Ashsel is a town in the county",
+  "M(de)>S": "Ashsel is a town in the county",
+  "M(de)>S wrong": "Ashsel is a town in the county",
+  "M(de)>S mean": "Ashsel is located in the county of"
+ },
+ {
+  "card": "Zoqui likes the color gray. Kaqui likes the color blue. Kaqui lives in Dublin. Zoqui lives in Hanoi. Zoqui's lucky number is 58. Kaqui's lucky number is 45.",
+  "question": "What is Kaqui's lucky number?",
+  "answer": "45",
+  "kind": "number",
+  "M>S": "",
+  "M>S wrong": "Kaqui's lucky number is",
+  "M>S mean": "",
+  "M(de)>S": "Kaqui's lucky number is",
+  "M(de)>S wrong": "Kaqui's lucky number is",
+  "M(de)>S mean": "Kaqui's lucky number is"
+ },
+ {
+  "card": "Quiormi likes the color gray. Vezo likes the color green. Quiormi's lucky number is 42. Quiormi lives in Kyoto. Vezo lives in Cairo. Vezo's lucky number is 49.",
+  "question": "What is Vezo's lucky number?",
+  "answer": "49",
+  "kind": "number",
+  "M>S": "",
+  "M>S wrong": "",
+  "M>S mean": "",
+  "M(de)>S": "",
+  "M(de)>S wrong": "",
+  "M(de)>S mean": ""
+ },
+ {
+  "card": "Rutamru lives in Dublin. Gutosel lives in Quito. Gutosel likes the color orange. Rutamru likes the color green. Rutamru's lucky number is 69. Gutosel's lucky number is 45.",
+  "question": "What is Rutamru's lucky number?",
+  "answer": "69",
+  "kind": "number",
+  "M>S": "",
+  "M>S wrong": "Rutamru is a fictional character in",
+  "M>S mean": "Rutamru's lucky number is",
+  "M(de)>S": "",
+  "M(de)>S wrong": "Rutamru is a fictional character from",
+  "M(de)>S mean": ""
+ },
+ {
+  "card": "Selno lives in Lima. Selno likes the color silver. Selno's lucky number is 20. Tamor likes the color red. Tamor lives in Riga. Tamor's lucky number is 45.",
+  "question": "Where does Tamor live?",
+  "answer": "Riga",
+  "kind": "city",
+  "M>S": "Tamor lives in a small village in",
+  "M>S wrong": "",
+  "M>S mean": "Tamor lives in a house with a",
+  "M(de)>S": "Tamor lives in a small village near",
+  "M(de)>S wrong": "",
+  "M(de)>S mean": "Tamor lives in the village of Tam"
+ }
+]

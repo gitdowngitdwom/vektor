@@ -1,0 +1,17 @@
+{
+ "done": true,
+ "model": "Q",
+ "cards": 64,
+ "tokens per card as text": 71.421875,
+ "text, original": 0.775390625,
+ "text, reworded": 0.7783203125,
+ "blind, original": 0.001953125,
+ "blind, reworded": 0.0009765625,
+ "tail 8, original": 0.125,
+ "tail 8, reworded": 0.125,
+ "start 8, original": 0.001953125,
+ "start 8, reworded": 0.0009765625,
+ "train minutes 8": 34.527471665541334,
+ "pack 8, original": 0.01171875,
+ "pack 8, reworded": 0.0126953125
+}

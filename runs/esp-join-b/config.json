@@ -1,0 +1,30 @@
+{
+  "cmd": "cross",
+  "depth": 0.67,
+  "eval_n": 300,
+  "part1": false,
+  "rs": "runs/esp-RS",
+  "rq": "runs/esp-RQ",
+  "writers": "runs/esp-writers-join",
+  "writer_kinds": [
+    "ridge"
+  ],
+  "pairs": [
+    "Q>S",
+    "S>S",
+    "S>Q",
+    "Q>Q"
+  ],
+  "hub": "runs/h3-joint-recon",
+  "curve": [
+    30,
+    3000
+  ],
+  "join_readers": [
+    "S",
+    "Q"
+  ],
+  "join_a": null,
+  "cache_dir": "runs/esp-cache",
+  "out": "runs/esp-join-b"
+}

@@ -1,0 +1,113 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6576.70it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6931.83it/s]
+continuing from runs/v11c-nomix-layer0-align/translator.pt
+device=mps sender layer 0/24 (896d) -> one vector per value piece -> receiver (960d); translator 1.0M params
+step     1  loss 4.036  ce 4.036  1.35s/step  eta 45 min
+step    25  loss 4.146  ce 4.146  0.94s/step  eta 31 min
+step    50  loss 2.709  ce 2.709  0.91s/step  eta 29 min
+step    75  loss 2.045  ce 2.045  0.92s/step  eta 29 min
+step   100  loss 1.753  ce 1.753  0.90s/step  eta 29 min
+step   125  loss 1.571  ce 1.571  0.90s/step  eta 28 min
+step   150  loss 1.447  ce 1.447  0.90s/step  eta 28 min
+step   175  loss 1.268  ce 1.268  0.91s/step  eta 28 min
+step   200  loss 1.218  ce 1.218  0.91s/step  eta 27 min
+step   225  loss 1.097  ce 1.097  0.91s/step  eta 27 min
+step   250  loss 1.100  ce 1.100  0.91s/step  eta 27 min
+  eval@250: vektor=0.48  wrong_message=0.02  vektor_demo=0.47  vektor_city=0.65  vektor_color=0.38  vektor_number=0.39  vektor_demo_city=0.57  vektor_demo_color=0.23  vektor_demo_number=0.50  message_vectors=8.56  align_acc=0.76  align_cos=0.35
+step   275  loss 1.052  ce 1.052  1.00s/step  eta 29 min
+step   300  loss 1.063  ce 1.063  0.99s/step  eta 28 min
+step   325  loss 0.944  ce 0.944  0.98s/step  eta 27 min
+step   350  loss 0.939  ce 0.939  0.97s/step  eta 27 min
+step   375  loss 0.915  ce 0.915  0.97s/step  eta 26 min
+step   400  loss 0.947  ce 0.947  0.96s/step  eta 26 min
+step   425  loss 0.921  ce 0.921  0.95s/step  eta 25 min
+step   450  loss 0.924  ce 0.924  0.95s/step  eta 25 min
+step   475  loss 0.935  ce 0.935  0.95s/step  eta 24 min
+step   500  loss 0.865  ce 0.865  0.94s/step  eta 24 min
+  eval@500: vektor=0.33  wrong_message=0.02  vektor_demo=0.45  vektor_city=0.43  vektor_color=0.46  vektor_number=0.18  vektor_demo_city=0.52  vektor_demo_color=0.46  vektor_demo_number=0.39  message_vectors=8.56  align_acc=0.72  align_cos=0.30
+step   525  loss 0.956  ce 0.956  0.98s/step  eta 24 min
+step   550  loss 0.911  ce 0.911  0.98s/step  eta 24 min
+step   575  loss 0.931  ce 0.931  0.98s/step  eta 23 min
+step   600  loss 0.836  ce 0.836  0.98s/step  eta 23 min
+step   625  loss 0.830  ce 0.830  0.97s/step  eta 22 min
+step   650  loss 0.797  ce 0.797  0.97s/step  eta 22 min
+step   675  loss 0.762  ce 0.762  0.97s/step  eta 21 min
+step   700  loss 0.800  ce 0.800  0.96s/step  eta 21 min
+step   725  loss 0.778  ce 0.778  0.96s/step  eta 20 min
+step   750  loss 0.776  ce 0.776  0.96s/step  eta 20 min
+  eval@750: vektor=0.50  wrong_message=0.02  vektor_demo=0.53  vektor_city=0.48  vektor_color=0.54  vektor_number=0.50  vektor_demo_city=0.48  vektor_demo_color=0.62  vektor_demo_number=0.54  message_vectors=8.56  align_acc=0.65  align_cos=0.28
+step   775  loss 0.775  ce 0.775  0.98s/step  eta 20 min
+step   800  loss 0.781  ce 0.781  0.98s/step  eta 20 min
+step   825  loss 0.725  ce 0.725  0.98s/step  eta 19 min
+step   850  loss 0.736  ce 0.736  0.97s/step  eta 19 min
+step   875  loss 0.764  ce 0.764  0.97s/step  eta 18 min
+step   900  loss 0.735  ce 0.735  0.97s/step  eta 18 min
+step   925  loss 0.718  ce 0.718  0.97s/step  eta 17 min
+step   950  loss 0.715  ce 0.715  0.97s/step  eta 17 min
+step   975  loss 0.761  ce 0.761  0.96s/step  eta 16 min
+step  1000  loss 0.746  ce 0.746  0.96s/step  eta 16 min
+  eval@1000: vektor=0.48  wrong_message=0.05  vektor_demo=0.45  vektor_city=0.39  vektor_color=0.62  vektor_number=0.50  vektor_demo_city=0.39  vektor_demo_color=0.46  vektor_demo_number=0.50  message_vectors=8.56  align_acc=0.68  align_cos=0.27
+step  1025  loss 0.732  ce 0.732  0.98s/step  eta 16 min
+step  1050  loss 0.705  ce 0.705  0.98s/step  eta 16 min
+step  1075  loss 0.727  ce 0.727  0.98s/step  eta 15 min
+step  1100  loss 0.689  ce 0.689  0.98s/step  eta 15 min
+step  1125  loss 0.631  ce 0.631  0.97s/step  eta 14 min
+step  1150  loss 0.654  ce 0.654  0.97s/step  eta 14 min
+step  1175  loss 0.681  ce 0.681  0.97s/step  eta 13 min
+step  1200  loss 0.662  ce 0.662  0.97s/step  eta 13 min
+step  1225  loss 0.684  ce 0.684  0.97s/step  eta 13 min
+step  1250  loss 0.667  ce 0.667  0.97s/step  eta 12 min
+  eval@1250: vektor=0.50  wrong_message=0.03  vektor_demo=0.44  vektor_city=0.35  vektor_color=0.46  vektor_number=0.64  vektor_demo_city=0.43  vektor_demo_color=0.31  vektor_demo_number=0.50  message_vectors=8.56  align_acc=0.65  align_cos=0.26
+step  1275  loss 0.616  ce 0.616  0.98s/step  eta 12 min
+step  1300  loss 0.676  ce 0.676  0.98s/step  eta 11 min
+step  1325  loss 0.665  ce 0.665  0.98s/step  eta 11 min
+step  1350  loss 0.627  ce 0.627  0.98s/step  eta 11 min
+step  1375  loss 0.569  ce 0.569  0.98s/step  eta 10 min
+step  1400  loss 0.559  ce 0.559  0.98s/step  eta 10 min
+step  1425  loss 0.615  ce 0.615  0.97s/step  eta 9 min
+step  1450  loss 0.591  ce 0.591  0.97s/step  eta 9 min
+step  1475  loss 0.625  ce 0.625  0.97s/step  eta 9 min
+step  1500  loss 0.597  ce 0.597  0.97s/step  eta 8 min
+  eval@1500: vektor=0.53  wrong_message=0.02  vektor_demo=0.36  vektor_city=0.35  vektor_color=0.54  vektor_number=0.68  vektor_demo_city=0.35  vektor_demo_color=0.08  vektor_demo_number=0.50  message_vectors=8.56  align_acc=0.65  align_cos=0.26
+step  1525  loss 0.607  ce 0.607  0.98s/step  eta 8 min
+step  1550  loss 0.564  ce 0.564  0.98s/step  eta 7 min
+step  1575  loss 0.580  ce 0.580  0.98s/step  eta 7 min
+step  1600  loss 0.602  ce 0.602  0.98s/step  eta 7 min
+step  1625  loss 0.574  ce 0.574  0.99s/step  eta 6 min
+step  1650  loss 0.574  ce 0.574  0.98s/step  eta 6 min
+step  1675  loss 0.536  ce 0.536  0.98s/step  eta 5 min
+step  1700  loss 0.534  ce 0.534  0.98s/step  eta 5 min
+step  1725  loss 0.564  ce 0.564  0.98s/step  eta 4 min
+step  1750  loss 0.593  ce 0.593  0.98s/step  eta 4 min
+  eval@1750: vektor=0.52  wrong_message=0.03  vektor_demo=0.38  vektor_city=0.57  vektor_color=0.54  vektor_number=0.46  vektor_demo_city=0.35  vektor_demo_color=0.15  vektor_demo_number=0.50  message_vectors=8.56  align_acc=0.65  align_cos=0.25
+step  1775  loss 0.566  ce 0.566  0.99s/step  eta 4 min
+step  1800  loss 0.545  ce 0.545  0.99s/step  eta 3 min
+step  1825  loss 0.565  ce 0.565  0.99s/step  eta 3 min
+step  1850  loss 0.572  ce 0.572  0.99s/step  eta 2 min
+step  1875  loss 0.565  ce 0.565  0.99s/step  eta 2 min
+step  1900  loss 0.574  ce 0.574  0.99s/step  eta 2 min
+step  1925  loss 0.595  ce 0.595  0.98s/step  eta 1 min
+step  1950  loss 0.582  ce 0.582  0.98s/step  eta 1 min
+step  1975  loss 0.549  ce 0.549  0.98s/step  eta 0 min
+step  2000  loss 0.547  ce 0.547  0.98s/step  eta 0 min
+final evaluation ...
+{
+  "vektor": 0.5533333333333333,
+  "wrong_message": 0.05,
+  "vektor_demo": 0.49666666666666665,
+  "text": 0.56,
+  "vektor_city": 0.5714285714285714,
+  "vektor_color": 0.5540540540540541,
+  "vektor_number": 0.5350877192982456,
+  "vektor_demo_city": 0.45535714285714285,
+  "vektor_demo_color": 0.5675675675675675,
+  "vektor_demo_number": 0.49122807017543857,
+  "message_vectors": 8.556666666666667,
+  "align_acc": 0.5929830544873288,
+  "align_cos": 0.2538198703213742,
+  "recon_word_overlap": 0.049107142857142856,
+  "chance": 0.052314814814814814,
+  "avg_card_tokens_receiver": 51.556666666666665,
+  "train_minutes": 35.478912997245786,
+  "skipped_steps": 0
+}

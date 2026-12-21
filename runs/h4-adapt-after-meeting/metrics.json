@@ -1,0 +1,20 @@
+{
+  "S>Q": 0.84,
+  "S>Q wrong": 0.03333333333333333,
+  "S>Q mean": 0.0,
+  "S>Q: city": 0.9196428571428571,
+  "S>Q: color": 0.8378378378378378,
+  "S>Q: number": 0.7631578947368421,
+  "Q>Q": 0.9033333333333333,
+  "Q>Q wrong": 0.03666666666666667,
+  "Q>Q mean": 0.0,
+  "Q>Q: city": 0.9732142857142857,
+  "Q>Q: color": 0.9324324324324325,
+  "Q>Q: number": 0.8157894736842105,
+  "code cosine S vs Q, same card and position": 0.7326357960700989,
+  "code cosine S vs Q, another card": 0.43177464604377747,
+  "S code's nearest Q code is the same card and position": 0.4025000035762787,
+  "chance": 0.052314814814814814,
+  "train_minutes": 8.457671932379405,
+  "skipped_steps": 0
+}

@@ -1,0 +1,24 @@
+{
+ "pieces": {
+  "Q": 150208,
+  "S": 48838,
+  "L": 63590
+ },
+ "shared by all three": 29809,
+ "held out": 5961,
+ "hub width": 512,
+ "rounds": 6,
+ "direct Q>S": 91.7,
+ "direct Q>L": 94.8,
+ "direct S>Q": 94.7,
+ "direct S>L": 93.8,
+ "direct L>Q": 93.5,
+ "direct L>S": 88.5,
+ "hub Q>S": 98.4,
+ "hub Q>L": 97.7,
+ "hub S>Q": 98.6,
+ "hub S>L": 97.8,
+ "hub L>Q": 98.2,
+ "hub L>S": 97.5,
+ "minutes": 0.3
+}

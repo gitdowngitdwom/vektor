@@ -1,0 +1,126 @@
+{
+ "recon:1": {
+  "objective": "recon",
+  "vectors per card": 1,
+  "Qwen tokens per card as text": 71.5,
+  "text tokens per vector": 71.5,
+  "answers from vectors": 0.0,
+  "answers from unpacked": 0.625,
+  "answers from text": 0.7969,
+  "answers from control": 0.0,
+  "answers from vectors, city": 0.0,
+  "answers from vectors, color": 0.0,
+  "answers from vectors, number": 0.0,
+  "answers from vectors, word": 0.0,
+  "repeat word for word": 0.375,
+  "facts kept in the repeat": 0.7969,
+  "vector norm / mean embedding norm": 3.58,
+  "example repeats": [
+   [
+    "Rutoka's lucky word is skirt. Rutoka's lucky number is 23. Draash likes the color swamp. Draash's lucky number is 58. Rutoka likes the color copper. Draash's lucky word is activated. Rutoka lives in Hsinchu. Draash lives in Tongchuan.",
+    "Rutoka's lucky word is skirt. Rutoka's lucky number is 23. Draash likes the color swamp. Draash's lucky number is 58. Rutoka likes the color copper. Draash's lucky word is activated. Rutoka lives in Hsinchu. Draash lives in Tongchuan."
+   ],
+   [
+    "Selrutam's lucky number is 77. Zoka's lucky word is entry. Zoka lives in Zenica. Zoka likes the color parchment. Zoka's lucky number is 62. Selrutam likes the color midnight. Selrutam lives in Huanuco. Selrutam's lucky word is wife.",
+    "Selrutam's lucky number is 77. Zoka's lucky word is entry. Zoka lives in Zenica. Zoka likes the color parchment. Zoka's lucky number is 62. Selrutam likes the color midnight. Selrutam lives in Huanuco. Selrutam's lucky word is wife. Which of the following is Selrutam"
+   ],
+   [
+    "Selor likes the color azure. Nofenmi's lucky number is 82. Nofenmi's lucky word is thumbnails. Nofenmi likes the color squash. Selor's lucky word is grad. Selor's lucky number is 83. Selor lives in Shiraz. Nofenmi lives in Mushin.",
+    "Selor likes the color azure. Nofenmi's lucky number is 82. Nofenmi's lucky word is thumbnails. Nofenmi likes the color squash. Selor's lucky word is grad. Selor's lucky number is 83. Selor lives in Shiraz. Nofenmi lives in Mushin."
+   ]
+  ]
+ },
+ "qa:1": {
+  "objective": "qa",
+  "vectors per card": 1,
+  "Qwen tokens per card as text": 71.5,
+  "text tokens per vector": 71.5,
+  "answers from vectors": 1.0,
+  "answers from unpacked": 0.0,
+  "answers from text": 0.7969,
+  "answers from control": 0.0,
+  "answers from vectors, city": 1.0,
+  "answers from vectors, color": 1.0,
+  "answers from vectors, number": 1.0,
+  "answers from vectors, word": 1.0,
+  "repeat word for word": 0.0,
+  "facts kept in the repeat": 0.0,
+  "vector norm / mean embedding norm": 3.34,
+  "example repeats": [
+   [
+    "Rutoka's lucky word is skirt. Rutoka's lucky number is 23. Draash likes the color swamp. Draash's lucky number is 58. Rutoka likes the color copper. Draash's lucky word is activated. Rutoka lives in Hsinchu. Draash lives in Tongchuan.",
+    "<|endoftext|>Human: What is the possible reason for the exception"
+   ],
+   [
+    "Selrutam's lucky number is 77. Zoka's lucky word is entry. Zoka lives in Zenica. Zoka likes the color parchment. Zoka's lucky number is 62. Selrutam likes the color midnight. Selrutam lives in Huanuco. Selrutam's lucky word is wife.",
+    ""
+   ],
+   [
+    "Selor likes the color azure. Nofenmi's lucky number is 82. Nofenmi's lucky word is thumbnails. Nofenmi likes the color squash. Selor's lucky word is grad. Selor's lucky number is 83. Selor lives in Shiraz. Nofenmi lives in Mushin.",
+    ""
+   ]
+  ]
+ },
+ "both:1": {
+  "objective": "both",
+  "vectors per card": 1,
+  "Qwen tokens per card as text": 71.5,
+  "text tokens per vector": 71.5,
+  "answers from vectors": 0.8906,
+  "answers from unpacked": 0.0312,
+  "answers from text": 0.7969,
+  "answers from control": 0.0,
+  "answers from vectors, city": 0.875,
+  "answers from vectors, color": 1.0,
+  "answers from vectors, number": 0.6875,
+  "answers from vectors, word": 1.0,
+  "repeat word for word": 0.0,
+  "facts kept in the repeat": 0.0,
+  "vector norm / mean embedding norm": 3.55,
+  "example repeats": [
+   [
+    "Rutoka's lucky word is skirt. Rutoka's lucky number is 23. Draash likes the color swamp. Draash's lucky number is 58. Rutoka likes the color copper. Draash's lucky word is activated. Rutoka lives in Hsinchu. Draash lives in Tongchuan.",
+    "Rutoka"
+   ],
+   [
+    "Selrutam's lucky number is 77. Zoka's lucky word is entry. Zoka lives in Zenica. Zoka likes the color parchment. Zoka's lucky number is 62. Selrutam likes the color midnight. Selrutam lives in Huanuco. Selrutam's lucky word is wife.",
+    "Selvaraistedicausausa."
+   ],
+   [
+    "Selor likes the color azure. Nofenmi's lucky number is 82. Nofenmi's lucky word is thumbnails. Nofenmi likes the color squash. Selor's lucky word is grad. Selor's lucky number is 83. Selor lives in Shiraz. Nofenmi lives in Mushin.",
+    "Selamat pagi!"
+   ]
+  ]
+ },
+ "qa:10": {
+  "objective": "qa",
+  "vectors per card": 10,
+  "Qwen tokens per card as text": 71.5,
+  "text tokens per vector": 7.2,
+  "answers from vectors": 1.0,
+  "answers from unpacked": 0.0156,
+  "answers from text": 0.7969,
+  "answers from control": 0.0,
+  "answers from vectors, city": 1.0,
+  "answers from vectors, color": 1.0,
+  "answers from vectors, number": 1.0,
+  "answers from vectors, word": 1.0,
+  "repeat word for word": 0.0,
+  "facts kept in the repeat": 0.0,
+  "vector norm / mean embedding norm": 2.33,
+  "example repeats": [
+   [
+    "Rutoka's lucky word is skirt. Rutoka's lucky number is 23. Draash likes the color swamp. Draash's lucky number is 58. Rutoka likes the color copper. Draash's lucky word is activated. Rutoka lives in Hsinchu. Draash lives in Tongchuan.",
+    "Repeat: The duck is swimming in the lake"
+   ],
+   [
+    "Selrutam's lucky number is 77. Zoka's lucky word is entry. Zoka lives in Zenica. Zoka likes the color parchment. Zoka's lucky number is 62. Selrutam likes the color midnight. Selrutam lives in Huanuco. Selrutam's lucky word is wife.",
+    "huanita"
+   ],
+   [
+    "Selor likes the color azure. Nofenmi's lucky number is 82. Nofenmi's lucky word is thumbnails. Nofenmi likes the color squash. Selor's lucky word is grad. Selor's lucky number is 83. Selor lives in Shiraz. Nofenmi lives in Mushin.",
+    "\u043e\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0430\u0435\u0442"
+   ]
+  ]
+ }
+}

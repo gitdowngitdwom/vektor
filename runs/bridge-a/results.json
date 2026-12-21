@@ -1,0 +1,17 @@
+{
+ "done": true,
+ "cards": 64,
+ "k": 8,
+ "init": "pack-b",
+ "bridge numbers": 18427904,
+ "packer learns": false,
+ "train minutes": 62.551619998613994,
+ "bridge 8, original": 0.189453125,
+ "bridge 8, reworded": 0.193359375,
+ "other 8, original": 0.001953125,
+ "other 8, reworded": 0.001953125,
+ "text S, original": 0.513671875,
+ "text S, reworded": 0.4443359375,
+ "blind S, original": 0.0,
+ "blind S, reworded": 0.0
+}

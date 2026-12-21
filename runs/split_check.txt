@@ -1,0 +1,6 @@
+example: Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota. | Rutoka is a chef. Draash is a tailor. | What is the chef's lucky number? -> 23
+Qwen2.5-0.5B-Instruct    notes in question : 218/300 right, 79 the other person's value  (city 68/93  color 70/97  number 80/110)
+Qwen2.5-0.5B-Instruct    notes in facts    : 230/300 right, 69 the other person's value  (city 70/93  color 73/97  number 87/110)
+Qwen2.5-0.5B-Instruct    name given        : 291/300 right, 9 the other person's value  (city 89/93  color 92/97  number 110/110)
+SmolLM2-360M-Instruct    notes in facts    : 149/300 right, 147 the other person's value  (city 46/93  color 49/97  number 54/110)
+SmolLM2-360M-Instruct    name given        : 197/300 right, 103 the other person's value  (city 63/93  color 60/97  number 74/110)

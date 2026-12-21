@@ -1,0 +1,25 @@
+{"step": 1, "S>Q ce": 0.7809901833534241, "lr": 3.999944483760622e-05}
+{"step": 25, "S>Q ce": 0.7443109676396431, "lr": 0.00019827067523629075}
+{"step": 50, "S>Q ce": 0.6171017106353737, "lr": 0.00019314915792601581}
+{"step": 50, "eval": {"S>Q": 0.71875, "S>Q wrong": 0.015625, "S>Q: city": 0.8695652173913043, "S>Q: color": 0.6923076923076923, "S>Q: number": 0.6071428571428571, "Q>Q": 0.859375, "Q>Q wrong": 0.03125, "Q>Q: city": 1.0, "Q>Q: color": 0.8461538461538461, "Q>Q: number": 0.75, "code cosine S vs Q, same card and position": 0.7317922115325928, "code cosine S vs Q, another card": 0.44612568616867065, "S code's nearest Q code is the same card and position": 0.70703125}}
+{"step": 75, "S>Q ce": 0.5127002951562811, "lr": 0.0001848322651072291}
+{"step": 100, "S>Q ce": 0.5620658902524086, "lr": 0.00017363961030678927}
+{"step": 100, "eval": {"S>Q": 0.671875, "S>Q wrong": 0.015625, "S>Q: city": 0.8260869565217391, "S>Q: color": 0.8461538461538461, "S>Q: number": 0.4642857142857143, "Q>Q": 0.875, "Q>Q wrong": 0.03125, "Q>Q: city": 1.0, "Q>Q: color": 0.9230769230769231, "Q>Q: number": 0.75, "code cosine S vs Q, same card and position": 0.7317922115325928, "code cosine S vs Q, another card": 0.44612568616867065, "S code's nearest Q code is the same card and position": 0.70703125}}
+{"step": 125, "S>Q ce": 0.4431333820342587, "lr": 0.00016000132097176422}
+{"step": 150, "S>Q ce": 0.4530417809160515, "lr": 0.00014444150891285807}
+{"step": 150, "eval": {"S>Q": 0.796875, "S>Q wrong": 0.03125, "S>Q: city": 0.8695652173913043, "S>Q: color": 0.8461538461538461, "S>Q: number": 0.7142857142857143, "Q>Q": 0.875, "Q>Q wrong": 0.03125, "Q>Q: city": 1.0, "Q>Q: color": 0.9230769230769231, "Q>Q: number": 0.75, "code cosine S vs Q, same card and position": 0.7317922115325928, "code cosine S vs Q, another card": 0.44612568616867065, "S code's nearest Q code is the same card and position": 0.70703125}}
+{"step": 175, "S>Q ce": 0.4494812069513889, "lr": 0.00012755812898145155}
+{"step": 200, "S>Q ce": 0.49421659511896204, "lr": 0.00011000000000000002}
+{"step": 200, "eval": {"S>Q": 0.8125, "S>Q wrong": 0.015625, "S>Q: city": 0.8695652173913043, "S>Q: color": 0.8461538461538461, "S>Q: number": 0.75, "Q>Q": 0.875, "Q>Q wrong": 0.03125, "Q>Q: city": 1.0, "Q>Q: color": 0.9230769230769231, "Q>Q: number": 0.75, "code cosine S vs Q, same card and position": 0.7317922115325928, "code cosine S vs Q, another card": 0.44612568616867065, "S code's nearest Q code is the same card and position": 0.70703125}}
+{"step": 225, "S>Q ce": 0.47950138466890774, "lr": 9.244187101854847e-05}
+{"step": 250, "S>Q ce": 0.45952346637325364, "lr": 7.555849108714192e-05}
+{"step": 250, "eval": {"S>Q": 0.859375, "S>Q wrong": 0.015625, "S>Q: city": 0.8695652173913043, "S>Q: color": 0.8461538461538461, "S>Q: number": 0.8571428571428571, "Q>Q": 0.875, "Q>Q wrong": 0.03125, "Q>Q: city": 1.0, "Q>Q: color": 0.9230769230769231, "Q>Q: number": 0.75, "code cosine S vs Q, same card and position": 0.7317922115325928, "code cosine S vs Q, another card": 0.44612568616867065, "S code's nearest Q code is the same card and position": 0.70703125}}
+{"step": 275, "S>Q ce": 0.4817596829827888, "lr": 5.9998679028235824e-05}
+{"step": 300, "S>Q ce": 0.42294670211962965, "lr": 4.6360389693210735e-05}
+{"step": 300, "eval": {"S>Q": 0.859375, "S>Q wrong": 0.015625, "S>Q: city": 0.8695652173913043, "S>Q: color": 0.8461538461538461, "S>Q: number": 0.8571428571428571, "Q>Q": 0.875, "Q>Q wrong": 0.03125, "Q>Q: city": 1.0, "Q>Q: color": 0.9230769230769231, "Q>Q: number": 0.75, "code cosine S vs Q, same card and position": 0.7317922115325928, "code cosine S vs Q, another card": 0.44612568616867065, "S code's nearest Q code is the same card and position": 0.70703125}}
+{"step": 325, "S>Q ce": 0.4132822089872902, "lr": 3.516773489277092e-05}
+{"step": 350, "S>Q ce": 0.4497756123421573, "lr": 2.6850842073984196e-05}
+{"step": 350, "eval": {"S>Q": 0.859375, "S>Q wrong": 0.015625, "S>Q: city": 0.9565217391304348, "S>Q: color": 0.8461538461538461, "S>Q: number": 0.7857142857142857, "Q>Q": 0.875, "Q>Q wrong": 0.03125, "Q>Q: city": 1.0, "Q>Q: color": 0.9230769230769231, "Q>Q: number": 0.75, "code cosine S vs Q, same card and position": 0.7317922115325928, "code cosine S vs Q, another card": 0.44612568616867065, "S code's nearest Q code is the same card and position": 0.70703125}}
+{"step": 375, "S>Q ce": 0.4448654664677553, "lr": 2.1729324763709264e-05}
+{"step": 400, "S>Q ce": 0.4237412082870192, "lr": 2e-05}
+{"final": {"S>Q": 0.84, "S>Q wrong": 0.03333333333333333, "S>Q mean": 0.0, "S>Q: city": 0.9196428571428571, "S>Q: color": 0.8378378378378378, "S>Q: number": 0.7631578947368421, "Q>Q": 0.9033333333333333, "Q>Q wrong": 0.03666666666666667, "Q>Q mean": 0.0, "Q>Q: city": 0.9732142857142857, "Q>Q: color": 0.9324324324324325, "Q>Q: number": 0.8157894736842105, "code cosine S vs Q, same card and position": 0.7326357960700989, "code cosine S vs Q, another card": 0.43177464604377747, "S code's nearest Q code is the same card and position": 0.4025000035762787, "chance": 0.052314814814814814, "train_minutes": 8.457671932379405, "skipped_steps": 0}}

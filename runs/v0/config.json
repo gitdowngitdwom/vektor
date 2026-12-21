@@ -1,0 +1,19 @@
+{
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "src_depth": 0.67,
+  "slots": 16,
+  "width": 512,
+  "depth": 2,
+  "entities": 2,
+  "recon_frac": 0.25,
+  "steps": 2000,
+  "batch": 8,
+  "lr": 0.0005,
+  "warmup": 100,
+  "eval_every": 250,
+  "eval_n": 300,
+  "dtype": "bfloat16",
+  "seed": 0,
+  "out": "runs/v0"
+}

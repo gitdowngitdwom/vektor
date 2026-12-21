@@ -1,0 +1,531 @@
+{
+ "L0_reproduces_v15a": {
+  "n": 16,
+  "same_answers": 16,
+  "accuracy_run_receiver": 1.0,
+  "accuracy_hook_layer0": 1.0,
+  "loss_run_receiver": 0.006711806170642376,
+  "loss_hook_layer0": 0.006711806170642376,
+  "max_abs_logit_diff": 0.0,
+  "examples": [
+   {
+    "q": "What is Draash's lucky number?",
+    "gold": "49",
+    "run_receiver": "49",
+    "hook": "49"
+   },
+   {
+    "q": "Where does Tomi live?",
+    "gold": "Lima",
+    "run_receiver": "Lima",
+    "hook": "Lima"
+   },
+   {
+    "q": "What is Fenpolash's lucky number?",
+    "gold": "39",
+    "run_receiver": "39",
+    "hook": "39"
+   },
+   {
+    "q": "Where does Ashsel live?",
+    "gold": "Kyoto",
+    "run_receiver": "Kyoto",
+    "hook": "Kyoto"
+   },
+   {
+    "q": "What is Kaqui's lucky number?",
+    "gold": "45",
+    "run_receiver": "45",
+    "hook": "45"
+   },
+   {
+    "q": "What is Vezo's lucky number?",
+    "gold": "49",
+    "run_receiver": "49",
+    "hook": "49"
+   }
+  ]
+ },
+ "hook_check": {
+  "0": {
+   "replace_with_own_states": 0.0,
+   "add_zero": 0.0,
+   "replace_with_random": 14.1875,
+   "slots_before_unchanged_positions": 0.0
+  },
+  "12": {
+   "replace_with_own_states": 0.0,
+   "add_zero": 0.0,
+   "replace_with_random": 23.0,
+   "slots_before_unchanged_positions": 0.0
+  },
+  "20": {
+   "replace_with_own_states": 0.0,
+   "add_zero": 0.0,
+   "replace_with_random": 21.2109375,
+   "slots_before_unchanged_positions": 0.0
+  }
+ },
+ "cache_check": {
+  "0": {
+   "bf16": {
+    "same": 16,
+    "n": 16,
+    "max_logit_diff": 0.4375,
+    "mismatches": []
+   },
+   "fp32": {
+    "same": 16,
+    "n": 16,
+    "max_logit_diff": 4.458427429199219e-05,
+    "mismatches": []
+   }
+  },
+  "12": {
+   "bf16": {
+    "same": 13,
+    "n": 16,
+    "max_logit_diff": 8.0,
+    "mismatches": [
+     {
+      "cached": "Vezo's lucky number is 1",
+      "uncached": "Vezo's lucky number is 2",
+      "step": 7,
+      "margin": 0.0,
+      "diff": 0.1875
+     },
+     {
+      "cached": "Tamor lives in a house in the",
+      "uncached": "Tamor lives in the city of Red",
+      "step": 4,
+      "margin": 0.0,
+      "diff": 0.2031
+     },
+     {
+      "cached": "Ashkaen 66",
+      "uncached": "Ashkaen 666",
+      "step": 6,
+      "margin": 0.0625,
+      "diff": 0.2812
+     }
+    ]
+   },
+   "fp32": {
+    "same": 16,
+    "n": 16,
+    "max_logit_diff": 7.05718994140625e-05,
+    "mismatches": []
+   }
+  },
+  "20": {
+   "bf16": {
+    "same": 15,
+    "n": 16,
+    "max_logit_diff": 16.83203125,
+    "mismatches": [
+     {
+      "cached": "Ashsel is a small town in Perth",
+      "uncached": "Ashsel is a town in Perthshire",
+      "step": 4,
+      "margin": 0.0,
+      "diff": 0.1875
+     }
+    ]
+   },
+   "fp32": {
+    "same": 16,
+    "n": 16,
+    "max_logit_diff": 5.0067901611328125e-05,
+    "mismatches": []
+   }
+  }
+ },
+ "failed_checks": [],
+ "layer_stats": {
+  "0": {
+   "text_norm": 3.3237626552581787,
+   "text_norm_sd": 0.3396579325199127,
+   "text_norm_by_slot": [
+    3.6,
+    3.65,
+    3.22,
+    3.2,
+    3.24,
+    3.2,
+    3.19,
+    3.29
+   ],
+   "mean_share": 0.3048229217529297,
+   "cos_to_mean": 0.3105987310409546,
+   "largest_dim_of_mean": 0.29477065801620483,
+   "max_abs_value": 1.8125,
+   "blank_norm": 3.056929111480713,
+   "blank_cos_to_mean": -0.07354439795017242,
+   "delta_norm": 4.5674052238464355
+  },
+  "4": {
+   "text_norm": 125.0150146484375,
+   "text_norm_sd": 18.727128982543945,
+   "text_norm_by_slot": [
+    121.85,
+    119.8,
+    131.71,
+    128.84,
+    125.34,
+    124.88,
+    121.08,
+    126.61
+   ],
+   "mean_share": 0.7349857687950134,
+   "cos_to_mean": 0.7327502965927124,
+   "largest_dim_of_mean": 0.8104838132858276,
+   "max_abs_value": 117.0,
+   "blank_norm": 108.90188598632812,
+   "blank_cos_to_mean": 0.6654045581817627,
+   "delta_norm": 120.12754821777344
+  },
+  "8": {
+   "text_norm": 164.147705078125,
+   "text_norm_sd": 22.46426010131836,
+   "text_norm_by_slot": [
+    187.3,
+    181.22,
+    160.51,
+    158.74,
+    157.54,
+    154.65,
+    152.17,
+    161.04
+   ],
+   "mean_share": 0.7099630236625671,
+   "cos_to_mean": 0.7082681059837341,
+   "largest_dim_of_mean": 0.7773237228393555,
+   "max_abs_value": 133.0,
+   "blank_norm": 167.52401733398438,
+   "blank_cos_to_mean": 0.5293006896972656,
+   "delta_norm": 185.957763671875
+  },
+  "12": {
+   "text_norm": 201.14910888671875,
+   "text_norm_sd": 19.010581970214844,
+   "text_norm_by_slot": [
+    214.94,
+    212.22,
+    202.06,
+    200.19,
+    196.72,
+    194.32,
+    191.6,
+    197.14
+   ],
+   "mean_share": 0.7505750060081482,
+   "cos_to_mean": 0.7504106760025024,
+   "largest_dim_of_mean": 0.7547495365142822,
+   "max_abs_value": 151.0,
+   "blank_norm": 207.97689819335938,
+   "blank_cos_to_mean": 0.5790644884109497,
+   "delta_norm": 217.75631713867188
+  },
+  "16": {
+   "text_norm": 257.5123291015625,
+   "text_norm_sd": 18.659809112548828,
+   "text_norm_by_slot": [
+    262.21,
+    260.78,
+    259.55,
+    258.53,
+    256.15,
+    255.1,
+    250.8,
+    256.99
+   ],
+   "mean_share": 0.8085110783576965,
+   "cos_to_mean": 0.8076552748680115,
+   "largest_dim_of_mean": 0.7691661715507507,
+   "max_abs_value": 196.0,
+   "blank_norm": 254.313720703125,
+   "blank_cos_to_mean": 0.6175233125686646,
+   "delta_norm": 255.8741455078125
+  },
+  "20": {
+   "text_norm": 311.5849609375,
+   "text_norm_sd": 17.091211318969727,
+   "text_norm_by_slot": [
+    301.73,
+    301.26,
+    323.67,
+    323.46,
+    317.51,
+    312.08,
+    305.74,
+    307.23
+   ],
+   "mean_share": 0.8377510905265808,
+   "cos_to_mean": 0.836574375629425,
+   "largest_dim_of_mean": 0.800806999206543,
+   "max_abs_value": 255.0,
+   "blank_norm": 304.9703369140625,
+   "blank_cos_to_mean": 0.6420621871948242,
+   "delta_norm": 295.0564270019531
+  },
+  "embed_norm": 3.72955322265625
+ },
+ "oracle": {
+  "0": {
+   "own": 0.015625,
+   "scaled": 0.015625,
+   "wrong": 0.0,
+   "own_city": 0.043478260869565216,
+   "own_color": 0.0,
+   "own_number": 0.0,
+   "samples": [
+    [
+     "What is Draash's lucky number?",
+     "49",
+     ""
+    ],
+    [
+     "Where does Tomi live?",
+     "Lima",
+     ""
+    ],
+    [
+     "What is Fenpolash's lucky number?",
+     "39",
+     ""
+    ],
+    [
+     "Where does Ashsel live?",
+     "Kyoto",
+     ""
+    ],
+    [
+     "What is Kaqui's lucky number?",
+     "45",
+     ""
+    ]
+   ]
+  },
+  "4": {
+   "own": 0.046875,
+   "scaled": 0.03125,
+   "wrong": 0.015625,
+   "own_city": 0.08695652173913043,
+   "own_color": 0.07692307692307693,
+   "own_number": 0.0,
+   "samples": [
+    [
+     "What is Draash's lucky number?",
+     "49",
+     ""
+    ],
+    [
+     "Where does Tomi live?",
+     "Lima",
+     ""
+    ],
+    [
+     "What is Fenpolash's lucky number?",
+     "39",
+     ""
+    ],
+    [
+     "Where does Ashsel live?",
+     "Kyoto",
+     ""
+    ],
+    [
+     "What is Kaqui's lucky number?",
+     "45",
+     "Kaqui's lucky number is"
+    ]
+   ]
+  },
+  "8": {
+   "own": 0.09375,
+   "scaled": 0.09375,
+   "wrong": 0.015625,
+   "own_city": 0.13043478260869565,
+   "own_color": 0.23076923076923078,
+   "own_number": 0.0,
+   "samples": [
+    [
+     "What is Draash's lucky number?",
+     "49",
+     "Draash is a lucky number."
+    ],
+    [
+     "Where does Tomi live?",
+     "Lima",
+     "Tomi lives in Nairobi."
+    ],
+    [
+     "What is Fenpolash's lucky number?",
+     "39",
+     ""
+    ],
+    [
+     "Where does Ashsel live?",
+     "Kyoto",
+     "Ashsel is located in Perth, Australia"
+    ],
+    [
+     "What is Kaqui's lucky number?",
+     "45",
+     "Kaqui's lucky number is"
+    ]
+   ]
+  },
+  "12": {
+   "own": 0.09375,
+   "scaled": 0.09375,
+   "wrong": 0.015625,
+   "own_city": 0.13043478260869565,
+   "own_color": 0.23076923076923078,
+   "own_number": 0.0,
+   "samples": [
+    [
+     "What is Draash's lucky number?",
+     "49",
+     "Draash's lucky number is 1"
+    ],
+    [
+     "Where does Tomi live?",
+     "Lima",
+     "Tomi lives in Nairobi."
+    ],
+    [
+     "What is Fenpolash's lucky number?",
+     "39",
+     ""
+    ],
+    [
+     "Where does Ashsel live?",
+     "Kyoto",
+     "Ashsel is a town in the county"
+    ],
+    [
+     "What is Kaqui's lucky number?",
+     "45",
+     "Kaqui's lucky number is"
+    ]
+   ]
+  },
+  "16": {
+   "own": 0.109375,
+   "scaled": 0.109375,
+   "wrong": 0.015625,
+   "own_city": 0.17391304347826086,
+   "own_color": 0.23076923076923078,
+   "own_number": 0.0,
+   "samples": [
+    [
+     "What is Draash's lucky number?",
+     "49",
+     ""
+    ],
+    [
+     "Where does Tomi live?",
+     "Lima",
+     "Tomi lives in Nairobi, Kenya."
+    ],
+    [
+     "What is Fenpolash's lucky number?",
+     "39",
+     ""
+    ],
+    [
+     "Where does Ashsel live?",
+     "Kyoto",
+     "Ashsel is a town in the county"
+    ],
+    [
+     "What is Kaqui's lucky number?",
+     "45",
+     "Kaqui's lucky number is"
+    ]
+   ]
+  },
+  "20": {
+   "own": 0.078125,
+   "scaled": 0.0625,
+   "wrong": 0.015625,
+   "own_city": 0.08695652173913043,
+   "own_color": 0.23076923076923078,
+   "own_number": 0.0,
+   "samples": [
+    [
+     "What is Draash's lucky number?",
+     "49",
+     ""
+    ],
+    [
+     "Where does Tomi live?",
+     "Lima",
+     ""
+    ],
+    [
+     "What is Fenpolash's lucky number?",
+     "39",
+     ""
+    ],
+    [
+     "Where does Ashsel live?",
+     "Kyoto",
+     "Ashsel is a small town in Perth"
+    ],
+    [
+     "What is Kaqui's lucky number?",
+     "45",
+     ""
+    ]
+   ]
+  }
+ },
+ "training": {
+  "8": {
+   "cos_to_own_state": 0.3523002862930298,
+   "centered_cos_to_own_state": 0.19044330716133118,
+   "vektor": 0.1875,
+   "wrong": 0.015625,
+   "mean": 0.0,
+   "vektor_city": 0.43478260869565216,
+   "vektor_color": 0.15384615384615385,
+   "vektor_number": 0.0,
+   "recon_word_overlap": 0.013392857142857142,
+   "steps_to_50": null,
+   "minutes_to_50": null,
+   "steps_to_80": null,
+   "minutes_to_80": null,
+   "align_first": 0.9971246063709259,
+   "align_end_of_warmup": 0.1609555408358574,
+   "ce_first": 3.0682397067546843,
+   "ce_end": 1.0350794464349746,
+   "layer": 8,
+   "mode": "replace",
+   "tgt_norm": 164.147705078125,
+   "chance": 0.052314814814814814,
+   "sec_per_task_step": 0.5188435316085815,
+   "sec_per_warm_step": 0.312962806224823,
+   "train_minutes": 2.2510831157366433,
+   "skipped_steps": 0,
+   "curve": [
+    {
+     "step": 100,
+     "vektor": 0.015625,
+     "wrong": 0.0
+    },
+    {
+     "step": 200,
+     "vektor": 0.125,
+     "wrong": 0.0
+    },
+    {
+     "step": 300,
+     "vektor": 0.1875,
+     "wrong": 0.015625
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+3 people per card: 15000 training facts, 6000 test facts; 33.3% = nothing about the owner
+
+at the value's last piece
+layer     spelled  name alone     in card  other card
+    0       0.329       0.340       0.340       0.335
+   16       0.539       0.578       0.944       0.901
+
+at the period after the value
+layer     spelled  name alone     in card  other card
+    0           –           –           –           –
+   16       0.653       0.657       0.956       0.917
+

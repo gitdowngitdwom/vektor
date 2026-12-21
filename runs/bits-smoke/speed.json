@@ -1,0 +1,163 @@
+{
+ "device": "mps",
+ "torch": "2.11.0",
+ "n_cards": 6,
+ "batch16_batches": 2,
+ "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+ "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "sender_dtype": "bfloat16",
+ "receiver_dtype": "bfloat16",
+ "sender_vectors_b1": {
+  "median": 49.28260459564626,
+  "p10": 48.673874931409955,
+  "p90": 49.53445796854794,
+  "mean": 49.24397236512353,
+  "n": 6
+ },
+ "sender_qwen_forward_only_b1": {
+  "median": 46.03222955483943,
+  "p10": 45.638290932402015,
+  "p90": 46.26174992881715,
+  "mean": 46.013715327717364,
+  "n": 6
+ },
+ "sender_write_text_b1": {
+  "median": 1123.2649375451729,
+  "p10": 1065.1363329961896,
+  "p90": 1155.0053330138326,
+  "mean": 1118.240708174805,
+  "n": 6
+ },
+ "sender_write_text_b1_prefill": {
+  "median": 59.013979393057525,
+  "p10": 58.6282501462847,
+  "p90": 59.979790821671486,
+  "mean": 59.702097166640065,
+  "n": 6
+ },
+ "sender_write_text_b1_ms_per_new_token": {
+  "median": 21.463118749214154,
+  "p10": 21.409229593391114,
+  "p90": 21.48926306022879,
+  "mean": 21.45581002710279,
+  "n": 6
+ },
+ "sender_write_text_prompt_tokens": {
+  "median": 84.5,
+  "p10": 82,
+  "p90": 86,
+  "mean": 84.33333333333333,
+  "n": 6
+ },
+ "sender_write_text_new_tokens": {
+  "median": 50.5,
+  "p10": 48,
+  "p90": 52,
+  "mean": 50.333333333333336,
+  "n": 6
+ },
+ "sender_write_text_copied_exactly": 1,
+ "sender_write_text_example": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red.",
+ "receiver_read_vectors_b1": {
+  "median": 30.990104074589908,
+  "p10": 30.495333950966597,
+  "p90": 31.01704199798405,
+  "mean": 30.87366686668247,
+  "n": 6
+ },
+ "receiver_read_text_b1": {
+  "median": 43.4517920948565,
+  "p10": 39.03008298948407,
+  "p90": 47.05870896577835,
+  "mean": 43.27034736828258,
+  "n": 6
+ },
+ "receiver_answer_vectors_b1": {
+  "median": 87.4490620335564,
+  "p10": 49.44041697308421,
+  "p90": 87.8012499306351,
+  "mean": 74.98273602686822,
+  "n": 6
+ },
+ "receiver_answer_text_b1": {
+  "median": 47.18883300665766,
+  "p10": 38.91970799304545,
+  "p90": 47.383375000208616,
+  "mean": 66.38129866526772,
+  "n": 6
+ },
+ "receiver_answer_text_demo_b1": {
+  "median": 96.87381202820688,
+  "p10": 75.88162505999207,
+  "p90": 118.59170906245708,
+  "mean": 97.2421388529862,
+  "n": 6
+ },
+ "receiver_text_tokens": {
+  "median": 66.0,
+  "p10": 63,
+  "p90": 69,
+  "mean": 66.33333333333333,
+  "n": 6
+ },
+ "receiver_vector_prompt_positions": {
+  "median": 24.0,
+  "p10": 22,
+  "p90": 25,
+  "mean": 23.666666666666668,
+  "n": 6
+ },
+ "answers_right": {
+  "vectors": 6,
+  "text": 0,
+  "text_demo": 3,
+  "n": 6
+ },
+ "end_to_end_vectors_b1": {
+  "median": 136.37958304025233,
+  "p10": 98.76145911403,
+  "p90": 137.188748922199,
+  "mean": 124.22670839199175,
+  "n": 6
+ },
+ "end_to_end_words_b1": {
+  "median": 1198.310749954544,
+  "p10": 1112.5197079963982,
+  "p90": 1202.0223329309374,
+  "mean": 1184.6220068400726,
+  "n": 6
+ },
+ "sender_vectors_b16": {
+  "median": 387.8996670246124,
+  "p10": 383.8462920393795,
+  "p90": 391.9530420098454,
+  "mean": 387.8996670246124,
+  "n": 2
+ },
+ "sender_write_text_b16": {
+  "median": 2991.5381664177403,
+  "p10": 2948.3789578080177,
+  "p90": 3034.697375027463,
+  "mean": 2991.5381664177403,
+  "n": 2
+ },
+ "sender_write_text_b16_copied_exactly": [
+  4,
+  16
+ ],
+ "receiver_read_vectors_b16": {
+  "median": 162.51768684014678,
+  "p10": 160.6278328690678,
+  "p90": 164.40754081122577,
+  "mean": 162.51768684014678,
+  "n": 2
+ },
+ "receiver_read_text_b16": {
+  "median": 391.690812073648,
+  "p10": 386.0729581210762,
+  "p90": 397.3086660262197,
+  "mean": 391.690812073648,
+  "n": 2
+ },
+ "seconds": 49.72154712677002
+}

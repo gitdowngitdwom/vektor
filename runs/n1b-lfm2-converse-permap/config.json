@@ -1,0 +1,49 @@
+{
+  "models": [
+    "Q",
+    "S",
+    "L"
+  ],
+  "learn": [
+    "WL",
+    "RL"
+  ],
+  "pairs": [
+    "L>S",
+    "Q>L"
+  ],
+  "eval_pairs": [
+    "Q>S",
+    "S>Q",
+    "L>S",
+    "Q>L",
+    "L>Q",
+    "S>L",
+    "L>L"
+  ],
+  "v15a": "runs/v15a-last-pieces/translator.pt",
+  "init_hub": "runs/h1c-independent-recon",
+  "ws_init": "random",
+  "rosetta_new": "S",
+  "rosetta_ref": "Q",
+  "rosetta_cards": 2000,
+  "rosetta_curve": null,
+  "align_steps": 300,
+  "align_weight": 0.0,
+  "clip": "per-map",
+  "code_noise": 0.0,
+  "match_codes": 0.0,
+  "match_ref": "Q",
+  "match_cards": 2000,
+  "fsq": null,
+  "depth": 0.67,
+  "steps": 2500,
+  "batch": 8,
+  "lr": 0.0005,
+  "warmup": 100,
+  "recon_frac": 0.25,
+  "eval_every": 700,
+  "eval_n": 300,
+  "seed": 30,
+  "out": "runs/n1b-lfm2-converse-permap"
+}

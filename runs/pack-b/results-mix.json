@@ -1,0 +1,14 @@
+{
+ "cards": 64,
+ "split text, original": 0.50390625,
+ "split text, reworded": 0.4765625,
+ "pack 8, original": 0.4140625,
+ "pack 8, reworded": 0.396484375,
+ "split pack 8, original": 0.40234375,
+ "split pack 8, reworded": 0.3798828125,
+ "split own 8, original": 0.939453125,
+ "split own 8, reworded": 0.9228515625,
+ "relay 8, original": 0.001953125,
+ "relay 8, reworded": 0.0009765625,
+ "done": true
+}

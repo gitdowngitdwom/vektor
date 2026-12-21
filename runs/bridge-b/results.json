@@ -1,0 +1,22 @@
+{
+ "done": true,
+ "cards": 64,
+ "k": 8,
+ "init": "pack-b",
+ "bridge numbers": 15280704,
+ "packer learns": false,
+ "bridge": "anchor",
+ "shared pieces": 39237,
+ "dictionary exact": 0.9434207508219283,
+ "dictionary 8, original": 0.0,
+ "dictionary 8, reworded": 0.0,
+ "train minutes": 66.27017347017924,
+ "bridge 8, original": 0.14453125,
+ "bridge 8, reworded": 0.1328125,
+ "other 8, original": 0.0,
+ "other 8, reworded": 0.0029296875,
+ "text S, original": 0.513671875,
+ "text S, reworded": 0.4443359375,
+ "blind S, original": 0.0,
+ "blind S, reworded": 0.0
+}

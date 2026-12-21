@@ -1,0 +1,3 @@
+{"step": 1, "align": 11.913150787353516, "align_acc": 0.0, "lr": 0.00045702882373436317}
+{"step": 4, "eval": {"M>S": 0.0, "M>S: city": 0.0, "M>S: number": 0.0}}
+{"final": {"train_minutes": 0.022983805338541666, "skipped_steps": 0, "M>S": 0.0, "M>S wrong": 0.0, "M>S mean": 0.0, "M>S: city": 0.0, "M>S: number": 0.0, "M(de)>S": 0.0, "M(de)>S wrong": 0.0, "M(de)>S mean": 0.0, "M(de)>S: city": 0.0, "M(de)>S: number": 0.0, "M(de)>S: local value": 0.0, "chance": 0.052314814814814814}}

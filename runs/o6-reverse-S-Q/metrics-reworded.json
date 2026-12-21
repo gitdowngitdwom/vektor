@@ -1,0 +1,81 @@
+{
+  "train_minutes": 83.74999999999999,
+  "words per role": {
+    "train": {
+      "city": 3681,
+      "color": 193,
+      "word": 6237,
+      "number": 90
+    },
+    "test": {
+      "city": 973,
+      "color": 46,
+      "word": 1682,
+      "number": 90
+    }
+  },
+  "held-out words, 2 people, reworded: spelling, pieces nearest the right one": 0.9509384260783668,
+  "held-out words, 2 people, reworded: spelling, words with every slot right": 0.9373333333333334,
+  "held-out words, 2 people, reworded: vectors per message": 50.0,
+  "held-out words, 2 people, reworded: Qwen tokens per card as text": 71.77333333333333,
+  "held-out words, 2 people, reworded: S>Q": 0.8666666666666667,
+  "held-out words, 2 people, reworded: S>Q wrong": 0.43333333333333335,
+  "held-out words, 2 people, reworded: S>Q city": 0.9459459459459459,
+  "held-out words, 2 people, reworded: S>Q color": 0.6964285714285714,
+  "held-out words, 2 people, reworded: S>Q number": 0.9683544303797469,
+  "held-out words, 2 people, reworded: S>Q word": 0.873015873015873,
+  "held-out words, 2 people, reworded: S>Q by the answer's length in Qwen tokens": {
+    "city, 1 tokens": "0.667 of 6",
+    "city, 2 tokens": "1.000 of 54",
+    "city, 3 tokens": "1.000 of 64",
+    "city, 4+ tokens": "0.750 of 24",
+    "color, 1 tokens": "1.000 of 56",
+    "color, 2 tokens": "0.480 of 98",
+    "color, 3 tokens": "1.000 of 12",
+    "color, 4+ tokens": "1.000 of 2",
+    "word, 1 tokens": "0.884 of 112",
+    "word, 2 tokens": "0.800 of 10",
+    "word, 3 tokens": "0.750 of 4"
+  },
+  "held-out words, 2 people, reworded: S>Q when the asked word's spelling is right": "0.967 of 538",
+  "held-out words, 2 people, reworded: S>Q when the asked word's spelling is wrong": "0.000 of 58",
+  "held-out words, 2 people, reworded: S>Q when the asked word's spelling is longer than the spelled pieces": "0.000 of 4",
+  "held-out words, 2 people, reworded: S>Q misses": {
+    "right": 520,
+    "other person's value": 2,
+    "off-card": 78
+  },
+  "held-out words, 2 people, reworded: text Q": 0.8083333333333333,
+  "held-out words, 2 people, reworded: text S": 0.4666666666666667,
+  "training words, 2 people, reworded: spelling, pieces nearest the right one": 0.9912440112340988,
+  "training words, 2 people, reworded: spelling, words with every slot right": 0.988,
+  "training words, 2 people, reworded: vectors per message": 50.0,
+  "training words, 2 people, reworded: Qwen tokens per card as text": 71.85333333333334,
+  "training words, 2 people, reworded: S>Q": 0.9433333333333334,
+  "training words, 2 people, reworded: S>Q wrong": 0.47,
+  "training words, 2 people, reworded: S>Q city": 0.9578313253012049,
+  "training words, 2 people, reworded: S>Q color": 0.9642857142857143,
+  "training words, 2 people, reworded: S>Q number": 0.9545454545454546,
+  "training words, 2 people, reworded: S>Q word": 0.8880597014925373,
+  "training words, 2 people, reworded: S>Q by the answer's length in Qwen tokens": {
+    "city, 1 tokens": "1.000 of 20",
+    "city, 2 tokens": "1.000 of 58",
+    "city, 3 tokens": "0.984 of 62",
+    "city, 4+ tokens": "0.769 of 26",
+    "color, 1 tokens": "1.000 of 80",
+    "color, 2 tokens": "0.893 of 56",
+    "color, 3 tokens": "1.000 of 26",
+    "color, 4+ tokens": "1.000 of 6",
+    "word, 1 tokens": "0.879 of 116",
+    "word, 2 tokens": "0.929 of 14",
+    "word, 3 tokens": "1.000 of 4"
+  },
+  "training words, 2 people, reworded: S>Q when the asked word's spelling is right": "0.963 of 588",
+  "training words, 2 people, reworded: S>Q when the asked word's spelling is wrong": "0.000 of 6",
+  "training words, 2 people, reworded: S>Q when the asked word's spelling is longer than the spelled pieces": "0.000 of 6",
+  "training words, 2 people, reworded: S>Q misses": {
+    "right": 566,
+    "other person's value": 4,
+    "off-card": 30
+  }
+}

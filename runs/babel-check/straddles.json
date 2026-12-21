@@ -1,0 +1,392 @@
+{
+ "en qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 53.317,
+  "shared": {}
+ },
+ "en smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 53.465,
+  "shared": {}
+ },
+ "de qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 64.2345,
+  "shared": {}
+ },
+ "de smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 69.3825,
+  "shared": {}
+ },
+ "fr qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 65.7045,
+  "shared": {}
+ },
+ "fr smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 77.822,
+  "shared": {
+   "ire": [
+    "Cairo",
+    "black"
+   ]
+  }
+ },
+ "es qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 67.1615,
+  "shared": {
+   "ín": [
+    "Dublin",
+    "Turin"
+   ],
+   "ado": [
+    "purple",
+    "silver"
+   ]
+  }
+ },
+ "es smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 82.2305,
+  "shared": {
+   "a": [
+    "Lisbon",
+    "Riga"
+   ],
+   "ín": [
+    "Dublin",
+    "Turin"
+   ],
+   "ado": [
+    "purple",
+    "silver"
+   ]
+  }
+ },
+ "ru qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 72.7665,
+  "shared": {
+   "о": [
+    "Kyoto",
+    "Quito",
+    "Tokyo"
+   ],
+   "ый": [
+    "brown",
+    "gray",
+    "orange",
+    "silver",
+    "white",
+    "yellow"
+   ],
+   "ный": [
+    "black",
+    "green",
+    "red"
+   ],
+   "овый": [
+    "pink",
+    "purple"
+   ],
+   "а": [
+    "Bogota",
+    "Lima",
+    "Riga"
+   ]
+  }
+ },
+ "ru smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 141.482,
+  "shared": {
+   "о": [
+    "Kyoto",
+    "Oslo",
+    "Quito",
+    "Tokyo"
+   ],
+   "й": [
+    "black",
+    "blue",
+    "brown",
+    "gray",
+    "green",
+    "orange",
+    "pink",
+    "purple",
+    "red",
+    "silver",
+    "white",
+    "yellow"
+   ],
+   "н": [
+    "Dublin",
+    "Lisbon",
+    "Turin"
+   ],
+   "а": [
+    "Bogota",
+    "Lima",
+    "Riga"
+   ]
+  }
+ },
+ "zh qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 47.0805,
+  "shared": {
+   "色": [
+    "orange",
+    "silver"
+   ],
+   "斯": [
+    "Lagos",
+    "Perth"
+   ]
+  }
+ },
+ "zh smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 88.572,
+  "shared": {
+   "色": [
+    "black",
+    "blue",
+    "brown",
+    "gray",
+    "green",
+    "orange",
+    "pink",
+    "purple",
+    "red",
+    "silver",
+    "white",
+    "yellow"
+   ],
+   "斯": [
+    "Lagos",
+    "Perth"
+   ]
+  }
+ },
+ "ja qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 77.8335,
+  "shared": {
+   "ロ": [
+    "Cairo",
+    "Oslo"
+   ],
+   "色": [
+    "brown",
+    "silver"
+   ]
+  }
+ },
+ "ja smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 146.756,
+  "shared": {
+   "色": [
+    "brown",
+    "gray",
+    "silver",
+    "yellow"
+   ],
+   "ロ": [
+    "Cairo",
+    "Oslo"
+   ],
+   "ン": [
+    "Dublin",
+    "Lisbon"
+   ],
+   "ス": [
+    "Lagos",
+    "Perth"
+   ]
+  }
+ },
+ "ar qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 65.745,
+  "shared": {
+   "تو": [
+    "Kyoto",
+    "Quito"
+   ],
+   "و": [
+    "Oslo",
+    "Tokyo",
+    "Turin"
+   ]
+  }
+ },
+ "ar smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 124.1515,
+  "shared": {
+   "و": [
+    "Kyoto",
+    "Oslo",
+    "Quito",
+    "Tokyo",
+    "Turin"
+   ],
+   "ر": [
+    "green",
+    "red",
+    "yellow"
+   ],
+   "ة": [
+    "Cairo",
+    "Lisbon"
+   ],
+   "ي": [
+    "Hanoi",
+    "Nairobi",
+    "brown",
+    "gray",
+    "orange",
+    "pink",
+    "purple",
+    "silver"
+   ],
+   "ا": [
+    "Bogota",
+    "Lima",
+    "Riga"
+   ]
+  }
+ },
+ "ko qwen": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 99.657,
+  "shared": {
+   "토": [
+    "Kyoto",
+    "Quito"
+   ],
+   "랑": [
+    "blue",
+    "yellow"
+   ],
+   "로": [
+    "Cairo",
+    "Oslo"
+   ],
+   "스": [
+    "Lagos",
+    "Perth"
+   ],
+   "색": [
+    "brown",
+    "gray",
+    "silver"
+   ]
+  }
+ },
+ "ko smollm2": {
+  "names": 0,
+  "names_n": 4000,
+  "values": 0,
+  "values_n": 12000,
+  "ambiguous": 0,
+  "mean_tokens": 209.6585,
+  "shared": {
+   "토": [
+    "Kyoto",
+    "Quito"
+   ],
+   "랑": [
+    "blue",
+    "yellow"
+   ],
+   "로": [
+    "Cairo",
+    "Oslo"
+   ],
+   "스": [
+    "Lagos",
+    "Perth"
+   ],
+   "색": [
+    "brown",
+    "gray",
+    "silver"
+   ]
+  }
+ }
+}

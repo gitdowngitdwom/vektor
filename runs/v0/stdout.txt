@@ -1,0 +1,16 @@
+device=mps sender layer 16/24 (896d) -> 16 slots -> receiver (960d); translator 9.4M params
+step     1  loss 3.535  1.36s/step  eta 45 min
+step    25  loss 3.468  1.06s/step  eta 35 min
+step    50  loss 3.362  1.13s/step  eta 37 min
+step    75  loss 2.954  1.12s/step  eta 36 min
+step   100  loss 2.695  1.12s/step  eta 36 min
+step   125  loss 2.361  1.14s/step  eta 35 min
+step   150  loss 2.159  1.13s/step  eta 35 min
+step   175  loss 2.010  1.11s/step  eta 34 min
+step   200  loss nan  1.09s/step  eta 33 min
+step   225  loss nan  1.08s/step  eta 32 min
+step   250  loss nan  1.06s/step  eta 31 min
+  eval@250: vektor=0.00  wrong_message=0.00  vektor_city=0.00  vektor_color=0.00  vektor_number=0.00
+step   275  loss nan  1.19s/step  eta 34 min
+step   300  loss nan  1.18s/step  eta 33 min
+step   325  loss nan  1.16s/step  eta 32 min

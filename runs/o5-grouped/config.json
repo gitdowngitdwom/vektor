@@ -1,0 +1,32 @@
+{
+  "init_hub": "runs/t1-round-table",
+  "entities": [
+    2,
+    3,
+    4
+  ],
+  "spell": 4,
+  "hidden": 2048,
+  "align_weight": 1.0,
+  "align_steps": 0,
+  "steps": 1200,
+  "batch": 8,
+  "micro": 2,
+  "lr": 0.00025,
+  "warmup": 100,
+  "recon_frac": 0.25,
+  "eval_every": 250,
+  "eval_n": 300,
+  "seed": 60,
+  "out": "runs/o5-grouped",
+  "eval_only": false,
+  "form_layer": 0,
+  "init_spell": "runs/o4c-snap-copy/spell.pt",
+  "drill": 0,
+  "drill_micro": 8,
+  "snap_train": true,
+  "order": "grouped",
+  "pad_to": 32,
+  "skip_eval": true,
+  "drill_answers": 0.5
+}

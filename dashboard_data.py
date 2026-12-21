@@ -1,0 +1,306 @@
+"""Data for the Vektor training dashboard: dashboard/runs.json, curves.json and queue.json, each
+{rows, meta} with this script's own text in meta. Reads the tracked runs' log.jsonl, config.json and
+metrics.json, their console logs (runs/<run>.log, for the time to go) and the GPU queue (gpu_lock.py).
+
+    python3 dashboard_data.py
+"""
+import datetime, json, re, sys, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import gpu_lock
+
+RUNS, OUT = HERE / "runs", HERE / "dashboard"
+MAX_POINTS = 80   # per training series
+
+# Newest first: (run folder, what it trains, the metrics.json key of its headline result)
+TRACKED = [
+    ("stitch-d", "stitch-c without any text on SmolLM2's side: one position per Qwen piece (SmolLM2's card positions "
+                 "hold plain filler pieces whose keys and values are all replaced). Maps fitted in closed form on 1,000 "
+                 "drill-word cards, then trained 400 steps on SmolLM2's answers",
+     "stitched, reworded"),
+    ("bridge-c", "bridge-a's packet bridge, started from stitch-c's trained maps instead of from nothing: Qwen's 8 slot "
+                 "states into SmolLM2's keys and values. 1000 steps",
+     "bridge 8, reworded"),
+    ("stitch-ss", "The control for stitch-c: SmolLM2's OWN memory of the card through maps trained the same way "
+                  "(400 steps). How much of stitch-c's gain is the trained reader, not Qwen",
+     "stitched, reworded"),
+    ("stitch-c", "SmolLM2 reads Qwen's working memory of the whole card: per SmolLM2 layer, one linear map from Qwen's "
+                 "residual stream to SmolLM2's keys and values (fitted in closed form, then trained 400 steps on "
+                 "SmolLM2's answers). No text reaches SmolLM2's memory",
+     "stitched, reworded"),
+    ("bridge-b", "bridge-a's bridge carried meaning but not spelling: SmolLM2 got 1% of the answers of two or more pieces "
+                 "(all of them new words) right, against 32% for Qwen reading the same packet. bridge-b goes through a "
+                 "dictionary between the two vocabularies (one linear map fitted on the 39,237 pieces both share; 91% of "
+                 "held-out pieces land on their own piece) into SmolLM2's residual stream, plus a learned low-rank map a "
+                 "layer. Scored before training too (the dictionary alone). 1000 steps",
+     "bridge 8, reworded"),
+    ("pack-c", "pack-b's packet carried both people's facts but not who had which (right 40%, the other person's "
+               "41%). pack-c goes on from pack-b with 4 questions a card asked the other way round (\"Who lives in "
+               "Hsinchu?\"), so the names must go into the packet too. 1000 steps",
+     "pack 8, reworded"),
+    ("bridge-a", "Qwen's packet, read by SmolLM2: pack-b's packer (frozen) packs each card into 8 slots; a bridge "
+                 "(two linear maps a layer, about 18 million numbers) writes the slots' states into SmolLM2's keys and "
+                 "values at 8 positions of every layer, and frozen SmolLM2 answers from them. Only the bridge learns. "
+                 "Compare: SmolLM2 reading the card, and the next card's packet",
+     "bridge 8, reworded"),
+    ("pack-b", "pack-a with a trained packer: the packing Qwen gets its own small adapters (rank 16, in every layer, "
+               "8.8 million numbers, acting at the card and the slots only), the reading Qwen stays frozen. 8 slots, 800 steps; "
+               "held-out words, own wording and two never trained on",
+     "pack 8, reworded"),
+    ("pack-a", "Qwen packs a card into K of its own memory positions: K learned vectors (the same for every card) "
+               "follow the card, frozen Qwen reads it, and the questions then see only those K positions, in every "
+               "layer (a mask hides the card). Only the K vectors learn. K = 8, 1, 32; tested on held-out words, "
+               "in the questions' own wording and two never trained on. Compare: text, blind, the card's last K tokens",
+     "pack 8, reworded"),
+    ("zip-k8", "A trained encoder (24M numbers) writes a whole card as 8 vectors in one pass from Qwen's own token "
+               "embeddings of it; frozen Qwen must repeat the card and answer its questions from them. Trained on "
+               "training words, tested on held-out words. It collapsed: the same 8 vectors for every card, 0.2% "
+               "answers (text 77.9%). Its checks are losses (lower is better)",
+     "held-out words, 2 people: answers from vectors"),
+    ("cram-c", "Capacity, written for meaning: like cram-b, but each fact is written for six wordings of its "
+               "question (many), and also so that Qwen's inner states while answering match its states when it "
+               "reads the card (state); 1 and 10 vectors. The test: two other wordings no objective wrote for",
+     "state:10: answers from vectors, reworded"),
+    ("cram-b", "Capacity: for each of 8 held-out cards, vectors found by gradient descent through frozen Qwen "
+               "(no writer). One vector written to answer: all 64 questions right (the card as text: 79.7%), but "
+               "the same questions reworded only 9% (ten vectors: 45%): a lookup table keyed by the wording, not "
+               "reading. One vector written to be repeated: 3 of 8 cards word for word, but 0% answers from it",
+     "qa:1: answers from vectors"),
+    ("o9-lexicon-S-Q", "A shared lexicon: o6 continued, with half of the values that are training words (about 10,200, "
+                       "numbers included) sent as their meaning slot alone, without their four spelled slots; names "
+                       "and new words are always spelled. Can one vector carry a known word? A 2-person card of "
+                       "training words is then 18 vectors instead of 50 (72 Qwen tokens as text). No: known words as one "
+                       "vector 9% (cities and words 0%), the spelled path unchanged (held-out words, 2/3/4 people "
+                       "88.7/88.0/88.0%)",
+     "held-out words, 2 people: S>Q"),
+    ("o8-noise-S-Q", "o6 again, but a fifth of the words in training get one of the speller's near misses in place "
+                     "of its spelling, the answer still the right word: can the reader read past a misspelling "
+                     "with the meaning slot? (same cards, same speller as o6). No: held-out words, 2/3/4 people "
+                     "89.0/89.7/87.0% (o6 88.7/90.7/89.0), and a misspelled asked word is still never answered "
+                     "right", "held-out words, 2 people: S>Q"),
+    ("o7-speller-Q-S", "Qwen writes, SmolLM2 reads, trained like o6: the separate speller (sp5) spells every word, "
+                       "only the meaning is learned (starts from the round table). Held-out words, 2/3/4 people 93.0/92.0/88.0% "
+                       "(o5 with sp1: 88.7/84.3/80.3); SmolLM2 reading the card as text: 56.3%", "held-out words, 2 people: Q>S"),
+    ("sp5-speller-Q-S-left", "Qwen's token embeddings to SmolLM2's pieces, names and numbers too, written left to right "
+                             "with a stop (checked over every Latin-script SmolLM2 piece)", "held-out cities"),
+    ("sp4-speller-S-Q-left", "sp2 again, written left to right with a stop instead of right-aligned (it had to know a "
+                             "word's number of pieces before writing the first; most misses were a piece too few or "
+                             "too many). Checked over every Latin-script Qwen piece. No better: beam-recut held-out "
+                             "cities 92.6%, colors 80.4%, words 97.3% (sp2: 94.6, 76.1, 97.6)", "held-out cities"),
+    ("o6-reverse-S-Q", "Open vocabulary the other way: SmolLM2 writes, Qwen reads. A separate speller (sp2) spells "
+                       "every word; only the meaning is learned (starts from the round table)",
+     "held-out words, 2 people: S>Q"),
+    ("sp2-speller-S-Q", "Spelling the other way: SmolLM2's token embeddings to Qwen's pieces, names and numbers too, "
+                        "from the two embedding tables alone. Its figures here are with the pieces it trained on; "
+                        "allowed every Latin-script Qwen piece (no retraining, beam-recut): held-out cities 94.6%, "
+                        "colors 76.1%, words 97.6%", "held-out cities"),
+    ("sp1-speller", "Spelling on its own: a small transformer reads Qwen's token embeddings of a word and writes "
+                    "SmolLM2's pieces for it, learned from the two embedding tables alone (neither model runs)",
+     "held-out cities"),
+    ("o5-grouped", "Open vocabulary, spelled: o4c with a word order, each name followed by that person's own "
+                   "values, so who has what is carried by position (continues o4c)", "held-out words, 2 people: Q>S"),
+    ("o4c-snap-copy", "Open vocabulary, spelled: answer training where SmolLM2 reads the exact pieces each word is "
+                      "spelled to, so it can copy them; half the cards carry made-up strings (continues o4)",
+     "held-out words, 2 people: Q>S"),
+    ("o4b-copy", "Open vocabulary, spelled: o4's answer training restarted. Collapsed at step 230: the answer "
+                 "loss on made-up strings pulled the spelling apart; then ran out of GPU memory",
+     "held-out words, 2 people: Q>S"),
+    ("o4-spell-copy", "Open vocabulary, spelled: o3's spelling input and drill, and half the answer training on "
+                      "drill strings (continues o2). Ran out of GPU memory 140 steps into answer training; "
+                      "its spelling phase was saved", "held-out words, 2 people: Q>S"),
+    ("o3-form-drill", "Open vocabulary, spelled: Qwen's writer also reads how each word is written, and a drill "
+                      "on 114,000 extra strings (continues o2). Ran out of GPU memory when answer training began; "
+                      "nothing saved", "held-out words, 2 people: Q>S"),
+    ("o2-spelled","Open vocabulary: one code per word, which SmolLM2's reader spells out in its own word pieces "
+                   "(Qwen writes, SmolLM2 reads)", "held-out words, 2 people: Q>S"),
+    ("o1-open-vocab", "Open vocabulary: one vector per word, thousands of words with a fifth held out "
+                      "(Qwen writes, SmolLM2 reads)", "held-out words, 2 people: Q>S"),
+    ("rs1-relay-reader-S", "Relay: a heard message should leave SmolLM2 in the state that reading the facts would, "
+                           "so it can pass them on", "Q>S"),
+    ("h1g-continue-h1f", "First contact, trained longer (continues h1f)", "S>Q"),
+    ("h1f-noise-shape-permap", "First contact: SmolLM2 and Qwen each learn the code alone; only the codes' shape "
+                               "is matched", "S>Q"),
+]
+# What a queued job is, by its first script (with its sub-command if it has one)
+ABOUT = {
+    "cram.py": "Capacity: how much of a card 1, 2 or 4 vectors can carry into Qwen, written by gradient descent "
+               "through Qwen itself (no writer network): repeat the card, answer its questions, or both",
+    "depth.py": "Messages injected deeper inside SmolLM2",
+    "probe_cram.py": "Do crammed vectors hold facts? The same vectors asked reworded, reverse and yes/no questions",
+    "minds.py": "One vector, several minds: vectors shaped by Qwen, SmolLM2 or both (through fixed maps between "
+                "their embedding spaces), then read by all three models, LFM2 included",
+    "pack.py": "Qwen packs a card into K of its own memory positions (learned slots after the card); the "
+               "questions see only those positions",
+    "bridge.py": "Qwen's packet into SmolLM2's memory: a bridge maps the packer's slot states to SmolLM2's keys "
+                 "and values in every layer; frozen SmolLM2 answers from them. --anchor: through a dictionary between "
+                 "the two vocabularies, into SmolLM2's residual stream",
+    "zip.py": "A trained encoder writes a whole card (68 Qwen pieces) as 8 vectors in one pass; frozen Qwen must "
+              "repeat the card and answer its questions from them. Trained on training words, tested on held-out words",
+    "open_hub.py": "Open vocabulary",
+    "vektor_words.py aeeval": "Discrete words: FSQ codebooks tried in the hub",
+    "vektor_words.py vqshare": "Discrete words: one shared VQ codebook",
+    "hub.py": "Shared vector code (hub)",
+}
+METRIC = {"ce": "answer loss", "align": "alignment loss", "align_acc": "alignment: nearest piece right (%)",
+          "state": "state-match loss", "shape": "shape loss",
+          "drill": "drill: spelling loss on extra strings", "drill_acc": "drill: nearest piece right (%)",
+          "ce_real": "answer loss, real words", "ce_made_up": "answer loss, made-up strings",
+          "spell_loss": "spelling loss", "recon": "repeat loss", "qa": "answer loss", "msg_norm_vs_emb": "vector size / word size", "s_per_step": "seconds per step", "gpu_gib": "GPU memory in use (GiB)", "tensors_gib": "GPU memory in tensors (GiB)"}
+PAIR = re.compile(r"^[QSL]>[QSL]$")
+
+
+def queue():
+    """The GPU queue, one row per job: what it is, its scripts and output folders."""
+    # gpu_lock's own status line cuts waiting commands at 120 characters, so read its queue directly
+    jobs = [("running", info["cmd"], (time.time() - info["start"]) / 60) for _, info in gpu_lock.holders() if info]
+    jobs += [("waiting", t.read_text(), None) for t in gpu_lock.waiting()]
+    tracked = {run: what for run, what, _ in TRACKED}
+    rows = []
+    for state, cmd, minutes in jobs:
+        names = list(dict.fromkeys(f"{s}.py" + (f" {sub}" if sub else "")
+                                   for s, sub in re.findall(r"(\w+)\.py(?:\s+([a-z]\w*))?", cmd) if s != "gpu_lock"))
+        outs = list(dict.fromkeys(re.sub(r"\$\{?\w+\}?", "*", o)
+                                  for o in re.findall(r"--out(?:-prefix)?\s+runs/([\w.${}-]+)", cmd)))
+        outs = [o for o in outs if not any(p != o and p.startswith(o) for p in outs)]  # names cut off in the queue
+        # gpu_lock keeps 300 characters of a command: a name cut off there stands for the one tracked run it begins
+        whole = lambda o: o if o in tracked else (lambda m: m[0] if len(m) == 1 else o)([t for t in tracked if t.startswith(o)])
+        outs = list(dict.fromkeys(whole(o) for o in outs))
+        about = (next((tracked[o] for o in outs if o in tracked), None)
+                 or next((ABOUT[n] for n in names if n in ABOUT), None)
+                 or next((ABOUT[n.split()[0]] for n in names if n.split()[0] in ABOUT), ""))
+        rows.append({"position": len(rows) + 1, "state": state, "about": about,
+                     "job": ((" then ".join(names) or "job") + (": " + ", ".join(outs) if outs else ""))[:140],
+                     "minutes": round(minutes) if minutes is not None else None, "out": outs[0] if outs else None})
+    return rows
+
+
+def thin(points, n=MAX_POINTS):
+    if len(points) <= n:
+        return points
+    step = (len(points) - 1) / (n - 1)
+    return [points[round(i * step)] for i in range(n)]
+
+
+def series_name(key):
+    """'Q>S ce' -> 'Q>S answer loss'."""
+    pair, _, metric = key.rpartition(" ")
+    return (pair + " " if pair else "") + METRIC.get(metric, metric)
+
+
+def check_series(ev, run):
+    """{series: share right in %} from one check: the pairs (hub.py), the held-out words (open_hub.py)
+    or every set (speller.py)."""
+    out = {}
+    for k, v in ev.items():
+        if not isinstance(v, (int, float)):
+            continue
+        if run.startswith("sp"):
+            out[k] = 100 * v
+        elif run.startswith("o") and k.startswith("held-out words: ") and "wrong" not in k and " per " not in k:
+            out[k[len("held-out words: "):]] = 100 * v
+        elif run.startswith("o") and k.startswith("known words as one vector: ") and "wrong" not in k and " per " not in k:
+            out["known words, one vector: " + k[len("known words as one vector: "):]] = 100 * v
+        elif run.startswith("zip"):   # losses, not shares
+            out[k.replace("recon", "repeat loss").replace("qa", "answer loss")] = v
+        elif PAIR.match(k):
+            out[k] = 100 * v
+    return out
+
+
+def main():
+    q = queue()
+    running_out = {r["out"]: r for r in q if r["state"] == "running" and r["out"]}
+    waiting_out = {r["out"] for r in q if r["state"] == "waiting" and r["out"]}
+    now = datetime.datetime.now(datetime.timezone.utc).astimezone().isoformat(timespec="seconds")
+    runs, curves = [], []
+    for run, what, headline in TRACKED:
+        d = RUNS / run
+        pair = headline.split(": ")[-1]
+        cfg = json.loads((d / "config.json").read_text()) if (d / "config.json").exists() else {}
+        total = cfg.get("align_steps", 0) + cfg["steps"] if "steps" in cfg else cfg.get("train_steps")
+        entries = [json.loads(line) for line in open(d / "log.jsonl")] if (d / "log.jsonl").exists() else []
+        train = [e for e in entries if "eval" not in e and "final" not in e]
+        checks = [e for e in entries if "eval" in e or "check" in e]
+        metrics = json.loads((d / "metrics.json").read_text()) if (d / "metrics.json").exists() else None
+        if metrics is None and (d / "results.json").exists():   # cram.py, zip.py: {set or config: {metric: value}}
+            res = json.loads((d / "results.json").read_text())
+            metrics = {f"{t}: {k}": v for t, r in res.items() if isinstance(r, dict) for k, v in r.items()}
+            metrics.update({t: r for t, r in res.items() if not isinstance(r, dict)})
+        # gpu_lock keeps the first 300 characters of a command, so a long one hides its --out: a log written
+        # in the last 15 minutes counts as running too
+        fresh = any(time.time() - f.stat().st_mtime < 900 for f in [RUNS / f"{run}.log", *RUNS.glob(f"{run}-*.log")]
+                    if f.exists())
+        done = bool(metrics) and metrics.get("done", True)   # pack.py writes done=false until its job ends
+        status = ("running" if run in running_out else "waiting" if run in waiting_out else "finished" if done else
+                  "running" if fresh else "stopped" if entries else "not started")
+        series = {}
+        for e in train:
+            for k, v in e.items():
+                if k not in ("step", "lr") and isinstance(v, (int, float)):
+                    series.setdefault(k, []).append((e["step"], v))
+        for k, pts in series.items():
+            pct = k.endswith("acc")
+            for s, v in thin(pts):
+                curves.append({"run": run, "kind": "train", "series": series_name(k), "unit": "%" if pct else "",
+                               "step": s, "value": round(100 * v if pct else v, 4)})
+        last_check = None
+        for e in checks:
+            for k, v in check_series(e.get("eval") or e["check"], run).items():
+                curves.append({"run": run, "kind": "check", "series": k, "unit": "" if run.startswith("zip") else "%",
+                               "step": e["step"],
+                               "value": round(v, 2)})
+                if k == pair:
+                    last_check = round(v, 1)
+        eta = None
+        console = RUNS / f"{run}.log"
+        if status == "running" and console.exists() and not metrics:
+            found = re.findall(r"eta (\d+) min", console.read_text(errors="replace"))
+            eta = int(found[-1]) if found else None
+        last = train[-1] if train else {}
+        main_loss = next((k for k in ("ce", "Q>S ce", "S>S ce", "align", "Q>S state", "spell_loss", "qa", "qa:1 qa") if k in last),
+                         next((k for k in last if k.startswith("answer loss")), None))
+        result = metrics.get(headline) if metrics else None
+        runs.append({
+            "run": run, "what": what, "status": status, "step": last.get("step"), "total": total,
+            "minutes": (running_out[run]["minutes"] if run in running_out else
+                        round(metrics["train_minutes"]) if metrics and "train_minutes" in metrics else None),
+            "eta_min": eta,
+            "loss_name": series_name(main_loss) if main_loss else None,
+            "loss": round(last[main_loss], 4) if main_loss else None,
+            "check_pair": pair, "check_pct": last_check,
+            "result_name": headline if metrics else None,
+            "result_pct": round(100 * result, 1) if isinstance(result, (int, float)) else None,
+            "asof": now,
+        })
+        if status == "running" and run not in running_out:  # the queue's row for it, if its --out was cut off
+            hidden = [r for r in q if r["state"] == "running" and not r["out"]]
+            if len(hidden) == 1:
+                hidden[0].update(out=run, about=what)
+    code = Path(__file__).read_text()
+    meta = [{"label": "dashboard_data.py", "value": code, "type": "code", "lang": "python"},
+            {"label": "Input", "value": "runs/<run>/log.jsonl, config.json and metrics.json; runs/<run>.log; "
+                                        "the GPU queue (gpu_lock.py)"},
+            {"label": "Made", "value": now}]
+    OUT.mkdir(exist_ok=True)
+    for name, rows in (("runs", runs), ("curves", curves), ("queue", q)):
+        for r in rows:
+            r.pop("out", None)
+        (OUT / f"{name}.json").write_text(json.dumps({"rows": rows, "meta": meta}, separators=(",", ":")))
+    # What is about to be published, in short: every string, and a summary of each curve.
+    print("made", now)
+    for r in runs:
+        print({k: v for k, v in r.items() if k != "asof"})
+    for r in q:
+        print(r)
+    per = {}
+    for c in curves:
+        per.setdefault((c["run"], c["kind"], c["series"]), []).append(c["value"])
+    for (run, kind, s), v in per.items():
+        print(f"  {run} | {kind} | {s}: {len(v)} points, {min(v):.3g} to {max(v):.3g}")
+    print({n: (OUT / f"{n}.json").stat().st_size for n in ("runs", "curves", "queue")}, "bytes")
+
+
+if __name__ == "__main__":
+    main()

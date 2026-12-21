@@ -1,0 +1,33 @@
+{
+  "hub": "runs/o1-open-vocab",
+  "tests": [
+    "base",
+    "long3",
+    "long4",
+    "newwords",
+    "newfacts"
+  ],
+  "pairs": [
+    "Q>S"
+  ],
+  "base_pairs": [
+    "Q>S"
+  ],
+  "chains": [
+    "Q>S>L",
+    "Q>L>S",
+    "S>Q>L",
+    "S>L>Q",
+    "L>Q>S",
+    "L>S>Q",
+    "Q>S>Q",
+    "Q>S>L>Q",
+    "Q>L>S>Q"
+  ],
+  "text": [
+    "S",
+    "Q"
+  ],
+  "n": 300,
+  "out": "runs/probe-o1"
+}

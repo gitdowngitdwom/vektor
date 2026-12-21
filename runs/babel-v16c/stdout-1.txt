@@ -1,0 +1,53 @@
+gpu_lock: waiting; slot 0: busy for 289 min: pid 18396: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1c-independent-recon
+slot 1: busy for 268 min: pid 25488: python3 -u hub.py --learn WS RQ --pairs S>S Q>Q S>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 23 --out runs/h3-joint-recon
+  waiting: python3 -c 
+import os, torch
+x = torch.zeros(1, device='mps')
+print('child env:', os.environ['PYTORCH_MPS_LOW_WATERMARK_
+  waiting: python3 -u telepathy.py --steps 1200 --distill 5 --eval-every 200 --out runs/telepathy-b
+  waiting: sh -c python3 -u bits.py eval --max-minutes 15 --only "*" "pq-pca-M1@names" "pq-pca-M1@values" "pq-pca-M2@names" "pq-pca
+  waiting: sh -c python3 -u esperanto.py smoke && python3 -u esperanto.py reader --llm S --cache --langs en de --out runs/esp-RS
+  waiting: sh -c test -f runs/esp-smoke/PASSED && python3 -u esperanto.py reader --llm Q --cache --out runs/esp-RQ && python3 -u es
+  waiting: sh -c test -f runs/esp-smoke/PASSED && python3 -u esperanto.py reader --llm S --std ml --cache --langs en de fr es ru zh
+  waiting: python3 -u babel.py v15a --langs zh ja ar ko --conds vektor wrong message text qwen text --out runs/babel-v15a
+  waiting: python3 -u babel.py twoway --run runs/v16c-both-step1250 --conds vektor wrong reply sender's own answer --out runs/babel
+gpu_lock: got GPU slot 0 after 225.2 min
+device=mps; runs/v16c-both-step1250: task card, style demo-space, reply from Qwen layer 20, ask from SmolLM2 layer 21; tgt_norm ask 0.4526 (Qwen's 0.4526), reply 3.7296 (SmolLM2's 3.7296); loaded in 2s
+en: vektor 283/300 (local 0; 111/74/98)  wrong reply 11/300 (local 0; 3/6/2)  sender's own answer 293/300 (local 0; 108/73/112)  [81s]
+de: vektor 174/300 (local 0; 87/27/60)  wrong reply 11/300 (local 0; 3/6/2)  sender's own answer 159/300 (local 41; 62/5/92)  [85s]
+fr: vektor 202/300 (local 0; 94/33/75)  wrong reply 13/300 (local 0; 3/8/2)  sender's own answer 180/300 (local 60; 71/9/100)  [85s]
+es: vektor 201/300 (local 0; 91/34/76)  wrong reply 9/300 (local 0; 3/5/1)  sender's own answer 161/300 (local 99; 58/0/103)  [86s]
+ru: vektor 137/300 (local 0; 46/15/76)  wrong reply 9/300 (local 0; 2/5/2)  sender's own answer 101/300 (local 131; 0/0/101)  [68s]
+zh: vektor 171/300 (local 0; 44/64/63)  wrong reply 6/300 (local 0; 1/5/0)  sender's own answer 108/300 (local 54; 0/21/87)  [60s]
+ja: vektor 144/300 (local 0; 41/48/55)  wrong reply 6/300 (local 0; 1/4/1)  sender's own answer 98/300 (local 102; 0/3/95)  [92s]
+ar: vektor 105/300 (local 0; 37/9/59)  wrong reply 7/300 (local 0; 2/4/1)  sender's own answer 96/300 (local 102; 0/0/96)  [67s]
+ko: vektor 106/300 (local 0; 25/13/68)  wrong reply 2/300 (local 0; 0/0/2)  sender's own answer 107/300 (local 36; 0/0/107)  [72s]
+# babel-v16c
+
+right answers (the English value) out of 300; 'local' = answers that give the value as the card wrote it in that language instead
+
+| language | vektor | wrong reply | sender's own answer | vektor: local | sender's own answer: local |
+|---|---|---|---|---|---|
+| en | 283/300 | 11/300 | 293/300 | 0 | 0 |
+| de | 174/300 | 11/300 | 159/300 | 0 | 41 |
+| fr | 202/300 | 13/300 | 180/300 | 0 | 60 |
+| es | 201/300 | 9/300 | 161/300 | 0 | 99 |
+| ru | 137/300 | 9/300 | 101/300 | 0 | 131 |
+| zh | 171/300 | 6/300 | 108/300 | 0 | 54 |
+| ja | 144/300 | 6/300 | 98/300 | 0 | 102 |
+| ar | 105/300 | 7/300 | 96/300 | 0 | 102 |
+| ko | 106/300 | 2/300 | 107/300 | 0 | 36 |
+
+by kind (right / questions of that kind): city, color, number
+
+| language | vektor | wrong reply | sender's own answer |
+|---|---|---|---|
+| en | 111/112 / 74/74 / 98/114 | 3/112 / 6/74 / 2/114 | 108/112 / 73/74 / 112/114 |
+| de | 87/112 / 27/74 / 60/114 | 3/112 / 6/74 / 2/114 | 62/112 / 5/74 / 92/114 |
+| fr | 94/112 / 33/74 / 75/114 | 3/112 / 8/74 / 2/114 | 71/112 / 9/74 / 100/114 |
+| es | 91/112 / 34/74 / 76/114 | 3/112 / 5/74 / 1/114 | 58/112 / 0/74 / 103/114 |
+| ru | 46/112 / 15/74 / 76/114 | 2/112 / 5/74 / 2/114 | 0/112 / 0/74 / 101/114 |
+| zh | 44/112 / 64/74 / 63/114 | 1/112 / 5/74 / 0/114 | 0/112 / 21/74 / 87/114 |
+| ja | 41/112 / 48/74 / 55/114 | 1/112 / 4/74 / 1/114 | 0/112 / 3/74 / 95/114 |
+| ar | 37/112 / 9/74 / 59/114 | 2/112 / 4/74 / 1/114 | 0/112 / 0/74 / 96/114 |
+| ko | 25/112 / 13/74 / 68/114 | 0/112 / 0/74 / 2/114 | 0/112 / 0/74 / 107/114 |

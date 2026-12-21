@@ -1,0 +1,15 @@
+{
+ "out": "runs/bridge-a",
+ "init": "runs/pack-b",
+ "k": 8,
+ "steps": 1000,
+ "batch": 16,
+ "micro": 4,
+ "lr": 0.001,
+ "packer_lr": 0.0,
+ "slot_lr": 0.01,
+ "eval_cards": 64,
+ "eval_every": 100,
+ "seed": 0,
+ "dtype": "bfloat16"
+}

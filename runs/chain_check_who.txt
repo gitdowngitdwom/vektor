@@ -1,0 +1,3 @@
+Qwen, round 1 as in round 1 : right 148, the other person 151, neither 1
+Qwen, round 1 one note      : right 186, the other person 113, neither 1
+Qwen, round 1 by the fact   : right 228, the other person 70, neither 2

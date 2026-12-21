@@ -1,0 +1,74 @@
+{
+  "base": {
+    "vectors per message": 8,
+    "Q>S": 0.9666666666666667,
+    "Q>S wrong": 0.04,
+    "Q>S: city": 0.9821428571428571,
+    "Q>S: color": 0.9864864864864865,
+    "Q>S: number": 0.9385964912280702,
+    "Q>S misses": {
+      "right": 290,
+      "other person's value": 4,
+      "off-card": 6
+    },
+    "code cosine L vs Q, same card": 0.9809828400611877,
+    "code cosine L vs Q, another card": 0.5626711249351501,
+    "code cosine L vs S, same card": 0.9829031229019165,
+    "code cosine L vs S, another card": 0.5755323171615601,
+    "code cosine Q vs S, same card": 0.9808404445648193,
+    "code cosine Q vs S, another card": 0.564166784286499,
+    "minutes": 0.9565616965293884
+  },
+  "relay": {
+    "vectors per message": 8,
+    "Q>S>L: cosine after S to Q's code, same card": 0.80838543176651,
+    "Q>S>L: cosine after S to Q's code, another card": 0.5555886626243591,
+    "Q>S>L": 0.18,
+    "Q>S>L wrong": 0.043333333333333335,
+    "Q>S>L: city": 0.21428571428571427,
+    "Q>S>L: color": 0.2702702702702703,
+    "Q>S>L: number": 0.08771929824561403,
+    "Q>S>L misses": {
+      "right": 54,
+      "other person's value": 31,
+      "off-card": 215
+    },
+    "Q>S>Q: cosine after S to Q's code, same card": 0.80838543176651,
+    "Q>S>Q: cosine after S to Q's code, another card": 0.5555886626243591,
+    "Q>S>Q": 0.14,
+    "Q>S>Q wrong": 0.02,
+    "Q>S>Q: city": 0.16964285714285715,
+    "Q>S>Q: color": 0.25675675675675674,
+    "Q>S>Q: number": 0.03508771929824561,
+    "Q>S>Q misses": {
+      "right": 42,
+      "other person's value": 30,
+      "off-card": 228
+    },
+    "L>S>Q: cosine after S to L's code, same card": 0.8166360259056091,
+    "L>S>Q: cosine after S to L's code, another card": 0.572072446346283,
+    "L>S>Q": 0.15,
+    "L>S>Q wrong": 0.04,
+    "L>S>Q: city": 0.17857142857142858,
+    "L>S>Q: color": 0.2702702702702703,
+    "L>S>Q: number": 0.043859649122807015,
+    "L>S>Q misses": {
+      "right": 45,
+      "other person's value": 29,
+      "off-card": 226
+    },
+    "L>S>L: cosine after S to L's code, same card": 0.8166360259056091,
+    "L>S>L: cosine after S to L's code, another card": 0.572072446346283,
+    "L>S>L": 0.14666666666666667,
+    "L>S>L wrong": 0.03333333333333333,
+    "L>S>L: city": 0.15178571428571427,
+    "L>S>L: color": 0.25675675675675674,
+    "L>S>L: number": 0.07017543859649122,
+    "L>S>L misses": {
+      "right": 44,
+      "other person's value": 33,
+      "off-card": 223
+    },
+    "minutes": 3.601962236563365
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "done": true,
+ "model": "Q",
+ "cards": 64,
+ "tokens per card as text": 71.421875,
+ "adapter numbers": 8798208,
+ "train minutes 8": 57.06970483462016,
+ "pack 8, original": 0.4140625,
+ "pack 8, reworded": 0.396484375,
+ "start 8, original": 0.001953125,
+ "start 8, reworded": 0.0009765625,
+ "tail 8, original": 0.125,
+ "tail 8, reworded": 0.125
+}

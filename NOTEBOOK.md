@@ -1,0 +1,2393 @@
+# Vektor: two small LLMs talking in vectors instead of words
+
+A **sender** model reads a text. A small **translator** turns the sender's internal states into
+vectors, and a **receiver** model takes those vectors as input in place of words. Both language models
+stay frozen; only the translator learns.
+
+```
+fact card ──► Qwen2.5-0.5B (sender, frozen) ──► layer-16 states, one per word piece, ~53 × 896
+                                                   │
+                                     translator (7.3M params, trained)
+                                                   │
+                         one message vector per piece × 960, in SmolLM2's input space
+                                                   │
+"Message: ⟨vectors⟩ Question: Where does Draash live? Answer:" ──► SmolLM2-360M (receiver, frozen) ──► "Riga"
+```
+
+The first runs (v1-v4) squeezed the card into 16 vectors instead, with a 9.4M-parameter translator.
+
+**Where it stands.** Trained first to match the receiver's own word vectors and then on the task (v8,
+v9), the channel answers all 300 held-out questions. The vectors are a hybrid of words a person can
+still read off them and a larger learned part the receiver depends on (`probe.py`). A control (v10b)
+reaches 100% too when the translator sees only the card's word pieces and not what Qwen made of them:
+on this task the sender's reading is not needed yet. Even a fixed dictionary, one vector per Qwen
+word piece whatever the card (v11d), answers 299 of 300. The receiver links names to facts itself;
+the channel learned a re-spelling of the words that the receiver reads far better than the words.
+Sent only the facts' values (v12), the channel gets every value across but not whose it is, from
+layer 16 as from layer 0. Qwen does know: a probe reads each value's owner off its layer-16 state 99%
+of the time, as "the person mentioned first" or "second" rather than as a name (`owner_probe.py`).
+Sent with the two names as Qwen read them, the channel answers 99.3% (v13c) where layer 0 cannot
+pass 52.5%, and the receiver writes the whole card back from those 14 vectors: what Qwen understood,
+and not only the words, crosses the channel. These vectors are no longer words: only 6% still have
+their own word piece as the receiver's nearest word. The receiver reads Qwen's tag itself: turned
+around along one direction in the value vectors, it makes the receiver give the other person's value
+94% of the time (`flip_owner.py`). With three people per card, the channel learns a third tag
+and answers 97.7% (v14a). With one vector per name and per value, 8 for a card of 53 word pieces,
+it answers 96.0% (v15a): each vector carries a whole word, whose it is, and for a number the digits
+its own piece does not show.
+
+The exchange also runs both ways (v16, `exchange.py`): the receiver sends its question as vectors,
+and Qwen replies with one vector, its state where it is about to answer. Once the receiver learns
+how to ask, through Qwen, the receiver answers 94.7% (v16c), and Qwen's own answers to the learned
+question are right more often than to the question in words (97.7% against 95.0%).
+
+When each side knows part of the answer (v17: the receiver knows each person's job, the sender
+their city, color and number, and the question names a job), the two models exchanging vectors
+answer 99.7%, while either one reading all of it in words gets 50 to 77%.
+
+In two rounds (v18, `rounds.py`), the receiver first asks who has a fact ("Who lives in Riga?"), gets
+the person back as one vector, r1, and puts r1 where a name would stand in its next question ("What
+is ⟨r1⟩'s lucky number?"). This works, 71.7% (v18f), and the answer follows r1: given the r1 for the
+other person, the receiver gives that person's value 203 times of 300. It only got going with r1 also
+trained to point at the receiver's word vector for the name; trained on the final answer alone, r1
+never came to mean anyone (v18h, 38%). When Qwen holds every fact, one round with the whole question
+does better still, 80.7% (v18g), and every version loses a lucky number inside a question. When the
+receiver's notes give each person's job only through a fact ("The chef lives in Lima."), two rounds
+(v18j, 38.7%) and one (v18b, 45.0%) both stay at a coin flip, as Qwen does in words: going from the
+job to the person with that fact is one step too many for a single reading.
+
+## The task
+
+Each fact card describes two invented people, three facts each, in shuffled order:
+
+> Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the
+> color green. Draash likes the color red. Rutoka lives in Bogota.
+
+The names and facts are random, so the receiver can only answer by reading the message. Training mixes
+questions (75%) with "Repeat the message" (25%). Evaluation uses 300 fixed held-out cards.
+
+| Condition | What it measures |
+|---|---|
+| Vektor | receiver gets the message vectors: 16, or from v5 on also one per sender token |
+| Wrong message | receiver gets another card's vectors: guessing level for the trained system |
+| Text | receiver reads the card in plain words, with one worked example: the human-language reference |
+| Vektor + example | the Text prompt with the vectors in place of the card's words (from v8 on) |
+| Chance | 1/16 city, 1/12 color, 1/90 number |
+
+## Results
+
+### v1: 2,000 steps, batch 8, 49 minutes on an M4
+
+| | accuracy |
+|---|---|
+| Vektor | **17.3%** |
+| Wrong message | 4.0% |
+| Text (plain words) | 55.7% |
+| Chance | 5.2% |
+
+By fact type, via Vektor: city 40%, color 7%, number 2%.
+
+- City names transfer. In a sample of 15 city questions, 7 answers were right and 6 more were the other
+  person's city from the same card. The content arrives; binding it to the right person is weak.
+- Colors and numbers did not get through yet.
+- "Repeat the message" reproduces the sentence pattern perfectly and sometimes the city or color, but
+  invents its own names. Invented names are what the binding needs, which explains the mix-ups.
+- Accuracy was still rising at every checkpoint (2 → 5 → 9 → 12 → 17%), so v1 is undertrained.
+
+### v2: continues v1 for 4,000 more steps (6,000 in total, 109 more minutes)
+
+| | v1 | v2 |
+|---|---|---|
+| Vektor | 17.3% | **30.7%** |
+| Wrong message | 4.0% | 4.7% |
+| Text (plain words) | 55.7% | 55.7% |
+| Vektor, city | 40% | 53% |
+| Vektor, color | 7% | 41% |
+| Vektor, number | 2% | 3% |
+
+- The facts themselves arrive. In a sample of 15 city questions, every answer was a city from the card:
+  6 the asked person's, 9 the other person's. "Repeat the message" recovers both cities of a card.
+- Who-has-what is a coin flip. The receiver collapses both people into one invented name
+  ("Rufel lives in Bogota … Rufel lives in Riga"), so it cannot tell whose fact is whose.
+- Numbers still do not get through at all.
+- Takeaway: the channel carries known words (cities, colors) but not arbitrary strings (invented
+  names, exact digits). For research use, names, IDs and numbers matter, so that is the gap to close.
+
+### v3: same as v1 but reading sender layer 8 instead of 16
+
+| 2,000 steps each | v1 (layer 16) | v3 (layer 8) |
+|---|---|---|
+| Vektor | 17.3% | 19.7% |
+| city / color / number | 40 / 7 / 2% | 45 / 8 / 3% |
+
+No real difference: the layer is not the bottleneck. Names still collapse into one invented name, and
+numbers carry no information even digit by digit (tens and ones digits right at chance, about 10%).
+
+### Bug found: NaN and garbage gradients from the translator's input LayerNorm
+
+On the Apple GPU, the backward pass for the learnable weights of the LayerNorm that normalizes the
+sender's states returned NaN or garbage. Everything around it had finite gradients, and two identical
+backward passes gave gradient norms up to 6% apart. Qwen's states contain a few huge values (up to
+~1,500), which likely trip the kernel. This caused every NaN seen so far, including the one blamed on
+bfloat16. In v1-v3 it also fed garbage updates into that LayerNorm's weights. (It inflated the
+gradient norm used for clipping too, but Adam largely normalizes that away.)
+
+Fix (`translator.source_norm`): normalize the sender's states without learnable weights. The sender is
+frozen and the next Linear absorbs any scale and shift, so nothing is lost. Afterwards: 0 NaNs, and
+identical passes give identical gradients. v1-v3 checkpoints use the old layout and do not load into
+the fixed translator.
+
+### v4 and v5: fixed translator, 16 vectors vs. one vector per token
+
+| 2,000 steps each | v1: 16 vectors | v4: 16 vectors | v5: one per token (~53) |
+|---|---|---|---|
+| input-norm bug | yes | fixed | fixed |
+| receiver precision | float32 | bfloat16 | bfloat16 |
+| Vektor | 17.3% | 5.7% | **24.3%** |
+| Wrong message | 4.0% | 3.3% | 2.7% |
+| city / color / number | 40 / 7 / 2% | 8 / 11 / 0% | 52 / 18 / 2% |
+| "Repeat" word overlap | 22% | 13% | 23% |
+
+- **v4 failed**, most likely because of the bfloat16 receiver, not the fix. Its loss sat 0.16 above
+  v1's from step 250 on. Measured on the same batches, a bfloat16 receiver gives the 16-vector
+  translator gradients with cosine only 0.70-0.98 to the float32 ones, and 15-30% larger norms
+  (a systematic error, not just noise). For the per-token translator the cosine is 0.94-0.99 with
+  equal norms. Not proven: one seed each, and the 16-vector runs only start to work late, so their
+  outcome varies. The default receiver precision is float32 again.
+- **v5:** removing compression helps (24% vs 17% at equal steps, city 52%), but numbers stay at 2%
+  and colors at 18%. Compression is not the main loss: the training signal has to change.
+
+### Two problems with the training signal
+
+1. **The loss was mostly "Repeat the message".** It was a mean over all target tokens in the batch.
+   A reconstruction has ~53 target tokens, an answer 2-4, so on average about 80% of the signal came
+   from reconstruction and 20% from the questions, instead of the intended 25 / 75. Fix: average per
+   example.
+2. **The only signal was the gold answer.** But the receiver can read the facts when they come as
+   text. With the one-shot example it gets numbers 59%, cities 59% and colors 37% right (120
+   held-out questions; without the example it mostly answers nothing). So numbers are perfectly
+   readable for it; the channel loses them. New option `--distill`: at every question and answer
+   position, the KL divergence from what the receiver predicts after reading the card as text to
+   what it predicts after reading the message. Already at "Where does", the text-reading receiver
+   expects one of the card's two names, so this asks the message to carry the names, which the
+   gold answer alone never does.
+
+### v6 and v7: per-token, per-example loss, with and without distillation
+
+| 2,000 steps each, per token, bfloat16 receiver | v5 | v6 | v7 |
+|---|---|---|---|
+| per-example loss | no | yes | yes |
+| distillation | no | yes | no |
+| Vektor | 24.3% | 25.7% | 20.0% |
+| city / color / number | 52 / 18 / 2% | 54 / 23 / 0% | 46 / 9 / 1% |
+
+Neither change helped; the differences are within noise (±2.5 points at 300 questions). In the
+samples, number answers are always a number, but never the right one (v6 answers "11" to most), and
+reconstructions keep the sentence pattern and cities but turn every name into one invented name and
+every number into another number.
+
+**Diagnosis: the channel carries the category, not the precise identity.** "Some number", "a
+name", "a city" arrive; which number, name or city does not, except for cities, which are
+distinctive single pieces. Training through the receiver's output only says "make the receiver
+answer right"; it never says what each vector should be, so nothing forces a vector to be "4"
+rather than "5".
+
+### Alignment: tell each vector what it should be
+
+Both models cut the cards into nearly the same word pieces, and 97% of Qwen's pieces exist in
+SmolLM2's vocabulary. So each per-token vector gets a direct target: SmolLM2's own embedding of the
+same piece (for the other 3%, SmolLM2's first piece of the same text). Loss: cross-entropy over
+SmolLM2's whole vocabulary, so the vector is closer to "4" than to "5" and everything else, plus
+1 - cosine to pull it onto the target (`--align`). It needs no pass through the receiver, so it is
+fast (0.4 s/step); `--no-task` trains on it alone.
+
+Ceiling first: messages built from SmolLM2's exact embeddings of Qwen's pieces, read with the text
+condition's one-shot example ("Vektor + example"), score 53% (number 57%, city 59%, color 40%; 120
+questions) against 56% for the text itself. Without the example both score ~12%, because the
+receiver then does not answer in the expected format. Normalizing the vectors' length, as the
+translator does, does not hurt.
+
+300 steps (2.4 minutes) of alignment alone on held-out cards: 99.8% of vectors have the right piece
+as nearest neighbor, mean cosine 0.85, and "Vektor + example" answers 53% of 32 questions (text: 62.5%
+on the same questions), **numbers 69%**, after 0-3% in every run so far.
+
+### v8 and v9: alignment first, then the task
+
+v8 trains alignment alone. v9 continues from v8 on the question-and-repeat task alone: no alignment
+term, no example in the prompt.
+
+| 2,000 steps each, per token, bfloat16 receiver | v8: alignment only | v9: task, from v8 |
+|---|---|---|
+| Vektor | 10.3% | **100%** (300 of 300) |
+| Wrong message | 2.3% | 4.3% |
+| city / color / number | 10 / 27 / 0% | 100 / 100 / 100% |
+| Vektor + example | 54.0% | 78.7% |
+| "Repeat" word overlap | 0% (answers nothing) | 98.7% |
+| vectors nearest to their own piece | 100% | 94.5% |
+| mean cosine to their own piece | 0.97 | 0.48 |
+| minutes | 17 | 48 |
+
+- **v8 reaches the ceiling measured above.** With the text condition's example it scores 54% against
+  56% for the text, numbers 61%. Without the example it mostly answers nothing, like plain words in
+  that prompt.
+- **v9 answers every held-out question.** It was at 97% after 250 steps and 100% from step 500 on
+  (64-question checks). Answers are the bare value ("49", "Lima"). "Repeat the message" returns the
+  card word for word in 7 of 8 samples; the 8th changes one invented name (Gutosel → Gusopel).
+- **The answers come from the message.** With another card's message the receiver stays at chance
+  (4.3%).
+- **The vectors moved away from the words.** Their cosine to their own piece fell from 0.97 to 0.48,
+  yet 94.5% are still nearest to their own piece. Rounded to the nearest pieces, a message still
+  reads as its card.
+
+**This does not show that vectors beat words.** Text (56%) is the receiver reading plain words with
+no training, only one worked example. v9's channel trained 2,000 steps on exactly this task. Two
+checks separate what was learned, below.
+
+### What the vectors carry beyond words (`probe.py`)
+
+`probe.py` splits each of v9's vectors into the part along its nearest SmolLM2 piece (the word part)
+and the rest. Then it asks the same 300 questions with the message changed (no example in the
+prompt; chance 5%):
+
+| Message given to the receiver | v9 |
+|---|---|
+| as sent | **100%** |
+| rounded to the nearest pieces | 7.0% |
+| the card's own pieces (plain words) | 11.0% |
+| word part only | 3.3% |
+| rest only | 5.3% |
+| word part + another card's rest | 10.0% |
+| word part + the average rest | 0% |
+
+- **Rounded to words, the message still reads as its card.** Most changed pieces are a name syllable
+  in another case or without its space (" Fen" → "fen", " Dr" → " DR"): "Facts: Rutoka's lucky
+  number is 23.[Dra→dra]ash lives in Riga. Draash's lucky number is 49. …"
+- **From those words alone the receiver answers 7%**, as it does with plain words in this prompt
+  (11%): mostly it answers nothing.
+- **The rest is the larger part** (average length 3.2, against 1.8 for the word part). It is not a
+  shared offset: its cosine to its own average is 0.37, and the average added to the words gives 0%.
+  It works only with its own card's words.
+- Names moved furthest from their pieces (82% still nearest their own piece, cosine 0.43); numbers
+  and colors least (100%, cosine 0.6).
+
+So the two models now talk in a hybrid: a skeleton of words a person can still read off the
+vectors, plus a larger learned part the receiver depends on. Neither half works alone.
+
+### Control: the sender's reading is not needed on this task
+
+v10a and v10b repeat v8 and v9 exactly, except that the translator reads Qwen's layer 0: its token
+embeddings, which say which word pieces the card has, before Qwen has read anything.
+
+| 2,000 steps each | v8: layer 16, alignment | v10a: layer 0, alignment | v9: layer 16, task | v10b: layer 0, task |
+|---|---|---|---|---|
+| Vektor | 10.3% | 7.0% | **100%** | **100%** |
+| Wrong message | 2.3% | 2.3% | 4.3% | 6.0% |
+| Vektor + example | 54.0% | 53.7% | 78.7% | 53.0% |
+| "Repeat" word overlap | 0% | 0% | 98.7% | 98.7% |
+| vectors nearest to their own piece | 100% | 100% | 94.5% | 93.3% |
+| mean cosine to their own piece | 0.97 | 0.99 | 0.48 | 0.42 |
+| minutes | 17 | 18 | 48 | 46 |
+
+- **v10b answers all 300 questions too, and learns as fast** (97% at step 250 in both).
+- So on this task the translator's own two attention layers do what is needed, starting from the bare
+  word pieces. v9's 100% shows a channel the receiver can read. It does not show that Qwen's
+  understanding of the card gets through.
+- **One difference:** with a worked example in the prompt, a prompt neither channel trained on, v9
+  keeps 79% and v10b 53% (78-88% against 39-67% over the last four 64-question checks). With one run
+  each this is a hint, not a result: Qwen's reading may make the code hold up better when the prompt
+  changes.
+- **The layer-0 code is the same kind of hybrid.** Rounded to the nearest pieces it gives 0.7%,
+  plain words 11%, its word part alone 5.7%. Its non-word part does more on its own: 25% (v9: 5.3%).
+
+**Where the answers come from.** `probe.py` also sorts every answer into five kinds: the right fact;
+another fact from the same card; a fact from the card whose rest was mixed in; something on neither
+card; or no answer. Guessing names the right fact and the card's other fact of that kind about
+equally often. So the gap between those two columns measures what the message says about who has
+which fact.
+
+| Message | right | same card, other fact | the other card | a third card (chance) | neither card | no answer |
+|---|---|---|---|---|---|---|
+| v9, rest only | 5.3% | 5.3% | 1.7% | 3.7% | 56.7% | 31.0% |
+| v10b, rest only | 25.0% | 5.0% | 0% | 0.3% | 17.3% | 52.7% |
+| v9, word part + another card's rest | 10.0% | 8.3% | 5.3% | 1.7% | 41.3% | 35.0% |
+| v10b, word part + another card's rest | 7.3% | 4.3% | **13.0%** | 1.7% | 30.0% | 45.3% |
+
+The third-card column is not a sixth kind of answer: those answers are also counted under "neither
+card". It shows how often an answer names a fact of an unrelated card, one that is in no message, by
+chance: the rate to compare "the other card" with.
+
+- **v9's non-word part mostly steers.** On its own it makes the receiver answer two times in three,
+  but it gives the right fact no more often than the card's other fact (5.3% each), which is
+  guessing. It works only with its own card's words.
+- **v10b's carries facts as well.** On its own it gives the right fact 25% of the time, five times
+  as often as the card's other fact. Mixed in with another card's words, it brings that card's facts:
+  13.0% of the answers, against 1.7% for a card in no message. v9's does so only weakly (5.3%).
+
+### Control 2: a translator that cannot mix the pieces
+
+With `--depth 0` the translator has no attention layers (1.0M parameters): each message vector is a
+map of the sender's state at that one position, so the translator can no longer combine pieces
+itself. v11a-v11d repeat alignment and task at depth 0, for layer 16 (v11a, v11b) and layer 0 (v11c,
+v11d). At layer 0 the translator is a fixed dictionary: a piece gets the same vector on every card,
+and the receiver has to link names to facts itself, as with text.
+
+| 2,000 steps each, no attention | v11a: layer 16, alignment | v11b: layer 16, task | v11c: layer 0, alignment | v11d: layer 0, task |
+|---|---|---|---|---|
+| Vektor | 4.7% | **100%** | 11.7% | **99.7%** |
+| Wrong message | 0.7% | 4.7% | 2.7% | 3.7% |
+| Vektor + example | 57.3% | 59.7% | 54.3% | **86.3%** |
+| "Repeat" word overlap | 0% | 98.7% | 0% | 98.7% |
+| vectors nearest to their own piece | 99.8% | 91.0% | 100% | 99.9% |
+| mean cosine to their own piece | 0.87 | 0.44 | 0.99 | 0.49 |
+| Vektor after 250 steps (64 questions) | | 25% | | 98% |
+| minutes | 15 | 46 | 16 | 46 |
+
+- **The dictionary is enough.** With the same vector for a piece wherever it appears, the receiver
+  answers 299 of 300. The same pieces as plain words get 11%. So the receiver links names to facts
+  itself. Training found a re-spelling of each piece that the receiver reads far better than the
+  word, not a message carrying more than the words.
+- **The dictionary also learns faster and holds up better:** 98% after 250 steps against 25% for
+  layer 16, and 86% with an example in the prompt, the best of all runs. Qwen's layer 16 makes the
+  per-piece map harder to learn, because the same piece looks different on every card.
+- **Qwen's reading does get into the vectors, but the receiver does not need it.** In v11b, another
+  card's non-word part brings that card's facts: 18.3% of the answers, against 4.3% for a card that
+  is in no message. On its own it names the right fact 34% of the time, against 10% for the card's
+  other fact. Without attention in the translator, both can only come from Qwen's states.
+
+| Message | right | same card, other fact | the other card | a third card (chance) | neither card | no answer |
+|---|---|---|---|---|---|---|
+| v11b, rest only | 34.0% | 10.0% | 1.0% | 0% | 53.0% | 2.0% |
+| v11d, rest only | 15.7% | 9.0% | 3.7% | 3.0% | 66.0% | 5.7% |
+| v11b, word part + another card's rest | 21.0% | 15.7% | **18.3%** | 4.3% | 44.0% | 1.0% |
+| v11d, word part + another card's rest | 15.7% | 9.0% | 6.0% | 1.3% | 40.0% | 29.3% |
+
+### Values only: the values get through, their owners do not
+
+`--keep values` sends only the vectors at the pieces of the facts' values: "2" "3", " R" "iga",
+" green" and so on, about 9 vectors per card instead of 54, with no names and no "lives in". The
+other positions are also hidden from the translator, so it cannot move a name into a value's vector
+itself. From layer 0 nothing says whose value is whose: the receiver can only pick between the
+card's two cities, colors or numbers, which answers 52.5% of these 300 questions (a little more
+than half, because the two people sometimes share a value). v12a reads layer 16 and v12b layer 0.
+Both start from their aligned dictionaries (v11a, v11c) and train the task for 2,000 steps.
+Anything v12a gets clearly above that is what Qwen understood: which person each value belongs to.
+
+| 2,000 steps each, values only | v12a: layer 16 | v12b: layer 0 |
+|---|---|---|
+| Vektor | 48.7% | 55.3% |
+| answers that are one of the card's values of the kind asked for | 100% | 99.7% |
+| the right person's value, when the two people's values differ | 46.0% (131 of 285) | 53.2% (151 of 284) |
+| Vektor + example | 47.3% | 49.7% |
+| Wrong message | 5.0% | 5.0% |
+| minutes | 36 | 35 |
+
+- **The values get through, their owners do not.** Every answer is one of the card's two values of
+  the kind asked for, so the nine vectors say exactly which cities, colors and numbers the card
+  has. Which person has which is a coin flip, from layer 16 as from layer 0 (both within 1.4
+  standard errors of 50%).
+- `sort_answers.py` sorts the answers this way and keeps them in each run's `answers.json`.
+
+### Where Qwen keeps the owner (`owner_probe.py`)
+
+Does Qwen's state at a value say whose value it is? A bilinear probe, P(owner = a) = σ(h W (a − b)),
+picks each fact's owner out of the card's two people from Qwen's state at the value's last piece. It
+trains on 10,000 facts from 2,500 cards and is tested on 4,000 facts from 1,000 others, using only
+the facts that are not in a person's first sentence (4 per card). The person is given in four ways:
+
+- **spelled:** the mean of Qwen's input embeddings of the name's pieces, before any reading: all a
+  receiver has of a name that is not in the message.
+- **name alone:** Qwen's state at the same layer at the name's last piece, reading only the name.
+- **in card:** Qwen's state at the same layer at the name's last piece, where the card first mentions it.
+- **other card:** the same from the next card, the person mentioned first there standing in for the
+  one mentioned first here. Only the order of first mention is left.
+
+| Qwen layer | spelled | name alone | in card | other card |
+|---|---|---|---|---|
+| 0 | 48.0% | 49.3% | 49.3% | 48.3% |
+| 4 | 51.8% | 51.4% | 52.5% | 50.7% |
+| 8 | 53.8% | 58.0% | 66.4% | 59.4% |
+| 12 | 53.6% | 54.7% | 91.6% | 89.5% |
+| 16 | 57.6% | 64.3% | **99.2%** | **98.9%** |
+| 20 | 54.1% | 58.3% | 97.1% | 96.0% |
+| 23 | 61.0% | 60.5% | 95.4% | 94.2% |
+
+- **From layer 12 on, the value's state says whose it is: 99.2% at layer 16.** The facts' positions
+  alone would give 62.5%: a fact before the second person's first sentence is the first person's,
+  and after it the order says nothing (worked out over all 10 orders of a card's sentences).
+- **It says "the person mentioned first" or "second", not a name.** Names from another card, matched
+  only by their order of first mention, work as well (98.9%), while the owner's own name, spelled or
+  read alone, gets 64% at most. This matches the binding IDs Feng & Steinhardt (2023) found in
+  larger models: an entity and its attributes share an abstract ID rather than the entity's name.
+- **So v12 could not work.** Its message says, in effect, "the first person's number is 23", but the
+  question names a person, and nothing in the message says which name came first. The receiver
+  needs the names as Qwen read them in the card.
+- **With three people per card the tag says "third" too, less sharply.** At layer 16 the value's
+  state picks its owner out of three 94.4% of the time with the card's names and 90.1% with another
+  card's names in the same order, against 33.3% by chance and 46.4% from positions alone. The
+  spelled names and the names read alone get 54% and 58% (`owner_probe.py --entities 3`,
+  `runs/owner_probe_3people.txt`; the rewritten probe gives the same numbers as before for two).
+- The state at the period after the value shows the same from layer 12 on (99.4% in card, 98.9%
+  other card at layer 16). At layer 4 it still holds the sentence's name itself (84% spelled).
+- A first run of this probe gave exactly 50.0% for "in card" at every layer, the sign of a broken
+  run: the same probe gets 97% on a small sample. The cause was not found (not the Apple GPU, not
+  number overflow). The rewritten probe gathers the states batch by batch in float32 on the CPU; its
+  full output, with the period table, is in `runs/owner_probe.txt`.
+
+### Names and values (v13): what Qwen understood gets through
+
+`--keep names-values` sends the pieces of both names where the card first mentions them, the two
+names in alphabetical order, then the values in card order: about 14 vectors. The alphabetical
+order keeps the message's order from saying who came first; only Qwen's states can. v13a (layer 16)
+and v13b (layer 0) start from their aligned dictionaries (v11a, v11c) and train the task for 2,000
+steps; v13c continues v13a for 2,000 more on new cards (`--seed 1`).
+
+For the kind of fact asked about, three things can tell whose value is whose:
+
+- **the first sentence's kind:** the card's first sentence is about the person mentioned first, so
+  knowing which name came first is enough, since the values are in card order.
+- **other kinds, position decides:** the earlier of the two sentences of that kind comes before the
+  second person's first sentence (so it is the first person's), or is that sentence. A receiver
+  that knows where each value and that first mention sit in the card can tell.
+- **other kinds, position cannot:** both come after the second person's first sentence. Only
+  knowing whose value each one is can tell.
+
+| names and values | v13a: layer 16 | v13c: v13a + 2,000 steps | v13b: layer 0 |
+|---|---|---|---|
+| Vektor | 77.3% | **99.3%** | 52.3% |
+| the right person's value, when the two people's values differ | 76.7% (217 of 283) | 99.6% (283 of 284) | 49.8% (142 of 285) |
+| … the first sentence's kind | 98.9% (94 of 95) | 100% (96 of 96) | 46.9% (45 of 96) |
+| … other kinds, position decides | 61.2% (63 of 103) | 99.0% (101 of 102) | 53.4% (55 of 103) |
+| … other kinds, position cannot | 70.6% (60 of 85) | **100% (86 of 86)** | 48.8% (42 of 86) |
+| Vektor + example | 55.3% | 74.0% | 50.7% |
+| Wrong message | 5.7% | 3.7% | 5.7% |
+| Repeat the message: words in place (8 cards) | 24% | 98.7% | 18% |
+| vectors whose nearest receiver word is their own piece | 40% | 6% | 77% |
+| minutes | 34 | 34 | 35 |
+
+- **What Qwen understood gets through.** v13c answers 298 of the 300 questions and picks the right
+  person in all 86 that only knowing whose value it is can decide. From layer 0 no amount of
+  training can pass 52.5%: each vector is then a function of its word piece alone, so a card and
+  the same card with its two names swapped give the same message, while the answer swaps. This is
+  the first task here that the channel solves from layer 16 and cannot solve from layer 0.
+- **The receiver writes the card back.** Asked to repeat the message, v13c's receiver writes 7 of
+  the 8 test cards word for word and the eighth with one name misspelled ("Gugesel" for "Gutosel"),
+  every fact under the right name, although the vectors hold no "lives in" and no name next to any
+  value. v13a's receiver put most facts under one name.
+- **The vectors are no longer words.** Only 6% of v13c's vectors have their own word piece as the
+  receiver's nearest word, down from 99.8% at the aligned start (v11a) and 40% in v13a.
+- **v13a already sent the owner; the receiver could not use most of it yet.** `message_probe.py`
+  runs the owner probe on the message vectors themselves, the same cards and facts as above:
+
+  | owner probe, value against names | in card | other card |
+  |---|---|---|
+  | Qwen's states, layer 16 | 99.2% | 98.9% |
+  | v11a's vectors (the aligned start) | 58.1% | 51.1% |
+  | v13a's vectors | 96.5% | 96.1% |
+  | v13c's vectors | 99.0% | 98.7% |
+  | v13b's vectors (layer 0) | 47.5% | 49.2% |
+
+  Matching the receiver's words (v11a) threw the owner away. Training on the task put it back
+  within v13a's 2,000 steps (96.5%), yet the receiver used it on only 71% of the questions where
+  nothing else could tell. Only the translator learns, so the next 2,000 steps changed mostly how
+  the vectors carry the owner, into a form the frozen receiver reads, and little whether they do
+  (96.5% to 99.0%).
+- In v13a, the receiver knew which name came first (98.9%) but did not use where the facts sit: it
+  did no better where position decides (61.2%) than where it cannot (70.6%). Its 64-question checks
+  during training stayed between 53% and 66% up to step 1,500 and reached 77% at step 1,750; v13c's
+  first check, 250 steps in, was 97%.
+- `sort_answers.py` prints the three-way split; the sorts are in `runs/v12-sort_answers.txt`,
+  `runs/v13-sort_answers.txt` and `runs/v13c-sort_answers.txt`. For v12, with no names in the
+  message, all six parts stay within about 2 standard errors of a coin flip.
+
+### Flipping the owner (`flip_owner.py`): the receiver reads Qwen's tag
+
+In v13c's message, one direction tells "the person mentioned first" from "second": the difference
+between the mean vectors of the first person's values and of the second person's, over 1,000
+training cards. Alone it sorts 98.2% of the value vectors and 99.9% of the name vectors, and the
+names' own direction is nearly the same (cosine 0.92). `flip_owner.py` mirrors vectors along it,
+across the point halfway between the two means, keeps each vector's length, and asks the 300
+held-out questions again:
+
+| v13c's message | Vektor | the other person's value, when the two values differ |
+|---|---|---|
+| as sent | 99.3% | 0.4% (1 of 284) |
+| value vectors flipped | 10.3% | **94.3% (267 of 283)** |
+| name vectors flipped | 6.3% | **98.6% (281 of 285)** |
+| both flipped | 94.7% | 5.6% (16 of 285) |
+| value vectors moved as far, along a random direction | 87.0% | 6.1% (16 of 263) |
+
+- **Turning the tag around turns the answers around.** With the values' tag flipped, the receiver
+  gives the other person's value in all three parts of the split: 85 of 96 for the first
+  sentence's kind, 97 of 101 where position decides, 85 of 86 where it cannot. Flipping the names'
+  tag does the same.
+- **The receiver matches the two tags.** Flipping both gives right answers again (94.7%).
+- **It is this direction, not any change that size.** Moved as far (1.25 on average, a third of
+  their length) along a random direction, the value vectors lose some answers but send only 6% to
+  the other person.
+
+### Three people per card (v14): the channel learns a third tag
+
+v14z asks v13c's channel, trained only on two people, about cards with three, without training it
+(`--steps 0`). v14a trains it on three for 2,000 steps (`--entities 3`, `--seed 2`). The message is
+about 21 vectors: the three names in alphabetical order, then the nine values in card order. From
+layer 0 a receiver could only guess among the three people's values (35.3% of these questions). With
+three people, `sort_answers.py` splits the answers by whether a reader who knows only where each
+value and each person's first mention sit could be sure whose value is whose: on these cards it
+could for 155 of the 282 questions whose answer is the asked person's alone, and would get 44.5% of
+the other 127 and 75.0% in all.
+
+| three people per card | v14z: v13c, untrained on three | v14a: 2,000 steps on three |
+|---|---|---|
+| Vektor | 69.3% | **97.7%** |
+| the right person's value, when no one else has it | 70.1% (197 of 281) | 97.9% (276 of 282) |
+| … position decides | 69.5% (107 of 154) | 99.4% (154 of 155) |
+| … position cannot | 70.9% (90 of 127) | **96.1% (122 of 127)** |
+| asked about the person mentioned first | 93 of 95 | 95 of 95 |
+| … second | 59 of 102 (39 give the third's value) | 98 of 102 |
+| … third | 45 of 85 (35 give the second's value) | 83 of 85 |
+| Wrong message | 7.3% | 6.3% |
+| minutes | 2.5 (evaluation only) | 46 |
+
+The receiver reading these cards as text, with an example, gets 42.7%.
+
+- **Trained on two people, the channel already tells the first person from the others.** v14z
+  answers 93 of 95 questions about the person mentioned first, but mixes up the second and the
+  third: most of its wrong answers about one give the other's value. What it learned to read is
+  "first" or "not first".
+- **Trained on three, it learns the third tag.** v14a reaches 97.7%, and 96.1% where positions
+  cannot tell (a reader with only positions: 44.5%). Asked to repeat the message, it writes most
+  of the card back, with a few facts under the wrong name and names that look alike merged (67%
+  of words in place; the answer is cut at 80 pieces, about one card).
+
+### One vector per word (v15): 8 vectors, 96%
+
+`--keep last-pieces` sends the same names and values but only the last piece of each: "oka" for
+Rutoka, "7" for 27, " Kyoto" for Kyoto. That is 8 vectors for a two-person card of about 53 pieces
+(v13c: about 14). v15a starts from v13c and trains 2,000 steps (`--seed 3`).
+
+| one vector per name and per value | v15a: layer 16 |
+|---|---|
+| Vektor | **96.0%** |
+| city / color / number | 98.2% / 98.6% / 92.1% |
+| the right person's value, when the two values differ | 98.9% (273 of 276) |
+| … other kinds, position cannot | 96.4% (80 of 83) |
+| Wrong message | 4.0% |
+| vectors whose nearest receiver word is their own piece | 0.9% |
+| minutes | 32 |
+
+- **Each vector carries a whole word and whose it is.** Read alone, "7" cannot tell 27 from 37, so
+  from layer 0 a number would come down to a 1-in-9 guess at its first digit. From Qwen's state at
+  its last digit, the receiver writes the whole number 92% of the time. Of its 12 wrong answers, 3
+  are the other person's value and 9 are not on the card: 8 numbers, half of them one digit off (54
+  for 55, 77 for 97), and one made-up city. Owners come through about as well as with every piece
+  (98.9%; v13c 99.6%).
+- **Names that end in the same piece stay apart.** In 9 questions the two names end in the same
+  piece ("Zoqui" and "Kaqui"), so from layer 0 their vectors would be identical; v15a answers all 9.
+- **A name gets through as something to match, not to spell.** Asked to repeat the message, the
+  receiver writes the facts with mostly the right values under the right people, but makes up the
+  names from parts of them: "Varvar" for Belfenvar, "Quimori" for Quiormi, "Selgen" for Gutosel
+  (64% of words in place). The questions only need it to tell the two names apart.
+
+## Two-way exchange (v16): the receiver asks, the sender answers
+
+Up to v15 the sender sent what was on its card and the receiver picked out what it needed. In the
+two-way exchange (`exchange.py`) the receiver first sends its question, and the sender replies with
+a single vector:
+
+1. **Ask.** SmolLM2 reads its question. The ask translator turns SmolLM2's states at the question's
+   pieces into vectors in Qwen's input space: the query.
+2. **Answer.** Qwen reads a worked example, then "Facts: <card>", "Question:", the query and
+   "Answer:". The reply translator turns Qwen's state at that last ":" into one vector for SmolLM2.
+3. **Reply.** SmolLM2 reads "Message:", that one vector and its question, and answers.
+
+Both models stay frozen; only the two translators (1.0M parameters each, as in v11 to v15) learn.
+One vector cannot hold the card the way v15's eight do, so the reply carries the answer only if
+Qwen read the query and answered it.
+
+### Can Qwen answer, and where is its answer? (`answer_probe.py`)
+
+Qwen reading the card and the question as words, on the 300 held-out questions:
+
+| prompt | right | city | color | number |
+|---|---|---|---|---|
+| plain: "Facts: <card>\nQuestion: <q>\nAnswer:" | 18 of 300 | 15 of 112 | 2 of 74 | 1 of 114 |
+| the same after a worked example (`DEMO_Q`) | **285 of 300** | 109 of 112 | 65 of 74 | 111 of 114 |
+| Qwen's chat template | 266 of 300 | 108 of 112 | 68 of 74 | 90 of 114 |
+
+With the plain prompt Qwen starts "To answer this question, we should know", so the exchange uses
+the worked example: a two-person card with other names and values, and one question of each kind.
+All 15 of its wrong answers are the other person's value.
+
+Linear probes on Qwen's state at the prompt's last ":" (6,000 training and 1,000 test questions)
+show where the answer is by then:
+
+| Qwen layer | city | color | number (both digits) |
+|---|---|---|---|
+| 12 | 44% | 46% | 8% |
+| 16 | 89% | 83% | 59% |
+| 20 | **100%** | **97%** | **76%** |
+| 23 | 98% | 97% | 60% |
+
+So the reply is read from layer 20 of 24. The number is the weak part: at the ":" Qwen is about to
+write only the space before the number.
+
+### Asking: the question gets across intact
+
+The ask translator first learns only alignment (`--align-only`, 1,000 steps, 4 minutes): each query
+vector should point at Qwen's embedding of the same word piece. From SmolLM2's layer 11, 16 or 21
+(of 32) alike, 99.9% of query vectors end up nearest their own piece, and Qwen answers 95.0 to 95.3%
+of the 300 questions from the query, against 95.7% from the question in its own words. The runs
+below start from layer 21's.
+
+### One-vector replies (v16a): cities and colors get through, numbers only half
+
+v16a keeps the aligned ask translator as it is (`--freeze-ask`) and trains only the reply
+translator, from scratch, for 1,500 steps (`--seed 4`). Besides the exchange itself, the evaluation
+gives Qwen the query for the other person on the card (same kind of fact), no query at all, or uses
+the reply made for another card.
+
+| the receiver asks, Qwen replies with one vector | v16a |
+|---|---|
+| Vektor | 65.3% |
+| city / color / number | **99.1% / 95.9%** / 12.3% |
+| Qwen's own answer to the same query | 95.3% (city 108 of 112, color 66 of 74, number 112 of 114) |
+| Qwen gets the other person's query: the receiver gives that person's value | 62.5% (city 102 of 103, color 68 of 69, number 8 of 113) |
+| Qwen gets no query | 2.0% |
+| the reply made for another card | 3.0% |
+| minutes | 26 |
+
+- **The reply carries Qwen's answer to the query, not the card.** Given the other person's query,
+  Qwen's reply makes the receiver give the other person's city or color, 170 times out of 172. With
+  no query, the receiver is at chance.
+- **For cities and colors the exchange beats Qwen's own answers**, 182 against 174 of 186. The
+  reply is read at layer 20, where the probe finds the answer more often than Qwen's last layers
+  write it.
+- **Only a number's first digit gets through.** The receiver writes the right tens digit 110 times
+  out of 114 and the right ones digit 14 times (chance about 11). At the ":" Qwen is about to write
+  the space before a number: its first digit is ready there, its second is not.
+
+### The reply one piece later, before the first digit (v16b)
+
+Ending Qwen's prompt with the space it writes before a number ("Answer: ", `--style demo-space`)
+moves the reply to the piece where Qwen is about to write the first digit. There, at layer 20,
+linear probes read the city 99%, the color 97% and both digits of the number 92% (76% at the ":";
+`answer_probe.py --styles demo-space --back 1 2`). Qwen's own written answers get worse with this
+prompt (242 of 300): a city or a color normally comes with its own leading space, and now has to
+follow a separate one. Its state still holds them. v16b continues v16a's reply translator at this
+piece for 1,500 steps (`--seed 5`), the ask translator still frozen.
+
+| one-vector reply | v16a: at the ":" | v16b: at the space |
+|---|---|---|
+| Vektor | 65.3% | **70.7%** |
+| city / color / number | 99.1% / 95.9% / 12.3% | 99.1% / 94.6% / **27.2%** |
+| number: tens digit / ones digit right | 110 / 14 of 114 | 111 / 32 of 114 |
+| other person's query: the receiver gives that person's city or color | 170 of 172 | 172 of 172 |
+| Qwen gets no query | 2.0% | 1.7% |
+| minutes | 26 | 27 |
+
+- **The second digit starts to get through.** Most wrong numbers are now one off in the ones digit
+  (46 for 45, 88 for 87). The in-training checks were still rising (numbers 11% at step 250, 32 to
+  36% at steps 1,000 and 1,250) when the learning rate ran down. Since a linear probe reads both
+  digits 92% from the same state, what is slow is the translator and the receiver learning it.
+
+### The receiver learns how to ask (v16c): 94.7%
+
+v16c lets both translators learn, starting from the aligned ask translator and v16b's reply
+translator. The ask translator learns through Qwen, at a fifth of the reply translator's learning
+rate (`--ask-lr-scale 0.2`, `--seed 6`). The run was cut off at step 1,300 of 2,000 when the session
+restarted; the results below are from its checkpoint at step 1,250, evaluated with `--steps 0`.
+Its steps also slowed from 2.3 to 11 seconds as the Mac ran short of memory (4 hours instead of 1).
+
+| | v16b: the question as aligned words | v16c: the receiver learns how to ask |
+|---|---|---|
+| Vektor | 70.7% | **94.7%** |
+| city / color / number | 99.1% / 94.6% / 27.2% | 99.1% / **100%** / **86.8%** |
+| number: tens / ones digit right | 111 / 32 of 114 | 108 / 102 of 114 |
+| other person's query: the receiver gives that person's value | 73.7% | 95.8% |
+| Qwen gets no query | 1.7% | 3.3% |
+| the reply made for another card | 2.7% | 4.0% |
+| Qwen's own written answer to the query | 83.0% | **97.7%** |
+| query vectors nearest their own word piece / mean cosine to it | 100% / 0.89 | 99.5% / 0.64 |
+
+The 64-question checks during training: numbers 7% at step 250, then 29%, 64%, 79% and 93% at
+step 1,250.
+
+- **The receiver learned to ask so that Qwen gets both digits ready.** Numbers went from 27% to
+  87%; the ones digit is right 102 times out of 114 (v16b: 32). Nothing told the ask translator
+  what to change: it learned only from the receiver's answers, back through Qwen.
+- **The learned question works better than words, for Qwen too.** Qwen's own written answers to it
+  are right 97.7% of the time, against 80.7% for the same prompt with the question in words and
+  95.0% for the best prompt in words (`demo`, 285 of 300). Colors gain most: 73 of 74, against 65
+  of 74 in words, where Qwen gave the other person's color.
+- **It is still the question, moved.** 99.5% of the query vectors are still nearest their own word
+  piece, but their cosine to it fell from 0.89 to 0.64: what the receiver added sits in other
+  directions. Given the question in plain words, the reply translator trained alongside the learned
+  query gets only 71.3% (numbers 37 of 114).
+- **The reply still answers the question asked.** With the other person's query, the receiver gives
+  that person's value 95.8% of the time (city 103 of 103, color 69 of 69, number 101 of 113); with
+  no query, 3.3%.
+
+## Each side knows part of it (v17): the question carries the receiver's knowledge
+
+In v16 only the sender knew anything; the receiver only had a question. In v17 (`--task split`)
+each side holds part of what is needed. The sender has the card as before. The receiver also has
+notes with each person's job ("Rutoka is a chef. Draash is a tailor."), and its question names a
+job, not a person: "What is the chef's lucky number?". The notes say who, the card says what.
+
+The receiver sends its notes and its question together as the query, and Qwen replies as in v16.
+Besides the conditions of v16, the evaluation sends:
+- **other query:** the notes with the two jobs swapped. If the receiver's notes decide whom Qwen
+  answers about, the receiver now gives the other person's value.
+- **question only:** the question without the notes, so nothing says who the chef is (a coin flip
+  at best).
+
+### Neither model can put the two together in words (`split_check.py`)
+
+Each model reads the card, the notes and the question as words, after a worked example of the same
+kind, on the 300 held-out questions:
+
+| reading words | right | the other person's value |
+|---|---|---|
+| Qwen, notes in the question | 72.7% | 79 |
+| Qwen, notes with the facts | 76.7% | 69 |
+| Qwen, the question names the person (no notes needed) | 97.0% | 9 |
+| SmolLM2, notes with the facts | 49.7% | 147 |
+| SmolLM2, the question names the person | 65.7% | 103 |
+
+Both models answer about one of the two people, and the notes barely help them pick: SmolLM2 is at
+a coin flip, and Qwen goes from 97% with the name to 73 to 77% with the job.
+
+The ask translator is aligned again, on notes and questions together (`--align-only`, 1,000 steps,
+8 minutes): 99.9% of the query vectors end up nearest their own Qwen piece, and Qwen answers 66.0%
+from the query, against 67.3% from the same words (both with the `demo-space` prompt).
+
+### Together they answer 99.7% (v17a)
+
+v17a trains both translators on this task for 2,000 steps, starting from the aligned ask translator
+and v16c's reply translator (`--ask-lr-scale 0.3`, `--seed 7`; 40 minutes, now that Qwen reads the
+worked example only once, see Notes).
+
+| each side knows part of it | v17a |
+|---|---|
+| Vektor | **99.7%** (299 of 300) |
+| city / color / number | 100% / 99.0% / 100% |
+| other query (jobs swapped in the receiver's notes): the receiver gives the other person's value | 98.9% (276 of 279) |
+| question only (no notes): the owner's value / the other person's | 45.2% / 40.1% |
+| Qwen gets no query | 3.7% |
+| the reply made for another card | 2.3% |
+| Qwen's own written answer to the query | **99.0%** |
+| the notes and question in plain words, through the same translators | 53.7% |
+| query vectors nearest their own word piece / mean cosine to it | 97.5% / 0.60 |
+
+The 64-question checks: 80% at step 250, 97% at step 500, 98 to 100% from then on.
+
+- **Two models that each know half beat either model reading all of it.** Read as words, the card
+  and the notes together give Qwen 72.7 to 76.7% and SmolLM2 a coin flip. Exchanging vectors, they
+  answer 299 of 300. The one miss is a card whose two people are Guvar and Guri.
+- **The receiver's notes decide whom the answer is about.** With the jobs swapped in its notes,
+  the receiver gives the other person's value 98.9% of the time; without its notes, it is back to
+  a coin flip between the two people (126 against 112).
+- **The receiver learned to ask so that Qwen can make the link.** Qwen's own written answers to
+  the learned query are right 99.0% of the time, against 72.7% for the same notes and question in
+  words. It was never told who the chef is: the ask translator learned only from the receiver's
+  answers, back through Qwen.
+
+### Who makes the link? (`split_parts.py`)
+
+The query has two parts: the vectors for the notes and the vectors for the question. SmolLM2 reads
+the notes first, so its states at the question could already hold who the chef is. `split_parts.py`
+mixes the two parts from two readings, the original notes and the notes with the jobs swapped (the
+sentences stay in their order):
+
+| query sent to Qwen | the owner's value | the other person's | something else |
+|---|---|---|---|
+| notes and question, as trained | 299 | 1 | 0 |
+| the question's vectors alone, read after the notes | 139 | 119 | 42 |
+| the question read without the notes | 147 | 112 | 41 |
+| swapped notes, with the question read after the original notes | 183 | 107 | 10 |
+| original notes, with the question read after the swapped notes | 134 | 160 | 6 |
+
+- **Neither part says who on its own.** Without the notes' vectors, the question's vectors give a
+  coin flip, although SmolLM2 read them right after its notes. The vector at the question's job
+  word does not point at the owner's name either (cosine -0.011 against -0.014 for the other
+  person's; higher for the owner in 52% of questions).
+- **The link is made between the two parts.** When they come from different readings, the answer
+  follows the question's reading in 53 to 61% of cases and the notes in 36 to 45%. So the question's
+  vectors carry something that only means something next to the notes' vectors, and Qwen puts the
+  two together. Since the sentences keep their order when the jobs are swapped, part of it may be
+  which sentence of the notes holds the job: a position, not a name.
+
+## Two rounds (v18): ask who, then ask about that person
+
+In v17 one question was enough: the receiver's notes named each person, so Qwen could put notes and
+card together in one reading. Here the receiver's notes give each person's job through one of that
+person's facts, never their name: "The chef lives in Lima. The tailor likes the color blue." Asked
+"What is the chef's lucky number?", the receiver cannot even say whom it means until it has learned
+who lives in Lima, and only the card says that. So the exchange takes two rounds (`rounds.py`):
+
+1. **Who?** SmolLM2 reads its notes and "Who is the chef?"; the ask translator turns its states into
+   a query. Qwen reads a worked example of such questions (`DEMO_WHO`, same people as `DEMO_Q`), the
+   card, the query and "Answer:", and a first reply translator turns its state there into one vector
+   in SmolLM2's input space: r1.
+2. **What?** SmolLM2 reads "What is", r1, "'s lucky number?", with r1 standing where a name would.
+   The same ask translator turns its states, r1's included, into a second query; Qwen answers it as
+   in v17, and a second reply translator turns its state into one vector, r2.
+3. SmolLM2 reads r2 and its question, and answers.
+
+The shape of the conversation is fixed; what each turn says is learned. Round 2's query holds none of
+the notes, and round 1's no question about a fact, so the person can only reach round 2 through r1.
+The three translators (ask, reply 1, reply 2; 2.9M parameters) learn from the receiver's answers
+alone, round 1's back through round 2. `cards.make_chain_example` picks each note's fact among those
+in which the two people differ, never the kind asked about, so every note points at one person and
+none holds the answer.
+
+Besides the full exchange, the evaluation runs:
+
+- **r1 for the other job**: round 1 asks "Who is the tailor?" instead, and round 2 and the receiver's
+  question stay as they were. If round 2 follows r1, the receiver now gives the other person's value.
+- **r1 from another card**: round 2 gets the r1 made for another example.
+- **name in words**: round 2 gets the person's name as words ("What is Rutoka's lucky number?"), as if
+  round 1 never failed.
+- **round 1 in words**: Qwen gets round 1's notes and question in its own word embeddings.
+- **Qwen's own answers**: what Qwen writes after round 1's query (the right name?) and after round 2's.
+
+### Neither model finds the person in words (`chain_check.py`)
+
+One model reads the card, the notes and the question as words, after worked examples (300 held-out
+questions, the same as `rounds.py`'s):
+
+| reading words | in one step | two rounds: round 1 names the right person | then right | name given |
+|---|---|---|---|---|
+| Qwen | 54.7% (132 the other person's value) | 148 of 300 | 51.3% | 95.7% |
+| SmolLM2 | 53.0% (140 the other person's value) | 164 of 300 | 51.3% | 65.7% |
+
+- **Both models pick between the two people at chance.** Asked "Who is the chef?" after "The chef lives
+  in Lima", Qwen names one of the two people on the card every time (40 of 40 looked at), the right one
+  half the time: it does not go from the fact to the person who has it.
+- **The hard step is finding who, not reading the card:** given the name, Qwen answers 95.7%.
+- **In words, two rounds are no better than one question,** since round 2 can only be as right as the
+  name round 1 gave it.
+
+Round 1 alone, three ways (`chain_check.py --who`, Qwen, the same 300 questions):
+
+| Qwen is asked | the right person | the other person |
+|---|---|---|
+| both notes and "Who is the chef?" (round 1 as in `rounds.py`) | 148 | 151 |
+| only the chef's note and "Who is the chef?" | 186 | 113 |
+| "Who lives in Lima?": the chef's fact, without the job | 228 | 70 |
+
+- **Even the plain lookup is hard for Qwen:** asked who has a fact, it names the right person 76% of
+  the time, against 95.7% for the fact of a named person. Picking the note that holds the job costs it
+  the rest: 62% with that note alone, a coin flip with both.
+
+### Trained together, round 2 stops listening (v18a)
+
+v18a trains the three translators together for 2,000 steps, from v17a's ask and reply translators
+(`--seed 8`, 61 minutes). The 64-question checks stay between 39 and 53% throughout.
+
+| two rounds | before training (64 questions) | v18a (300) |
+|---|---|---|
+| Vektor | 46.9% | 44.0% |
+| r1 for the other job | 48.4% | 44.3% |
+| r1 from another card | 46.9% | 46.0% |
+| name in words | **96.9%** | **45.0%** |
+| round 1 in words | 45.3% | 42.3% |
+| Qwen's own answer after round 1: the right name | 37.5% | 52.7% |
+| Qwen's own answer after round 2: the right value | 54.7% | 44.3% |
+
+- **Round 2 learned to ignore r1.** The full exchange and both controls give the same answer in 282
+  of 300 questions, and given the right name in words, round 2 now answers 45% where it answered 97%
+  before training. The receiver gives one of the two people's values: right 132, the other person's
+  117, something else 51.
+- **Round 1 never found the person.** After round 1, Qwen names the right person 158 times of 300, a
+  coin flip, and even then the receiver is right only 69 times.
+- **Why it stalls.** At the start r1 says nothing usable, so the cheapest way down for the loss is
+  for round 2 to spread its answer over both people's values: the loss falls from 1.2 to 0.5 while
+  the accuracy stays at a coin flip. Once round 2 ignores r1, nothing is left to teach round 1. Round
+  2 shares its ask translator with round 1, so it drifted along.
+
+### Round 1 alone: r1 carries the card's names, not which one (v18c)
+
+v18c (`--stage who`) trains round 1 alone, from v17a's translators: the receiver reads "Message:", r1
+and "Who is the chef?", and must say the name. Round 2 keeps v17a's translators, with an ask
+translator of its own, and the evaluation runs the full exchange with them (2,000 steps, `--seed 8`,
+46 minutes).
+
+| round 1 alone | v18c (300) |
+|---|---|
+| the receiver reads r1: the right name | 1.3% |
+| the receiver reads r1: the first two letters of the right name / of the other person's | 101 / 99 |
+| Qwen's own answer after round 1: the right name | 51.7% |
+| two rounds with round 2 as in v17a: Vektor / name in words | 43.7% / 94.7% |
+
+- **The receiver cannot spell an invented name from one vector,** as in v1-v2: the loss falls from
+  10.2 to 3.3 and it writes names made of the card's syllables ("Drara" for Draash, "Belts" for
+  Belsel). With one vector per word (v15) it could not spell names either, but there it only had to
+  match them.
+- **Which of the two it is stays a coin flip,** in the receiver's syllables (101 against 99) and in
+  Qwen's own answers (51.7%). r1 carries the names on the card but not the choice, as Qwen's words do.
+
+### Round 2 frozen, round 1 learns through it (v18d)
+
+v18d (`--freeze-round2`) trains round 1 on the full exchange, from v18c's round 1, while round 2 keeps
+v17a's translators, so it cannot stop listening (2,000 steps, `--seed 8`, 62 minutes).
+
+| two rounds, round 2 frozen | v18d (300) |
+|---|---|
+| Vektor | 43.0% |
+| r1 for the other job / r1 from another card | 42.3% / 42.0% |
+| name in words | 94.7% |
+| round 1 in words | 41.3% |
+| Qwen's own answer after round 1: the right name / the other person's / not a name | 77 / 76 / 147 |
+
+- **Round 2 kept listening; round 1 still never said who.** Given the name in words, round 2 answers
+  94.7% as before. But the full exchange gives the same answer as both controls in 276 of 300
+  questions: r1 makes no difference to it.
+- **Round 1 found the other way down: make round 2 hedge.** The loss falls from 1.4 to 0.95 with the
+  accuracy at a coin flip, as in v18a, only this time from round 1's side. Its query drifted from
+  asking for a name: half of Qwen's own answers to it are now a city, a color or a number.
+- **Three ways of training, one wall.** Every run stops at the step Qwen cannot take in words either:
+  going from a fact to the person who has it, with two notes to choose from.
+
+## The fact instead of the job (v18e)
+
+To see whether a vector answer can be used in the next question at all, `--task fact` gives round 1 a
+question Qwen can answer. It draws the same cards, people and kinds as the job chains, but the receiver
+has no notes and its question names the person by the fact its note held: "What is the lucky number of
+the person who lives in Riga?". Round 1 asks "Who lives in Riga?", after a worked example of such
+questions about DEMO_Q's people (`rounds.DEMO_REV`); round 2 and the receiver's answer stay as before.
+
+### In words, one step does as well as two rounds (`chain_check.py --task fact`)
+
+| reading words | in one step | two rounds: round 1 names the right person | then right | name given |
+|---|---|---|---|---|
+| Qwen | 75.7% (72 the other person's value) | 228 of 300 | 75.3% | 95.7% |
+| SmolLM2 | 58.7% (124 the other person's value) | 165 of 300 | 53.0% | 65.7% |
+
+- **Asked by the fact, Qwen finds the person 76% of the time,** and answers as often in one step as in
+  two rounds: what limits it is finding who has the fact, not putting two steps together. On this
+  task a second round is not needed in words; what it tests is whether r1 can carry a person into
+  round 2.
+
+### Round 2 reads one vector as a name
+
+Before any training on this task (`--steps 0`, `runs/v18e-fact-start`), round 2 with v17a's
+translators, given in r1's place (300 questions):
+
+| in r1's place | right |
+|---|---|
+| the name's pieces (as SmolLM2's word vectors) | 92.7% |
+| the name's first piece only | 81.0% |
+| the name's pieces averaged into one vector | 56.7% |
+| r1: round 1 through v17a's ask translator, v18c's reply translator | 43.0% |
+
+- **One vector is enough to name a person** if it is the name's first piece: 81%, against 93% for the
+  whole name. An average of the pieces is not (57%).
+- **Round 1 has to say who first.** Through v17a's ask translator, Qwen's own answer to "Who lives in
+  Riga?" is the right name in 85 of 300 questions and not a name in 139, against 228 right in words.
+  The ask translator aligned on notes and questions (v17) keeps it close to the words: 11 of 16 in
+  a first check.
+
+### Pointing r1 at the name (`--stage align1`)
+
+Only the first reply translator learns, for 1,000 steps (batch 16, `--seed 9`, 19 minutes): r1 should
+point at SmolLM2's word vector for the first piece of the right name, the one vector round 2 reads at
+81%. Round 1 asks through the ask translator aligned in v17; round 2 keeps v17a's translators.
+
+| after pointing r1 at the name (300) | `runs/v18e-fact-align` |
+|---|---|
+| r1 nearest the right name's first piece | 36.7% (16% at step 250; 42% of training batches at the end) |
+| Qwen's own answer after round 1: the right name / the other person's / not a name | 158 / 113 / 29 |
+| Vektor | 44.3% |
+| right when Qwen named the right person / the other person | 72 of 158 / 45 of 113 |
+
+- **The aligned ask translator loses part of the question:** Qwen names the right person in 158 of
+  300, against 228 from the words, and answers 23 of the 102 color questions with a color.
+- **r1 does not carry Qwen's choice yet:** whether Qwen named the right person or the other makes no
+  difference to the final answer. The alignment is far from done (cosine 0.30 to its target).
+
+### Two rounds that work (v18f)
+
+Round 2 stays frozen (v17a's translators). Round 1 starts from the stage above, and both its translators
+learn from the full exchange's loss plus the alignment of r1 to the name's first piece (`--align1-weight
+1`): 2,000 steps, batch 8, `--seed 10`, 64 minutes.
+
+| 300 held-out questions | `runs/v18f-fact-rounds` |
+|---|---|
+| **Vektor: two rounds, every message a vector** | **71.7%** (215 right, 53 the other person's value) |
+| r1 for the other person's fact in its place | 23.7% right, the other person's value in 203 |
+| r1 from another card in its place | 44.0% |
+| Qwen's own answer after round 1: the right name | 255 of 300 (words: 228) |
+| r1 nearest the right name's first piece | 71.7% |
+| Qwen in words: two rounds / one step | 75.3% / 75.7% |
+
+By the fact round 1 asks about:
+
+| round 1 asks | Qwen names the right person, words | through vectors | Vektor right |
+|---|---|---|---|
+| Who lives in Riga? | 78 of 104 | 103 of 104 | 81 of 104 |
+| Who likes the color green? | 75 of 102 | 102 of 102 | 86 of 102 |
+| Whose lucky number is 49? | 75 of 94 | 50 of 94 | 48 of 94 |
+
+- **The answer to round 1 travels as one vector and is used in round 2's question.** 71.7%, against
+  44% with another card's r1 and 75% in words. Put the r1 for the other person in its place and the
+  answer follows it: the other person's value in 203 of 300.
+- **Through vectors, round 1 beats the words for cities and colors and loses the numbers.** Qwen names
+  the right person for 205 of 206 city and color questions (words: 153), and those end 81% right. A
+  number goes through the ask translator as noise: 50 of 94, a coin flip, against 75 in words.
+- **r1 is a name only where round 2 reads it.** SmolLM2 reading r1 as a message says nothing, and with
+  round 1's question to Qwen in words instead of vectors, the result is a coin flip (45%): the first
+  reply translator reads what the learned query leaves in Qwen, not any answer of Qwen's.
+- **The anchor matters.** r1 learns to point at a word vector, the one round 2 reads in a name's
+  place. Trained on the answer alone, r1 never got past hedging, on the job chains (v18a, v18d) and
+  on this task (v18h, below).
+
+### One round does better here (v18g)
+
+The same questions in one round (`exchange.py --task fact`): SmolLM2 sends the whole question, "What
+is the lucky number of the person who lives in Riga?", and Qwen, after a worked example of such
+questions (`DEMO_FACT`), replies with one vector. The ask translator starts as v18f's round 1 did
+(v17's alignment), the reply translator from v17a; same budget as v18f (2,000 steps, batch 8, ask
+at 0.3 of the learning rate, `--seed 10`), 35 minutes.
+
+| same 300 questions | one round (v18g) | two rounds (v18f) | Qwen in words, one step |
+|---|---|---|---|
+| right | **80.7%** | 71.7% | 75.7% |
+| asked by the city: right | 97 of 104 | 81 of 104 | |
+| asked by the color | 93 of 102 | 86 of 102 | |
+| asked by the lucky number | 52 of 94 | 48 of 94 | |
+| the other person's query (or r1) in its place: their value | 77.9% | 70.0% | |
+
+- **On this task one round wins:** 242 right against 215; 54 questions are right only in one round and
+  27 only in two (McNemar z = 3.0). Like v17a, it is also above Qwen reading the question in words.
+- **Both lose the number in the question:** asked by a lucky number, both are a coin flip. No earlier
+  query carried a number (v16 and v17 asked about named people), and in training the ask translator
+  lets the digits blur: 59% of its vectors keep their own piece as the nearest.
+- **Where the second round costs:** asked by a city or a color, round 1 names the right person 205 of
+  206 times, yet 167 end right, against 190 in one round. With round 2 frozen, a person passed as one
+  name-like vector gets through about 81-88% of the time (the name's own first piece: 81%).
+- **Why one round is enough here:** Qwen holds every fact, so the whole chain fits in one question
+  and Qwen follows it in one reading. A second round is needed when the asker holds part of the
+  knowledge itself, so that what it asks next depends on the first answer.
+
+### Without the anchor, round 1 never starts (v18h)
+
+v18h is v18f without any anchor: no alignment stage (round 1 starts from v17's aligned ask translator
+and v17a's reply translator, as the alignment stage did), `--align1-weight` 0, and otherwise the same:
+round 2 frozen, 2,000 steps, batch 8, `--seed 10`, 63 minutes.
+
+| 300 held-out questions | v18h, no anchor | v18f, anchor |
+|---|---|---|
+| Vektor | 38.0% (114 right, 108 the other person's value) | **71.7%** |
+| answer unchanged with the r1 for the other person's fact or from another card | 285 of 300 | 108 of 300 |
+| Qwen's own answer after round 1: the right name | 153 of 300 (158 before training) | 255 of 300 |
+| r1 nearest the right name's first piece | 0% | 71.7% |
+
+- **Nothing crosses round 1.** Swap r1 for the other person's or another card's, and 285 of 300
+  answers stay the same. The receiver gives one of the two people's values at random, whatever Qwen
+  named in round 1: when Qwen named the right person, 59 end right and 59 with the other's value.
+- **The loss fell only to a hedge:** from 1.66 to about 1.3 in the first 150 steps, then flat, with the
+  accuracy at a coin flip. r1 settled where frozen round 2 answers with one of the card's people, no
+  one in particular, as in v18d.
+- **Round 1's question never improved:** with r1 making no difference, no useful gradient reaches
+  the ask translator, and Qwen names the right person as often as before training.
+- **So the anchor is what starts the shared code here.** Pointing r1 at a word vector that round 2
+  already reads gives round 1 a signal from the first step. Through the final answer alone, 2,000
+  steps did not find one: what v18a and v18d showed on the job chains, now on a task where round 1
+  can be learned.
+
+## The job chains again, with the anchor (v18i, v18j)
+
+The recipe that made two rounds work on the fact chains, now on the job chains, where round 1 asks
+"Who is the chef?" after the notes (`DEMO_WHO`). First only the first reply translator learns, to
+point r1 at the name's first piece (v18i: 1,000 steps, batch 16, `--seed 9`, 22 minutes). Then round 1
+learns from the full exchange with that alignment added, with round 2 frozen as v17a's (v18j: 2,000
+steps, batch 8, `--seed 10`, 68 minutes). Round 1 starts from v17's aligned ask translator, as on
+the fact chains.
+
+| 300 held-out questions | v18i, r1 pointed at the name | v18j, two rounds | v18f, the fact chains |
+|---|---|---|---|
+| Vektor | 46.7% | 38.7% (116 right, 103 the other person's value) | **71.7%** |
+| the r1 for the other job (person) in its place: the answer changes | 52 of 300 | 29 of 300 | 171 of 300 |
+| the r1 from another card in its place: the answer changes | 82 of 300 | 97 of 300 | 121 of 300 |
+| Qwen's own answer after round 1: the right name / the other person's | 150 / 134 | 151 / 149 | 255 / 45 |
+| r1 nearest the right name's first piece | 35.3% | 44.7% | 71.7% |
+
+- **Round 1 still does not find the person.** After v18j, Qwen names the right person 151 times and
+  the other 149, whatever kind of fact the chef's note gives: a city 50 of 104, a color 51 of 102,
+  a number 50 of 94. On the fact chains, the same training took it from 158 to 255 of 300.
+- **r1 now carries a name, but the same one whichever job is asked about.** It points at the right
+  name's first piece in 44.7% of questions (0% without the anchor, v18h), and round 2 reads it: with
+  the r1 from another card in its place, the answer changes in 97 of 300 questions (v18h: 10), and the
+  right name's first piece there gives 84.0%. But with the r1 for the other job, only 29 answers change
+  (on the fact chains, 171): asked "Who is the chef?" or "Who is the tailor?", round 1 sends about the
+  same r1. Nor does the answer follow Qwen's own pick: when Qwen named the right person, 53 end right
+  and 60 with the other's value; when it named the other, 63 and 43.
+- **The same wall, a fourth time.** v18a, v18c, v18d and v18j all leave Qwen at a coin flip between the
+  two people, where it is in words (148 against 151, `chain_check.py --who`). To answer "Who is the
+  chef?" Qwen has to go from the job to the fact in the chef's note, then to the person on the card who
+  has that fact, all in one reading, and no learned query got it to do that. On the fact chains, where
+  round 1 is a plain lookup, the same recipe works. What stops two rounds here is not the channel but
+  a step that one model has to take on its own.
+
+### One round on the job chains (v18b)
+
+The same questions in one round (`exchange.py --task chain`): SmolLM2 sends its notes and the whole
+question, and Qwen, after a worked example of such questions (`DEMO_CHAIN`), replies with one vector.
+Same start and budget as v18g: v17's aligned ask translator, v17a's reply translator, 2,000 steps,
+batch 8, ask at 0.3 of the learning rate, `--seed 10`, 41 minutes.
+
+| same 300 questions | one round (v18b) | two rounds (v18j) | Qwen in words, one step |
+|---|---|---|---|
+| right | 45.0% (135, 109 the other person's value) | 38.7% (116, 103) | 54.7% (164, 132) |
+| the notes' jobs swapped (one round) or the r1 for the other job (two rounds): the answer changes | 23 of 300 | 29 of 300 | |
+| Qwen's own answer: the right value | 37.3% | 44.7% (after round 2) | |
+
+- **One round is a coin flip as well.** Swap the two jobs in the notes and 277 of 300 answers stay the
+  same; send the question without the notes and the receiver is right about as often (41.0%). The
+  loss fell from 1.7 to 0.5 while the accuracy stayed flat: the hedge between the two people's values
+  again.
+- **Neither arrangement beats the other:** 65 questions are right only in one round and 46 only in
+  two (McNemar z = 1.8), and both are below Qwen reading the words in one step.
+- **So on the job chains rounds do not help, because no single reading can find the person.** Asking
+  in two rounds only pays if each round is a step the model answering it can take. The next task is
+  built that way.
+
+## Three people and a boss (v19): one step per round
+
+On the job chains, round 1 had to take two steps in one reading. The boss chains are built so that
+every step is one that Qwen can take in words, and only a sequence of rounds puts them together
+(`cards.make_boss_example`). Each card has three people. The receiver's notes say, by name, whose boss
+is whom, around a circle: "Rutoka's boss is Draash. Vartori's boss is Rutoka. Draash's boss is
+Vartori." The question names a person by one of their facts and asks about that person's boss: "What
+is the lucky number of the boss of the person who likes the color brown?". The card says who likes
+brown (Draash), the notes say who Draash's boss is (Vartori), and the card says Vartori's lucky number.
+As on the fact chains, the clue is a fact no one else on the card shares, never of the kind asked.
+
+### In words, three rounds beat one step (`chain_check.py --task boss`)
+
+Each model reads the card, the notes and the question as words, after worked examples about three
+other people (`exchange.DEMO_CARD3`), on 300 held-out questions. Chance among the three people's values
+is about 100.
+
+| reading words, 300 questions | Qwen right | Qwen: the person's own value | SmolLM2 right |
+|---|---|---|---|
+| one step: the notes and the whole question | 77 | 155 | 110 |
+| two rounds: who has the fact, then the notes and "What is ⟨name⟩'s boss's lucky number?" | 87 | 150 | 119 |
+| three rounds: who has the fact; the notes and "Who is ⟨name⟩'s boss?"; "What is ⟨boss⟩'s lucky number?" | **136** | 55 | 110 |
+
+Each round alone, with the right name given:
+
+| Qwen, words | right | |
+|---|---|---|
+| round 1: who likes brown? | 194 of 300 | another of the three: 103 |
+| round 2 of two: the notes and "What is Draash's boss's lucky number?" | 65 | Draash's own value: 189 |
+| round 2 of three: the notes and "Who is Draash's boss?" | 158 | the third person: 124, Draash: 12 |
+| round 3 of three: "What is Vartori's lucky number?" | 266 | |
+
+- **Asked for Draash's boss's lucky number, Qwen gives Draash's own,** 189 times of 300 with the name
+  given and 155 times in one step. The name in the question matches the card directly, and "boss" is
+  skipped.
+- **One step per round does better.** Asked "Who is Draash's boss?" alone, Qwen names the right boss
+  158 times, and given the boss's name, it gives the value 266 times. Three rounds end right 136 times,
+  against 77 in one step and 87 in two rounds. The weak step is reading the notes: when Qwen misses
+  the boss, it names the third person (124), the one whose boss Draash is, so it reads the relation
+  the wrong way round.
+- **SmolLM2 stays near chance throughout** (98 to 119 of 300).
+
+## Vektor 2: one shared code for every model (`hub.py`)
+
+Up to v19 every channel joins one fixed pair: Qwen's states go through a translator made for
+SmolLM2. With more models that means a translator for every pair. `hub.py` puts one shared code in
+the middle instead. Each model gets a **writer**, from its states at about two thirds of its depth
+to 512 shared numbers per vector, and a **reader**, from the 512 numbers to vectors in its own input
+space. Any writer can then talk to any reader, and a newcomer needs one writer and one reader to
+talk to everyone.
+
+v15a defines the language: its translator, cut in two, is Qwen's writer and SmolLM2's reader, so
+the Q>S line in every table below is v15a itself (96.3%). Task, held-out questions and controls are
+v15's: 300 questions, another card's message, and the average message.
+
+### Learning alone, then meeting (h1)
+
+Each new half learns only with itself, through the half that v15a fixed. SmolLM2's writer learns to
+be understood by SmolLM2's frozen reader (S>S), and Qwen's reader learns to understand Qwen's frozen
+writer (Q>Q). SmolLM2's writer and Qwen's reader never meet in training, so S>Q is first contact.
+
+| run | how the halves learn | S>S | Q>Q | S>Q, first contact | S>Q, another card's message |
+|---|---|---|---|---|---|
+| h1a | the task, 2,000 steps | 40.0% | 34.7% | 4.7% | 3.3% |
+| h1b | 300 alignment steps first | 48.3% | 45.3% | 24.7% | 3.3% |
+| h1c | alignment, then 3,000 steps with a quarter of the questions replaced by "write out the whole card" | 98.3% | 95.3% | **43.7%** | 3.3% |
+
+- **Writing out the whole card was the missing piece.** v15a trained with it (`--recon-frac 0.25`).
+  Without it both halves stall below 50%, and a third of their misses give the other person's value.
+- **The two writers agree,** without ever having been compared: for the same card and position
+  their codes have a cosine of 0.73, against 0.43 between different cards, and SmolLM2's code is
+  nearest to Qwen's code of the same card and position 40% of the time (h1b: 0.42, 0.23, 6%).
+- **First contact loses values more than owners.** Of h1c's 300 S>Q answers, 131 are right, 64 give
+  the other person's value and 105 a value that is not on the card. Colors get through best (61%),
+  then cities (48%), then numbers (28%).
+
+### A third model joins (LFM2-350M)
+
+LiquidAI's LFM2-350M is built differently from both: 16 layers, most of which mix by short
+convolutions instead of attention, width 1024 and its own tokenizer. Its writer reads layer 11.
+Reading the card as words, it answers 22 of 30 questions. It joins the h1c hub in two ways, with
+everything else frozen:
+
+- **n1, by talking:** its writer learns by being understood by SmolLM2 (L>S), its reader by
+  understanding Qwen (Q>L), 2,500 steps.
+- **n2, by reading alongside:** LFM2 and Qwen read the same 3,000 cards, and LFM2's writer is a
+  least-squares fit to Qwen's codes of those cards (one solve, no training). Only its reader
+  learns, on Q>L, 2,000 steps.
+
+| 300 questions | L>S | Q>L | L>Q | S>L | L>L | another card's message |
+|---|---|---|---|---|---|---|
+| n1, by talking | 94.3% | 55.7% | 49.7%\* | 43.7%\* | 49.3%\* | 2.3 to 3.7% |
+| n2, by reading alongside | 91.3%\* | 93.3% | 86.3%\* | 64.7%\* | 87.7%\* | 3.3 to 4.3% |
+
+\* never trained: first contact.
+
+- **Join once, talk to everyone.** In n2 only LFM2's reader trained, and only with Qwen. Its
+  fitted writer has never been tried, yet SmolLM2 understands it 91.3%, Qwen 86.3% and LFM2 itself
+  87.7%.
+- **Reading the same cards beats talking, for the writer.** The fitted writer's codes match Qwen's
+  at a cosine of 0.98 for the same card and position (0.56 between different cards); n1's learned
+  writer reaches 0.70.
+- **The weak link is SmolLM2's writer,** which only ever learned with SmolLM2's reader: Qwen
+  understands it 43.7% of the time, LFM2 64.7%.
+- **n1's reader knows the values but not yet their owners.** 128 of its 133 Q>L misses give the
+  other person's value; n2's reader, trained on the same pair, makes 20 such misses. It is not
+  that n1's writer and reader had their gradients clipped together: n1b, which clips each map on
+  its own (`--clip per-map`), makes the same misses (Q>L 53.7%; 135 of its 139 misses give the
+  other person's value).
+
+| 300 questions | right | the other person's value | a value not on the card |
+|---|---|---|---|
+| h1c, S>Q | 131 | 64 | 105 |
+| n1, Q>L | 167 | 128 | 5 |
+| n1, L>Q | 149 | 51 | 100 |
+| n2, Q>L | 280 | 20 | 0 |
+| n2, L>Q | 259 | 25 | 16 |
+| n2, S>L | 194 | 58 | 48 |
+
+### Meeting without a shared card (h1d, h1e, h3)
+
+h1c's halves learned apart and met at 43.7%. Two changes to how they learn, still without either
+model ever seeing the other's code for the same card:
+
+- **h1d, noisy hearing** (`--code-noise 0.5`): noise is added to every code in training, so each
+  reader learns to understand a range of accents around a word instead of one exact code.
+- **h1e, the shape of Qwen's codes** (`--match-codes 1.0`): SmolLM2's writer is also pulled towards
+  codes shaped like the ones Qwen writes (a sliced Wasserstein distance to Qwen's codes for 2,000
+  other cards). It is never told which code stands for which card.
+- **h3, the upper bound:** S>Q trained directly, SmolLM2's writer and Qwen's reader together.
+
+| run | S>S | Q>Q | S>Q | another card's message | code cosine to Qwen's: same card / another card |
+|---|---|---|---|---|---|
+| h1c | 98.3% | 95.3% | 43.7% | 3.3% | 0.73 / 0.43 |
+| h1d, noisy hearing | 97.0% | 82.0% | 66.0% | 3.3% | 0.84 / 0.48 |
+| h1e, the shape of Qwen's codes | 97.3% | 76.7% | 60.7% | 3.0% | 0.91 / 0.55 |
+| h1f, both, each map clipped on its own, 4,500 steps | 97.7% | 88.7% | 75.3% | 3.3% | 0.93 / 0.55 |
+| h1g, h1f continued for 4,500 more steps | 98.7% | 97.7% | **82.7%** | 4.0% | 0.93 / 0.55 |
+| h3, trained together | 97.0% | 93.7% | 93.0% | 3.7% | 0.78 / 0.46 |
+
+- **Both help, mostly with cities and colors** (h1c: 48% and 61% of those questions right; h1d:
+  81% and 78%; h1e: 82% and 77%; h1f: 90% and 85%). Numbers stay hardest (h1c 28%, h1d 43%,
+  h1e 29%, h1f 54%).
+- **Together, and for longer, they reach 75.3%** (h1f; 226 right, 36 the other person's value, 38
+  a value not on the card). S>Q had not levelled off: the 64-question checks every 750 steps gave
+  36, 45, 56, 64 and 80%.
+- **The cost is Qwen's own numbers.** Q>Q falls almost only on numbers: 60% right in h1d, 49% in
+  h1e and 75% in h1f, against 93% in h1c. In h1f they were still coming back (checks: 14, 21, 29,
+  50, 82%).
+- **Another 4,500 steps take first contact to 82.7%** (h1g: h1f continued, new seed, everything
+  else the same). By kind: cities 90%, colors 84%, numbers 75% (h1f: 54%). Qwen's own numbers come
+  all the way back (Q>Q 97.7%, numbers 97%). The checks: 64, 66, 83, 80, 92%, so it may still be
+  rising.
+- **Close codes are not the same as understood codes.** h1e's codes come closer to Qwen's than
+  h1d's (0.91 against 0.84) but are understood less often, and h3's, at 0.78, are understood 93% of
+  the time.
+
+### How many shared cards does a newcomer need? (h2)
+
+When both models can read the same cards, a writer can be fitted to Qwen's codes in one solve, as
+LFM2's was in n2. h2 refits SmolLM2's writer from scratch on the first N cards, with h1c's maps
+otherwise:
+
+| shared cards | 10 | 30 | 100 | 300 | 1,000 | 3,000 |
+|---|---|---|---|---|---|---|
+| S>Q | 35.7% | 57.3% | 70.7% | 79.0% | 82.3% | 84.3% |
+| S>S | 45.3% | 74.0% | 84.7% | 88.7% | 91.0% | 93.0% |
+| code cosine to Qwen's, same card | 0.925 | 0.953 | 0.965 | 0.976 | 0.980 | 0.981 |
+
+- **Without a single shared card, h1f gets as far as 100 to 300 shared cards** (75.3%; 70.7% at
+  100, 79.0% at 300), **and h1g as far as 1,000** (82.7%; 82.3% at 1,000).
+- **SmolLM2 understands itself a little less after the fit** (S>S 98.3% in h1c, 93.0% at 3,000
+  cards): its reader learned SmolLM2's own accent, and the fit swaps it for Qwen's.
+
+### Practice after meeting (h4)
+
+The other way to close the gap: after first contact the listener practises. From h1c, only Qwen's
+reader learns, on S>Q questions (with the right answer to learn from, as in all training here),
+400 steps of 8 questions:
+
+| | S>Q | Q>Q | another card's message | S>Q misses: the other person's value / not on the card |
+|---|---|---|---|---|
+| h1c, first contact | 43.7% | 95.3% | 3.3% | 64 / 105 |
+| h4, after 3,200 practice questions | 84.0% | 90.3% | 3.3% | 32 / 16 |
+
+- **It is fast:** after 50 steps (400 questions) a 64-question check already gave 72%.
+- **Practice and shared cards end up in the same place:** 84.0% after 3,200 practice questions,
+  84.3% after 3,000 shared cards. The fit needs no answers and no training; practice needs no card
+  that both models read.
+- Qwen's reader gives up a little of its own (Q>Q 95.3% to 90.3%) as it learns SmolLM2's accent.
+
+### The round table: three models, nine directions (t1)
+
+Both newcomers' writers fitted to Qwen's codes on 3,000 shared cards (LFM2's from n2, SmolLM2's
+refitted the same way), every writer talks to every reader. Every reader learned only from Qwen's
+writer, and neither fitted writer was ever used in training.
+
+| writer ↓ reader → | Qwen | SmolLM2 | LFM2 |
+|---|---|---|---|
+| Qwen | 95.3% | 96.3% | 93.3% |
+| SmolLM2 | 83.3% | 92.3% | 88.3% |
+| LFM2 | 86.3% | 91.3% | 87.7% |
+
+- Another card's message: 3.3 to 4.3% in every cell.
+- Any two writers' codes for the same card and position have a cosine of 0.98 (0.56 between
+  different cards).
+- With three models the hub needs six maps (a writer and a reader each), as many as one translator
+  per direction; with ten models it would need 20 instead of 90.
+
+### Is it a language? The round table on cards it never saw (`hub_probe.py`)
+
+Every map frozen as t1 left it, 300 questions per test, four directions (Q>S, S>Q, L>S, Q>L), the
+wrong-card control, and each receiver reading the same cards as words (with the one-shot example).
+Everything so far was trained on 2 people with 16 cities, 12 colors and the numbers 10 to 99.
+
+| | Q>S | S>Q | L>S | Q>L | another card's message | as words: SmolLM2 / Qwen / LFM2 |
+|---|---|---|---|---|---|---|
+| the usual cards (a check) | 96.3% | | | | 4.0% | |
+| 3 people (12 vectors) | 59.3% | 44.3% | 54.0% | 59.7% | 5.0 to 6.7% | 42.7 / 80.0 / 60.0% |
+| 4 people (16 vectors) | 42.0% | 32.0% | 37.3% | 43.7% | 3.7 to 6.3% | 36.0 / 79.3 / 58.0% |
+| new cities and colors: only those questions | 0 to 2% | 0 to 2% | 0% | 0 to 2% | | 50.3 / 86.0 / 64.0% (all questions) |
+| pets and jobs: only those questions | 0 to 8% | 0 to 3% | 0 to 7% | 0 to 16% | | 62.7 / 85.3 / 77.0% (all questions) |
+
+- **More people: the values get through, their owners do not.** With 3 people Q>S answers 59.3%,
+  more than SmolLM2 reading the card itself (42.7%), but 93 of its 122 misses give another person's
+  value; with 4 people, 132 of 174. Who-owns-what was learned for 2 people and does not stretch, as
+  in v14 (v13c on 3 people, untrained: 69.3%).
+- **New words do not get through at all.** Cities and colors it never saw: 0 to 2% in every
+  direction, while the numbers on the same cards stay at 73 to 93%. The receiver answers a word it
+  was trained on instead: violet becomes purple, olive orange, gold silver; 65 of Q>S's 74 answers
+  to the color questions are one of the 12 training colors.
+- **Nor do new kinds of fact.** Jobs 0%, pets 3 to 16%, while the cities on the same cards come
+  through (42 to 90%).
+- **The writers still agree on the new words** (codes for the same card: cosine 0.93 to 0.95 for new
+  cities and colors, 0.85 to 0.88 for pets and jobs, 0.97 to 0.98 for 3 and 4 people). What is missing is room in
+  the code: trained on 16 cities, the maps only had to keep 16 cities apart.
+- **Asking differently tells nothing here.** "Who lives in Lima, Rutoka or Draash?" and "Whose lucky
+  number is larger?" are at chance from the message and from the words alike (Qwen reading the card:
+  53% and 50%): these models cannot answer them at all.
+
+**Passing a message on (relay).** A model that heard a message writes it on with its own writer,
+from its states where it heard the vectors, with no words in between; the next model answers.
+
+| chain | right | another card | cosine of the code written on to the first writer's code |
+|---|---|---|---|
+| Q>S>L | 8.7% | 3.3% | 0.70 |
+| Q>L>S | 4.0% | 1.0% | 0.71 |
+| S>Q>L | 29.7% | 3.3% | 0.70 |
+| S>L>Q | 13.3% | 5.3% | 0.72 |
+| L>Q>S | 22.3% | 3.7% | 0.70 |
+| L>S>Q | 5.3% | 3.0% | 0.70 |
+| Q>S>Q, back to the sender | 6.0% | 2.7% | 0.70 |
+| Q>S>L>Q, Q>L>S>Q (two hops) | 2.3%, 2.0% | 1.7% | 0.55, 0.59 after the second |
+
+- **Hearing is not reading.** A model's states where it heard a message are not the states it has
+  where it reads the card (its writer, fitted on reading, gives codes at 0.70 cosine instead of
+  0.98), so what it writes on is mostly lost. Qwen passes on the most (22 to 30%).
+- **Teaching a reader to leave the reading trace helps, but not enough** (rs1: only SmolLM2's reader
+  learns, 1500 steps on Q>S, plus `--state-match 1.0`, a loss pulling SmolLM2's states where it hears
+  the vectors toward its states where it reads the card). Its states agree at 0.79 cosine instead of
+  0.63 (on training cards), Q>S stays at 96.7% (L>S 91.0%, S>S 94.0%), and relay through SmolLM2
+  doubles: Q>S>L 18.0% (was 8.7%), Q>S>Q 14.0% (6.0%), L>S>Q 15.0% (5.3%), L>S>L 14.7%; the code
+  it writes on is at 0.81 cosine to the original instead of 0.70.
+
+So far the shared code is a code book for this task: it carries the words and the 2-person grammar it
+was trained on.
+
+### Thousands of words, a fifth held out (`open_hub.py`, o1)
+
+Qwen's writer and SmolLM2's reader keep learning, from the round table's maps, on cards drawn from
+real word lists: 3,681 cities of 100,000 people or more (GeoNames), 193 one-word color names (the
+xkcd color survey) and, as a fourth fact, 6,237 common English words ("Rutoka's lucky word is
+harbor."), with 2 to 4 people per card. A fifth of all words never appears in training: 973 cities,
+46 colors and 1,682 words, chosen by a hash of the word. 300 alignment steps (each vector toward
+SmolLM2's own last piece of its word), then 3,000 steps of 8 cards, a quarter of them "Repeat the
+message." (55 minutes).
+
+| 300 questions | Q>S | another card's message | SmolLM2 reads the card | Qwen reads the card |
+|---|---:|---:|---:|---:|
+| held-out words, 2 people | 23.0% | 0.0% | 56.3% | 79.3% |
+| training words, 2 people | 28.3% | 0.0% | | |
+| held-out words, 3 people | 14.3% | 0.0% | | |
+| held-out words, 4 people | 9.7% | 0.7% | | |
+| the old cards (16 cities, 12 colors) | 41.0% (t1: 96.3%) | 4.3% | | |
+
+- **Some words it never saw now get through.** Held-out answers that are one SmolLM2 token long
+  are right 42% of the time (training ones 58%), held-out lucky words 46%; `hub_probe.py`'s new
+  cities, all well known and mostly one token (Madrid, Boston), 45%, and its new colors 31%, where
+  the round table got 0 to 2%.
+- **Words of several tokens do not.** Held-out cities 1.4% (training cities 9.6%); 95% of cities take
+  SmolLM2 2 to 5 tokens. One vector has to make the frozen receiver say the whole word, and a
+  linear reader does not manage that for thousands of words.
+- **The old cards suffer:** 96.3% becomes 41.0%. Numbers, three tokens in SmolLM2 (a space and two
+  digits), fall from 92% to 23%.
+- New kinds of fact still do not get through (pets and jobs 2 to 4%).
+
+### One code per word, spelled out by the receiver (o2, `open_hub.py --spell 4`)
+
+Each word still travels as one hub code, but SmolLM2's reader turns it into five vectors: four
+slots, each trained toward one of SmolLM2's own pieces of the word (its last four, right-aligned,
+a blank before shorter words), then the round table's reading of the code (what the word means and
+whose it is). Qwen's writer reads its states at the word's last four pieces instead of the last one.
+300 alignment steps, then 3,000 task steps as in o1 (81 minutes). "Spelled right": every slot's
+nearest SmolLM2 piece is the right one.
+
+| 300 questions | Q>S | o1 | words spelled right |
+|---|---:|---:|---:|
+| held-out words, 2 people | 26.3% | 23.0% | 44.1% |
+| training words, 2 people | 38.7% | 28.3% | 68.9% |
+| held-out words, 3 people | 18.0% | 14.3% | 44.3% |
+| held-out words, 4 people | 18.7% | 9.7% | 44.1% |
+| the old cards | 48.3% | 41.0% | 76.5% |
+| `hub_probe.py`'s new cities and colors | 38.7% | | 57.8% |
+
+- **Numbers come through:** held-out 54.4% (o1 29.1%), always spelled right, and about as often
+  right as when SmolLM2 reads the card itself (57% on the same cards).
+- **The spelling is mostly a memorized list.** Words spelled right, held-out against training words
+  (200 cards each): colors 14.5% against 100%, common words 44% against 65%, cities 5% against
+  19%; the made-up names (from a fixed set of syllables) 58% against 64%. New words come out as known
+  words of like meaning: swamp as grass, copper as bronze, azure as lavender, shoulder as head. The
+  code is made from Qwen's layer-16 states, which carry what a word means more than how it is
+  written, and the first pieces of long words are right least often (29%, the last 61%).
+- **Spelled right is not enough.** Asked about a city, color or word, SmolLM2 answers right 30% of
+  the time when that word was spelled right (37 of 221 cards) and 14% when not. Trained on words it
+  could memorize, the reader taught it to answer from the meaning slot more than from the pieces.
+- Snapping each slot to its nearest SmolLM2 piece makes it worse: 26.3% becomes 17.3%.
+- The first final evaluation ran out of GPU memory (all slots of 16 cards against SmolLM2's 49,152
+  pieces at once). The check now goes a few hundred slots at a time, and `--eval-only` reran the
+  evaluation from the saved `spell.pt`.
+
+Next, one fix for each gap. o3 (`--form-layer 0 --drill 16`, from o2): Qwen's writer also reads its
+own token embeddings of the word's pieces (how it is written), through zeroed weights, and every
+step adds 16 cards of other strings for the spelling loss alone: 114,162 of them (both models' word
+pieces, every GeoNames city, the whole common-word list, made-up blends), none held out by the hash.
+o4 (`--drill-answers`): part of the answer training uses those strings as values too, so answers
+cannot come from a memorized list.
+
+o3 got the spelling of held-out words (64 check cards, every slot right) from o2's 42% to 59% in 250
+steps, 65% at 500, 69% at 1,000 and 70% at 1,500, then ran out of GPU memory at its first answer
+step, with nothing saved: saving came only after answer checks. It now also saves after every
+spelling check. o4 (a 750-step drill phase, 68% at its end, then answer training with half of the
+cards' values drawn from the drill strings) ran out of memory 140 steps into answer training. In
+both, PyTorch's own memory (tensors and its cache) was under 4 GiB; the other 4.3 to 4.5 GiB were
+held by Metal outside PyTorch, most likely compiled kernels for every new tensor shape, so emptying
+PyTorch's cache could not help. The step log now records it (`gpu_gib`, `tensors_gib`), and the
+final evaluation can run in a fresh process (`--skip-eval`, then `--eval-only`).
+
+o4b restarts the answer training from o4's saved spelling phase, without the separate drill (the
+made-up values keep the spelling loss on drill strings), and logs the answer loss for real and
+made-up values apart (`ce_real`, `ce_made_up`). Over its first 100 steps the loss on made-up strings
+fell from 8.4 to 3.2, and GPU memory rose from 3.2 to 5.7 GiB with tensors steady at 2.1 GiB, each
+25 steps adding about half as much as the last. In o4 the answer loss had risen from 6.2 to 8.3;
+o4 kept its optimizer from the drill phase and ran the drill beside the answers, o4b starts a new
+optimizer with warmup and no drill.
+
+It did not hold. Spelling slipped from 87% of pieces right to 83% while the learning rate warmed up
+to 5e-4, and at step 230 the answer loss jumped from about 3 to 8 for real and made-up values alike:
+the check at step 250 got 0 of 64, and spelling fell to 32% of words. o4 had done the same within
+50 answer steps. The loss on made-up strings is large, and its gradient reaches the spelled slots
+and pulls them off the right pieces, which makes copying harder still. (No step had a non-finite
+loss.) o4b then ran out of memory at step 360.
+
+o4c separates the two jobs (`--snap-train`): in answer training SmolLM2 reads the exact embedding of
+each spelled slot's nearest piece, as it would in text, so the answer loss trains only the meaning
+slots and the spelling loss alone trains the spelling. It also pads every batch to a multiple of 32
+tokens (`--pad-to 32`; logits change by at most 6e-5 of 23), which keeps GPU memory level at 5.4 GiB,
+and runs at half o4b's learning rate (2.5e-4). By step 475 the answer loss was 0.9 on real words
+(o2's was about 3 at that point) and 2.7 on made-up strings; the 64-card check, snapped, rose from
+34% at step 250 to 42% at step 500 (o2's final, as sent: 26.3% of 300).
+
+o4c's final evaluation, 300 questions per set, every set snapped (o2, as sent, in brackets):
+
+| | o4c | o2 |
+|---|---:|---:|
+| held-out words, 2 people | **34.7%** | 26.3% |
+| training words, 2 people | 47.3% | 38.7% |
+| held-out words, 3 people | 20.7% | 18.0% |
+| held-out words, 4 people | 19.3% | 18.7% |
+| the old cards | 54.7% | 48.3% |
+| the probe's new cities and colors | 45.3% | 38.7% |
+| held-out words spelled with every slot right | 70.3% | 44.1% |
+
+By kind, held-out: city 31.1% (6.8), color 13.1% (16.7), number 53.2% (54.4), word 44.4% (27.0).
+The same held-out cards as sent, not snapped: 24.3%. The 64-card check stopped rising after step
+500 (34, 42, 42, 42, 42%).
+
+**What is left is binding.** Of the 300 held-out answers 104 are right, 97 are the other person's
+value and 99 neither; on training words 142, 133 and 25. The message carries the values on the card,
+but who has which is a coin flip (the depth runs find the same at every layer). The message puts
+every name first, in alphabetical order, then every value in card order, so ownership has to travel
+inside the vectors, and the receiver does not learn to read it there. o5 (`--order grouped`) gives the
+message a word order: each name, then that person's own values, so position carries who has what.
+Same length, everything else as in o4c, continued from it.
+
+### A word order solves who has what (o5, `open_hub.py --order grouped`)
+
+| 300 questions per set, every set snapped | o5 | o4c | SmolLM2 reading the card as text |
+|---|---:|---:|---:|
+| held-out words, 2 people | **61.0%** | 34.7% | 56.3% |
+| held-out words, 3 people | **59.7%** | 20.7% | |
+| held-out words, 4 people | **57.7%** | 19.3% | |
+| training words, 2 people | 92.3% | 47.3% | |
+| the old cards | 99.7% | 54.7% | |
+| the probe's new cities and colors | 80.0% | 45.3% | |
+| held-out words, 2 people, as sent (not snapped) | 48.3% | 24.3% | |
+
+- **Binding is solved by position.** Answers that are the other person's value: 0 of 300 on held-out
+  words (o4c: 97), 2 on training words (o4c: 133), 6 and 17 with 3 and 4 people. More people now
+  cost little (61.0, 59.7, 57.7%), where before each extra person halved the result.
+- **On held-out words the vectors beat the text.** SmolLM2 answers 61.0% from Qwen's message and
+  56.3% from the card itself: in text it has to work out who has what, here the order hands it over.
+- **What is left is spelling.** All 117 held-out misses are off the card: 61 colors, 44 cities, 12
+  words; numbers are 100%. By the answer's length in SmolLM2 pieces: words of one piece 92.5%, of
+  two 16.7%; cities of two 68%, three 36%, four or more 21%; colors of three 0%. The receiver copies
+  what it is given, and what it is given is spelled near-right (Hsinchu as "H Hinhu", Mudanjiang as
+  "Manejjiang", Mbeya as "Mbaba") or spelled as a related known word (chestnut as "cranberry",
+  fuchsia as "brownish", desert as "forest"). Words of five pieces or more cannot be right at all:
+  only the last four are spelled.
+- The 64-card check: 56, 62, 70, 66% at steps 250 to 1000. Training: 33.6 minutes.
+
+### What spelling costs (o5, `open_hub.py --eval-only --oracle-spell`)
+
+The same held-out cards again, once with each spelled slot replaced by SmolLM2's own embedding of
+the right piece (the meaning slots as sent), as if the spelling were perfect:
+
+| held-out words | o5 as trained | spelled perfectly | SmolLM2 reading the card | Qwen reading the card |
+|---|---:|---:|---:|---:|
+| 2 people | 61.0% | **95.0%** | 56.3% | 79.3% |
+| 4 people | 57.7% | **85.7%** | | |
+
+- **Spelling is all that is left.** When the asked word arrives spelled right, SmolLM2 answers
+  98.9% of the time (179 of 181); when it arrives spelled wrong, 3.4% (4 of 117).
+- With perfect spelling the vector message beats both models reading the card as text: SmolLM2 by
+  39 points and Qwen, the sender itself, by 16.
+- Perfectly spelled, 2 people: cities 95.9%, colors 91.7%, numbers 98.7%, words 93.7%; one answer
+  of 300 is the other person's value. With 4 people, 22 of 300 are, so binding starts to slip there.
+
+### A separate speller (`speller.py`; o5 + sp1)
+
+o5's spelling comes out of the same code as each word's meaning, and that is why new words come
+out as known words of like meaning. sp1 spells on its own: a small transformer (3 encoder and 3
+decoder layers, width 512) reads Qwen's input embeddings of a word's pieces, nothing above them,
+and writes SmolLM2's pieces one at a time, each knowing the ones before it. Neither model runs:
+it learns from the two embedding tables and the two tokenizers, on the spelling drill's 114,162
+strings in lower case and capitalized (229,224; no held-out word among them), 12,000 steps of
+512 strings, 104 minutes. `open_hub.py --speller` then puts its pieces into o5's messages for
+every value (names and numbers keep o5's own spelling, which is right for all of them). o5 itself
+is not retrained.
+
+Every slot right, held-out words: cities 78.5% (o5's own spelling of the asked words: 36.5%),
+colors 60.9% (28.6%; 46 colors), words 90.8% (81.0%).
+
+| 300 questions per set | o5 + sp1 | o5 | o5, spelled perfectly | SmolLM2 reading the card | Qwen reading the card |
+|---|---:|---:|---:|---:|---:|
+| held-out words, 2 people | **87.0%** | 61.0% | 95.0% | 56.3% | 79.3% |
+| held-out words, 3 people | **81.7%** | 59.7% | | | |
+| held-out words, 4 people | **80.0%** | 57.7% | 85.7% | | |
+| training words, 2 people | 91.7% | 92.3% | | | |
+| the old cards | 99.7% | 99.7% | | | |
+| the probe's new cities and colors | **95.7%** | 80.0% | | | |
+
+- **The vector message now beats both models reading the card as text**, Qwen by 7.7 points and
+  SmolLM2 by 30.7, on words neither the writer nor the speller has seen.
+- By kind, held-out, 2 people: cities 90.5% (o5: 40.5%), colors 70.2% (27.4%), words 88.9%
+  (81.0%), numbers 100%.
+- Asked word spelled right: 97.9% answered right (237 of 300). Spelled wrong: 47.5% (61), because
+  many wrong spellings are the right letters cut into other pieces, which SmolLM2 still copies
+  about half the time.
+- **Where the speller still goes wrong:** 118 of its 209 misses on held-out cities, 10 of 18 on
+  colors and 40 of 155 on words spell the right text with other piece boundaries ("chest|nut" for
+  "chestnut"). Most of the rest are words Qwen writes as a single piece that the speller never
+  saw: it reads their letters off that piece's embedding and sometimes lands on a word of like
+  meaning (Albuquerque as "Edmonton", adobe as "adhesives").
+- On training words o5's own spelling is a little better (97.9% against 95.5% of words with every
+  slot right): it has learned those words by heart.
+
+**Decoding the speller better.** Two things help without retraining: beam search (4 beams), and
+cutting what it spells the receiver's way, that is, the pieces decoded to text and cut again by
+SmolLM2's own tokenizer (only the receiver's tokenizer is used, never the word that was sent).
+Every slot right, held-out words:
+
+| decoding (`--speller-decode`) | cities | colors | words |
+|---|---:|---:|---:|
+| greedy | 78.5% | 60.9% | 90.8% |
+| greedy, cut the receiver's way (`canonical`) | 90.9% | 82.6% | 93.1% |
+| beam search (`beam`) | 80.2% | 65.2% | 91.3% |
+| the best beam already cut the receiver's way (`beam-canonical`) | 85.6% | 69.6% | 92.6% |
+| beam search, the best beam cut the receiver's way (`beam-recut`) | **93.1%** | **87.0%** | **94.1%** |
+
+o5 + sp1 with `beam-recut`: **88.7%** on held-out words with 2 people (greedy 87.0%), 84.3% with
+3, 80.3% with 4, 92.0% on training words, 99.7% on the old cards and 97.0% on the probe's new
+cities and colors. In held-out messages 93.8% of all words now have every slot right (o5's own
+spelling: 70.8%). An asked word spelled right is answered right 97.4% of the time, and one spelled
+wrong never. What is left: 25 of 300 asked words spelled wrong, 2 longer than four pieces, and, with
+4 people, 21 answers that are the other person's value.
+
+### The other way: SmolLM2 writes, Qwen reads (sp2, o6)
+
+**The speller, reversed (sp2).** `speller.py --src S --tgt Q --names 30000 --restrict`: SmolLM2's
+pieces of a word in, Qwen's pieces out, trained on the same strings plus 30,000 made-up names and
+the numbers (so every word of a card can be spelled by it). `--restrict` lets it write only the
+43,966 Qwen pieces in its training targets. Read out that way, it failed on new words: held-out
+words 24% (greedy), cities 70%, colors 28%. Qwen's vocabulary is three times SmolLM2's, and 86%
+of the held-out words are a single Qwen piece. Only 30% of the held-out words can be written
+with the restricted pieces at all, and the speller wrote a piece of like meaning instead
+(above -> over, accuracy -> correctness).
+
+The same trained speller, allowed to write every Latin-script Qwen piece (68,934:
+`speller.latin_pieces`, `--speller-readout latin`), no retraining:
+
+| sp2, every slot right | cities | colors | words | training words |
+|---|---:|---:|---:|---:|
+| restricted pieces, greedy | 70.1% | 28.3% | 24.4% | 94.5% |
+| restricted pieces, beam-recut | 88.6% | 52.2% | 32.3% | 99.3% |
+| Latin-script pieces, greedy | 75.4% | 54.3% | 89.8% | 94.3% |
+| Latin-script pieces, beam-recut | **94.6%** | **76.1%** | **97.6%** | 99.3% |
+| all 151,936 pieces, beam-recut | 94.7% | 76.1% | 97.5% | 99.4% |
+
+The pieces it never wrote in training were never pushed down in training either, so once they are
+allowed it can write them. Numbers and made-up names (training sample): 100% and 95.8%.
+
+**o6: the reverse run, trained with the speller.** `open_hub.py --sender S --receiver Q --speller
+... --speller-decode beam-recut --speller-readout latin`: the speller spells every word of the card
+(names, values, numbers) and its pieces are fixed. Only the meaning slots and the reader are
+learned, from the round table's SmolLM2 writer and Qwen reader, with o5's word order. There is no
+spelling loss and no drill.
+
+**GPU memory.** Qwen as the receiver ran out of GPU memory by step 50: memory grew by about 70 MB
+a step. Running the speller on the CPU and one example per pass did not stop it. The cause was the
+answer loss: a reconstruction example's answer is the whole card (130-250 tokens), and its logits
+over Qwen's 152k pieces are about 100 MB, of a new size each time. `run.Party.answer_ce` now makes
+them 32 rows at a time and again in the backward pass (gradient checkpointing). The loss is
+identical (4.280 at step 1 either way), it costs about 7% in speed, and GPU memory is flat at
+3.8 GiB (o5: 5.5 GiB).
+
+**o6's results** (84 minutes; checks on held-out words: 89% at step 250, 95% at 500, 97% from
+1,000 on). 300 questions each:
+
+| | o6: SmolLM2 -> Qwen | o5 + sp1: Qwen -> SmolLM2 (beam-recut) |
+|---|---:|---:|
+| held-out words, 2 people | **88.7%** | 88.7% |
+| held-out words, 3 people | **90.7%** | 84.3% |
+| held-out words, 4 people | **89.0%** | 80.3% |
+| training words, 2 people | 97.7% | 92.0% |
+| the old cards | 99.7% | 99.7% |
+| the probe's new cities and colors | 97.0% | 97.0% |
+
+- Qwen reading the same held-out cards as text answers 79.3%: what SmolLM2 sends it is worth more
+  to it than the card itself. SmolLM2 reading those cards as text answers 56.3%.
+- By kind (held-out, 2 people): city 94.6%, color 69.0%, word 93.7%, number 100%.
+- Who has what holds: with 4 people, 5 of 300 answers are the other person's value (o5 + sp1: 21).
+- Every miss left is spelling. Where the asked word is spelled right, Qwen answers right 98.9%,
+  99.6% and 97.8% of the time (2, 3, 4 people). Where it is spelled wrong (29, 24 and 21 of 300) or
+  is longer than four pieces (2, 3, 6), never.
+
+**What the speller still gets wrong.** sp2's misses on held-out words (Latin-script pieces,
+beam-recut) are mostly a piece too few or too many: grapefruit -> grape, orchid -> orch, beaver ->
+beav, boating -> boat, metallic -> metal, african -> africanan, cemetery -> cemeteryate. Of the
+cities, 28 of 53 misses are longer than four Qwen pieces (Bloemfontein -> emfontein). A beam of 8
+changes nothing. A first guess was the order it writes in: right-aligned, the blanks first, so it
+must know how many pieces a word has before it writes the first one. `speller.py --align left`
+writes the pieces left to right and then a blank to stop. It is turned back into open_hub's order
+(right-aligned) before it is sent, so the message is the same.
+
+**Three fixes that do not work.** Each is checked on unseen words that are not test words: 1,000
+GeoNames towns under 100,000 people and 1,000 dictionary words (`/usr/share/dict/words`), held out
+by the same hash as the test, so no speller saw them (`speller_boost.py`, `speller_rerank.py`).
+
+1. *Left to right (sp4).* No better. Held-out words, Latin-script pieces, beam-recut:
+
+   | Speller | Cities | Colors | Words |
+   |---|---|---|---|
+   | sp2, right-aligned | 94.6% | 76.1% | 97.6% |
+   | sp4, left to right | 92.6% | 80.4% | 97.3% |
+
+   o6 evaluated with sp4 answers 88.7%, 90.0% and 90.0% (2, 3, 4 people); with sp2, 88.7%, 90.7%
+   and 89.0%. The order is not the cause. Qwen -> SmolLM2 the same way (sp5, names and numbers too):
+   93.1%, 87.0% and 93.9% (sp1: 93.1%, 87.0%, 94.1%), made-up names 99.5%, numbers 100%. Not better,
+   but it spells every word, which a run trained with it needs (o7).
+2. *A boost for the pieces it never wrote.* Trained on a restricted set of pieces, it might favor
+   them. It does not: most of sp4's misses use only pieces it wrote in training (cities 56 of 72,
+   colors 8 of 9, words 26 of 45), and a boost for the others only hurts (towns 93.0% -> 85.1% at
+   +1 on the logits, 61.4% at +2).
+3. *Reading the spelling back.* Each beam candidate is scored again by a speller of the other way
+   (sp1, Qwen -> SmolLM2): how likely it spells the candidate back into SmolLM2's own pieces of the
+   word. Weighted in at 0.25, 0.5, 1 or 2, it only hurts (towns 93.0% -> 92.0%, 90.1%, 87.5%,
+   85.2%; dictionary words 90.5% -> 89.0%, ...). The speller of the other way has the same blind
+   spot: the pieces of words it never read.
+
+What is left are real misspellings, and swaps for a word of similar meaning: Tulsa -> Tulta,
+Kolkata -> Kolata, Greeley -> Greley, april -> apil, december -> deprus, mainly -> mostly, Norfolk ->
+Norwegian. The speller reads the sender's input embeddings, which carry a word's meaning more than
+its letters.
+
+**Next: reading past a misspelling (o8).** A person spelling a name over the phone adds what it is:
+"T-U-L-S-A, the city in Oklahoma". The message has both already: four spelled slots and a meaning
+slot. But the reader never needed the meaning slot to fix a spelling: in training the speller spells
+the training words right (98-99%), and where the asked word is misspelled, Qwen never answers right.
+`open_hub.py --spell-noise 0.2` gives a fifth of the words in training one of the speller's own near
+misses (its other beam candidates) in place of its spelling, and the answer stays the right word.
+o8 is o6 with it: the same cards in the same order, the same speller.
+
+**o8 does not read past them.** Held-out words, 2 / 3 / 4 people: 89.0 / 89.7 / 87.0% (o6: 88.7 /
+90.7 / 89.0). Where the asked word is misspelled, still 0 of 29 / 24 / 21. Training words 96.3% (o6
+97.7), the old cards 98.0% (99.7). The near misses cost a little and fix nothing. The reason shows
+when the spelling is taken away (`--eval-only --blank-spelling`: every spelled slot left blank, the
+names' too). Held-out words with 2 people, training words with 2 people, held-out words with 4 people:
+o6 0.3 / 1.0 / 0.7%, o8 2.7 / 2.7 / 1.3%. The meaning slot carries nothing, not even for training
+words it saw thousands of times. The spelling does all the work: the message is the receiver's own
+word pieces, picked by a speller, and a misspelled word cannot be fixed from a slot that says nothing.
+
+A bug, found and fixed: o8's first final evaluation gave 7%. In `evaluate` the new `--blank-spelling`
+flag was named `blank`, and the loop reuses that name for the blank piece's id after the first batch
+of 16 cards, so every later batch went out with its spelling blanked. o8's checks during training ran
+on the code from before the flag, and the meaning-only figures above blank every batch anyway. The
+flag is now `meaning_only`, and o8's final evaluation was run again (the figures above).
+
+**Next: a shared lexicon (o9).** Text spends tokens on "likes the color"; the message does not: a
+2-person card is 50 vectors (10 words, 5 slots each) against 72 Qwen tokens as text. But each word
+costs as much as in text. A language of its own would send the words both sides know as one vector
+each and spell only the new ones, the way a shared dictionary works. `open_hub.py --spell-drop 0.5`
+sends half of the values that are training words (the lexicon: about 10,200 words, numbers included)
+as their meaning slot alone, their four spelled slots left out of the message. Names and new words are
+always spelled. `--short-known` (eval only) sends every known value as one vector: a 2-person card of
+training words becomes 18 vectors instead of 50, a quarter of its length as text. o9 is o6 continued
+with it for 2,500 steps.
+
+**o9: one vector per known word is not learned this way.** The spelled path is unchanged (held-out
+words, 2/3/4 people 88.7/88.0/88.0%, o6 88.7/90.7/89.0; training words 98.0%; the old cards 99.7%).
+But with every known value as one vector (`--short-known`), Qwen answers 9.0% of the questions on
+training-word cards (18 vectors): cities 0%, words 0%, colors 14%, numbers 23%. The in-training check
+stayed at 0% until step 1,500. On the old cards (16 vectors) it is 32%: the 12 old colors 96%, which
+o6 inherited from the round table's code book, the 16 old cities 1%. In training, most cities and
+words were sent alone and asked about only a few times; but even the 90 numbers, about a hundred times
+each, reached only 23%.
+
+**Next: how much can a vector carry at all? (`cram.py`)** Before training writers for denser
+messages, a ceiling: for each card, K vectors in Qwen's input space are found by gradient descent
+through frozen Qwen itself (Kuratov et al., ACL 2025, repeat long texts from one vector this way).
+Objectives: repeat the card word for word, answer all its questions, or both. Then Qwen answers every
+question from the vectors alone; for vectors written only to be repeated, those questions are new.
+Also: repeating the card first and answering from that, the card as text, and another card's vectors.
+Run cram-b: the first 8 held-out 2-person cards (8 facts, 71.5 Qwen tokens each as text), 500 steps of
+Adam at 0.3 on vectors measured in embedding units (a first run with 16 cards and 6 settings at once
+took over 13 s a step and was stopped).
+
+**cram-b: one vector carries a whole card, either to be repeated or to be understood.** Written to be
+repeated, one vector brings back 3 of the 8 cards word for word and 80% of their facts (on the CPU in
+float32, 2 of 2 cards after 400 steps), yet Qwen answers none of the 64 questions from it directly; it
+answers 62.5% after repeating the card first and reading that. Written to answer, one vector gets all
+64 (100%; the card as text 79.7%, another card's vector 0%), and asked to repeat it, Qwen says nothing
+or something unrelated. Asked to do both, one vector answers 89% and repeats nothing (its repeat loss
+1.58 after 500 steps, against 0.30 written for repeating alone). Ten vectors written to answer: 100%.
+So the place in Qwen's input space that Qwen can recite and the place it can answer from are not the
+same: one vector is room enough for either, here not for both. These vectors are found card by card
+for exactly the questions asked: a ceiling for a writer, not a writer.
+
+**Nor is it reading (`probe_cram.py`).** The same vectors, asked what they were never written for: two
+other wordings of each question ("Which city is Rutoka's home?", "Name the city Rutoka lives in."),
+the value given and the person asked ("Who lives in Hsinchu?"), and a true and a false statement to
+confirm. Reading the card as text, Qwen answers the rewordings as well as the originals (79.7% both).
+From the one vector written for the questions it answers 9.4% of the rewordings (city 6, color 3,
+number 6, word 22%; another card's vector 0%); from the one written to answer and repeat, 12.5%; from
+ten vectors, 45.3%. One vector written this way is a lookup table keyed by the question's wording, not
+a message Qwen reads, and the code turns more general with more room. The reversed and yes/no
+questions tell nothing apart here: reading the text, Qwen is at chance on them (51.6%, 49.2%).
+
+**Next: written for meaning (cram-c).** Two new objectives: many (every fact once a step, asked in one
+of six wordings, none of them REWORDED's or sharing their frames) and state (many, and Qwen's states
+at every question and answer position, in every layer, should be its states there when it reads the
+card itself: the gap is |s - t|^2 / |t|^2, position by position). Each with 1 and 10 vectors; every
+configuration is now also asked the REWORDED wordings. Queued with it, the same rewordings for the
+trained channels (`open_hub.py --eval-only --reworded` on o7 and o6) and for zip-k8's vectors
+(`zip.py --eval-only`; cancelled, see below).
+
+**cram-c: written for six wordings, ten vectors are read, not looked up.** The same 8 held-out cards
+and settings as cram-b; every configuration is also asked REWORDED's two wordings, which none was
+written for (64 questions in the card's own wording, 128 reworded; another card's vectors 0% in all):
+
+| written for | vectors | own wording | reworded |
+|---|---|---|---|
+| the card's own questions (cram-b, qa) | 1 | 100% | 9.4% |
+| | 10 | 100% | 45.3% |
+| six wordings (many) | 1 | 87.5% | 37.5% |
+| | 10 | 100% | 93.0% |
+| six wordings and Qwen's inner states (state) | 1 | 76.6% | 38.3% |
+| | 10 | 100% | 93.8% |
+| Qwen reads the card | | 79.7% | 81.2% |
+
+Ten vectors written for six wordings answer 93% of two wordings they never saw: more than Qwen
+reading the card, at 7 text tokens a vector. Matching Qwen's inner states adds nothing to that (93.8
+against 93.0%) and, with one vector, costs on the card's own wording (76.6 against 87.5%). One vector
+stays narrow whatever it is written for (about 38% reworded): there, room is the limit, not the
+objective. For a writer, the lesson is to train on many wordings; inner-state matching is not needed.
+The vectors are 2.5 (ten) to 3.5 (one) times as long as a word embedding.
+
+**zip-k8: a learned writer sends one message for every card.** `zip.py --k 8`: an encoder (24
+million numbers) reads Qwen's own pieces of the card and writes 8 vectors into Qwen's input space;
+frozen Qwen must repeat the card and answer its questions from them. 2,000 steps of 16 training-word
+cards, 145 minutes. On 64 held-out-word cards Qwen answers 0.2% of the questions from the vectors
+(training-word cards 0.4%; the card as text 77.9%; another card's vectors 0%) and repeats no card.
+The losses were the same on held-out and training cards all along and stopped falling early (held-out
+repeat / answers: 2.47 / 3.72 nats a piece at step 250, 1.82 / 3.34 at step 2,000). The encoder writes
+the same 8 vectors for every card: between any two cards' vectors the cosine is 1.000 in every slot,
+and 0.01% of their energy differs from card to card (at 2.1 times the size of a word embedding). It
+found the one message that serves the average card (the template and the likely answers) and stopped
+reading the card. One card's vector exists (cram-b: 100%), but a writer starting from noise does not
+find such vectors: early on, what differs between cards is noise to frozen Qwen, and a constant
+message lowers the loss faster. The reworded evaluation of zip-k8 was cancelled as moot.
+
+**o7: Qwen writes, SmolLM2 reads, with sp5.** Trained like o6: the separate speller spells every
+word, only the meaning is learned, 2,500 steps from the round table. Held-out words, 2/3/4 people
+93.0/92.0/88.0% (o5 with sp1: 88.7/84.3/80.3%); training words 94.7%; the old cards 99.7%;
+hub_probe's new words 97.7%. When the asked word is misspelled, SmolLM2 still answers 3 of 22
+(2 people) and 3 of 21 (3 people). Both directions now beat the receiver reading the card itself: on
+the 300 held-out 2-person cards, SmolLM2 answers 56.3% from the text and 93.0% from Qwen's vectors;
+Qwen answers 79.3% from the text and 88.7% from SmolLM2's (o6). The text condition has its one-shot
+example and nothing trained; the vector channel's writer and reader are trained on this task.
+
+**o7 and o6, asked in other words: the channels carry the facts.** The same 300 held-out 2-person
+cards, every question in open_hub.REWORDED's two wordings, which no channel was trained on
+(`open_hub.py --eval-only --reworded`; 600 questions a set):
+
+| held-out words, 2 people | own wording | reworded |
+|---|---|---|
+| Qwen's vectors, SmolLM2 answers (o7) | 93.0% | 90.0% |
+| SmolLM2's vectors, Qwen answers (o6) | 88.7% | 86.7% |
+| SmolLM2 reads the card | 56.3% | 46.7% |
+| Qwen reads the card | 79.3% | 80.8% |
+| another card's message (o7 / o6) | | 0.7% / 0.0% |
+
+Training-word cards, reworded: o7 91.3%, o6 94.3%. The trained question forms were not what the
+channels learned to serve: rewording costs them 2-3 points, and costs SmolLM2 reading the card 10.
+Both directions still beat the receiver reading the card itself. The runs' own "another card's
+message" (44%, 43%) is wrong for this set: it has each card twice in a row, so half the "other"
+messages are the same card's; the table scores only rows whose next card differs
+(`reworded_control.py`, a scratch check). The weakest kind reworded is o6's colors (69.6%).
+
+**pack-a: Qwen's own memory, with only the slots learning, packs nothing either.** `pack.py --ks 8`:
+8 learned vectors (the same for every card) follow the card; frozen Qwen reads the card and keeps, at
+those 8 positions, what its attention gathers there, in every layer; the questions see only those 8
+positions and the fixed prefix (a 4-D attention mask hides the card; checked against plain reading).
+Only the 8 x 896 numbers learn, from the answers alone (training-word cards, cram's six wordings),
+600 steps of 16 cards, 34 minutes. On 64 held-out-word cards (24 questions each: own wording /
+REWORDED's two, never trained on):
+
+| Questions see | Own wording | Reworded |
+|---|---|---|
+| the card (text, same layout) | 77.5% | 77.8% |
+| 8 packed slots | 1.2% | 1.3% |
+| the card's last 8 positions (nothing learned) | 12.5% | 12.5% |
+| the 8 slots before training | 0.2% | 0.1% |
+| only the prefix (blind) | 0.2% | 0.1% |
+
+The held-out answer loss fell to 3.68 nats by step 100 and to 3.15 by step 600, about where zip-k8
+stalled (3.34), and the answers are one guess per kind of question: blue, 11, Krasnoyarsk (a training
+word). Frozen Qwen does gather the card at positions after it (its last 8 positions alone answer
+12.5%), but learned inputs alone cannot make it keep the facts in a form its questions find. Runs with
+1 and 32 slots were dropped.
+
+**pack-b: a trained packer packs the facts, not who has which.** `pack.py --lora 16`: the packing Qwen
+gets its own low-rank adapters (rank 16 in every projection of every layer, 8.8 million numbers),
+active only at the card's and the slots' positions; the reading Qwen stays frozen and reads the packet
+through its own attention (500xCompressor's layout, with the reader frozen and the answers as the only
+signal). 8 slots, 800 steps of 16 cards, 57 minutes. On the same 64 held-out-word cards frozen Qwen
+answers 41.4% of the questions from the 8 positions (reworded 39.6%; pack-a 1.2%; text 77.5%). The
+held-out answer loss fell from 1.59 at step 100 to 0.55 at step 800, still falling. Of all answers,
+40.2% are right, 40.6% are the other person's value of the same kind, 5.8% misspell the right one and
+12.6% are not on the card; for lucky words, 49.2% right and 49.5% the other person's. The packet holds
+both people's facts (81% of answers are one of the two) but not which person has which.
+
+**Packets compose (`pack.py --eval-only`, pack-b's packer).** Each person's sentences packed on their
+own, as two agents would (the packer never saw a one-person card), 8 slots each, at the same positions:
+
+| Questions see | Own wording | Reworded |
+|---|---|---|
+| only the packet of the person asked about (split own) | 93.9% | 92.3% |
+| both packets (split pack) | 40.2% | 38.0% |
+| the whole card's packet (pack) | 41.4% | 39.6% |
+| both half-cards as text, side by side (split text) | 50.4% | 47.7% |
+| the card as text (pack-a) | 77.5% | 77.8% |
+| a packet of the packet (relay) | 0.2% | 0.1% |
+
+One packet a person, read by the questions about that person, beats the card as text by 15-16 points:
+binding is the whole gap, and routing by name closes it (here the routing is given: each question
+sees the packet of the person it names). Packing a packet again gives nothing; the packer never
+learned to read one.
+
+**bridge-a: SmolLM2 reads Qwen's packet, half as well as Qwen does.** `bridge.py` writes pack-b's
+packet into SmolLM2's memory: for each of SmolLM2's 32 layers, two linear maps from the packer's slot
+states at the same relative depth of Qwen to SmolLM2's keys and values at 8 positions (18.4 million
+numbers; checked: SmolLM2's own keys and values of a card, put in this way, give exactly what reading
+the card gives). Only the bridge learns, from frozen SmolLM2's answers: 1,000 steps, 63 minutes. On
+the 64 held-out-word cards:
+
+| SmolLM2 answering from | original wording | reworded |
+|---|---:|---:|
+| pack-b's packet, through the bridge | **18.9%** | 19.3% |
+| the next card's packet | 0.2% | 0.2% |
+| the card as text | 51.4% | 44.4% |
+| nothing | 0.0% | 0.0% |
+
+Qwen reading the same packets: 41.4% / 39.6%. Of SmolLM2's answers through the bridge, 19.2% are
+right, 18.6% the other person's, 7.4% misspelled and 54.8% not on the card. By kind, right: numbers
+38.3% (Qwen from the packet 40.1%), words 33.6% (49.2%), colors 2.6% (36.7%), cities 2.3% (34.9%).
+
+**What crosses is meaning, not spelling.** By how many pieces the answer takes in the reader's
+tokenizer, right through the bridge / Qwen from the packet / SmolLM2 from the text: one piece 25.3 /
+50.3 / 45.5%; two or more 1.2 / 31.9 / 46.8%; numbers (a space and two digits) 38.3 / 40.1 / 48.4%.
+Wrong colors are near in meaning (darkgreen as "dark", sand as "sandstone", chocolate as "coffee");
+wrong cities are the name's start (Tongchuan as "Tongch", "Tongchun") or another real city. o5 found
+the same at the input layer (chestnut as cranberry), and speller.py fixed it there. Every answer of
+two or more pieces here is a held-out word, and the bridge learned from training-word cards only;
+the ten digits, all seen in training, cross as well as anything.
+
+**A dictionary between the two vocabularies costs nothing.** The two tokenizers share 39,237 pieces.
+One linear map (ridge regression) from Qwen's normalized embedding of a piece to SmolLM2's embedding
+of the same piece, fitted on four fifths of them, takes 90.9% of the other fifth exactly to their own
+piece in SmolLM2 (95.1% within the nearest five), and 94.3% of all shared pieces. It needs no text and
+no training: the two embedding tables alone. (v11's dictionary was learned, for the old cards' pieces.)
+
+**Three models, one hub (`lexicon.py`, lexicon-a).** It holds for LFM2 too, a model of another kind
+(convolution layers) with a tokenizer of its own; 29,809 pieces are shared by all three (as text). A
+direct dictionary between two of them translates 88.5 to 94.8% of the held-out pieces exactly. One map
+per model into a hub of 512 numbers, fitted from the three embedding tables in 20 seconds (SVD, then six
+rounds of fitting each map to the hub and averaging), does better for every pair, and a fourth model
+would need one map into the hub, not one per partner:
+
+| held-out pieces (5,961) to exactly their own | Q>S | Q>L | S>Q | S>L | L>Q | L>S |
+|---|---:|---:|---:|---:|---:|---:|
+| direct dictionary | 91.7% | 94.8% | 94.7% | 93.8% | 93.5% | 88.5% |
+| through the 512-number hub | **98.4%** | **97.7%** | **98.6%** | **97.8%** | **98.2%** | **97.5%** |
+
+The words of the three models are one vocabulary in three coordinate systems. What a shared language
+still has to carry is everything above the words: who has which fact, and what follows from them.
+
+**Qwen's working memory, read by SmolLM2 through closed-form maps (`stitch.py`).** No packing and no
+training: both models read the same card as text, and for each of SmolLM2's 32 layers a ridge regression
+maps Qwen's residual stream (normalized, at the best of the five depths around the same relative depth)
+to SmolLM2's own keys and values there, piece by piece. Then SmolLM2 answers with its memory of the card
+replaced in every layer by the mapped copy of Qwen's (forward hooks; SmolLM2's own keys and values put
+back the same way give exactly its text score). 64 held-out-word cards:
+
+| SmolLM2 answering from | original wording | reworded |
+|---|---:|---:|
+| the card as text | 51.0% | 44.9% |
+| Qwen's memory of the card, mapped (stitch-a: fitted on 400 training-word cards, 29,444 pieces) | 17.8% | 15.9% |
+| the same, fitted on 1,000 cards of drill words instead (stitch-b: 114,162 strings, 81,220 pieces) | 15.6% | 14.5% |
+| another card's memory, mapped (stitch-a's maps) | 0.4% | 0.2% |
+
+- **A linear map carries three quarters of the memory, and that is not enough.** On validation cards the
+  maps predict SmolLM2's keys and values with R² 0.77 (0.90 in layer 0, 0.61 to 0.86 above), with 400
+  cards as with 1,000, ridge 0.001 as 0.1. SmolLM2 reads a third of what it reads from the text.
+- **It is the same loss as the bridge's:** numbers 40.9% right (text 49.0%), colors 15.9% (wrong ones
+  near in meaning: cobalt as "ruby"), cities 7.8%, lucky words 1.6%.
+- **More pieces in the fit do not help** (stitch-b): what is missing is not the words but what a linear
+  map from one depth of Qwen cannot express. The bridges have to learn it.
+- stitch-a was run by the prototype of `stitch.py` (`runs/stitch-a/prototype.py`, the same method).
+
+**Next: bridge-b** (`bridge.py --anchor`) puts the packet into SmolLM2's residual stream in every
+layer through that dictionary plus a learned low-rank map per layer (rank 256; 15.3 million numbers),
+starting at SmolLM2's own mean and spread there; SmolLM2's own norm and projections then make the keys
+and values. It is scored before training too (the dictionary alone). pack-c, training now, goes on
+from pack-b with four of each card's facts also asked the other way round (`--reverse`: "Who lives in
+Hsinchu?", answered with the name), so the names must go into the packet.
+
+### Babel: the English channel, with the card in another language (`babel.py`)
+
+v15a was trained on English cards only. `babel.py` translates the cards: names stay as they are,
+cities and colors take their usual local names and script, numbers stay digits. Qwen reads the
+translated card, v15a's translator carries its 8 vectors, and SmolLM2 answers the English question.
+The text baselines read the translated card as words; in brackets, answers given in the card's
+language ("Kairo") count as right too. Details in `notes/babel.md`.
+
+| 300 questions | Vektor (v15a) | another card's message | SmolLM2 reads the card | Qwen reads the card |
+|---|---:|---:|---:|---:|
+| English | 288 | 12 | 168 | 288 |
+| German | 212 | 7 | 144 (176) | 167 (234) |
+| French | 203 | 8 | 147 (185) | 183 (251) |
+| Spanish | 216 | 12 | 116 (176) | 161 (266) |
+| Chinese | 216 | 14 | 67 (124) | 121 (215) |
+| Russian | 136 | 8 | 69 (106) | 111 (253) |
+| Japanese | 135 | 13 | 79 (90) | 122 (227) |
+| Arabic | 109 | 7 | 57 (82) | 99 (227) |
+| Korean | 79 | 8 | 68 (94) | 114 (218) |
+
+- **Part of the channel carries over to every language:** 70 to 75% of the English score in German,
+  French, Spanish and Chinese, under half in Russian, Japanese, Arabic and Korean. Another card's
+  message gets 7 to 14, the average message 0 to 2.
+- **It works best where a value looks like English.** German cities and colors spelled as in English
+  arrive 84 of 91 times, respelled ones 38 of 95; in Arabic and Korean, 17 and 19 of 186 respelled
+  values arrive. Chinese is the exception among the other scripts: 111 of 186.
+- **Numbers drop too, although the digits are the same:** 105 of 114 in English and Chinese, 60 to
+  95 in the others.
+- **Through Qwen's vectors SmolLM2 answers better than from the words** in every language, and in
+  all but Korean even when its answers in the card's language count.
+- **Qwen reading the words often knows the answer but gives it in the card's language.** Counting
+  those, it does better than the channel everywhere except English (equal) and Chinese (215 against
+  216); counting English answers only, the channel does better in 7 of the 8 languages.
+- The two-way channels (v16c, v17a) carry over about as well; their tables are in `notes/babel.md`.
+
+### How many bits, how fast (`bits.py`)
+
+v15a's message is 8 vectors of 512 floats. `bits.py` quantizes the vectors after the fact (fitted on
+training cards, nothing retrained) and asks how few bits still answer; the English baseline is the
+card's code length under a language model, what an ideal compressor using that model would need.
+300 held-out questions; details in `notes/bits.md`.
+
+| message | bits per card | right of 300 |
+|---|---:|---:|
+| the 8 vectors as they are | 131,072 | 290 |
+| PCA to 64 numbers per vector, 4 bits each | 2,048 | 286 |
+| **one of 4,096 codes per vector (12 bits)** | **96** | **289** |
+| one of 256 codes per vector (8 bits) | 64 | 210 |
+| the card in English, ideally compressed by Qwen's language model | 203 | 168 (SmolLM2 reading it) |
+| another card's message | | 12 |
+
+| median time per card, batch 1 | vectors | English |
+|---|---:|---:|
+| sender: read the card (vectors) or write it out (about 50 tokens) | 55 ms | 1,122 ms |
+| SmolLM2 answers | 71 ms | 101 ms |
+| **end to end** | **125 ms** | **1,227 ms** |
+
+- **A card fits in 96 bits,** 8 words from a 4,096-word codebook, half of what even ideally
+  compressed English needs (203 bits), and 289 answers against 168.
+- **Numbers break first:** at 8 bits per vector, cities and colors hold, numbers fall to 37 of 114.
+- **10 times faster,** mostly because the sender reads instead of writing: writing the card takes
+  about 50 steps of 22 ms each.
+- The codebook was fitted on the training cards; on questions about names never seen in the fit it
+  gets 92 of 100, against 95 for the full vectors.
+
+### Vektor words: one dictionary for three models (`vektor_words.py`)
+
+Can the code be made of discrete words that every model uses the same way? Qwen writes, SmolLM2
+reads, 300 held-out questions; another card's message gets 2.7 to 5.7%, the average message 0 to 4%.
+Details and every table in `notes/vektor_words.md`.
+
+| words (FSQ: d numbers per vector, each one of L levels) | bits per card | right |
+|---|---:|---:|
+| `hub.py --fsq 5x8`, trained from scratch | 149 | 4.7% |
+| 5x8, first fitted to v15a's codes, then 400 task steps | 149 | 14.7% |
+| 3x16, the same way | 203 | 58.7% |
+| 5x16 | 297 | 73.7% |
+| 3x32 | 406 | 92.0% |
+| one of 4,096 learned points per vector (VQ, `bits.py`) | 96 | 96.3% |
+| v15a's continuous vectors | | 96.3% |
+
+- **FSQ is limited by its rank, not its bits.** `hub.py`'s codec is linear on both sides, so each
+  reaches what plain PCA of the same rank does (10, 67 and 93% at 8, 16 and 32 numbers). Its words
+  are compositional: kind, owner, slot and each digit of a number sit in their own few numbers.
+- **One codebook, three models.** A VQ codebook of 4,096 words fitted on Qwen's codes, read through
+  the round table's maps: for the same fact, SmolLM2 picks the same word as Qwen 69.6% of the time and
+  LFM2 68.8% (chance 0.1%). Answers through the words: S>Q 85.0%, L>S 96.3%, L>Q 87.7%, against
+  83.3, 91.3 and 86.3% through the continuous codes.
+- One seed each; the 400-step runs may not have converged; and the shared codebook is not first
+  contact, since those maps were fitted on shared cards.
+
+### Writing the message deeper into the receiver (`depth.py`)
+
+Instead of feeding the vectors in as SmolLM2's word embeddings (layer 0), write them into its
+residual stream at layer L, scaled to that layer's typical state. Qwen writes, 1,500 steps each,
+same seed, start and cards; 300 held-out questions, chance 5.2%. Details in `notes/depth.md` (its
+author stopped at the usage limit before adding the last two rows, read here from their metrics).
+
+| written at | right | numbers | seconds per step |
+|---|---:|---:|---:|
+| layer 0 (word embeddings) | 32.7% | 0.0% | 0.57 |
+| layer 8 | 40.0% | 22.8% | 0.51 |
+| layer 16 | 46.3% | 36.8% | 0.46 |
+| layer 20 | 46.0% | 32.5% | 0.45 |
+| layer 16, added to the stream instead of replacing it | 44.0% | 30.7% | 0.46 |
+
+- Deeper is better up to layer 16, then flat, and cheaper, since the backward pass only runs
+  through the layers above L.
+- The gain is content, not binding: answers that are neither person's value fall from 122 to 37
+  of 284, but who has what stays a coin flip at every depth (124 right person, 123 the other).
+- One seed each; one standard error is about 2.8 points.
+
+### A fixed outside standard: MiniLM (`esperanto.py`)
+
+Can two LLMs that never trained together talk through a code that neither of them made? The
+standard here is all-MiniLM-L6-v2, a frozen 6-layer sentence encoder, reading the card: its
+last-layer states at the 8 message positions. Each LLM learns, on its own, a reader of MiniLM's codes
+(through its own answer loss) and a writer fitted by ridge regression to MiniLM's codes. 300
+questions, one seed each; another card's message and the average message get 2 to 5%. Details in
+`notes/esperanto.md`.
+
+| | right |
+|---|---:|
+| MiniLM > SmolLM2 (the reader's ceiling) | 35.7% |
+| MiniLM > Qwen (the reader's ceiling) | 41.7% |
+| **Qwen > SmolLM2, never trained together** | **32.3%** |
+| **SmolLM2 > Qwen, never trained together** | **37.7%** |
+
+- **First contact keeps about 90% of each ceiling, but the ceiling is low:** MiniLM's code loses
+  whose value is whose. A linear probe reads a value's owner from Qwen's states 99.8% of the time,
+  from SmolLM2's 98.9%, from MiniLM's 65.5%. Cities and colors arrive, but about half go to the wrong
+  person; numbers mostly fail (5 to 18%). A writer that fits MiniLM's codes better (an MLP, held-out
+  cosine 0.935 against 0.898) scores no higher.
+- With the multilingual MiniLM, readers trained on English cards only, German, French and Spanish
+  cards score as well as English (37.7 to 38.7% against 34.0%); Russian 21.7%, Chinese 29.3%.
+- **MiniLM as a newcomer to the hub** (h3; its writer fitted by ridge to Qwen's hub codes on shared
+  cards): MiniLM > SmolLM2 46.7% and MiniLM > Qwen 44.0% from 30 shared cards, 53.7% and 54.0% from
+  3,000. It reaches both models equally well, but far below Qwen's own 94 to 96% through that hub.
+- For comparison, first contact through the hub's own code, with no shared card (h1f), reaches 75.3%
+  for SmolLM2 > Qwen, twice what going through MiniLM gets (37.7%); after 4,500 more steps (h1g),
+  82.7%.
+
+## Running it
+
+```bash
+# the best channel so far: alignment alone (v8), then the task from there (v9)
+python3 run.py --slots 0 --no-task --align 1 --receiver-dtype bfloat16 --out runs/v8-align
+python3 run.py --slots 0 --init runs/v8-align/translator.pt --receiver-dtype bfloat16 --out runs/v9-align-then-task
+python3 probe.py runs/v9-align-then-task              # word part vs. the rest of each vector
+
+# control: the same two steps from Qwen's token embeddings (layer 0) instead of layer 16
+python3 run.py --slots 0 --src-depth 0 --no-task --align 1 --receiver-dtype bfloat16 --out runs/v10a-layer0-align
+python3 run.py --slots 0 --src-depth 0 --init runs/v10a-layer0-align/translator.pt --receiver-dtype bfloat16 --out runs/v10b-layer0-task
+
+# control 2: a translator that cannot mix pieces (--depth 0), layer 16 (v11a, v11b) and layer 0 (v11c, v11d)
+python3 run.py --slots 0 --depth 0 --no-task --align 1 --receiver-dtype bfloat16 --out runs/v11a-nomix-align
+python3 run.py --slots 0 --depth 0 --init runs/v11a-nomix-align/translator.pt --receiver-dtype bfloat16 --out runs/v11b-nomix-task
+python3 run.py --slots 0 --depth 0 --src-depth 0 --no-task --align 1 --receiver-dtype bfloat16 --out runs/v11c-nomix-layer0-align
+python3 run.py --slots 0 --depth 0 --src-depth 0 --init runs/v11c-nomix-layer0-align/translator.pt --receiver-dtype bfloat16 --out runs/v11d-nomix-layer0-task
+
+# values only, no names in the message: layer 16 (v12a) and layer 0 (v12b), from the aligned v11a / v11c
+python3 run.py --slots 0 --depth 0 --keep values --init runs/v11a-nomix-align/translator.pt --receiver-dtype bfloat16 --out runs/v12a-values
+python3 run.py --slots 0 --depth 0 --keep values --src-depth 0 --init runs/v11c-nomix-layer0-align/translator.pt --receiver-dtype bfloat16 --out runs/v12b-values-layer0
+python3 sort_answers.py runs/v12a-values runs/v12b-values-layer0   # whose value each answer is
+python3 owner_probe.py                               # where Qwen keeps each value's owner
+
+# names and values: layer 16 (v13a) and layer 0 (v13b), from the aligned v11a / v11c
+python3 run.py --slots 0 --depth 0 --keep names-values --init runs/v11a-nomix-align/translator.pt --receiver-dtype bfloat16 --out runs/v13a-names-values
+python3 run.py --slots 0 --depth 0 --keep names-values --src-depth 0 --init runs/v11c-nomix-layer0-align/translator.pt --receiver-dtype bfloat16 --out runs/v13b-names-values-layer0
+python3 sort_answers.py runs/v13a-names-values runs/v13b-names-values-layer0
+python3 run.py --slots 0 --depth 0 --keep names-values --init runs/v13a-names-values/translator.pt --seed 1 --receiver-dtype bfloat16 --out runs/v13c-names-values-more
+python3 sort_answers.py runs/v13c-names-values-more
+python3 message_probe.py runs/v11a-nomix-align runs/v13a-names-values runs/v13c-names-values-more runs/v13b-names-values-layer0
+python3 flip_owner.py runs/v13c-names-values-more    # turn the tag around in the message
+python3 owner_probe.py --entities 3 --layers 0 16    # three people per card
+python3 run.py --slots 0 --depth 0 --keep names-values --entities 3 --steps 0 --init runs/v13c-names-values-more/translator.pt --receiver-dtype bfloat16 --out runs/v14z-3people-from-v13c
+python3 run.py --slots 0 --depth 0 --keep names-values --entities 3 --init runs/v13c-names-values-more/translator.pt --seed 2 --receiver-dtype bfloat16 --out runs/v14a-3people
+python3 sort_answers.py runs/v14z-3people-from-v13c runs/v14a-3people
+python3 run.py --slots 0 --depth 0 --keep last-pieces --init runs/v13c-names-values-more/translator.pt --seed 3 --receiver-dtype bfloat16 --out runs/v15a-last-pieces
+python3 sort_answers.py runs/v15a-last-pieces
+python3 sort_answers.py --saved runs/v12a-values     # sort answers.json again without the models
+
+# two-way exchange: can Qwen answer, then the ask translator's alignment, then the exchange (v16)
+python3 answer_probe.py
+python3 exchange.py --align-only --steps 1000 --batch 16 --ask-depth 0.67 --out runs/v16-ask-align-0.67
+python3 exchange.py --init-ask runs/v16-ask-align-0.67/ask.pt --ask-depth 0.67 --freeze-ask --steps 1500 --seed 4 --out runs/v16a-reply
+python3 answer_probe.py --styles demo-space --back 1 2 --layers 16 20 23
+python3 exchange.py --style demo-space --init-ask runs/v16-ask-align-0.67/ask.pt --init-reply runs/v16a-reply/reply.pt --ask-depth 0.67 --freeze-ask --steps 1500 --seed 5 --out runs/v16b-reply-space
+python3 exchange.py --style demo-space --init-ask runs/v16-ask-align-0.67/ask.pt --init-reply runs/v16b-reply-space/reply.pt --ask-depth 0.67 --ask-lr-scale 0.2 --steps 2000 --seed 6 --out runs/v16c-both
+python3 exchange.py --style demo-space --init-ask runs/v16c-both/ask.pt --init-reply runs/v16c-both/reply.pt --ask-depth 0.67 --steps 0 --out runs/v16c-both-step1250   # v16c was cut off at step 1,300
+
+# each side knows part of it (v17): text baselines, alignment on notes and questions, the exchange
+python3 split_check.py
+python3 exchange.py --task split --style demo-space --align-only --steps 1000 --batch 16 --ask-depth 0.67 --out runs/v17-ask-align
+python3 exchange.py --task split --style demo-space --init-ask runs/v17-ask-align/ask.pt --init-reply runs/v16c-both/reply.pt --ask-depth 0.67 --ask-lr-scale 0.3 --steps 2000 --seed 7 --out runs/v17a-split
+python3 split_parts.py runs/v17a-split               # which part of the query says who
+
+# two rounds (v18): text baselines, the two-round exchange, and one round on the same task for comparison
+python3 chain_check.py
+python3 chain_check.py --who                         # round 1 alone in words, three ways
+python3 rounds.py --init-ask runs/v17a-split/ask.pt --init-reply runs/v17a-split/reply.pt --steps 2000 --seed 8 --out runs/v18a-rounds
+python3 rounds.py --stage who --init-ask runs/v17a-split/ask.pt --init-reply runs/v17a-split/reply.pt --steps 2000 --seed 8 --out runs/v18c-who
+python3 rounds.py --freeze-round2 --init-ask1 runs/v18c-who/ask.pt --init-reply1 runs/v18c-who/reply1.pt --init-ask2 runs/v17a-split/ask.pt --init-reply2 runs/v17a-split/reply.pt --steps 2000 --seed 8 --out runs/v18d-frozen2
+
+# the fact instead of the job (v18e): text baselines, the untrained exchange, then align r1 to the name's first piece
+python3 chain_check.py --task fact
+python3 rounds.py --task fact --freeze-round2 --init-ask1 runs/v17a-split/ask.pt --init-reply1 runs/v18c-who/reply1.pt --init-ask2 runs/v17a-split/ask.pt --init-reply2 runs/v17a-split/reply.pt --steps 0 --seed 9 --out runs/v18e-fact-start
+python3 rounds.py --task fact --stage align1 --init-ask1 runs/v17-ask-align/ask.pt --init-reply1 runs/v17a-split/reply.pt --init-ask2 runs/v17a-split/ask.pt --init-reply2 runs/v17a-split/reply.pt --steps 1000 --batch 16 --seed 9 --out runs/v18e-fact-align
+python3 rounds.py --task fact --freeze-round2 --align1-weight 1 --init-ask1 runs/v18e-fact-align/ask.pt --init-reply1 runs/v18e-fact-align/reply1.pt --init-ask2 runs/v17a-split/ask.pt --init-reply2 runs/v17a-split/reply.pt --steps 2000 --seed 10 --out runs/v18f-fact-rounds
+# v18f without the anchor (v18h)
+python3 rounds.py --task fact --freeze-round2 --init-ask1 runs/v17-ask-align/ask.pt --init-reply1 runs/v17a-split/reply.pt --init-ask2 runs/v17a-split/ask.pt --init-reply2 runs/v17a-split/reply.pt --steps 2000 --seed 10 --out runs/v18h-fact-no-anchor
+# the same task in one round, same budget (v18g)
+python3 exchange.py --task fact --style demo-space --init-ask runs/v17-ask-align/ask.pt --init-reply runs/v17a-split/reply.pt --ask-depth 0.67 --ask-lr-scale 0.3 --steps 2000 --seed 10 --out runs/v18g-fact-one-round
+# the job chains again, with the anchor: point r1 at the name (v18i), two rounds (v18j), one round, same budget (v18b)
+python3 rounds.py --task job --stage align1 --init-ask1 runs/v17-ask-align/ask.pt --init-reply1 runs/v17a-split/reply.pt --init-ask2 runs/v17a-split/ask.pt --init-reply2 runs/v17a-split/reply.pt --steps 1000 --batch 16 --seed 9 --out runs/v18i-job-align
+python3 rounds.py --task job --freeze-round2 --align1-weight 1 --init-ask1 runs/v18i-job-align/ask.pt --init-reply1 runs/v18i-job-align/reply1.pt --init-ask2 runs/v17a-split/ask.pt --init-reply2 runs/v17a-split/reply.pt --steps 2000 --seed 10 --out runs/v18j-job-rounds
+python3 exchange.py --task chain --style demo-space --init-ask runs/v17-ask-align/ask.pt --init-reply runs/v17a-split/reply.pt --ask-depth 0.67 --ask-lr-scale 0.3 --steps 2000 --seed 10 --out runs/v18b-one-round
+
+# three people and a boss (v19): words baselines, three rounds (round 3 frozen), one round
+python3 chain_check.py --task boss                   # add --three for the three-round lines alone
+python3 rounds.py --task boss3 --align1-weight 1 --init-ask1 runs/v18f-fact-rounds/ask.pt --init-reply1 runs/v18f-fact-rounds/reply1.pt --init-askb runs/v17a-split/ask.pt --init-replyb runs/v18f-fact-rounds/reply1.pt --init-ask2 runs/v17a-split/ask.pt --init-reply2 runs/v17a-split/reply.pt --steps 2000 --seed 11 --out runs/v19a-boss3-rounds
+python3 exchange.py --task boss --style demo-space --init-ask runs/v17a-split/ask.pt --init-reply runs/v17a-split/reply.pt --ask-depth 0.67 --ask-lr-scale 0.3 --steps 3000 --seed 11 --out runs/v19b-boss-one-round
+
+python3 run.py                                       # 16 message vectors (the v1-v4 setup)
+python3 run.py --slots 0 --receiver-dtype bfloat16 --distill 1    # per token, distilled (v6)
+python3 run.py --steps 30 --eval-every 15 --eval-n 8 --out runs/smoke   # quick check
+
+# Vektor 2: every model job through the GPU queue (one at a time, memory capped)
+python3 gpu_lock.py --slots 1
+# learning alone, then meeting (h1c; h1a: no --align-steps, no --recon-frac; h1b: no --recon-frac)
+python3 gpu_lock.py -- python3 -u hub.py --learn WS RQ --pairs 'S>S' 'Q>Q' --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1c-independent-recon
+# LFM2 joins: by talking (n1), by reading alongside Qwen (n2)
+python3 gpu_lock.py -- python3 -u hub.py --models Q S L --init-hub runs/h1c-independent-recon --learn WL RL --pairs 'L>S' 'Q>L' --align-steps 300 --recon-frac 0.25 --steps 2500 --eval-every 700 --seed 30 --eval-pairs 'Q>S' 'S>Q' 'L>S' 'Q>L' 'L>Q' 'S>L' 'L>L' --out runs/n1-lfm2-converse
+python3 gpu_lock.py -- python3 -u hub.py --models Q S L --init-hub runs/h1c-independent-recon --ws-init rosetta --rosetta-new L --rosetta-ref Q --rosetta-cards 3000 --learn RL --pairs 'Q>L' --align-steps 300 --recon-frac 0.25 --steps 2000 --eval-every 700 --seed 31 --eval-pairs 'Q>S' 'S>Q' 'L>S' 'Q>L' 'L>Q' 'S>L' 'L>L' --out runs/n2-lfm2-rosetta
+# n1b: n1's command with --clip per-map --out runs/n1b-lfm2-converse-permap
+# meeting without a shared card: noisy hearing (h1d), the shape of Qwen's codes (h1e); trained together (h3)
+python3 gpu_lock.py -- python3 -u hub.py --learn WS RQ --pairs 'S>S' 'Q>Q' --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --code-noise 0.5 --out runs/h1d-accent-noise
+python3 gpu_lock.py -- python3 -u hub.py --learn WS RQ --pairs 'S>S' 'Q>Q' --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --match-codes 1.0 --out runs/h1e-code-shape
+python3 gpu_lock.py -- python3 -u hub.py --learn WS RQ --pairs 'S>S' 'Q>Q' --align-steps 300 --recon-frac 0.25 --steps 4500 --seed 22 --code-noise 0.5 --match-codes 1.0 --match-ref Q --clip per-map --eval-every 750 --out runs/h1f-noise-shape-permap
+python3 gpu_lock.py -- python3 -u hub.py --init-hub runs/h1f-noise-shape-permap --learn WS RQ --pairs 'S>S' 'Q>Q' --align-steps 0 --recon-frac 0.25 --steps 4500 --seed 24 --code-noise 0.5 --match-codes 1.0 --match-ref Q --clip per-map --eval-every 750 --out runs/h1g-continue-h1f
+python3 gpu_lock.py -- python3 -u hub.py --learn WS RQ --pairs 'S>S' 'Q>Q' 'S>Q' --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 23 --out runs/h3-joint-recon
+# how many shared cards (h2), practice after meeting (h4), the round table (t1)
+python3 gpu_lock.py -- python3 -u hub.py --init-hub runs/h1c-independent-recon --rosetta-curve 10,30,100,300,1000,3000 --eval-pairs 'S>Q' 'S>S' --seed 22 --out runs/h2-rosetta-curve
+python3 gpu_lock.py -- python3 -u hub.py --init-hub runs/h1c-independent-recon --learn RQ --pairs 'S>Q' --recon-frac 0.25 --steps 400 --warmup 10 --lr 2e-4 --eval-every 50 --eval-pairs 'S>Q' 'Q>Q' --seed 25 --out runs/h4-adapt-after-meeting
+python3 gpu_lock.py -- python3 -u hub.py --models Q S L --init-hub runs/n2-lfm2-rosetta --ws-init rosetta --rosetta-new S --rosetta-ref Q --rosetta-cards 3000 --steps 0 --seed 40 --eval-pairs 'Q>Q' 'Q>S' 'Q>L' 'S>Q' 'S>S' 'S>L' 'L>Q' 'L>S' 'L>L' --out runs/t1-round-table
+# the frozen round table on cards it never saw, and messages passed on through a second model
+python3 gpu_lock.py -- python3 -u hub_probe.py --out runs/probe-t1
+# a reader trained to leave the reading trace (rs1), then relay through it
+python3 gpu_lock.py -- python3 -u hub.py --models Q S L --init-hub runs/t1-round-table --learn RS --pairs 'Q>S' --align-steps 0 --recon-frac 0.25 --steps 1500 --warmup 50 --lr 3e-4 --state-match 1.0 --eval-every 500 --eval-pairs 'Q>S' 'L>S' 'S>S' --seed 50 --out runs/rs1-relay-reader-S
+python3 gpu_lock.py -- python3 -u hub_probe.py --hub runs/rs1-relay-reader-S --tests base relay --chains 'Q>S>L' 'Q>S>Q' 'L>S>Q' 'L>S>L' --out runs/probe-rs1
+# an open vocabulary: thousands of real words, a fifth held out (reads downloaded word lists, hence -I)
+python3 gpu_lock.py -- python3 -I -u open_hub.py --out runs/o1-open-vocab
+# the same, one code per word spelled by the receiver in 4 of its own pieces (o2)
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --out runs/o2-spelled
+# o2's final evaluation again, from its saved maps (the first ran out of GPU memory)
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --eval-only --out runs/o2-spelled
+# o3: from o2, the writer also reads the token embeddings, plus the spelling drill
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --init-spell runs/o2-spelled/spell.pt --form-layer 0 --drill 16 --align-steps 1500 --steps 1000 --eval-every 250 --out runs/o3-form-drill
+# o4: o3's changes plus half the answer training on drill strings (o3 ran out of GPU memory)
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --init-spell runs/o2-spelled/spell.pt --form-layer 0 --drill 16 --drill-micro 4 --drill-answers 0.5 --align-steps 750 --steps 1200 --eval-every 250 --out runs/o4-spell-copy
+# o4b: o4's answer training from its saved spelling phase; the final evaluation in a fresh process
+python3 gpu_lock.py -- sh -c "python3 -I -u open_hub.py --spell 4 --init-spell runs/o4-spell-copy/spell.pt --form-layer 0 --drill 0 --drill-answers 0.5 --align-steps 0 --steps 1200 --eval-every 250 --skip-eval --out runs/o4b-copy > runs/o4b-copy.log 2>&1 && python3 -I -u open_hub.py --spell 4 --eval-only --out runs/o4b-copy > runs/o4b-copy-eval.log 2>&1"
+# o4c: the receiver reads the exact pieces of the spelling (snapped) in answer training
+python3 gpu_lock.py -- sh -c "python3 -I -u open_hub.py --spell 4 --init-spell runs/o4-spell-copy/spell.pt --form-layer 0 --drill 0 --drill-answers 0.5 --snap-train --pad-to 32 --lr 2.5e-4 --align-steps 0 --steps 1200 --eval-every 250 --skip-eval --out runs/o4c-snap-copy > runs/o4c-snap-copy.log 2>&1 && python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --out runs/o4c-snap-copy > runs/o4c-snap-copy-eval.log 2>&1"
+# o5: o4c with each name followed by its own values (binding by word order)
+python3 gpu_lock.py -- sh -c "python3 -I -u open_hub.py --spell 4 --init-spell runs/o4c-snap-copy/spell.pt --form-layer 0 --order grouped --drill 0 --drill-answers 0.5 --snap-train --pad-to 32 --lr 2.5e-4 --align-steps 0 --steps 1200 --eval-every 250 --skip-eval --out runs/o5-grouped > runs/o5-grouped.log 2>&1 && python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --out runs/o5-grouped > runs/o5-grouped-eval.log 2>&1"
+# what spelling costs: o5 with every spelled slot made right
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --oracle-spell --out runs/o5-grouped
+# the separate speller, and o5 with it
+python3 gpu_lock.py -- python3 -I -u speller.py --out runs/sp1-speller
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --speller runs/sp1-speller/speller.pt --out runs/o5-grouped
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --speller runs/sp1-speller/speller.pt --speller-decode beam-recut --out runs/o5-grouped
+# the other way: SmolLM2 -> Qwen (sp2, then o6)
+python3 gpu_lock.py -- python3 -I -u speller.py --src S --tgt Q --names 30000 --restrict --out runs/sp2-speller-S-Q
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --sender S --receiver Q --speller runs/sp2-speller-S-Q/speller.pt --speller-decode beam-recut --speller-readout latin --order grouped --drill-answers 0.5 --pad-to 32 --align-steps 0 --steps 2500 --eval-every 250 --skip-eval --out runs/o6-reverse-S-Q
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --out runs/o6-reverse-S-Q
+# spelling left to right, then a blank to stop (sp4, sp5); o6 evaluated with sp4
+python3 gpu_lock.py -- python3 -I -u speller.py --src S --tgt Q --names 30000 --restrict --align left --out runs/sp4-speller-S-Q-left
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --speller runs/sp4-speller-S-Q-left/speller.pt --speller-decode beam-recut --speller-readout latin --out runs/o6-reverse-S-Q
+python3 -I -u speller.py --out runs/sp4-speller-S-Q-left --metrics-only   # its final checks again (they ran out of GPU memory)
+python3 -I speller_boost.py . runs/sp4-speller-S-Q-left/speller.pt 0 1 2 3 5
+python3 -I speller_rerank.py . runs/sp4-speller-S-Q-left/speller.pt runs/sp1-speller/speller.pt 4 0 0.25 0.5 1 2
+python3 gpu_lock.py -- python3 -I -u speller.py --src Q --tgt S --names 30000 --restrict --align left --out runs/sp5-speller-Q-S-left
+# reading past a misspelling: o6 with a fifth of the words given a near miss in training (o8)
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --sender S --receiver Q --speller runs/sp2-speller-S-Q/speller.pt --speller-decode beam-recut --speller-readout latin --order grouped --drill-answers 0.5 --pad-to 32 --align-steps 0 --steps 2500 --eval-every 250 --skip-eval --spell-noise 0.2 --out runs/o8-noise-S-Q
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --out runs/o8-noise-S-Q
+# what the meaning slots carry alone: every spelled slot left blank (metrics-blank.json)
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --blank-spelling --out runs/o6-reverse-S-Q
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --blank-spelling --out runs/o8-noise-S-Q
+# a shared lexicon: half the known values sent as their meaning slot alone, from o6 (o9); then every known value as one vector
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --sender S --receiver Q --speller runs/sp2-speller-S-Q/speller.pt --speller-decode beam-recut --speller-readout latin --order grouped --drill-answers 0.5 --pad-to 32 --align-steps 0 --skip-eval --init-spell runs/o6-reverse-S-Q/spell.pt --spell-drop 0.5 --steps 2500 --eval-every 250 --out runs/o9-lexicon-S-Q
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --out runs/o9-lexicon-S-Q
+python3 gpu_lock.py -- python3 -I -u open_hub.py --spell 4 --pad-to 32 --eval-only --short-known --out runs/o9-lexicon-S-Q
+python3 gpu_lock.py -- python3 -I -u cram.py --out runs/cram-b --configs recon:1,qa:1,both:1,qa:10 --cards 8 --steps 500 --lr 0.3
+python3 gpu_lock.py -- python3 -I -u zip.py --out runs/zip-k8 --k 8 --steps 2000 --batch 16 --qa-per-card 4
+python3 -I -u probe_cram.py --run runs/cram-b --configs qa:1,both:1,qa:10 --device cpu --dtype float32
+python3 gpu_lock.py -- python3 -I -u open_hub.py --out runs/o7-speller-Q-S --spell 4 --pad-to 32 --eval-only --reworded
+python3 gpu_lock.py -- python3 -I -u open_hub.py --out runs/o6-reverse-S-Q --spell 4 --pad-to 32 --eval-only --reworded
+python3 gpu_lock.py -- python3 -I -u zip.py --out runs/zip-k8 --eval-only
+python3 gpu_lock.py -- python3 -I -u cram.py --out runs/cram-c --configs many:1,many:10,state:1,state:10 --cards 8 --steps 500 --lr 0.3
+python3 gpu_lock.py -- python3 -I -u pack.py --out runs/pack-a --ks 8 --steps 600
+python3 gpu_lock.py -- python3 -I -u pack.py --out runs/pack-b --ks 8 --lora 16 --steps 800 --micro 2 --no-baselines
+python3 gpu_lock.py -- python3 -I -u pack.py --out runs/pack-b --ks 8 --eval-only
+python3 gpu_lock.py -- python3 -I -u bridge.py --out runs/bridge-a --init runs/pack-b --k 8 --steps 1000
+python3 gpu_lock.py -- python3 -I -u bridge.py --out runs/bridge-b --init runs/pack-b --k 8 --steps 1000 --anchor --lr 5e-4 --clip 1
+python3 -I lexicon.py --out runs/lexicon-a
+python3 -I stitch.py --out runs/stitch-b --cpu --fit-values drill --fit-cards 1000 --conds stitched
+python3 gpu_lock.py -- python3 -I -u pack.py --out runs/pack-c --ks 8 --lora 16 --init runs/pack-b --reverse --steps 1000 --micro 2 --lr 0.02 --lora-lr 3e-4 --no-baselines
+python3 gpu_lock.py -- python3 -I -u pack.py --out runs/pack-c --ks 8 --eval-only --reverse
+```
+
+Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes
+`config.json`, `log.jsonl`, `translator.pt`, `metrics.json` and `samples.json` to its folder under
+`runs/`; the runs here also keep their console output in `stdout.txt`. `probe.py` adds `probe.json`
+(and here `probe.txt`, its console output). `exchange.py` writes `ask.pt` and `reply.pt` in place of
+`translator.pt`, and `answers.json` with every condition's answer to each question; its runs keep
+their console output in `runs/<run>.log`. `rounds.py` writes `ask.pt` (round 1's), `reply1.pt`,
+`reply2.pt`, `ask2.pt` when round 2 has its own, and the same `answers.json` and `runs/<run>.log`. `hub.py`
+writes `hub.pt` (every model's writer and reader), `metrics.json`, `answers.json` and its log;
+`hub_probe.py` writes `metrics.json` (one entry per test) and `answers-<test>.json`; `open_hub.py`
+writes `hub.pt` (with `--spell`, `spell.pt`), `vocab.json` (its training and held-out words), `metrics.json`, `answers.json` and
+`log.jsonl`. `open_hub.py` needs three downloaded word lists in `data/`: `geonames/cities15000.txt`
+(GeoNames, CC BY 4.0), `xkcd/rgb.txt` (the xkcd color survey, CC0) and
+`words/google-10000-english-no-swears.txt` (first20hours/google-10000-english).
+
+## Notes
+
+- The sender runs in bfloat16, the receiver in float32 by default. The per-token runs use a
+  bfloat16 receiver to halve the step time, which costs little gradient accuracy there (see v4).
+- Losses from v6 on are averaged per example and are not comparable to the token-averaged losses
+  of v1-v5. Accuracies are comparable: same 300 held-out cards throughout.
+- Steps with a non-finite gradient are skipped and counted (`skipped_steps`) as a safety net.
+- On the Mac's GPU, PyTorch keeps freed memory cached until a job holds 1.4 times its recommended
+  budget (11.8 GiB here). Two hub jobs side by side grew to 13 GB each, swapped, and ran 14 times
+  slower for four hours. `gpu_lock.py` now starts every job with `PYTORCH_MPS_LOW_WATERMARK_RATIO=0.3`
+  (trim above about 3.5 GiB) and `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.7` (fail above about 8.3 GiB),
+  one job at a time; a hub job then takes 0.55 s per step.
+- LFM2 needs its start token (`<|startoftext|>`) in front of every prompt; `hub.py` adds it for LFM2
+  only, so Qwen's and SmolLM2's inputs are unchanged.
+- `runs/v0` is the first attempt, which hit NaN at step ~200 and is not usable.
+- `--init` continues from a checkpoint of the same translator layout (v4 onward).
+- In `exchange.py`, Qwen reads the worked example (`DEMO_Q`, more than half of its prompt) once, and
+  each prompt continues from its keys and values. Against reading it in every prompt, the states
+  agree to a cosine of at least 0.9998 and the answers are the same, and a forward and backward
+  pass through Qwen takes 0.46 instead of 0.93 seconds for a batch of 8. v16a to v16c ran without
+  it, v17 with it.
+- The questions in `exchange.py` and `split_check.py` are held out the same way as in `run.py`
+  (`random.Random(10_000)`); `--task split` draws its own cards from that seed, so its 300
+  questions are not the card task's. `rounds.py`, `exchange.py` and `chain_check.py` draw the same 300
+  questions for `--task fact` (and for the job chains), so their answers compare question by question.
+
+## Ideas to try next
+
+- **Need more of the sender's reading:** answers that need a step the sender works out (the sum of
+  two lucky numbers; who shares a city), or a longer text with only a few vectors allowed through.
+- **Compress further:** one vector per person or per card. That needs a translator that combines
+  states (attention or slots), reading only the 8 states v15 sends, so that it cannot fall back on
+  the words.
+- **Find the capacity:** more facts per card, until the per-piece channel stops being perfect.
+- **More rounds, where one is not enough:** v18 passes a person from one round to the next, but
+  when Qwen holds every fact, one round does better (v18g). A second round should pay when the asker
+  has to use the first answer with its own knowledge before it can ask again: notes keyed by name
+  ("Draash's partner is Rutoka", three people per card), so that one round would need three steps
+  in one reading.
+- **Let round 2 learn,** from v18f, now that r1 carries the person. Frozen, round 2 reads one vector
+  at best about as well as the name's first piece (81%).
+- **Keep the numbers in a question:** the ask translator blurs digits, so asked by a lucky number,
+  every version is a coin flip. Align it on questions that hold numbers too, or read SmolLM2 at an
+  earlier layer than 21.
+- **Take the anchor away once the code exists:** continue v18f with `--align1-weight 0`, to see
+  whether r1 stays a name or drifts to something round 2 reads better.
+- **Swap the roles:** let Qwen ask and SmolLM2 answer, or both do both, so either side can start.

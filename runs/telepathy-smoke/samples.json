@@ -1,0 +1,402 @@
+{
+  "qa": [
+    {
+      "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+      "question": "What is Draash's lucky number?",
+      "answer": "49",
+      "kind": "number",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "49"
+    },
+    {
+      "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+      "question": "Where does Tomi live?",
+      "answer": "Lima",
+      "kind": "city",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "Lima"
+    },
+    {
+      "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+      "question": "What is Fenpolash's lucky number?",
+      "answer": "39",
+      "kind": "number",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "39"
+    },
+    {
+      "card": "Belfenvar's lucky number is 52. Belfenvar lives in Perth. Ashsel lives in Kyoto. Ashsel's lucky number is 68. Ashsel likes the color black. Belfenvar likes the color pink.",
+      "question": "Where does Ashsel live?",
+      "answer": "Kyoto",
+      "kind": "city",
+      "telepathy": "Ashsel is a town in the county",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "Kyoto"
+    },
+    {
+      "card": "Zoqui likes the color gray. Kaqui likes the color blue. Kaqui lives in Dublin. Zoqui lives in Hanoi. Zoqui's lucky number is 58. Kaqui's lucky number is 45.",
+      "question": "What is Kaqui's lucky number?",
+      "answer": "45",
+      "kind": "number",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "45"
+    },
+    {
+      "card": "Quiormi likes the color gray. Vezo likes the color green. Quiormi's lucky number is 42. Quiormi lives in Kyoto. Vezo lives in Cairo. Vezo's lucky number is 49.",
+      "question": "What is Vezo's lucky number?",
+      "answer": "49",
+      "kind": "number",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "49"
+    },
+    {
+      "card": "Rutamru lives in Dublin. Gutosel lives in Quito. Gutosel likes the color orange. Rutamru likes the color green. Rutamru's lucky number is 69. Gutosel's lucky number is 45.",
+      "question": "What is Rutamru's lucky number?",
+      "answer": "69",
+      "kind": "number",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "69"
+    },
+    {
+      "card": "Selno lives in Lima. Selno likes the color silver. Selno's lucky number is 20. Tamor likes the color red. Tamor lives in Riga. Tamor's lucky number is 45.",
+      "question": "Where does Tamor live?",
+      "answer": "Riga",
+      "kind": "city",
+      "telepathy": "Tamor lives in the forest.",
+      "wrong_weights": "Tamor lives in the forest.",
+      "no_weights": "",
+      "v15a_context": "Riga"
+    },
+    {
+      "card": "Ashka's lucky number is 36. Ashka likes the color yellow. Ridrafen likes the color black. Ashka lives in Hanoi. Ridrafen lives in Perth. Ridrafen's lucky number is 78.",
+      "question": "What is Ashka's lucky number?",
+      "answer": "36",
+      "kind": "number",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "36"
+    },
+    {
+      "card": "Tonodra's lucky number is 29. Miqui's lucky number is 87. Tonodra likes the color blue. Tonodra lives in Quito. Miqui lives in Lisbon. Miqui likes the color black.",
+      "question": "What is Miqui's lucky number?",
+      "answer": "87",
+      "kind": "number",
+      "telepathy": "Miqui's lucky number is",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "87"
+    },
+    {
+      "card": "Vargu likes the color gray. Vargu lives in Bogota. Nobel's lucky number is 74. Vargu's lucky number is 17. Nobel likes the color white. Nobel lives in Hanoi.",
+      "question": "Where does Vargu live?",
+      "answer": "Bogota",
+      "kind": "city",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "Bogota"
+    },
+    {
+      "card": "Tamzoash likes the color black. Tammi's lucky number is 66. Tamzoash's lucky number is 46. Tamzoash lives in Oslo. Tammi likes the color yellow. Tammi lives in Lagos.",
+      "question": "Which color does Tammi like?",
+      "answer": "yellow",
+      "kind": "color",
+      "telepathy": "Tammi likes blue.",
+      "wrong_weights": "Tammi likes blue.",
+      "no_weights": "Tammi likes blue.",
+      "v15a_context": "yellow"
+    },
+    {
+      "card": "Tammito likes the color yellow. Dranogu's lucky number is 44. Dranogu likes the color orange. Dranogu lives in Quito. Tammito's lucky number is 44. Tammito lives in Kyoto.",
+      "question": "Where does Tammito live?",
+      "answer": "Kyoto",
+      "kind": "city",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "Kyoto"
+    },
+    {
+      "card": "Gubel's lucky number is 66. Gubel lives in Oslo. Tovetam's lucky number is 45. Tovetam lives in Bogota. Tovetam likes the color orange. Gubel likes the color red.",
+      "question": "Where does Gubel live?",
+      "answer": "Oslo",
+      "kind": "city",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "Oslo"
+    },
+    {
+      "card": "Guri's lucky number is 32. Quiselvar likes the color black. Guri lives in Perth. Quiselvar lives in Hanoi. Quiselvar's lucky number is 46. Guri likes the color green.",
+      "question": "Where does Guri live?",
+      "answer": "Perth",
+      "kind": "city",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "Perth"
+    },
+    {
+      "card": "Varzoka's lucky number is 60. Varzoka likes the color blue. Tammi's lucky number is 96. Tammi lives in Nairobi. Varzoka lives in Lima. Tammi likes the color silver.",
+      "question": "Where does Varzoka live?",
+      "answer": "Lima",
+      "kind": "city",
+      "telepathy": "",
+      "wrong_weights": "",
+      "no_weights": "",
+      "v15a_context": "Lima"
+    }
+  ],
+  "persistence": [
+    {
+      "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+      "questions": [
+        {
+          "card_index": 0,
+          "person": "first",
+          "kind": "city",
+          "question": "Where does Rutoka live?",
+          "answer": "Bogota",
+          "telepathy": "",
+          "right": false
+        },
+        {
+          "card_index": 0,
+          "person": "first",
+          "kind": "color",
+          "question": "Which color does Rutoka like?",
+          "answer": "green",
+          "telepathy": "Rutoka is a color-blind dog",
+          "right": false
+        },
+        {
+          "card_index": 0,
+          "person": "first",
+          "kind": "number",
+          "question": "What is Rutoka's lucky number?",
+          "answer": "23",
+          "telepathy": "",
+          "right": false
+        },
+        {
+          "card_index": 0,
+          "person": "second",
+          "kind": "city",
+          "question": "Where does Draash live?",
+          "answer": "Riga",
+          "telepathy": "",
+          "right": false
+        },
+        {
+          "card_index": 0,
+          "person": "second",
+          "kind": "color",
+          "question": "Which color does Draash like?",
+          "answer": "red",
+          "telepathy": "Draash likes blue.",
+          "right": false
+        },
+        {
+          "card_index": 0,
+          "person": "second",
+          "kind": "number",
+          "question": "What is Draash's lucky number?",
+          "answer": "49",
+          "telepathy": "",
+          "right": false
+        }
+      ]
+    },
+    {
+      "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+      "questions": [
+        {
+          "card_index": 1,
+          "person": "first",
+          "kind": "city",
+          "question": "Where does Tomi live?",
+          "answer": "Lima",
+          "telepathy": "",
+          "right": false
+        },
+        {
+          "card_index": 1,
+          "person": "first",
+          "kind": "color",
+          "question": "Which color does Tomi like?",
+          "answer": "orange",
+          "telepathy": "Tomi likes blue.",
+          "right": false
+        },
+        {
+          "card_index": 1,
+          "person": "first",
+          "kind": "number",
+          "question": "What is Tomi's lucky number?",
+          "answer": "69",
+          "telepathy": "Tomi's lucky number is 1",
+          "right": false
+        },
+        {
+          "card_index": 1,
+          "person": "second",
+          "kind": "city",
+          "question": "Where does Kabelsel live?",
+          "answer": "Nairobi",
+          "telepathy": "Kabelsel lives in the city of",
+          "right": false
+        },
+        {
+          "card_index": 1,
+          "person": "second",
+          "kind": "color",
+          "question": "Which color does Kabelsel like?",
+          "answer": "purple",
+          "telepathy": "Kabelsel is a type of soup",
+          "right": false
+        },
+        {
+          "card_index": 1,
+          "person": "second",
+          "kind": "number",
+          "question": "What is Kabelsel's lucky number?",
+          "answer": "52",
+          "telepathy": "Kabelsel is a famous Turkish dish",
+          "right": false
+        }
+      ]
+    },
+    {
+      "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+      "questions": [
+        {
+          "card_index": 2,
+          "person": "first",
+          "kind": "city",
+          "question": "Where does Miquino live?",
+          "answer": "Dublin",
+          "telepathy": "Miquino lives in a small town",
+          "right": false
+        },
+        {
+          "card_index": 2,
+          "person": "first",
+          "kind": "color",
+          "question": "Which color does Miquino like?",
+          "answer": "white",
+          "telepathy": "Miquino likes blue.",
+          "right": false
+        },
+        {
+          "card_index": 2,
+          "person": "first",
+          "kind": "number",
+          "question": "What is Miquino's lucky number?",
+          "answer": "86",
+          "telepathy": "",
+          "right": false
+        },
+        {
+          "card_index": 2,
+          "person": "second",
+          "kind": "city",
+          "question": "Where does Fenpolash live?",
+          "answer": "Seoul",
+          "telepathy": "",
+          "right": false
+        },
+        {
+          "card_index": 2,
+          "person": "second",
+          "kind": "color",
+          "question": "Which color does Fenpolash like?",
+          "answer": "blue",
+          "telepathy": "Fenpolash is a color that is",
+          "right": false
+        },
+        {
+          "card_index": 2,
+          "person": "second",
+          "kind": "number",
+          "question": "What is Fenpolash's lucky number?",
+          "answer": "39",
+          "telepathy": "",
+          "right": false
+        }
+      ]
+    },
+    {
+      "card": "Belfenvar's lucky number is 52. Belfenvar lives in Perth. Ashsel lives in Kyoto. Ashsel's lucky number is 68. Ashsel likes the color black. Belfenvar likes the color pink.",
+      "questions": [
+        {
+          "card_index": 3,
+          "person": "first",
+          "kind": "city",
+          "question": "Where does Belfenvar live?",
+          "answer": "Perth",
+          "telepathy": "",
+          "right": false
+        },
+        {
+          "card_index": 3,
+          "person": "first",
+          "kind": "color",
+          "question": "Which color does Belfenvar like?",
+          "answer": "pink",
+          "telepathy": "The answer is:",
+          "right": false
+        },
+        {
+          "card_index": 3,
+          "person": "first",
+          "kind": "number",
+          "question": "What is Belfenvar's lucky number?",
+          "answer": "52",
+          "telepathy": "",
+          "right": false
+        },
+        {
+          "card_index": 3,
+          "person": "second",
+          "kind": "city",
+          "question": "Where does Ashsel live?",
+          "answer": "Kyoto",
+          "telepathy": "Ashsel is a town in the county",
+          "right": false
+        },
+        {
+          "card_index": 3,
+          "person": "second",
+          "kind": "color",
+          "question": "Which color does Ashsel like?",
+          "answer": "black",
+          "telepathy": "Ashsel is a color.",
+          "right": false
+        },
+        {
+          "card_index": 3,
+          "person": "second",
+          "kind": "number",
+          "question": "What is Ashsel's lucky number?",
+          "answer": "68",
+          "telepathy": "",
+          "right": false
+        }
+      ]
+    }
+  ]
+}

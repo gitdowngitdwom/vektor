@@ -1,0 +1,29 @@
+{
+  "hub": "runs/rs1-relay-reader-S",
+  "tests": [
+    "base",
+    "relay"
+  ],
+  "pairs": [
+    "Q>S",
+    "S>Q",
+    "L>S",
+    "Q>L"
+  ],
+  "base_pairs": [
+    "Q>S"
+  ],
+  "chains": [
+    "Q>S>L",
+    "Q>S>Q",
+    "L>S>Q",
+    "L>S>L"
+  ],
+  "text": [
+    "S",
+    "Q",
+    "L"
+  ],
+  "n": 300,
+  "out": "runs/probe-rs1"
+}

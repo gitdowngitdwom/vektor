@@ -1,0 +1,55 @@
+
+300 held-out questions, no one-shot example (chance 5%)
+  message as sent                        1.000   (city 1.00  color 1.00  number 1.00)
+  rounded to nearest pieces              0.007   (city 0.00  color 0.03  number 0.00)
+  the card's own pieces                  0.110   (city 0.12  color 0.26  number 0.00)
+  word part only                         0.057   (city 0.15  color 0.00  number 0.00)
+  rest only                              0.250   (city 0.33  color 0.31  number 0.13)
+  word part + average rest               0.090   (city 0.04  color 0.03  number 0.18)
+  word part + another card's rest        0.073   (city 0.04  color 0.09  number 0.09)
+  rounded + average rest                 0.000   (city 0.00  color 0.00  number 0.00)
+  the card's own pieces + average rest   0.007   (city 0.00  color 0.03  number 0.00)
+
+where the answers come from: right / no answer / this card, wrong fact / other card / something else  |  a third card (chance for 'other card')
+  message as sent                        1.000  0.000  0.000  0.000  0.000  |  0.000
+  rounded to nearest pieces              0.007  0.987  0.003  0.000  0.003  |  0.000
+  the card's own pieces                  0.110  0.770  0.053  0.000  0.067  |  0.000
+  word part only                         0.057  0.910  0.010  0.000  0.023  |  0.000
+  rest only                              0.250  0.527  0.050  0.000  0.173  |  0.003
+  word part + average rest               0.090  0.697  0.093  0.000  0.120  |  0.000
+  word part + another card's rest        0.073  0.453  0.043  0.130  0.300  |  0.017
+  rounded + average rest                 0.000  0.997  0.003  0.000  0.000  |  0.000
+  the card's own pieces + average rest   0.007  0.990  0.003  0.000  0.000  |  0.000
+
+sizes: message 3.73  word_part 1.57  rest 3.36  average_rest 1.22  rest_cos_to_average 0.36
+
+per kind of token: share whose nearest piece is its own piece, mean cosine to its own piece
+  city         767 vectors  nearest own 0.935  cos 0.43
+  color        600 vectors  nearest own 1.000  cos 0.50
+  name        4680 vectors  nearest own 0.912  cos 0.41
+  number      1200 vectors  nearest own 1.000  cos 0.54
+  prefix       900 vectors  nearest own 1.000  cos 0.31
+  template    7800 vectors  nearest own 0.923  cos 0.40
+
+most common replacements (own piece -> nearest piece):
+  ' '            -> '.'            600
+  ' M'           -> 'M'            57
+  ' F'           -> 'F'            36
+  ' Q'           -> ' Qu'          31
+  'uit'          -> 'ito'          28
+  ' G'           -> 'G'            27
+  ' Qu'          -> 'Qu'           21
+  ' Or'          -> 'orange'       15
+  'uf'           -> ' firstsum'    15
+  'ib'           -> 'IB'           15
+  ' To'          -> 'To'           15
+  ' B'           -> 'B'            12
+
+card:    Facts: Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.
+rounded: Facts: Rutoka's lucky number is[->.]23. Draash lives in Riga. Draash's lucky number is[->.]49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.
+
+card:    Facts: Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.
+rounded: Facts: Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is[->.]69. Kabelsel's lucky number is[->.]52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.
+
+card:    Facts: Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.
+rounded: Facts:[M->M]iquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is[->.]39. Fenpolash lives in Seoul.[M->M]iquino likes the color white.[M->M]iquino's lucky number is[->.]86.

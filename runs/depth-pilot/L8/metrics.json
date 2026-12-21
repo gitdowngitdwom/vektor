@@ -1,0 +1,65 @@
+{
+  "cos_to_own_state": 0.3523002862930298,
+  "centered_cos_to_own_state": 0.19044330716133118,
+  "vektor": 0.1875,
+  "wrong": 0.015625,
+  "mean": 0.0,
+  "vektor_city": 0.43478260869565216,
+  "vektor_color": 0.15384615384615385,
+  "vektor_number": 0.0,
+  "recon_word_overlap": 0.013392857142857142,
+  "steps_to_50": null,
+  "minutes_to_50": null,
+  "steps_to_80": null,
+  "minutes_to_80": null,
+  "align_first": 0.9971246063709259,
+  "align_end_of_warmup": 0.1609555408358574,
+  "ce_first": 3.0682397067546843,
+  "ce_end": 1.0350794464349746,
+  "layer": 8,
+  "mode": "replace",
+  "tgt_norm": 164.147705078125,
+  "chance": 0.052314814814814814,
+  "sec_per_task_step": 0.5188435316085815,
+  "sec_per_warm_step": 0.312962806224823,
+  "train_minutes": 2.2510831157366433,
+  "skipped_steps": 0,
+  "curve": [
+    {
+      "step": 100,
+      "vektor": 0.015625,
+      "wrong": 0.0
+    },
+    {
+      "step": 200,
+      "vektor": 0.125,
+      "wrong": 0.0
+    },
+    {
+      "step": 300,
+      "vektor": 0.1875,
+      "wrong": 0.015625
+    }
+  ],
+  "layer_stats": {
+    "text_norm": 164.147705078125,
+    "text_norm_sd": 22.46426010131836,
+    "text_norm_by_slot": [
+      187.3,
+      181.22,
+      160.51,
+      158.74,
+      157.54,
+      154.65,
+      152.17,
+      161.04
+    ],
+    "mean_share": 0.7099630236625671,
+    "cos_to_mean": 0.7082681059837341,
+    "largest_dim_of_mean": 0.7773237228393555,
+    "max_abs_value": 133.0,
+    "blank_norm": 167.52401733398438,
+    "blank_cos_to_mean": 0.5293006896972656,
+    "delta_norm": 185.957763671875
+  }
+}

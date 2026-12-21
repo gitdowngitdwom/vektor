@@ -1,0 +1,20 @@
+{
+  "vektor": 0.7733333333333333,
+  "wrong_message": 0.056666666666666664,
+  "vektor_demo": 0.5533333333333333,
+  "text": 0.56,
+  "vektor_city": 0.7857142857142857,
+  "vektor_color": 0.8648648648648649,
+  "vektor_number": 0.7017543859649122,
+  "vektor_demo_city": 0.4642857142857143,
+  "vektor_demo_color": 0.6081081081081081,
+  "vektor_demo_number": 0.6052631578947368,
+  "message_vectors": 13.756666666666666,
+  "align_acc": 0.401670399465059,
+  "align_cos": 0.24048403297599993,
+  "recon_word_overlap": 0.24107142857142858,
+  "chance": 0.052314814814814814,
+  "avg_card_tokens_receiver": 51.556666666666665,
+  "train_minutes": 34.34409678379695,
+  "skipped_steps": 0
+}

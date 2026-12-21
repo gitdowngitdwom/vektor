@@ -1,0 +1,3002 @@
+[
+ {
+  "card": "Rutoka works as a dentist. Draash lives in Riga. Draash works as a potter. Rutoka has a pet rabbit. Draash has a pet cat. Rutoka lives in Bogota.",
+  "question": "What is Draash's job?",
+  "answer": "potter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "potter",
+  "text Q": "potter"
+ },
+ {
+  "card": "Tomi lives in Lima. Tomi has a pet hamster. Tomi works as a banker. Kabelsel works as a dancer. Kabelsel has a pet turtle. Kabelsel lives in Nairobi.",
+  "question": "Where does Tomi live?",
+  "answer": "Lima",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Lima"
+ },
+ {
+  "card": "Miquino lives in Dublin. Fenpolash has a pet dog. Fenpolash works as a miner. Fenpolash lives in Seoul. Miquino has a pet horse. Miquino works as a poet.",
+  "question": "What is Fenpolash's job?",
+  "answer": "miner",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "poet",
+  "text Q": "miner"
+ },
+ {
+  "card": "Belfenvar works as a dancer. Belfenvar lives in Perth. Ashsel lives in Kyoto. Ashsel works as a banker. Ashsel has a pet goat. Belfenvar has a pet snake.",
+  "question": "Where does Ashsel live?",
+  "answer": "Kyoto",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Perth",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Zoqui has a pet frog. Kaqui has a pet dog. Kaqui lives in Dublin. Zoqui lives in Hanoi. Zoqui works as a judge. Kaqui works as a potter.",
+  "question": "What is Kaqui's job?",
+  "answer": "potter",
+  "kind": "job",
+  "Q>S": "Kaqui works as a florist",
+  "Q>S wrong": "Kaqui's job is a flor",
+  "text S": "potter",
+  "text Q": "Judge"
+ },
+ {
+  "card": "Quiormi has a pet frog. Vezo has a pet rabbit. Quiormi works as a potter. Quiormi lives in Kyoto. Vezo lives in Cairo. Vezo works as a potter.",
+  "question": "What is Vezo's job?",
+  "answer": "potter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "potter",
+  "text Q": "potter"
+ },
+ {
+  "card": "Rutamru lives in Dublin. Gutosel lives in Quito. Gutosel has a pet hamster. Rutamru has a pet rabbit. Rutamru works as a banker. Gutosel works as a potter.",
+  "question": "What is Rutamru's job?",
+  "answer": "banker",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Rutamru works as a mechanic.",
+  "text S": "banker",
+  "text Q": "banker"
+ },
+ {
+  "card": "Selno lives in Lima. Selno has a pet pony. Selno works as a dentist. Tamor has a pet cat. Tamor lives in Riga. Tamor works as a potter.",
+  "question": "Where does Tamor live?",
+  "answer": "Riga",
+  "kind": "city",
+  "Q>S": "Tamor lives in Lima, Peru.",
+  "Q>S wrong": "Tamor lives in Hanoi.",
+  "text S": "Riga",
+  "text Q": "Riga"
+ },
+ {
+  "card": "Ashka works as a miner. Ashka has a pet parrot. Ridrafen has a pet goat. Ashka lives in Hanoi. Ridrafen lives in Perth. Ridrafen works as a butcher.",
+  "question": "What is Ashka's job?",
+  "answer": "miner",
+  "kind": "job",
+  "Q>S": "Ashka is a farmer.",
+  "Q>S wrong": "",
+  "text S": "miner",
+  "text Q": "miner"
+ },
+ {
+  "card": "Tonodra lives in Quito. Tonodra has a pet dog. Miqui works as a poet. Miqui lives in Lisbon. Tonodra works as a carpenter. Miqui has a pet goat.",
+  "question": "What is Miqui's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "Miqui works as a gardener in",
+  "Q>S wrong": "",
+  "text S": "poet",
+  "text Q": "Poet"
+ },
+ {
+  "card": "Novar works as a carpenter. Novar has a pet frog. Ashqui works as a judge. Novar lives in Bogota. Ashqui has a pet parrot. Ashqui lives in Lima.",
+  "question": "What pet does Ashqui have?",
+  "answer": "parrot",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "parrot",
+  "text Q": "parrot"
+ },
+ {
+  "card": "Linno has a pet hamster. Miguor has a pet parrot. Miguor works as a banker. Linno works as a butcher. Miguor lives in Lagos. Linno lives in Kyoto.",
+  "question": "Where does Linno live?",
+  "answer": "Kyoto",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Ordra lives in Kyoto. Ordra works as a potter. Tamtammi lives in Hanoi. Ordra has a pet parrot. Tamtammi works as a poet. Tamtammi has a pet frog.",
+  "question": "What is Tamtammi's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "Tamtammi works as a flor",
+  "Q>S wrong": "Tamtammi is a farmer.",
+  "text S": "poet",
+  "text Q": "poet"
+ },
+ {
+  "card": "Lindra works as a judge. Lindra has a pet fox. Vetam lives in Bogota. Lindra lives in Hanoi. Vetam works as a potter. Vetam has a pet hamster.",
+  "question": "What is Lindra's job?",
+  "answer": "judge",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "potter",
+  "text Q": "Judge"
+ },
+ {
+  "card": "Guve lives in Dublin. Guve works as a barber. Nobelqui lives in Quito. Guve has a pet frog. Nobelqui has a pet fox. Nobelqui works as a poet.",
+  "question": "Where does Guve live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Quito",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Kabelru lives in Kyoto. Kabelru has a pet pony. Toruzo lives in Quito. Kabelru works as a dentist. Toruzo has a pet frog. Toruzo works as a jeweler.",
+  "question": "Where does Toruzo live?",
+  "answer": "Quito",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Quito",
+  "text Q": "Quito"
+ },
+ {
+  "card": "Selfen works as a barber. Linquika lives in Hanoi. Selfen has a pet turtle. Linquika works as a banker. Selfen lives in Perth. Linquika has a pet frog.",
+  "question": "What is Selfen's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "barber",
+  "text Q": "barber"
+ },
+ {
+  "card": "Zoashdra works as a miner. Zoashdra has a pet frog. Mino has a pet hamster. Mino works as a judge. Zoashdra lives in Lima. Mino lives in Lagos.",
+  "question": "What is Mino's job?",
+  "answer": "judge",
+  "kind": "job",
+  "Q>S": "Mino's job is a judge.",
+  "Q>S wrong": "",
+  "text S": "judge",
+  "text Q": "Judge"
+ },
+ {
+  "card": "Ordra lives in Oslo. Ashri lives in Lagos. Ashri has a pet goat. Ordra works as a potter. Ashri works as a jeweler. Ordra has a pet frog.",
+  "question": "What pet does Ordra have?",
+  "answer": "frog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet frog",
+  "text Q": "frog"
+ },
+ {
+  "card": "Lintamri works as a judge. Mitamtam works as a carpenter. Mitamtam has a pet fox. Lintamri has a pet pony. Mitamtam lives in Quito. Lintamri lives in Lima.",
+  "question": "What pet does Mitamtam have?",
+  "answer": "fox",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Ruor works as a jeweler. Ruor has a pet goat. Selri has a pet goat. Selri lives in Nairobi. Selri works as a miner. Ruor lives in Quito.",
+  "question": "What is Selri's job?",
+  "answer": "miner",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "miner",
+  "text Q": "miner"
+ },
+ {
+  "card": "Quinodra lives in Tokyo. Mizori works as a poet. Mizori lives in Quito. Quinodra works as a plumber. Quinodra has a pet hamster. Mizori has a pet hamster.",
+  "question": "What is Quinodra's job?",
+  "answer": "plumber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Kaquibel lives in Riga. Kaquibel has a pet hamster. Rugutam lives in Lima. Rugutam works as a carpenter. Kaquibel works as a judge. Rugutam has a pet dog.",
+  "question": "What is Kaquibel's job?",
+  "answer": "judge",
+  "kind": "job",
+  "Q>S": "Kaquibel is a worker in",
+  "Q>S wrong": "Kaquibel is a farmer.",
+  "text S": "judge",
+  "text Q": "Judge"
+ },
+ {
+  "card": "Belsel lives in Cairo. Belsel has a pet turtle. Polvarri lives in Kyoto. Belsel works as a judge. Polvarri has a pet goat. Polvarri works as a dentist.",
+  "question": "Where does Polvarri live?",
+  "answer": "Kyoto",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Kyoto",
+  "text Q": "Kyoto"
+ },
+ {
+  "card": "Belvar lives in Nairobi. Selve has a pet dog. Selve lives in Tokyo. Selve works as a carpenter. Belvar has a pet turtle. Belvar works as a butcher.",
+  "question": "What is Belvar's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "Belvar's job is a carpenter.",
+  "Q>S wrong": "Belvar's job is a mechanic.",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Fenka lives in Riga. Rubel lives in Turin. Rubel works as a carpenter. Rubel has a pet turtle. Fenka has a pet horse. Fenka works as a plumber.",
+  "question": "What is Fenka's job?",
+  "answer": "plumber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Oror has a pet horse. Toguto works as a plumber. Toguto lives in Cairo. Toguto has a pet cat. Oror works as a judge. Oror lives in Seoul.",
+  "question": "What is Toguto's job?",
+  "answer": "plumber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Quitolin lives in Bogota. Belnopol works as a miner. Quitolin has a pet rabbit. Belnopol lives in Dublin. Belnopol has a pet dog. Quitolin works as a barber.",
+  "question": "What is Quitolin's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Barber",
+  "text Q": "barber"
+ },
+ {
+  "card": "Toveru lives in Bogota. Fenpol lives in Turin. Fenpol works as a potter. Toveru works as a miner. Fenpol has a pet horse. Toveru has a pet snake.",
+  "question": "What pet does Toveru have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "Toveru has a pet called a",
+  "Q>S wrong": "",
+  "text S": "pet snake",
+  "text Q": "snake"
+ },
+ {
+  "card": "Quiguash works as a dentist. Dravebel has a pet goat. Dravebel works as a dancer. Dravebel lives in Hanoi. Quiguash has a pet rabbit. Quiguash lives in Quito.",
+  "question": "Where does Quiguash live?",
+  "answer": "Quito",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Quito",
+  "text Q": "Quito"
+ },
+ {
+  "card": "Gupolru lives in Kyoto. Gupolru works as a plumber. Vefensel works as a plumber. Vefensel lives in Lisbon. Gupolru has a pet cat. Vefensel has a pet snake.",
+  "question": "Where does Vefensel live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Tamrusel works as a poet. Fenselqui works as a miner. Tamrusel lives in Riga. Fenselqui lives in Nairobi. Tamrusel has a pet pony. Fenselqui has a pet dog.",
+  "question": "What pet does Fenselqui have?",
+  "answer": "dog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet dog",
+  "text Q": "dog"
+ },
+ {
+  "card": "Rubelgu works as a barber. Rubelgu lives in Dublin. Katamfen works as a butcher. Rubelgu has a pet goat. Katamfen lives in Seoul. Katamfen has a pet rabbit.",
+  "question": "What pet does Rubelgu have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "rabbit",
+  "text Q": "goat"
+ },
+ {
+  "card": "Drabel works as a poet. Selpoltam works as a butcher. Drabel lives in Lisbon. Selpoltam has a pet horse. Drabel has a pet pony. Selpoltam lives in Lisbon.",
+  "question": "What pet does Selpoltam have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "Selpoltam has a pig.",
+  "Q>S wrong": "",
+  "text S": "pony",
+  "text Q": "horse"
+ },
+ {
+  "card": "Rukabel works as a banker. Nofenqui works as a barber. Rukabel has a pet pony. Nofenqui lives in Bogota. Nofenqui has a pet fox. Rukabel lives in Riga.",
+  "question": "Where does Rukabel live?",
+  "answer": "Riga",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Riga",
+  "text Q": "Riga"
+ },
+ {
+  "card": "Rufenfen works as a dancer. Nomisel lives in Tokyo. Rufenfen has a pet turtle. Rufenfen lives in Tokyo. Nomisel works as a butcher. Nomisel has a pet fox.",
+  "question": "What is Rufenfen's job?",
+  "answer": "dancer",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Rufenfen works as a laund",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Noorfen works as a plumber. Noorfen lives in Lagos. Quifen works as a barber. Noorfen has a pet pony. Quifen has a pet dog. Quifen lives in Lagos.",
+  "question": "What is Quifen's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "Quifen is a worker in the",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "Barber"
+ },
+ {
+  "card": "Belbel lives in Kyoto. Fentoka has a pet horse. Fentoka lives in Cairo. Belbel works as a butcher. Belbel has a pet dog. Fentoka works as a butcher.",
+  "question": "What is Fentoka's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "butcher",
+  "text Q": "butcher"
+ },
+ {
+  "card": "Varri works as a butcher. Polvarpol has a pet frog. Polvarpol lives in Cairo. Varri has a pet horse. Varri lives in Turin. Polvarpol works as a carpenter.",
+  "question": "What is Polvarpol's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "carpenter",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Ruri works as a poet. Selquipol works as a judge. Selquipol lives in Lisbon. Ruri lives in Cairo. Selquipol has a pet rabbit. Ruri has a pet turtle.",
+  "question": "Where does Ruri live?",
+  "answer": "Cairo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Cairo",
+  "text Q": "Cairo"
+ },
+ {
+  "card": "Nokano works as a banker. Nokano lives in Bogota. Nonodra works as a potter. Nokano has a pet goat. Nonodra has a pet frog. Nonodra lives in Lagos.",
+  "question": "What is Nonodra's job?",
+  "answer": "potter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "potter",
+  "text Q": "potter"
+ },
+ {
+  "card": "Miorzo lives in Bogota. Fenbel has a pet dog. Miorzo works as a judge. Miorzo has a pet dog. Fenbel lives in Hanoi. Fenbel works as a poet.",
+  "question": "What is Fenbel's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "Fenbel is a bank manager.",
+  "Q>S wrong": "",
+  "text S": "poet",
+  "text Q": "Poet"
+ },
+ {
+  "card": "Guor lives in Bogota. Rukazo works as a jeweler. Rukazo lives in Perth. Guor has a pet turtle. Rukazo has a pet horse. Guor works as a jeweler.",
+  "question": "What pet does Rukazo have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "Rukazo has a pet called",
+  "text S": "pet turtle",
+  "text Q": "horse"
+ },
+ {
+  "card": "Gumigu has a pet snake. Gumigu works as a dancer. Gumigu lives in Lagos. Varto works as a potter. Varto has a pet dog. Varto lives in Oslo.",
+  "question": "What pet does Varto have?",
+  "answer": "dog",
+  "kind": "pet",
+  "Q>S": "Varto has a pet called a",
+  "Q>S wrong": "",
+  "text S": "dog",
+  "text Q": "dog"
+ },
+ {
+  "card": "Varveve has a pet pony. Polgu works as a dentist. Polgu lives in Lagos. Polgu has a pet rabbit. Varveve works as a potter. Varveve lives in Hanoi.",
+  "question": "Where does Polgu live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Kasel works as a miner. Kasel lives in Lisbon. Fenash has a pet hamster. Fenash works as a butcher. Kasel has a pet fox. Fenash lives in Tokyo.",
+  "question": "What pet does Fenash have?",
+  "answer": "hamster",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Kaor has a pet frog. Kaor lives in Lagos. Fendrato lives in Lagos. Fendrato works as a potter. Fendrato has a pet parrot. Kaor works as a dancer.",
+  "question": "Where does Kaor live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "Kaor lives in Lagos.",
+  "Q>S wrong": "Kaor lives in Cairo.",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Riash works as a dancer. Ashzo has a pet dog. Ashzo lives in Turin. Ashzo works as a dancer. Riash lives in Cairo. Riash has a pet turtle.",
+  "question": "Where does Riash live?",
+  "answer": "Cairo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Cairo",
+  "text Q": "Cairo"
+ },
+ {
+  "card": "Zokafen has a pet parrot. Zokafen works as a plumber. Zokafen lives in Lisbon. Veashmi works as a plumber. Veashmi lives in Hanoi. Veashmi has a pet turtle.",
+  "question": "What pet does Zokafen have?",
+  "answer": "parrot",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "turtle",
+  "text Q": "turtle"
+ },
+ {
+  "card": "Vegulin lives in Kyoto. Vegulin works as a dentist. Vegulin has a pet goat. Fenri has a pet rabbit. Fenri lives in Turin. Fenri works as a miner.",
+  "question": "Where does Vegulin live?",
+  "answer": "Kyoto",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Turin",
+  "text Q": "Kyoto"
+ },
+ {
+  "card": "Tolin works as a poet. Tolin lives in Dublin. Tolin has a pet horse. Tammibel works as a judge. Tammibel lives in Seoul. Tammibel has a pet turtle.",
+  "question": "Where does Tolin live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Seoul",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Nono works as a barber. Nono lives in Perth. Ashka works as a dancer. Ashka has a pet fox. Ashka lives in Kyoto. Nono has a pet rabbit.",
+  "question": "What is Ashka's job?",
+  "answer": "dancer",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Barber",
+  "text Q": "dancer"
+ },
+ {
+  "card": "Tamfen has a pet turtle. Tamfen lives in Seoul. Nobelbel lives in Lagos. Nobelbel works as a potter. Tamfen works as a poet. Nobelbel has a pet cat.",
+  "question": "What is Tamfen's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "Tamfen works as a",
+  "Q>S wrong": "",
+  "text S": "poet",
+  "text Q": "potter"
+ },
+ {
+  "card": "Kafen works as a banker. Kafen has a pet turtle. Linvepol lives in Cairo. Linvepol works as a dentist. Kafen lives in Lisbon. Linvepol has a pet pony.",
+  "question": "Where does Linvepol live?",
+  "answer": "Cairo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Rilinru lives in Tokyo. Rilinru has a pet cat. Rilinru works as a dancer. Guvaror lives in Quito. Guvaror has a pet goat. Guvaror works as a banker.",
+  "question": "What pet does Rilinru have?",
+  "answer": "cat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "cat",
+  "text Q": "cat"
+ },
+ {
+  "card": "Polnori works as a butcher. Polmi has a pet parrot. Polnori has a pet pony. Polnori lives in Lima. Polmi works as a butcher. Polmi lives in Dublin.",
+  "question": "What is Polnori's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Ashveor lives in Riga. Ashveor has a pet fox. Belbel lives in Lisbon. Ashveor works as a poet. Belbel works as a plumber. Belbel has a pet pony.",
+  "question": "What is Ashveor's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "Poet"
+ },
+ {
+  "card": "Orru works as a banker. Kanobel has a pet frog. Kanobel lives in Riga. Orru lives in Perth. Orru has a pet frog. Kanobel works as a dancer.",
+  "question": "What is Orru's job?",
+  "answer": "banker",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "dancer",
+  "text Q": "Banker"
+ },
+ {
+  "card": "Vetamor lives in Turin. Vetamor has a pet parrot. Karuvar has a pet fox. Karuvar works as a miner. Karuvar lives in Kyoto. Vetamor works as a banker.",
+  "question": "What pet does Karuvar have?",
+  "answer": "fox",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Rufen has a pet parrot. Tono works as a jeweler. Tono lives in Lagos. Rufen works as a dancer. Tono has a pet turtle. Rufen lives in Turin.",
+  "question": "Where does Tono live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Guto lives in Seoul. Guto has a pet rabbit. Vetamvar has a pet hamster. Vetamvar works as a jeweler. Vetamvar lives in Lima. Guto works as a miner.",
+  "question": "Where does Guto live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lima",
+  "text Q": "Lima"
+ },
+ {
+  "card": "Noorpol lives in Lisbon. Ashlinsel works as a plumber. Ashlinsel lives in Lisbon. Noorpol works as a miner. Noorpol has a pet hamster. Ashlinsel has a pet pony.",
+  "question": "What pet does Ashlinsel have?",
+  "answer": "pony",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet hamster",
+  "text Q": "pony"
+ },
+ {
+  "card": "Quikato works as a miner. Nofen lives in Oslo. Quikato lives in Quito. Nofen has a pet rabbit. Quikato has a pet rabbit. Nofen works as a barber.",
+  "question": "What is Nofen's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "Nofen's job is a mechanic",
+  "Q>S wrong": "Nofen works as a mechanic in",
+  "text S": "barber",
+  "text Q": "Barber"
+ },
+ {
+  "card": "Ruashri has a pet goat. Ruashri works as a banker. Ruashri lives in Cairo. Varorru has a pet hamster. Varorru works as a poet. Varorru lives in Lisbon.",
+  "question": "What pet does Varorru have?",
+  "answer": "hamster",
+  "kind": "pet",
+  "Q>S": "Varorru has a pet called a",
+  "Q>S wrong": "Varorru has a cat.",
+  "text S": "hamster",
+  "text Q": "hamster"
+ },
+ {
+  "card": "Quidragu works as a judge. Vekaru works as a banker. Quidragu has a pet frog. Vekaru lives in Lima. Quidragu lives in Turin. Vekaru has a pet goat.",
+  "question": "Where does Vekaru live?",
+  "answer": "Lima",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lima",
+  "text Q": "Lima"
+ },
+ {
+  "card": "Kaselor works as a potter. Ashto has a pet parrot. Ashto lives in Oslo. Kaselor lives in Nairobi. Ashto works as a dancer. Kaselor has a pet goat.",
+  "question": "What pet does Kaselor have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "Kaselor has a flower.",
+  "Q>S wrong": "Kaselor has a cat.",
+  "text S": "pet goat",
+  "text Q": "goat"
+ },
+ {
+  "card": "Zokari works as a dancer. Selzo works as a dancer. Selzo has a pet horse. Zokari has a pet hamster. Selzo lives in Lima. Zokari lives in Bogota.",
+  "question": "What pet does Zokari have?",
+  "answer": "hamster",
+  "kind": "pet",
+  "Q>S": "Zokari has a cat.",
+  "Q>S wrong": "Zokari has a cat.",
+  "text S": "hamster",
+  "text Q": "hamster"
+ },
+ {
+  "card": "Fenmiri works as a dancer. Veorfen works as a judge. Veorfen lives in Cairo. Fenmiri lives in Turin. Veorfen has a pet fox. Fenmiri has a pet snake.",
+  "question": "What pet does Fenmiri have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "Fenmiri has a cat.",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "pet snake"
+ },
+ {
+  "card": "Selvar has a pet dog. Selvar lives in Lisbon. Fenri has a pet goat. Selvar works as a carpenter. Fenri works as a plumber. Fenri lives in Seoul.",
+  "question": "Where does Selvar live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Fentamka works as a dentist. Mikato works as a dentist. Fentamka lives in Lima. Mikato lives in Tokyo. Fentamka has a pet horse. Mikato has a pet pony.",
+  "question": "Where does Mikato live?",
+  "answer": "Tokyo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Tokyo",
+  "text Q": "Tokyo"
+ },
+ {
+  "card": "Dragusel lives in Turin. Dragusel has a pet pony. Noselno lives in Lisbon. Dragusel works as a potter. Noselno works as a miner. Noselno has a pet dog.",
+  "question": "Where does Noselno live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "Noselno lives in Tener",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Ripol works as a poet. Linash lives in Quito. Linash has a pet snake. Ripol lives in Tokyo. Linash works as a potter. Ripol has a pet turtle.",
+  "question": "What pet does Linash have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "Linash has a pet that is a",
+  "Q>S wrong": "",
+  "text S": "turtle",
+  "text Q": "turtle"
+ },
+ {
+  "card": "Gufenri has a pet parrot. Lindra has a pet turtle. Lindra works as a plumber. Lindra lives in Tokyo. Gufenri works as a miner. Gufenri lives in Kyoto.",
+  "question": "What is Gufenri's job?",
+  "answer": "miner",
+  "kind": "job",
+  "Q>S": "Gufenri works as a mechanic.",
+  "Q>S wrong": "Gufenri's job is a mechanic",
+  "text S": "miner",
+  "text Q": "Miner"
+ },
+ {
+  "card": "Kasel lives in Cairo. Kasel works as a carpenter. Kasel has a pet goat. Varri lives in Oslo. Varri works as a potter. Varri has a pet snake.",
+  "question": "What is Varri's job?",
+  "answer": "potter",
+  "kind": "job",
+  "Q>S": "Varri's job is a mechanic.",
+  "Q>S wrong": "Varri's job is a fisherman.",
+  "text S": "potter",
+  "text Q": "potter"
+ },
+ {
+  "card": "Rika works as a poet. Belsel works as a poet. Rika lives in Riga. Belsel lives in Oslo. Belsel has a pet rabbit. Rika has a pet pony.",
+  "question": "What is Belsel's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet rabbit",
+  "text Q": "poet"
+ },
+ {
+  "card": "Ashkaru lives in Tokyo. Ashkaru works as a butcher. Selgu works as a dentist. Selgu has a pet turtle. Selgu lives in Kyoto. Ashkaru has a pet hamster.",
+  "question": "Where does Selgu live?",
+  "answer": "Kyoto",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Tokyo",
+  "text Q": "Kyoto"
+ },
+ {
+  "card": "Seltoka lives in Nairobi. Seltoka has a pet horse. Linve has a pet dog. Seltoka works as a miner. Linve lives in Nairobi. Linve works as a potter.",
+  "question": "Where does Linve live?",
+  "answer": "Nairobi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Nairobi"
+ },
+ {
+  "card": "Ashgu has a pet goat. Selmi works as a dancer. Selmi lives in Lagos. Ashgu works as a dentist. Selmi has a pet pony. Ashgu lives in Lagos.",
+  "question": "What pet does Ashgu have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pony",
+  "text Q": "pony"
+ },
+ {
+  "card": "Guash has a pet goat. Guqui has a pet hamster. Guqui lives in Cairo. Guqui works as a barber. Guash works as a jeweler. Guash lives in Tokyo.",
+  "question": "What pet does Guqui have?",
+  "answer": "hamster",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "Guqui has a cat.",
+  "text S": "hamster",
+  "text Q": "hamster"
+ },
+ {
+  "card": "Ruash has a pet frog. Ruash lives in Hanoi. Ruash works as a judge. Quivar lives in Nairobi. Quivar has a pet horse. Quivar works as a dancer.",
+  "question": "What is Quivar's job?",
+  "answer": "dancer",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "dancer",
+  "text Q": "Judge"
+ },
+ {
+  "card": "Mirilin works as a jeweler. Mirilin lives in Hanoi. Riorgu lives in Oslo. Riorgu has a pet dog. Riorgu works as a judge. Mirilin has a pet rabbit.",
+  "question": "Where does Mirilin live?",
+  "answer": "Hanoi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Hanoi"
+ },
+ {
+  "card": "Katam works as a butcher. Bellin works as a jeweler. Bellin has a pet horse. Bellin lives in Dublin. Katam lives in Tokyo. Katam has a pet horse.",
+  "question": "What pet does Bellin have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "horse",
+  "text Q": "horse"
+ },
+ {
+  "card": "Orfengu lives in Kyoto. Linveka has a pet hamster. Linveka lives in Perth. Orfengu works as a dancer. Linveka works as a miner. Orfengu has a pet dog.",
+  "question": "What pet does Orfengu have?",
+  "answer": "dog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet dog",
+  "text Q": "dog"
+ },
+ {
+  "card": "Ordrazo works as a banker. Ordrazo lives in Oslo. Beldraqui lives in Quito. Ordrazo has a pet hamster. Beldraqui works as a judge. Beldraqui has a pet cat.",
+  "question": "Where does Ordrazo live?",
+  "answer": "Oslo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Quito",
+  "text Q": "Oslo"
+ },
+ {
+  "card": "Linash has a pet frog. Vemi has a pet snake. Vemi works as a miner. Linash lives in Seoul. Vemi lives in Perth. Linash works as a plumber.",
+  "question": "Where does Linash live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Seoul",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Mive works as a poet. Zovarfen lives in Tokyo. Zovarfen works as a jeweler. Zovarfen has a pet horse. Mive has a pet hamster. Mive lives in Dublin.",
+  "question": "What pet does Mive have?",
+  "answer": "hamster",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "hamster",
+  "text Q": "pet hamster"
+ },
+ {
+  "card": "Guvarto works as a plumber. Guvarto has a pet cat. Guvarto lives in Oslo. Zoorto lives in Lisbon. Zoorto works as a carpenter. Zoorto has a pet frog.",
+  "question": "What pet does Guvarto have?",
+  "answer": "cat",
+  "kind": "pet",
+  "Q>S": "Guvarto has a cat.",
+  "Q>S wrong": "",
+  "text S": "frog",
+  "text Q": "frog"
+ },
+ {
+  "card": "Drapolvar has a pet goat. Drapolvar lives in Lagos. Linormi lives in Tokyo. Drapolvar works as a dentist. Linormi works as a judge. Linormi has a pet fox.",
+  "question": "Where does Linormi live?",
+  "answer": "Tokyo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "Linormi lives in Tokyo.",
+  "text S": "Tokyo",
+  "text Q": "Tokyo"
+ },
+ {
+  "card": "Ashno lives in Tokyo. Nogu has a pet fox. Nogu works as a carpenter. Ashno works as a dancer. Ashno has a pet parrot. Nogu lives in Lisbon.",
+  "question": "What pet does Nogu have?",
+  "answer": "fox",
+  "kind": "pet",
+  "Q>S": "Nogu has a cat.",
+  "Q>S wrong": "Nogu has a cat.",
+  "text S": "parrot",
+  "text Q": "parrot"
+ },
+ {
+  "card": "Ridra works as a jeweler. Selnolin has a pet snake. Ridra lives in Lagos. Selnolin lives in Tokyo. Ridra has a pet rabbit. Selnolin works as a dancer.",
+  "question": "Where does Ridra live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Tokyo",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Ashashpol works as a potter. Ashashpol lives in Nairobi. Ashashpol has a pet parrot. Ashkari has a pet goat. Ashkari works as a jeweler. Ashkari lives in Lima.",
+  "question": "What pet does Ashashpol have?",
+  "answer": "parrot",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "Ashashpol has a pet called a",
+  "text S": "parrot",
+  "text Q": "goat"
+ },
+ {
+  "card": "Linru works as a miner. Katamtam lives in Turin. Katamtam has a pet snake. Linru lives in Lisbon. Linru has a pet goat. Katamtam works as a miner.",
+  "question": "What is Katamtam's job?",
+  "answer": "miner",
+  "kind": "job",
+  "Q>S": "Katamtam is a farmer.",
+  "Q>S wrong": "",
+  "text S": "miner",
+  "text Q": "miner"
+ },
+ {
+  "card": "Belorto lives in Cairo. Belorto has a pet goat. Linfento has a pet horse. Linfento lives in Oslo. Linfento works as a butcher. Belorto works as a poet.",
+  "question": "What pet does Linfento have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "goat",
+  "text Q": "horse"
+ },
+ {
+  "card": "Tamtamqui works as a judge. Selvarsel lives in Hanoi. Tamtamqui lives in Seoul. Selvarsel has a pet hamster. Selvarsel works as a poet. Tamtamqui has a pet cat.",
+  "question": "What is Selvarsel's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "poet",
+  "text Q": "poet"
+ },
+ {
+  "card": "Tozori works as a dentist. Polnobel lives in Perth. Tozori has a pet snake. Polnobel has a pet rabbit. Polnobel works as a banker. Tozori lives in Bogota.",
+  "question": "What is Tozori's job?",
+  "answer": "dentist",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "banker",
+  "text Q": "dentist"
+ },
+ {
+  "card": "Polquitam works as a barber. Todradra works as a dentist. Polquitam has a pet snake. Todradra lives in Dublin. Todradra has a pet parrot. Polquitam lives in Riga.",
+  "question": "What is Todradra's job?",
+  "answer": "dentist",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "barber",
+  "text Q": "barber"
+ },
+ {
+  "card": "Rito lives in Turin. Selgutam has a pet cat. Rito works as a plumber. Rito has a pet fox. Selgutam works as a jeweler. Selgutam lives in Nairobi.",
+  "question": "Where does Selgutam live?",
+  "answer": "Nairobi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Nairobi"
+ },
+ {
+  "card": "Tamqui lives in Bogota. Kaveve works as a miner. Tamqui works as a poet. Tamqui has a pet fox. Kaveve lives in Perth. Kaveve has a pet pony.",
+  "question": "Where does Kaveve live?",
+  "answer": "Perth",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Perth",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Veno works as a butcher. Linve has a pet turtle. Linve works as a judge. Linve lives in Quito. Veno has a pet hamster. Veno lives in Quito.",
+  "question": "What is Linve's job?",
+  "answer": "judge",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Linve's job is a:",
+  "text S": "butcher",
+  "text Q": "Judge"
+ },
+ {
+  "card": "Quikazo works as a carpenter. Ashgusel works as a barber. Quikazo has a pet pony. Ashgusel has a pet hamster. Ashgusel lives in Riga. Quikazo lives in Perth.",
+  "question": "What is Quikazo's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "barber",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Fenka works as a potter. Varvar lives in Oslo. Varvar has a pet goat. Fenka has a pet rabbit. Fenka lives in Lagos. Varvar works as a butcher.",
+  "question": "Where does Varvar live?",
+  "answer": "Oslo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Tamor lives in Riga. Novarfen lives in Riga. Tamor works as a potter. Novarfen works as a jeweler. Novarfen has a pet fox. Tamor has a pet frog.",
+  "question": "Where does Tamor live?",
+  "answer": "Riga",
+  "kind": "city",
+  "Q>S": "Tamor lives in Riaz.",
+  "Q>S wrong": "",
+  "text S": "Riga",
+  "text Q": "Riga"
+ },
+ {
+  "card": "Runo has a pet goat. Runo works as a barber. Runo lives in Lisbon. Togu has a pet turtle. Togu lives in Dublin. Togu works as a banker.",
+  "question": "Where does Togu live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Dublin",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Bellin lives in Seoul. Poltopol has a pet pony. Bellin works as a judge. Bellin has a pet parrot. Poltopol lives in Cairo. Poltopol works as a butcher.",
+  "question": "What is Poltopol's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Polruzo lives in Nairobi. Veve lives in Lagos. Polruzo has a pet cat. Veve works as a miner. Polruzo works as a barber. Veve has a pet pony.",
+  "question": "Where does Veve live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Draguor works as a dentist. Draguor lives in Cairo. Fenve has a pet goat. Fenve lives in Lisbon. Draguor has a pet cat. Fenve works as a dentist.",
+  "question": "What pet does Draguor have?",
+  "answer": "cat",
+  "kind": "pet",
+  "Q>S": "Draguor has a cat.",
+  "Q>S wrong": "",
+  "text S": "cat",
+  "text Q": "cat"
+ },
+ {
+  "card": "Polsel lives in Lisbon. Polsel works as a miner. Rumimi lives in Lagos. Rumimi has a pet rabbit. Polsel has a pet pony. Rumimi works as a poet.",
+  "question": "What pet does Polsel have?",
+  "answer": "pony",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "Polsel has a cat.",
+  "text S": "pet rabbit",
+  "text Q": "pony"
+ },
+ {
+  "card": "Zokagu has a pet fox. Kato works as a dancer. Kato lives in Cairo. Zokagu works as a miner. Kato has a pet frog. Zokagu lives in Lisbon.",
+  "question": "Where does Zokagu live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Mizo lives in Dublin. Zoash works as a poet. Zoash has a pet horse. Zoash lives in Kyoto. Mizo works as a barber. Mizo has a pet snake.",
+  "question": "What is Mizo's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "barber",
+  "text Q": "barber"
+ },
+ {
+  "card": "Belbelor has a pet snake. Toqui has a pet cat. Toqui works as a potter. Belbelor lives in Turin. Belbelor works as a jeweler. Toqui lives in Bogota.",
+  "question": "What is Belbelor's job?",
+  "answer": "jeweler",
+  "kind": "job",
+  "Q>S": "Belbelor is a mechanic.",
+  "Q>S wrong": "Belbelor is a man who works",
+  "text S": "jeweler",
+  "text Q": "Jeweler"
+ },
+ {
+  "card": "Veve has a pet fox. Tamfenpol works as a barber. Tamfenpol has a pet parrot. Veve works as a plumber. Veve lives in Seoul. Tamfenpol lives in Lisbon.",
+  "question": "Where does Veve live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Seoul",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Mizono works as a plumber. Mizono lives in Hanoi. Sellin has a pet horse. Sellin lives in Tokyo. Sellin works as a potter. Mizono has a pet fox.",
+  "question": "What pet does Sellin have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Tamrizo has a pet parrot. Tamrizo lives in Bogota. Tamrizo works as a dentist. Torusel has a pet horse. Torusel lives in Kyoto. Torusel works as a carpenter.",
+  "question": "What is Torusel's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "carpenter",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Orka works as a plumber. Zovarve works as a potter. Zovarve lives in Kyoto. Orka has a pet goat. Orka lives in Hanoi. Zovarve has a pet frog.",
+  "question": "What pet does Zovarve have?",
+  "answer": "frog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet frog",
+  "text Q": "pet frog"
+ },
+ {
+  "card": "Belvar lives in Nairobi. Kapol works as a plumber. Kapol lives in Lima. Belvar works as a poet. Kapol has a pet pony. Belvar has a pet fox.",
+  "question": "Where does Kapol live?",
+  "answer": "Lima",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "Kapol lives in Hanoi.",
+  "text S": "Lima",
+  "text Q": "Lima"
+ },
+ {
+  "card": "Kalinash works as a carpenter. Kalinash lives in Hanoi. Tokapol has a pet horse. Kalinash has a pet turtle. Tokapol works as a banker. Tokapol lives in Turin.",
+  "question": "What is Kalinash's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "banker",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Rifenvar works as a potter. Polto works as a banker. Polto has a pet rabbit. Rifenvar lives in Kyoto. Polto lives in Perth. Rifenvar has a pet frog.",
+  "question": "What is Polto's job?",
+  "answer": "banker",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "potter",
+  "text Q": "banker"
+ },
+ {
+  "card": "Gugu works as a plumber. Zoquigu works as a plumber. Zoquigu lives in Nairobi. Zoquigu has a pet turtle. Gugu has a pet goat. Gugu lives in Cairo.",
+  "question": "What is Gugu's job?",
+  "answer": "plumber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Zodra has a pet frog. Zobellin lives in Dublin. Zobellin has a pet hamster. Zodra works as a barber. Zobellin works as a dancer. Zodra lives in Lagos.",
+  "question": "What is Zodra's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "barber",
+  "text Q": "Barber"
+ },
+ {
+  "card": "Tolin works as a banker. Miquitam has a pet goat. Miquitam lives in Tokyo. Miquitam works as a barber. Tolin has a pet turtle. Tolin lives in Lisbon.",
+  "question": "What is Miquitam's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "banker",
+  "text Q": "Barber"
+ },
+ {
+  "card": "Miqui lives in Kyoto. Miqui works as a dancer. Kadra lives in Seoul. Kadra has a pet goat. Kadra works as a poet. Miqui has a pet rabbit.",
+  "question": "What pet does Miqui have?",
+  "answer": "rabbit",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet goat",
+  "text Q": "rabbit"
+ },
+ {
+  "card": "Orlinbel works as a dentist. Belru has a pet rabbit. Belru works as a carpenter. Belru lives in Seoul. Orlinbel has a pet goat. Orlinbel lives in Perth.",
+  "question": "Where does Orlinbel live?",
+  "answer": "Perth",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Perth",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Quipolsel lives in Oslo. Quipolsel has a pet parrot. Orruve lives in Bogota. Orruve has a pet goat. Orruve works as a poet. Quipolsel works as a dentist.",
+  "question": "What is Orruve's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "poet",
+  "text Q": "Dentist"
+ },
+ {
+  "card": "Selmi has a pet snake. Fenzomi lives in Lima. Fenzomi works as a barber. Selmi lives in Cairo. Fenzomi has a pet horse. Selmi works as a judge.",
+  "question": "Where does Selmi live?",
+  "answer": "Cairo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Cairo",
+  "text Q": "Cairo"
+ },
+ {
+  "card": "Lintoru works as a jeweler. Orzo has a pet frog. Lintoru has a pet horse. Lintoru lives in Oslo. Orzo works as a miner. Orzo lives in Hanoi.",
+  "question": "Where does Orzo live?",
+  "answer": "Hanoi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Hanoi"
+ },
+ {
+  "card": "Selno has a pet turtle. Belve works as a barber. Selno works as a plumber. Belve has a pet frog. Selno lives in Perth. Belve lives in Nairobi.",
+  "question": "What pet does Belve have?",
+  "answer": "frog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "Belve has a cat.",
+  "text S": "frog",
+  "text Q": "pet frog"
+ },
+ {
+  "card": "Zoash has a pet turtle. Zoash lives in Lisbon. Kazo has a pet horse. Zoash works as a carpenter. Kazo works as a banker. Kazo lives in Seoul.",
+  "question": "What pet does Kazo have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "Kazo has a cat.",
+  "Q>S wrong": "",
+  "text S": "a horse",
+  "text Q": "horse"
+ },
+ {
+  "card": "Gufenvar lives in Lima. Varvar lives in Turin. Gufenvar has a pet fox. Varvar has a pet dog. Varvar works as a butcher. Gufenvar works as a banker.",
+  "question": "What pet does Varvar have?",
+  "answer": "dog",
+  "kind": "pet",
+  "Q>S": "Varvar has a cat.",
+  "Q>S wrong": "Varvar has a cat.",
+  "text S": "fox",
+  "text Q": "dog"
+ },
+ {
+  "card": "Sellinpol has a pet horse. Sellinpol lives in Oslo. Zotam lives in Kyoto. Sellinpol works as a jeweler. Zotam has a pet snake. Zotam works as a jeweler.",
+  "question": "What pet does Sellinpol have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "Sellinpol has a pet called",
+  "Q>S wrong": "",
+  "text S": "pet snake",
+  "text Q": "horse"
+ },
+ {
+  "card": "Orbeltam lives in Kyoto. Polquiash works as a judge. Polquiash has a pet pony. Orbeltam works as a jeweler. Orbeltam has a pet parrot. Polquiash lives in Dublin.",
+  "question": "What pet does Orbeltam have?",
+  "answer": "parrot",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet parrot",
+  "text Q": "parrot"
+ },
+ {
+  "card": "Polpolpol has a pet fox. Polpolpol lives in Nairobi. Polpolpol works as a jeweler. Selash works as a barber. Selash lives in Tokyo. Selash has a pet goat.",
+  "question": "What is Selash's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "jeweler",
+  "text Q": "Barber"
+ },
+ {
+  "card": "Polru lives in Cairo. Fenmi lives in Lisbon. Polru has a pet cat. Polru works as a jeweler. Fenmi works as a dentist. Fenmi has a pet snake.",
+  "question": "What pet does Fenmi have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "Fenmi has a cat.",
+  "text S": "snake",
+  "text Q": "pet snake"
+ },
+ {
+  "card": "Belbellin lives in Lima. Linfenmi lives in Cairo. Belbellin has a pet rabbit. Linfenmi has a pet dog. Belbellin works as a banker. Linfenmi works as a miner.",
+  "question": "What pet does Linfenmi have?",
+  "answer": "dog",
+  "kind": "pet",
+  "Q>S": "Linfenmi has a cat.",
+  "Q>S wrong": "",
+  "text S": "rabbit",
+  "text Q": "dog"
+ },
+ {
+  "card": "Ashor works as a carpenter. Varashno has a pet dog. Varashno works as a banker. Ashor lives in Hanoi. Ashor has a pet fox. Varashno lives in Riga.",
+  "question": "Where does Varashno live?",
+  "answer": "Riga",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Riga",
+  "text Q": "Riga"
+ },
+ {
+  "card": "Riashdra has a pet parrot. Quisellin lives in Bogota. Riashdra lives in Bogota. Riashdra works as a plumber. Quisellin has a pet turtle. Quisellin works as a poet.",
+  "question": "What is Quisellin's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Ashmika lives in Hanoi. Ashmika works as a miner. Ashmika has a pet dog. Polrifen lives in Turin. Polrifen works as a jeweler. Polrifen has a pet frog.",
+  "question": "Where does Ashmika live?",
+  "answer": "Hanoi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Hanoi",
+  "text Q": "Hanoi"
+ },
+ {
+  "card": "Rudra works as a judge. Veorfen has a pet cat. Veorfen lives in Oslo. Rudra lives in Seoul. Veorfen works as a butcher. Rudra has a pet hamster.",
+  "question": "What pet does Veorfen have?",
+  "answer": "cat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "hamster",
+  "text Q": "pet cat"
+ },
+ {
+  "card": "Rito lives in Tokyo. Tofen lives in Oslo. Tofen has a pet goat. Tofen works as a poet. Rito works as a potter. Rito has a pet turtle.",
+  "question": "What is Tofen's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Tofen works as a baker in Nairobi",
+  "text S": "potter",
+  "text Q": "poet"
+ },
+ {
+  "card": "Orkabel lives in Nairobi. Kari lives in Seoul. Orkabel works as a dancer. Kari works as a butcher. Orkabel has a pet dog. Kari has a pet snake.",
+  "question": "What pet does Kari have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "Kari has a cat.",
+  "Q>S wrong": "",
+  "text S": "snake",
+  "text Q": "pet snake"
+ },
+ {
+  "card": "Toorlin works as a dancer. Drafenash works as a banker. Toorlin lives in Lagos. Drafenash lives in Cairo. Toorlin has a pet frog. Drafenash has a pet fox.",
+  "question": "What pet does Drafenash have?",
+  "answer": "fox",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Kasellin has a pet goat. Beldraka works as a jeweler. Kasellin works as a potter. Beldraka has a pet turtle. Beldraka lives in Cairo. Kasellin lives in Nairobi.",
+  "question": "Where does Kasellin live?",
+  "answer": "Nairobi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Nairobi"
+ },
+ {
+  "card": "Selzobel lives in Cairo. Vebellin lives in Tokyo. Vebellin has a pet rabbit. Selzobel has a pet turtle. Selzobel works as a carpenter. Vebellin works as a plumber.",
+  "question": "Where does Selzobel live?",
+  "answer": "Cairo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Tokyo",
+  "text Q": "Cairo"
+ },
+ {
+  "card": "Veash works as a judge. Veash has a pet horse. Noru lives in Cairo. Noru has a pet pony. Noru works as a poet. Veash lives in Riga.",
+  "question": "What is Veash's job?",
+  "answer": "judge",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "poet",
+  "text Q": "Judge"
+ },
+ {
+  "card": "Toqui works as a jeweler. Toqui has a pet frog. Toqui lives in Tokyo. Varor works as a barber. Varor lives in Hanoi. Varor has a pet fox.",
+  "question": "Where does Varor live?",
+  "answer": "Hanoi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Tokyo",
+  "text Q": "Hanoi"
+ },
+ {
+  "card": "Quiqui works as a miner. Tampolmi works as a judge. Quiqui lives in Nairobi. Tampolmi has a pet turtle. Quiqui has a pet pony. Tampolmi lives in Lisbon.",
+  "question": "What pet does Tampolmi have?",
+  "answer": "turtle",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet turtle",
+  "text Q": "pet turtle"
+ },
+ {
+  "card": "Veor works as a dancer. Fenzobel works as a miner. Fenzobel lives in Nairobi. Veor lives in Dublin. Fenzobel has a pet dog. Veor has a pet parrot.",
+  "question": "Where does Fenzobel live?",
+  "answer": "Nairobi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Nairobi"
+ },
+ {
+  "card": "Tamvartam lives in Oslo. Fenfenbel has a pet dog. Fenfenbel lives in Riga. Tamvartam has a pet rabbit. Tamvartam works as a barber. Fenfenbel works as a judge.",
+  "question": "What is Tamvartam's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "Tamvartam works as a mechanic",
+  "Q>S wrong": "",
+  "text S": "barber",
+  "text Q": "Barber"
+ },
+ {
+  "card": "Rigu works as a butcher. Rigu has a pet dog. Selrugu works as a barber. Selrugu lives in Lagos. Selrugu has a pet fox. Rigu lives in Dublin.",
+  "question": "What is Rigu's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "Rigu works as a farmer.",
+  "Q>S wrong": "Rigu's job is a mechanic.",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Ruzobel has a pet goat. Vesel lives in Kyoto. Ruzobel works as a carpenter. Ruzobel lives in Lisbon. Vesel works as a miner. Vesel has a pet parrot.",
+  "question": "Where does Ruzobel live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Polvarve lives in Cairo. Polvarve has a pet cat. Rupol works as a carpenter. Rupol lives in Oslo. Rupol has a pet rabbit. Polvarve works as a dancer.",
+  "question": "Where does Rupol live?",
+  "answer": "Oslo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Oslo"
+ },
+ {
+  "card": "Ashorsel works as a barber. Zorigu works as a butcher. Ashorsel lives in Lisbon. Zorigu lives in Perth. Zorigu has a pet goat. Ashorsel has a pet fox.",
+  "question": "What pet does Zorigu have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "Fox"
+ },
+ {
+  "card": "Tamri works as a butcher. Kaka has a pet rabbit. Kaka works as a barber. Kaka lives in Kyoto. Tamri has a pet pony. Tamri lives in Tokyo.",
+  "question": "What pet does Tamri have?",
+  "answer": "pony",
+  "kind": "pet",
+  "Q>S": "Tamri has a parrot.",
+  "Q>S wrong": "Tamri has a pet called a \"",
+  "text S": "pet pony",
+  "text Q": "pony"
+ },
+ {
+  "card": "Quigudra works as a poet. Selmivar has a pet frog. Selmivar works as a miner. Quigudra lives in Hanoi. Quigudra has a pet fox. Selmivar lives in Kyoto.",
+  "question": "What is Quigudra's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "Quigudra is a farmer.",
+  "Q>S wrong": "Quigudra is a farmer.",
+  "text S": "miner",
+  "text Q": "Poet"
+ },
+ {
+  "card": "Nobelno has a pet rabbit. Belash lives in Oslo. Belash has a pet horse. Belash works as a judge. Nobelno works as a dancer. Nobelno lives in Quito.",
+  "question": "Where does Belash live?",
+  "answer": "Oslo",
+  "kind": "city",
+  "Q>S": "Belash lives in Oslo.",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Oslo"
+ },
+ {
+  "card": "Mimimi works as a banker. Lindra lives in Hanoi. Mimimi lives in Perth. Lindra works as a dancer. Mimimi has a pet cat. Lindra has a pet pony.",
+  "question": "What is Mimimi's job?",
+  "answer": "banker",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Mimimi works as a teacher in Lima",
+  "text S": "banker",
+  "text Q": "banker"
+ },
+ {
+  "card": "Tamquilin lives in Lima. Tamquilin has a pet dog. Tamquilin works as a carpenter. Belvarash has a pet goat. Belvarash works as a judge. Belvarash lives in Hanoi.",
+  "question": "What is Tamquilin's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "Tamquilin is a farmer.",
+  "Q>S wrong": "Tamquilin is a farmer.",
+  "text S": "Belvarash works as a judge.",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Tamvar has a pet goat. Ririto lives in Quito. Ririto works as a banker. Tamvar lives in Bogota. Tamvar works as a plumber. Ririto has a pet cat.",
+  "question": "What pet does Tamvar have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "Tamvar has a cat.",
+  "Q>S wrong": "Tamvar has a cat.",
+  "text S": "cat",
+  "text Q": "cat"
+ },
+ {
+  "card": "Quitamgu has a pet frog. Linquive works as a miner. Quitamgu lives in Turin. Linquive lives in Bogota. Quitamgu works as a butcher. Linquive has a pet horse.",
+  "question": "What pet does Linquive have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "Linquive has a cat.",
+  "Q>S wrong": "",
+  "text S": "pet horse",
+  "text Q": "horse"
+ },
+ {
+  "card": "Orzono has a pet turtle. Polmimi has a pet parrot. Polmimi lives in Perth. Orzono lives in Turin. Orzono works as a butcher. Polmimi works as a dancer.",
+  "question": "Where does Polmimi live?",
+  "answer": "Perth",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Turin",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Tosel works as a banker. Varfenru works as a plumber. Varfenru has a pet dog. Tosel has a pet fox. Tosel lives in Hanoi. Varfenru lives in Cairo.",
+  "question": "What is Varfenru's job?",
+  "answer": "plumber",
+  "kind": "job",
+  "Q>S": "Varfenru is a banker.",
+  "Q>S wrong": "Varfenru's job is a plast",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Vefen has a pet snake. Vefen works as a plumber. Vefen lives in Cairo. Tamtoor works as a carpenter. Tamtoor lives in Dublin. Tamtoor has a pet snake.",
+  "question": "What pet does Tamtoor have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "Tamtoor has a cat.",
+  "Q>S wrong": "Tamtoor has a pet called a",
+  "text S": "snake",
+  "text Q": "snake"
+ },
+ {
+  "card": "Veka works as a plumber. Veka lives in Perth. Rubel works as a poet. Veka has a pet snake. Rubel has a pet rabbit. Rubel lives in Quito.",
+  "question": "What pet does Veka have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet snake",
+  "text Q": "snake"
+ },
+ {
+  "card": "Selka works as a potter. Ashtam has a pet rabbit. Ashtam works as a butcher. Selka has a pet cat. Selka lives in Quito. Ashtam lives in Tokyo.",
+  "question": "What is Ashtam's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Varrilin has a pet pony. Totono lives in Kyoto. Varrilin works as a carpenter. Varrilin lives in Oslo. Totono works as a banker. Totono has a pet goat.",
+  "question": "What pet does Totono have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet goat",
+  "text Q": "goat"
+ },
+ {
+  "card": "Zoorgu works as a dentist. Draashfen has a pet snake. Zoorgu has a pet frog. Zoorgu lives in Cairo. Draashfen works as a barber. Draashfen lives in Lima.",
+  "question": "What is Zoorgu's job?",
+  "answer": "dentist",
+  "kind": "job",
+  "Q>S": "Zoorgu works as a mechanic.",
+  "Q>S wrong": "Zoorgu's job is a bank",
+  "text S": "barber",
+  "text Q": "Dentist"
+ },
+ {
+  "card": "Orguor lives in Cairo. Orguor works as a carpenter. Orguor has a pet hamster. Polvar works as a banker. Polvar has a pet hamster. Polvar lives in Lima.",
+  "question": "What is Orguor's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "banker",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Belfento has a pet pony. Belfento works as a banker. Gufendra has a pet turtle. Belfento lives in Dublin. Gufendra works as a barber. Gufendra lives in Bogota.",
+  "question": "What is Belfento's job?",
+  "answer": "banker",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "banker",
+  "text Q": "Banker"
+ },
+ {
+  "card": "Polzoor works as a butcher. Linzo lives in Quito. Polzoor lives in Perth. Linzo works as a poet. Linzo has a pet parrot. Polzoor has a pet snake.",
+  "question": "What pet does Linzo have?",
+  "answer": "parrot",
+  "kind": "pet",
+  "Q>S": "Linzo has a parrot.",
+  "Q>S wrong": "",
+  "text S": "parrot",
+  "text Q": "pet parrot"
+ },
+ {
+  "card": "Zoashqui has a pet fox. Zoashqui works as a miner. Zoashqui lives in Oslo. Selrigu lives in Riga. Selrigu works as a poet. Selrigu has a pet horse.",
+  "question": "What is Selrigu's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "miner",
+  "text Q": "Poet"
+ },
+ {
+  "card": "Guve has a pet cat. Vartoka works as a banker. Guve lives in Turin. Vartoka lives in Cairo. Guve works as a plumber. Vartoka has a pet pony.",
+  "question": "Where does Guve live?",
+  "answer": "Turin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Cairo",
+  "text Q": "Turin"
+ },
+ {
+  "card": "Kanoto has a pet frog. Fenlin works as a dentist. Fenlin lives in Perth. Kanoto works as a poet. Kanoto lives in Lisbon. Fenlin has a pet cat.",
+  "question": "What pet does Fenlin have?",
+  "answer": "cat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "cat",
+  "text Q": "pet cat"
+ },
+ {
+  "card": "Orruvar has a pet pony. Vepolno works as a potter. Vepolno lives in Perth. Orruvar works as a jeweler. Orruvar lives in Nairobi. Vepolno has a pet frog.",
+  "question": "What pet does Orruvar have?",
+  "answer": "pony",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet frog",
+  "text Q": "frog"
+ },
+ {
+  "card": "Ashkaru lives in Seoul. Ashkaru has a pet parrot. Ashkaru works as a plumber. Ashnodra has a pet goat. Ashnodra lives in Kyoto. Ashnodra works as a potter.",
+  "question": "Where does Ashkaru live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Seoul",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Runo works as a dancer. Runo lives in Seoul. Quigu has a pet horse. Quigu works as a butcher. Runo has a pet horse. Quigu lives in Lagos.",
+  "question": "What pet does Quigu have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "horse",
+  "text Q": "horse"
+ },
+ {
+  "card": "Guashash has a pet dog. Rudrari lives in Cairo. Rudrari has a pet parrot. Guashash lives in Nairobi. Rudrari works as a dancer. Guashash works as a carpenter.",
+  "question": "What is Rudrari's job?",
+  "answer": "dancer",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Rudrari is a banker.",
+  "text S": "carpenter",
+  "text Q": "dancer"
+ },
+ {
+  "card": "Selbelzo lives in Hanoi. Selbelzo works as a banker. Migu lives in Perth. Migu works as a jeweler. Migu has a pet fox. Selbelzo has a pet goat.",
+  "question": "What is Selbelzo's job?",
+  "answer": "banker",
+  "kind": "job",
+  "Q>S": "Selbelzo is a banker.",
+  "Q>S wrong": "",
+  "text S": "banker",
+  "text Q": "banker"
+ },
+ {
+  "card": "Fentam lives in Riga. Drarugu lives in Lagos. Fentam works as a carpenter. Drarugu works as a plumber. Drarugu has a pet frog. Fentam has a pet dog.",
+  "question": "Where does Fentam live?",
+  "answer": "Riga",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Riga",
+  "text Q": "Riga"
+ },
+ {
+  "card": "Riribel lives in Oslo. Selzo lives in Kyoto. Riribel has a pet goat. Selzo works as a barber. Riribel works as a dentist. Selzo has a pet parrot.",
+  "question": "Where does Riribel live?",
+  "answer": "Oslo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "Riribel lives in Oslo.",
+  "text S": "Oslo",
+  "text Q": "Oslo"
+ },
+ {
+  "card": "Quirizo has a pet rabbit. Selfengu works as a dancer. Selfengu has a pet goat. Selfengu lives in Oslo. Quirizo lives in Lisbon. Quirizo works as a butcher.",
+  "question": "What is Quirizo's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Selguash lives in Hanoi. Polruka lives in Perth. Selguash works as a carpenter. Polruka has a pet cat. Selguash has a pet cat. Polruka works as a judge.",
+  "question": "Where does Selguash live?",
+  "answer": "Hanoi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Hanoi",
+  "text Q": "Hanoi"
+ },
+ {
+  "card": "Orbel lives in Quito. Orbel has a pet fox. Ribel works as a plumber. Orbel works as a jeweler. Ribel lives in Oslo. Ribel has a pet fox.",
+  "question": "Where does Ribel live?",
+  "answer": "Oslo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Oslo"
+ },
+ {
+  "card": "Belpolmi lives in Tokyo. Linfen works as a carpenter. Linfen has a pet snake. Belpolmi works as a plumber. Belpolmi has a pet fox. Linfen lives in Tokyo.",
+  "question": "What pet does Linfen have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Tamlin has a pet goat. Quilinve works as a carpenter. Tamlin works as a poet. Quilinve lives in Quito. Quilinve has a pet turtle. Tamlin lives in Tokyo.",
+  "question": "What pet does Tamlin have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "turtle",
+  "text Q": "turtle"
+ },
+ {
+  "card": "Rugu lives in Cairo. Tamri works as a jeweler. Tamri lives in Nairobi. Rugu works as a dancer. Tamri has a pet frog. Rugu has a pet hamster.",
+  "question": "What pet does Rugu have?",
+  "answer": "hamster",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "hamster",
+  "text Q": "pet hamster"
+ },
+ {
+  "card": "Togu has a pet rabbit. Togu lives in Kyoto. Miruvar lives in Lima. Miruvar has a pet goat. Miruvar works as a judge. Togu works as a barber.",
+  "question": "What pet does Togu have?",
+  "answer": "rabbit",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet goat",
+  "text Q": "goat"
+ },
+ {
+  "card": "Ashashdra works as a butcher. Riquino lives in Dublin. Riquino has a pet snake. Ashashdra lives in Nairobi. Riquino works as a carpenter. Ashashdra has a pet horse.",
+  "question": "What pet does Riquino have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "snake",
+  "text Q": "horse"
+ },
+ {
+  "card": "Belqui lives in Dublin. Belqui has a pet goat. Linto lives in Tokyo. Linto has a pet horse. Belqui works as a barber. Linto works as a poet.",
+  "question": "What pet does Linto have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet horse",
+  "text Q": "horse"
+ },
+ {
+  "card": "Kato has a pet horse. Bellin has a pet dog. Kato lives in Bogota. Bellin works as a dentist. Bellin lives in Turin. Kato works as a barber.",
+  "question": "What pet does Kato have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "Kato has a dog.",
+  "Q>S wrong": "Kato has a parrot.",
+  "text S": "dog",
+  "text Q": "horse"
+ },
+ {
+  "card": "Guquibel works as a poet. Tamka has a pet pony. Guquibel has a pet fox. Tamka works as a dentist. Tamka lives in Lisbon. Guquibel lives in Bogota.",
+  "question": "Where does Tamka live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "Tamka lives in Nairobi.",
+  "text S": "Bogota",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Linbelno has a pet horse. Varpolzo lives in Nairobi. Linbelno works as a potter. Varpolzo works as a potter. Varpolzo has a pet snake. Linbelno lives in Seoul.",
+  "question": "Where does Varpolzo live?",
+  "answer": "Nairobi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Belru works as a judge. Belru lives in Bogota. Belru has a pet turtle. Gulin lives in Lima. Gulin works as a judge. Gulin has a pet goat.",
+  "question": "What is Gulin's job?",
+  "answer": "judge",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "judge",
+  "text Q": "judge"
+ },
+ {
+  "card": "Gumisel works as a dentist. Gumi lives in Bogota. Gumisel has a pet rabbit. Gumisel lives in Dublin. Gumi has a pet dog. Gumi works as a judge.",
+  "question": "What pet does Gumisel have?",
+  "answer": "rabbit",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "dog",
+  "text Q": "dog"
+ },
+ {
+  "card": "Dradra lives in Hanoi. Quibeltam has a pet goat. Quibeltam works as a carpenter. Dradra works as a judge. Dradra has a pet cat. Quibeltam lives in Lisbon.",
+  "question": "What pet does Quibeltam have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "cat",
+  "text Q": "cat"
+ },
+ {
+  "card": "Kari has a pet goat. Kari works as a poet. Tamveor works as a barber. Tamveor has a pet rabbit. Tamveor lives in Lisbon. Kari lives in Quito.",
+  "question": "What pet does Kari have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet goat",
+  "text Q": "goat"
+ },
+ {
+  "card": "Mimi lives in Dublin. Selashtam works as a butcher. Selashtam has a pet frog. Mimi has a pet cat. Mimi works as a judge. Selashtam lives in Kyoto.",
+  "question": "What is Selashtam's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Ripol works as a banker. Totono lives in Oslo. Ripol lives in Nairobi. Totono works as a dancer. Ripol has a pet goat. Totono has a pet cat.",
+  "question": "What is Ripol's job?",
+  "answer": "banker",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Ripol is a banker.",
+  "text Q": "banker"
+ },
+ {
+  "card": "Belashri works as a poet. Belashri lives in Nairobi. Gufenash has a pet rabbit. Belashri has a pet hamster. Gufenash lives in Perth. Gufenash works as a potter.",
+  "question": "Where does Belashri live?",
+  "answer": "Nairobi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Perth",
+  "text Q": "Nairobi"
+ },
+ {
+  "card": "Linselash lives in Oslo. Linselash has a pet cat. Ashnori has a pet fox. Linselash works as a jeweler. Ashnori lives in Lisbon. Ashnori works as a dancer.",
+  "question": "Where does Linselash live?",
+  "answer": "Oslo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Oslo"
+ },
+ {
+  "card": "Zonoash lives in Riga. Quifenqui works as a judge. Quifenqui lives in Bogota. Quifenqui has a pet turtle. Zonoash works as a barber. Zonoash has a pet dog.",
+  "question": "What is Zonoash's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "barber",
+  "text Q": "barber"
+ },
+ {
+  "card": "Gubelgu has a pet goat. Gubelgu lives in Seoul. Lindra lives in Hanoi. Lindra works as a dentist. Gubelgu works as a butcher. Lindra has a pet snake.",
+  "question": "Where does Lindra live?",
+  "answer": "Hanoi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Hanoi",
+  "text Q": "Hanoi"
+ },
+ {
+  "card": "Polve has a pet fox. Polve works as a dentist. Varfen has a pet hamster. Polve lives in Dublin. Varfen works as a plumber. Varfen lives in Kyoto.",
+  "question": "Where does Polve live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Dublin",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Mipolqui lives in Turin. Fendra has a pet parrot. Mipolqui has a pet parrot. Fendra lives in Hanoi. Fendra works as a plumber. Mipolqui works as a barber.",
+  "question": "What pet does Mipolqui have?",
+  "answer": "parrot",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "parrot",
+  "text Q": "barber"
+ },
+ {
+  "card": "Quiselor has a pet dog. Ruka lives in Dublin. Ruka has a pet parrot. Quiselor lives in Riga. Quiselor works as a butcher. Ruka works as a carpenter.",
+  "question": "Where does Quiselor live?",
+  "answer": "Riga",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Riga",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Orkazo has a pet snake. Quiqui lives in Cairo. Orkazo works as a plumber. Orkazo lives in Bogota. Quiqui works as a miner. Quiqui has a pet frog.",
+  "question": "What pet does Quiqui have?",
+  "answer": "frog",
+  "kind": "pet",
+  "Q>S": "Quiqui has a pet called a",
+  "Q>S wrong": "",
+  "text S": "frog",
+  "text Q": "frog"
+ },
+ {
+  "card": "Belveto works as a potter. Togutam has a pet pony. Belveto lives in Oslo. Togutam works as a jeweler. Togutam lives in Seoul. Belveto has a pet parrot.",
+  "question": "Where does Togutam live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Zodra works as a potter. Tamtam lives in Cairo. Zodra has a pet goat. Tamtam works as a butcher. Tamtam has a pet turtle. Zodra lives in Quito.",
+  "question": "What pet does Tamtam have?",
+  "answer": "turtle",
+  "kind": "pet",
+  "Q>S": "Tamtam has a pet called a",
+  "Q>S wrong": "Tamtam has a blue-green",
+  "text S": "turtle",
+  "text Q": "turtle"
+ },
+ {
+  "card": "Varkafen has a pet hamster. Rito lives in Lima. Rito has a pet frog. Varkafen works as a carpenter. Varkafen lives in Perth. Rito works as a barber.",
+  "question": "Where does Varkafen live?",
+  "answer": "Perth",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Perth",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Lindraqui lives in Perth. Fenka works as a poet. Fenka has a pet hamster. Lindraqui works as a banker. Lindraqui has a pet turtle. Fenka lives in Turin.",
+  "question": "What is Fenka's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "banker",
+  "text Q": "Poet"
+ },
+ {
+  "card": "Ashdra works as a banker. Ruvar has a pet goat. Ruvar lives in Dublin. Ashdra has a pet goat. Ruvar works as a banker. Ashdra lives in Lima.",
+  "question": "What is Ruvar's job?",
+  "answer": "banker",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "banker",
+  "text Q": "Banker"
+ },
+ {
+  "card": "Fenrisel lives in Tokyo. Zoto works as a banker. Zoto has a pet frog. Fenrisel has a pet pony. Zoto lives in Lagos. Fenrisel works as a plumber.",
+  "question": "What pet does Zoto have?",
+  "answer": "frog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet frog",
+  "text Q": "frog"
+ },
+ {
+  "card": "Belvemi lives in Quito. Kano lives in Perth. Kano works as a potter. Belvemi works as a jeweler. Belvemi has a pet pony. Kano has a pet parrot.",
+  "question": "What is Belvemi's job?",
+  "answer": "jeweler",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Belvemi works as a mechanic.",
+  "text S": "jeweler",
+  "text Q": "jeweler"
+ },
+ {
+  "card": "Orkalin has a pet parrot. Linkato lives in Lisbon. Linkato works as a jeweler. Orkalin works as a miner. Linkato has a pet snake. Orkalin lives in Dublin.",
+  "question": "Where does Orkalin live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Dublin",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Belrusel works as a butcher. Linorru has a pet goat. Linorru works as a plumber. Belrusel has a pet cat. Linorru lives in Dublin. Belrusel lives in Perth.",
+  "question": "Where does Belrusel live?",
+  "answer": "Perth",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Dublin",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Miquilin lives in Lisbon. Varmito lives in Kyoto. Miquilin works as a barber. Varmito has a pet dog. Miquilin has a pet goat. Varmito works as a jeweler.",
+  "question": "Where does Miquilin live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Draashor has a pet hamster. Tamlin lives in Nairobi. Tamlin works as a dentist. Tamlin has a pet dog. Draashor works as a barber. Draashor lives in Lisbon.",
+  "question": "Where does Draashor live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Varash lives in Dublin. Tamqui has a pet pony. Varash works as a miner. Tamqui lives in Hanoi. Varash has a pet fox. Tamqui works as a butcher.",
+  "question": "What pet does Varash have?",
+  "answer": "fox",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "Varash has a cat.",
+  "text S": "pet fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Selpollin has a pet goat. Selpollin works as a judge. Gurutam lives in Lima. Selpollin lives in Hanoi. Gurutam has a pet fox. Gurutam works as a carpenter.",
+  "question": "What pet does Selpollin have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "goat"
+ },
+ {
+  "card": "Rivarlin has a pet turtle. Rivarlin lives in Oslo. Selorbel has a pet hamster. Selorbel lives in Hanoi. Selorbel works as a dentist. Rivarlin works as a potter.",
+  "question": "Where does Selorbel live?",
+  "answer": "Hanoi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Hanoi"
+ },
+ {
+  "card": "Toridra works as a dancer. Toridra has a pet fox. Zove has a pet turtle. Zove works as a judge. Zove lives in Bogota. Toridra lives in Turin.",
+  "question": "What is Toridra's job?",
+  "answer": "dancer",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "judge",
+  "text Q": "Judge"
+ },
+ {
+  "card": "Draveno works as a dentist. Kave works as a carpenter. Kave lives in Kyoto. Kave has a pet parrot. Draveno lives in Perth. Draveno has a pet turtle.",
+  "question": "What pet does Draveno have?",
+  "answer": "turtle",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "turtle",
+  "text Q": "turtle"
+ },
+ {
+  "card": "Miselzo has a pet frog. Miselzo lives in Lagos. Polvebel lives in Nairobi. Miselzo works as a banker. Polvebel has a pet turtle. Polvebel works as a judge.",
+  "question": "Where does Miselzo live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Notam lives in Tokyo. Ruve works as a barber. Ruve has a pet dog. Notam has a pet cat. Notam works as a butcher. Ruve lives in Seoul.",
+  "question": "What is Ruve's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Linselbel lives in Perth. Draquisel works as a banker. Draquisel lives in Kyoto. Linselbel has a pet hamster. Draquisel has a pet hamster. Linselbel works as a potter.",
+  "question": "What is Linselbel's job?",
+  "answer": "potter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "potter",
+  "text Q": "potter"
+ },
+ {
+  "card": "Riashvar has a pet hamster. Mibelfen works as a poet. Riashvar lives in Tokyo. Riashvar works as a judge. Mibelfen has a pet pony. Mibelfen lives in Turin.",
+  "question": "What is Riashvar's job?",
+  "answer": "judge",
+  "kind": "job",
+  "Q>S": "Riashvar is a florist.",
+  "Q>S wrong": "",
+  "text S": "Mibelfen is a poet.",
+  "text Q": "judge"
+ },
+ {
+  "card": "Riveash works as a potter. Guvar has a pet hamster. Riveash lives in Turin. Guvar lives in Oslo. Guvar works as a dentist. Riveash has a pet cat.",
+  "question": "What is Riveash's job?",
+  "answer": "potter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "dentist",
+  "text Q": "potter"
+ },
+ {
+  "card": "Zotamru works as a potter. Kazove lives in Turin. Kazove works as a dentist. Kazove has a pet horse. Zotamru has a pet cat. Zotamru lives in Oslo.",
+  "question": "What is Kazove's job?",
+  "answer": "dentist",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet horse",
+  "text Q": "dentist"
+ },
+ {
+  "card": "Drano works as a plumber. Fendraash lives in Tokyo. Fendraash has a pet fox. Fendraash works as a potter. Drano lives in Lima. Drano has a pet frog.",
+  "question": "Where does Drano live?",
+  "answer": "Lima",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lima",
+  "text Q": "Lima"
+ },
+ {
+  "card": "Belto lives in Lima. Tamnoto works as a dancer. Belto works as a judge. Belto has a pet rabbit. Tamnoto lives in Hanoi. Tamnoto has a pet dog.",
+  "question": "What is Tamnoto's job?",
+  "answer": "dancer",
+  "kind": "job",
+  "Q>S": "Tamnoto is a farmer.",
+  "Q>S wrong": "Tamnoto works as a florist",
+  "text S": "judge",
+  "text Q": "dancer"
+ },
+ {
+  "card": "Ordra has a pet turtle. Pollin lives in Lisbon. Ordra lives in Perth. Pollin works as a potter. Ordra works as a poet. Pollin has a pet rabbit.",
+  "question": "Where does Pollin live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet rabbit",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Kari works as a dancer. Ashzoto lives in Cairo. Ashzoto has a pet fox. Ashzoto works as a banker. Kari has a pet parrot. Kari lives in Lisbon.",
+  "question": "Where does Kari live?",
+  "answer": "Lisbon",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lisbon",
+  "text Q": "Lisbon"
+ },
+ {
+  "card": "Varka lives in Tokyo. Mior lives in Cairo. Mior works as a potter. Varka works as a judge. Mior has a pet cat. Varka has a pet hamster.",
+  "question": "Where does Mior live?",
+  "answer": "Cairo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Cairo",
+  "text Q": "Cairo"
+ },
+ {
+  "card": "Rugupol has a pet snake. Orka lives in Lagos. Orka has a pet pony. Rugupol works as a dentist. Orka works as a poet. Rugupol lives in Hanoi.",
+  "question": "What pet does Rugupol have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet pony",
+  "text Q": "pony"
+ },
+ {
+  "card": "Rilin has a pet cat. Ashmimi works as a banker. Rilin lives in Oslo. Rilin works as a dancer. Ashmimi lives in Seoul. Ashmimi has a pet snake.",
+  "question": "What pet does Ashmimi have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "Ashmimi has a cat.",
+  "Q>S wrong": "",
+  "text S": "snake",
+  "text Q": "snake"
+ },
+ {
+  "card": "Fenmi lives in Cairo. Linorash has a pet fox. Linorash works as a carpenter. Fenmi has a pet frog. Fenmi works as a miner. Linorash lives in Nairobi.",
+  "question": "What pet does Fenmi have?",
+  "answer": "frog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet frog",
+  "text Q": "frog"
+ },
+ {
+  "card": "Orrubel lives in Kyoto. Fendrafen works as a butcher. Fendrafen lives in Oslo. Orrubel has a pet goat. Orrubel works as a plumber. Fendrafen has a pet hamster.",
+  "question": "What pet does Fendrafen have?",
+  "answer": "hamster",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "hamster",
+  "text Q": "pet hamster"
+ },
+ {
+  "card": "Vebel works as a dancer. Vebel has a pet snake. Rimiru works as a butcher. Rimiru lives in Hanoi. Vebel lives in Lagos. Rimiru has a pet cat.",
+  "question": "What is Rimiru's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Rimiru works as a mechanic.",
+  "text S": "butcher",
+  "text Q": "butcher"
+ },
+ {
+  "card": "Kanofen works as a potter. Kanofen lives in Tokyo. Vezofen works as a banker. Vezofen lives in Bogota. Vezofen has a pet cat. Kanofen has a pet parrot.",
+  "question": "What pet does Vezofen have?",
+  "answer": "cat",
+  "kind": "pet",
+  "Q>S": "Vezofen has a pet called",
+  "Q>S wrong": "",
+  "text S": "parrot",
+  "text Q": "pet parrot"
+ },
+ {
+  "card": "Draguto has a pet goat. Tobelru has a pet snake. Draguto lives in Nairobi. Draguto works as a dentist. Tobelru works as a butcher. Tobelru lives in Turin.",
+  "question": "What pet does Tobelru have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "Tobelru has a goat.",
+  "Q>S wrong": "Tobelru has a cat.",
+  "text S": "snake",
+  "text Q": "snake"
+ },
+ {
+  "card": "Toka works as a dancer. Toka lives in Lagos. Fenruash has a pet hamster. Toka has a pet parrot. Fenruash works as a barber. Fenruash lives in Lisbon.",
+  "question": "Where does Toka live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Rinomi has a pet frog. Rinomi lives in Nairobi. Rinomi works as a carpenter. Vepolka lives in Quito. Vepolka has a pet parrot. Vepolka works as a potter.",
+  "question": "What is Rinomi's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "potter",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Dragu works as a barber. Dragu has a pet turtle. Polsel has a pet pony. Polsel works as a butcher. Dragu lives in Kyoto. Polsel lives in Nairobi.",
+  "question": "Where does Polsel live?",
+  "answer": "Nairobi",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Nairobi"
+ },
+ {
+  "card": "Draor works as a judge. Ashri lives in Cairo. Draor lives in Lisbon. Ashri has a pet parrot. Ashri works as a banker. Draor has a pet fox.",
+  "question": "What pet does Ashri have?",
+  "answer": "parrot",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Miveash lives in Riga. Miveash works as a poet. Miveash has a pet fox. Quipoltam works as a butcher. Quipoltam has a pet cat. Quipoltam lives in Lima.",
+  "question": "Where does Quipoltam live?",
+  "answer": "Lima",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lima",
+  "text Q": "Lima"
+ },
+ {
+  "card": "Noormi works as a potter. Selpolve works as a barber. Noormi has a pet dog. Selpolve lives in Lima. Noormi lives in Dublin. Selpolve has a pet goat.",
+  "question": "Where does Noormi live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Dublin",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Ashve works as a dentist. Vartam lives in Turin. Vartam has a pet horse. Vartam works as a dancer. Ashve has a pet snake. Ashve lives in Nairobi.",
+  "question": "Where does Vartam live?",
+  "answer": "Turin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Nairobi",
+  "text Q": "Turin"
+ },
+ {
+  "card": "Ruto works as a dancer. Ruto has a pet snake. Toselash lives in Bogota. Toselash works as a butcher. Toselash has a pet frog. Ruto lives in Bogota.",
+  "question": "What is Toselash's job?",
+  "answer": "butcher",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "butcher",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Zomizo works as a judge. Zomizo has a pet dog. Zomizo lives in Tokyo. Fentamto lives in Turin. Fentamto works as a dentist. Fentamto has a pet parrot.",
+  "question": "Where does Zomizo live?",
+  "answer": "Tokyo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Tokyo",
+  "text Q": "Tokyo"
+ },
+ {
+  "card": "Ashlinqui has a pet dog. Torino works as a poet. Ashlinqui works as a carpenter. Torino lives in Bogota. Ashlinqui lives in Riga. Torino has a pet hamster.",
+  "question": "Where does Torino live?",
+  "answer": "Bogota",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Riga",
+  "text Q": "Bogota"
+ },
+ {
+  "card": "Linve has a pet fox. Linve works as a barber. Varsel works as a judge. Linve lives in Seoul. Varsel lives in Turin. Varsel has a pet snake.",
+  "question": "What pet does Varsel have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "snake",
+  "text Q": "snake"
+ },
+ {
+  "card": "Selno lives in Lagos. Tamsel works as a potter. Tamsel has a pet pony. Selno works as a dancer. Tamsel lives in Dublin. Selno has a pet fox.",
+  "question": "Where does Tamsel live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Dublin",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Varortam has a pet goat. Varortam works as a potter. Varortam lives in Seoul. Linru has a pet frog. Linru lives in Turin. Linru works as a barber.",
+  "question": "Where does Varortam live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Turin",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Veashpol lives in Dublin. Polsel lives in Lisbon. Polsel works as a poet. Polsel has a pet pony. Veashpol has a pet dog. Veashpol works as a poet.",
+  "question": "What is Veashpol's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "poet",
+  "text Q": "Poet"
+ },
+ {
+  "card": "Varruash lives in Nairobi. Mika has a pet pony. Mika lives in Lima. Varruash works as a carpenter. Varruash has a pet snake. Mika works as a banker.",
+  "question": "What is Varruash's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Varruash is a lawyer.",
+  "text S": "banker",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Mimi lives in Turin. Kamiri works as a poet. Mimi has a pet snake. Kamiri lives in Lima. Kamiri has a pet turtle. Mimi works as a judge.",
+  "question": "Where does Mimi live?",
+  "answer": "Turin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Turin",
+  "text Q": "Turin"
+ },
+ {
+  "card": "Rudra has a pet snake. Belri works as a plumber. Belri has a pet snake. Belri lives in Cairo. Rudra lives in Quito. Rudra works as a miner.",
+  "question": "What pet does Rudra have?",
+  "answer": "snake",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "Rudra has a cat.",
+  "text S": "snake",
+  "text Q": "snake"
+ },
+ {
+  "card": "Linvar has a pet snake. Linvar lives in Tokyo. Linvar works as a dancer. Drarika lives in Seoul. Drarika has a pet rabbit. Drarika works as a miner.",
+  "question": "Where does Linvar live?",
+  "answer": "Tokyo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Tokyo",
+  "text Q": "Tokyo"
+ },
+ {
+  "card": "Riru works as a miner. Riru lives in Lisbon. Riru has a pet snake. Quitam lives in Dublin. Quitam has a pet cat. Quitam works as a miner.",
+  "question": "What is Riru's job?",
+  "answer": "miner",
+  "kind": "job",
+  "Q>S": "Riru's job is to be",
+  "Q>S wrong": "",
+  "text S": "miner",
+  "text Q": "miner"
+ },
+ {
+  "card": "Mibelru has a pet pony. Mibelru lives in Dublin. Polsel works as a butcher. Polsel has a pet hamster. Mibelru works as a potter. Polsel lives in Tokyo.",
+  "question": "Where does Mibelru live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Tokyo",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Rivequi has a pet turtle. Rivequi works as a barber. Belzo lives in Seoul. Rivequi lives in Seoul. Belzo has a pet parrot. Belzo works as a dancer.",
+  "question": "Where does Rivequi live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Seoul",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Sellinpol has a pet frog. Gutomi lives in Lagos. Sellinpol works as a carpenter. Sellinpol lives in Cairo. Gutomi works as a dancer. Gutomi has a pet frog.",
+  "question": "What is Sellinpol's job?",
+  "answer": "carpenter",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Sellinpol works as a carpenter",
+  "text Q": "carpenter"
+ },
+ {
+  "card": "Notoor works as a miner. Velin has a pet parrot. Notoor lives in Lagos. Velin works as a poet. Notoor has a pet parrot. Velin lives in Perth.",
+  "question": "What is Notoor's job?",
+  "answer": "miner",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "miner",
+  "text Q": "miner"
+ },
+ {
+  "card": "Varvarpol lives in Kyoto. Mior has a pet fox. Mior lives in Seoul. Varvarpol has a pet turtle. Varvarpol works as a dentist. Mior works as a barber.",
+  "question": "Where does Varvarpol live?",
+  "answer": "Kyoto",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Seoul",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Nolinka works as a butcher. Nolinka has a pet turtle. Nobel lives in Turin. Nobel works as a miner. Nobel has a pet parrot. Nolinka lives in Quito.",
+  "question": "What pet does Nolinka have?",
+  "answer": "turtle",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "parrot",
+  "text Q": "turtle"
+ },
+ {
+  "card": "Ashlin has a pet frog. Tozori works as a banker. Tozori lives in Lima. Ashlin works as a plumber. Ashlin lives in Nairobi. Tozori has a pet goat.",
+  "question": "What is Ashlin's job?",
+  "answer": "plumber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Ashrudra lives in Lisbon. Ashrudra works as a potter. Kaselka lives in Turin. Kaselka has a pet rabbit. Ashrudra has a pet hamster. Kaselka works as a judge.",
+  "question": "What pet does Kaselka have?",
+  "answer": "rabbit",
+  "kind": "pet",
+  "Q>S": "Kaselka has a pet called a",
+  "Q>S wrong": "",
+  "text S": "hamster",
+  "text Q": "pet rabbit"
+ },
+ {
+  "card": "Polor has a pet fox. Kaka lives in Lima. Polor lives in Tokyo. Kaka works as a plumber. Polor works as a jeweler. Kaka has a pet rabbit.",
+  "question": "What pet does Kaka have?",
+  "answer": "rabbit",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "rabbit",
+  "text Q": "rabbit"
+ },
+ {
+  "card": "Kaash lives in Lagos. Fenpolmi works as a miner. Kaash works as a dancer. Fenpolmi lives in Turin. Kaash has a pet snake. Fenpolmi has a pet parrot.",
+  "question": "What is Kaash's job?",
+  "answer": "dancer",
+  "kind": "job",
+  "Q>S": "Kaash is a worker in a factory",
+  "Q>S wrong": "Kaash is a farmer.",
+  "text S": "dancer",
+  "text Q": "miner"
+ },
+ {
+  "card": "Tori works as a potter. Tori lives in Turin. Tori has a pet frog. Ripolpol works as a butcher. Ripolpol has a pet snake. Ripolpol lives in Lagos.",
+  "question": "Where does Ripolpol live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ },
+ {
+  "card": "Risel lives in Quito. Risel works as a poet. Tamgu works as a miner. Tamgu lives in Quito. Tamgu has a pet goat. Risel has a pet rabbit.",
+  "question": "What is Risel's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Risel's job is a factory worker",
+  "text S": "Risel is a miner.",
+  "text Q": "Poet"
+ },
+ {
+  "card": "Ashvarno works as a butcher. Kafen lives in Turin. Kafen works as a butcher. Ashvarno has a pet dog. Kafen has a pet hamster. Ashvarno lives in Seoul.",
+  "question": "What pet does Kafen have?",
+  "answer": "hamster",
+  "kind": "pet",
+  "Q>S": "Kafen has a cat.",
+  "Q>S wrong": "Kafen has a parrot.",
+  "text S": "hamster",
+  "text Q": "pet hamster"
+ },
+ {
+  "card": "Fenash works as a barber. Fenash has a pet pony. Fenash lives in Hanoi. Kaorno has a pet pony. Kaorno works as a miner. Kaorno lives in Lima.",
+  "question": "Where does Fenash live?",
+  "answer": "Hanoi",
+  "kind": "city",
+  "Q>S": "Fenash lives in Hanoi,",
+  "Q>S wrong": "",
+  "text S": "Lima",
+  "text Q": "Hanoi"
+ },
+ {
+  "card": "Midratam has a pet hamster. Midratam lives in Kyoto. Vekato has a pet pony. Midratam works as a butcher. Vekato works as a jeweler. Vekato lives in Oslo.",
+  "question": "What is Vekato's job?",
+  "answer": "jeweler",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "jeweler",
+  "text Q": "Butcher"
+ },
+ {
+  "card": "Vepol has a pet goat. Zoash works as a jeweler. Vepol lives in Bogota. Zoash has a pet dog. Zoash lives in Lima. Vepol works as a miner.",
+  "question": "What pet does Vepol have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet dog",
+  "text Q": "goat"
+ },
+ {
+  "card": "Quiri works as a dancer. Tamvedra works as a dentist. Quiri lives in Tokyo. Tamvedra lives in Turin. Quiri has a pet snake. Tamvedra has a pet goat.",
+  "question": "What pet does Tamvedra have?",
+  "answer": "goat",
+  "kind": "pet",
+  "Q>S": "Tamvedra has a cat.",
+  "Q>S wrong": "Tamvedra has a cat.",
+  "text S": "pet snake",
+  "text Q": "goat"
+ },
+ {
+  "card": "Zoortam has a pet snake. Zoortam lives in Lagos. Zoortam works as a dentist. Orka works as a barber. Orka lives in Bogota. Orka has a pet dog.",
+  "question": "What is Orka's job?",
+  "answer": "barber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "dentist",
+  "text Q": "Barber"
+ },
+ {
+  "card": "Belrupol works as a poet. Belrupol lives in Nairobi. Ashrito works as a miner. Ashrito lives in Seoul. Belrupol has a pet parrot. Ashrito has a pet turtle.",
+  "question": "Where does Ashrito live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Seoul",
+  "text Q": "Seoul"
+ },
+ {
+  "card": "Vegutam lives in Quito. Vegutam has a pet dog. Rulindra works as a barber. Rulindra lives in Lima. Vegutam works as a plumber. Rulindra has a pet dog.",
+  "question": "What is Vegutam's job?",
+  "answer": "plumber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Tampolor has a pet frog. Tampolor works as a dentist. Vartamdra has a pet rabbit. Vartamdra works as a miner. Tampolor lives in Lagos. Vartamdra lives in Oslo.",
+  "question": "What is Tampolor's job?",
+  "answer": "dentist",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "Tampolor is a mechanic.",
+  "text S": "miner",
+  "text Q": "dentist"
+ },
+ {
+  "card": "Ashno works as a jeweler. Ashno lives in Nairobi. Belriru works as a miner. Belriru has a pet snake. Belriru lives in Dublin. Ashno has a pet pony.",
+  "question": "What is Ashno's job?",
+  "answer": "jeweler",
+  "kind": "job",
+  "Q>S": "Ashno's job is a mechanic.",
+  "Q>S wrong": "",
+  "text S": "jeweler",
+  "text Q": "Jeweler"
+ },
+ {
+  "card": "Selpol works as a dancer. Selpol has a pet goat. Linmi lives in Seoul. Linmi works as a jeweler. Linmi has a pet fox. Selpol lives in Lima.",
+  "question": "What pet does Linmi have?",
+  "answer": "fox",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Topol lives in Nairobi. Topol has a pet hamster. Topol works as a plumber. Tamor works as a dentist. Tamor has a pet fox. Tamor lives in Turin.",
+  "question": "Where does Tamor live?",
+  "answer": "Turin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "Tamor lives in Oslo.",
+  "text S": "Turin",
+  "text Q": "Turin"
+ },
+ {
+  "card": "Mifen has a pet horse. Linmi has a pet snake. Linmi lives in Oslo. Linmi works as a dentist. Mifen lives in Oslo. Mifen works as a dentist.",
+  "question": "What pet does Mifen have?",
+  "answer": "horse",
+  "kind": "pet",
+  "Q>S": "Mifen has a cat.",
+  "Q>S wrong": "",
+  "text S": "pet snake",
+  "text Q": "horse"
+ },
+ {
+  "card": "Selbelru lives in Lagos. Fendraash lives in Turin. Fendraash has a pet turtle. Fendraash works as a plumber. Selbelru has a pet turtle. Selbelru works as a butcher.",
+  "question": "What is Fendraash's job?",
+  "answer": "plumber",
+  "kind": "job",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "plumber",
+  "text Q": "plumber"
+ },
+ {
+  "card": "Fenkavar has a pet cat. Rizo works as a banker. Fenkavar lives in Kyoto. Fenkavar works as a dancer. Rizo lives in Kyoto. Rizo has a pet rabbit.",
+  "question": "What pet does Rizo have?",
+  "answer": "rabbit",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet rabbit",
+  "text Q": "rabbit"
+ },
+ {
+  "card": "Totozo lives in Lima. Totozo works as a plumber. Lintamvar has a pet hamster. Lintamvar works as a plumber. Totozo has a pet turtle. Lintamvar lives in Dublin.",
+  "question": "Where does Lintamvar live?",
+  "answer": "Dublin",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Dublin",
+  "text Q": "Dublin"
+ },
+ {
+  "card": "Rufen lives in Hanoi. Polquimi works as a carpenter. Rufen has a pet frog. Polquimi lives in Dublin. Polquimi has a pet pony. Rufen works as a butcher.",
+  "question": "What pet does Rufen have?",
+  "answer": "frog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet frog",
+  "text Q": "pony"
+ },
+ {
+  "card": "Rukabel works as a dentist. Tamkafen has a pet cat. Rukabel lives in Oslo. Tamkafen works as a butcher. Rukabel has a pet pony. Tamkafen lives in Bogota.",
+  "question": "What pet does Tamkafen have?",
+  "answer": "cat",
+  "kind": "pet",
+  "Q>S": "Tamkafen has a cat.",
+  "Q>S wrong": "Tamkafen has a cat.",
+  "text S": "pet pony",
+  "text Q": "pony"
+ },
+ {
+  "card": "Mirufen lives in Kyoto. Ashquiqui lives in Quito. Mirufen has a pet horse. Mirufen works as a judge. Ashquiqui has a pet hamster. Ashquiqui works as a carpenter.",
+  "question": "Where does Mirufen live?",
+  "answer": "Kyoto",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Quito",
+  "text Q": "Kyoto"
+ },
+ {
+  "card": "Belqui lives in Seoul. Polno has a pet hamster. Belqui works as a poet. Belqui has a pet dog. Polno works as a poet. Polno lives in Lisbon.",
+  "question": "What is Belqui's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "Belqui's job is a:",
+  "Q>S wrong": "Belqui's job is a mechanic",
+  "text S": "poet",
+  "text Q": "poet"
+ },
+ {
+  "card": "Guvar lives in Oslo. Guvar works as a potter. Ashzo lives in Hanoi. Ashzo has a pet hamster. Guvar has a pet snake. Ashzo works as a dentist.",
+  "question": "What is Guvar's job?",
+  "answer": "potter",
+  "kind": "job",
+  "Q>S": "Guvar's job is a mechanic.",
+  "Q>S wrong": "",
+  "text S": "dentist",
+  "text Q": "potter"
+ },
+ {
+  "card": "Totam has a pet dog. Ruvarri lives in Lagos. Ruvarri has a pet fox. Totam lives in Turin. Ruvarri works as a banker. Totam works as a carpenter.",
+  "question": "What pet does Totam have?",
+  "answer": "dog",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "fox",
+  "text Q": "dog"
+ },
+ {
+  "card": "Fenka works as a dentist. Zomidra works as a potter. Zomidra lives in Cairo. Fenka has a pet turtle. Fenka lives in Lima. Zomidra has a pet snake.",
+  "question": "Where does Zomidra live?",
+  "answer": "Cairo",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lima",
+  "text Q": "Cairo"
+ },
+ {
+  "card": "Ashve works as a jeweler. Ashve lives in Kyoto. Selka lives in Turin. Ashve has a pet snake. Selka works as a miner. Selka has a pet fox.",
+  "question": "What pet does Selka have?",
+  "answer": "fox",
+  "kind": "pet",
+  "Q>S": "Selka has a cat named Selk",
+  "Q>S wrong": "Selka has a pet called a \"",
+  "text S": "fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Guvarno works as a poet. Vefen works as a potter. Guvarno has a pet frog. Guvarno lives in Dublin. Vefen has a pet fox. Vefen lives in Perth.",
+  "question": "What is Guvarno's job?",
+  "answer": "poet",
+  "kind": "job",
+  "Q>S": "Guvarno's job is a",
+  "Q>S wrong": "Guvarno is a farmer.",
+  "text S": "poet",
+  "text Q": "poet"
+ },
+ {
+  "card": "Mifenor lives in Tokyo. Kagu lives in Perth. Mifenor has a pet cat. Kagu works as a judge. Kagu has a pet horse. Mifenor works as a poet.",
+  "question": "Where does Kagu live?",
+  "answer": "Perth",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Perth",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Ridratam works as a miner. Ridratam has a pet rabbit. Quiorqui lives in Perth. Ridratam lives in Oslo. Quiorqui has a pet goat. Quiorqui works as a banker.",
+  "question": "Where does Quiorqui live?",
+  "answer": "Perth",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Oslo",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Mito has a pet snake. Rubelbel lives in Quito. Mito lives in Dublin. Rubelbel has a pet fox. Mito works as a potter. Rubelbel works as a potter.",
+  "question": "What pet does Rubelbel have?",
+  "answer": "fox",
+  "kind": "pet",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "pet fox",
+  "text Q": "fox"
+ },
+ {
+  "card": "Orlin has a pet snake. Orlin works as a jeweler. Zoorto lives in Perth. Orlin lives in Hanoi. Zoorto has a pet snake. Zoorto works as a jeweler.",
+  "question": "What is Zoorto's job?",
+  "answer": "jeweler",
+  "kind": "job",
+  "Q>S": "Zoorto is a mechanic.",
+  "Q>S wrong": "",
+  "text S": "jeweler",
+  "text Q": "Jeweler"
+ },
+ {
+  "card": "Draashtam lives in Perth. Fengudra has a pet frog. Fengudra works as a plumber. Fengudra lives in Seoul. Draashtam works as a plumber. Draashtam has a pet pony.",
+  "question": "Where does Fengudra live?",
+  "answer": "Seoul",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Seoul",
+  "text Q": "Perth"
+ },
+ {
+  "card": "Miruno lives in Cairo. Lindraka has a pet rabbit. Miruno works as a judge. Miruno has a pet dog. Lindraka works as a dentist. Lindraka lives in Lagos.",
+  "question": "Where does Lindraka live?",
+  "answer": "Lagos",
+  "kind": "city",
+  "Q>S": "",
+  "Q>S wrong": "",
+  "text S": "Lagos",
+  "text Q": "Lagos"
+ }
+]

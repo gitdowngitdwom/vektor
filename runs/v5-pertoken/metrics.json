@@ -1,0 +1,14 @@
+{
+  "vektor": 0.24333333333333335,
+  "wrong_message": 0.02666666666666667,
+  "text": 0.56,
+  "vektor_city": 0.5178571428571429,
+  "vektor_color": 0.17567567567567569,
+  "vektor_number": 0.017543859649122806,
+  "message_vectors": 53.156666666666666,
+  "recon_word_overlap": 0.23214285714285715,
+  "chance": 0.052314814814814814,
+  "avg_card_tokens_receiver": 51.556666666666665,
+  "train_minutes": 45.00407876173655,
+  "skipped_steps": 0
+}

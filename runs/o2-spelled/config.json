@@ -1,0 +1,22 @@
+{
+  "init_hub": "runs/t1-round-table",
+  "entities": [
+    2,
+    3,
+    4
+  ],
+  "spell": 4,
+  "hidden": 2048,
+  "align_weight": 1.0,
+  "align_steps": 300,
+  "steps": 3000,
+  "batch": 8,
+  "micro": 2,
+  "lr": 0.0005,
+  "warmup": 100,
+  "recon_frac": 0.25,
+  "eval_every": 500,
+  "eval_n": 300,
+  "seed": 60,
+  "out": "runs/o2-spelled"
+}

@@ -1,0 +1,24 @@
+{"step": 25, "answer loss, 8 slots": 9.835571489334107, "s_per_step": 3.4005507183074952, "slot norm / embedding norm, 8 slots": 1.1279520180343883}
+{"step": 50, "answer loss, 8 slots": 5.243572618961334, "s_per_step": 3.394092741012573, "slot norm / embedding norm, 8 slots": 1.2038594212632672}
+{"step": 75, "answer loss, 8 slots": 3.8404340839385984, "s_per_step": 3.38819886525472, "slot norm / embedding norm, 8 slots": 1.2312968379443257}
+{"step": 100, "answer loss, 8 slots": 3.7241231298446653, "s_per_step": 3.3818238496780397, "slot norm / embedding norm, 8 slots": 1.2423740967546937, "held-out answer loss, 8 slots": 3.6792238354682922, "held-out answer loss reworded, 8 slots": 3.785586655139923}
+{"step": 125, "answer loss, 8 slots": 3.640626060962677, "s_per_step": 3.4204639282226563, "slot norm / embedding norm, 8 slots": 1.251255393036273}
+{"step": 150, "answer loss, 8 slots": 3.6007379937171935, "s_per_step": 3.4209558661778767, "slot norm / embedding norm, 8 slots": 1.2597062142934696}
+{"step": 175, "answer loss, 8 slots": 3.577344899177551, "s_per_step": 3.4125276333945136, "slot norm / embedding norm, 8 slots": 1.2669666121121765}
+{"step": 200, "answer loss, 8 slots": 3.5856291913986205, "s_per_step": 3.4126792693138124, "slot norm / embedding norm, 8 slots": 1.275067022222269, "held-out answer loss, 8 slots": 3.5959765911102295, "held-out answer loss reworded, 8 slots": 3.6729217171669006}
+{"step": 225, "answer loss, 8 slots": 3.532027773857117, "s_per_step": 3.4272858492533365, "slot norm / embedding norm, 8 slots": 1.2826146228639126}
+{"step": 250, "answer loss, 8 slots": 3.5000782227516174, "s_per_step": 3.4207214794158936, "slot norm / embedding norm, 8 slots": 1.287475869728434}
+{"step": 275, "answer loss, 8 slots": 3.498996202945709, "s_per_step": 3.42081110867587, "slot norm / embedding norm, 8 slots": 1.2925692755002627}
+{"step": 300, "answer loss, 8 slots": 3.4586078572273253, "s_per_step": 3.4205821800231933, "slot norm / embedding norm, 8 slots": 1.2963775770313593, "held-out answer loss, 8 slots": 3.5143831968307495, "held-out answer loss reworded, 8 slots": 3.596997916698456}
+{"step": 325, "answer loss, 8 slots": 3.4344110012054445, "s_per_step": 3.4326833042731653, "slot norm / embedding norm, 8 slots": 1.3007261780500798}
+{"step": 350, "answer loss, 8 slots": 3.4086819767951964, "s_per_step": 3.4294998564038957, "slot norm / embedding norm, 8 slots": 1.3033430026706176}
+{"step": 375, "answer loss, 8 slots": 3.4444992661476137, "s_per_step": 3.426005708694458, "slot norm / embedding norm, 8 slots": 1.3047425403148947}
+{"step": 400, "answer loss, 8 slots": 3.4257765197753907, "s_per_step": 3.4245135295391083, "slot norm / embedding norm, 8 slots": 1.3063284108314575, "held-out answer loss, 8 slots": 3.4169368147850037, "held-out answer loss reworded, 8 slots": 3.4824994802474976}
+{"step": 425, "answer loss, 8 slots": 3.3770554780960085, "s_per_step": 3.4437402826197006, "slot norm / embedding norm, 8 slots": 1.3078012964685706}
+{"step": 450, "answer loss, 8 slots": 3.3500882315635683, "s_per_step": 3.4490510749816896, "slot norm / embedding norm, 8 slots": 1.3085461012216786}
+{"step": 475, "answer loss, 8 slots": 3.343022623062134, "s_per_step": 3.4539437238793624, "slot norm / embedding norm, 8 slots": 1.3092540344523556}
+{"step": 500, "answer loss, 8 slots": 3.357736005783081, "s_per_step": 3.4512968697547914, "slot norm / embedding norm, 8 slots": 1.3099901480608904, "held-out answer loss, 8 slots": 3.36257141828537, "held-out answer loss reworded, 8 slots": 3.434515357017517}
+{"step": 525, "answer loss, 8 slots": 3.342605035305023, "s_per_step": 3.455244045711699, "slot norm / embedding norm, 8 slots": 1.3102000523707302}
+{"step": 550, "answer loss, 8 slots": 3.264255635738373, "s_per_step": 3.4518823927099054, "slot norm / embedding norm, 8 slots": 1.3105002919105262}
+{"step": 575, "answer loss, 8 slots": 3.2417077159881593, "s_per_step": 3.4493389357691226, "slot norm / embedding norm, 8 slots": 1.310841353493014}
+{"step": 600, "answer loss, 8 slots": 3.213437750339508, "s_per_step": 3.4462723898887635, "slot norm / embedding norm, 8 slots": 1.3112470719237646, "held-out answer loss, 8 slots": 3.1522735953330994, "held-out answer loss reworded, 8 slots": 3.2300907373428345}

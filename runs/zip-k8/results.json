@@ -1,0 +1,66 @@
+{
+ "held-out words, 2 people": {
+  "objective": "zip",
+  "vectors per card": 8,
+  "Qwen tokens per card as text": 71.42,
+  "text tokens per vector": 8.9,
+  "answers from vectors": 0.002,
+  "answers from unpacked": 0.002,
+  "answers from text": 0.7793,
+  "answers from control": 0.0,
+  "answers from vectors, city": 0.0,
+  "answers from vectors, color": 0.0,
+  "answers from vectors, number": 0.0078,
+  "answers from vectors, word": 0.0,
+  "repeat word for word": 0.0,
+  "facts kept in the repeat": 0.0,
+  "vector norm / mean embedding norm": 2.09,
+  "example repeats": [
+   [
+    "Rutoka's lucky word is skirt. Rutoka's lucky number is 23. Draash likes the color swamp. Draash's lucky number is 58. Rutoka likes the color copper. Draash's lucky word is activated. Rutoka lives in Hsinchu. Draash lives in Tongchuan.",
+    "Zeng's lucky number is 10. Zeng's lucky word is water. Zeng lives in Kharagpur. Zeng's lucky word is haka. Zeng's lucky number is 10. Zeng likes the color blue. Zeng likes the word kharagpur. Zeng's lucky word is kharagpur"
+   ],
+   [
+    "Selrutam's lucky number is 77. Zoka's lucky word is entry. Zoka lives in Zenica. Zoka likes the color parchment. Zoka's lucky number is 62. Selrutam likes the color midnight. Selrutam lives in Huanuco. Selrutam's lucky word is wife.",
+    "Zeng's lucky number is 10. Zeng's lucky word is water. Zeng lives in Kharagpur. Zeng's lucky word is haka. Zeng's lucky number is 10. Zeng likes the color brown. Zeng likes the word haka. Zeng lives in Kharagpur."
+   ],
+   [
+    "Selor likes the color azure. Nofenmi's lucky number is 82. Nofenmi's lucky word is thumbnails. Nofenmi likes the color squash. Selor's lucky word is grad. Selor's lucky number is 83. Selor lives in Shiraz. Nofenmi lives in Mushin.",
+    "Jia's lucky number is 10. Jia's lucky word is water. Jia lives in Kharagpur. Jia's lucky number is 10. Jia's lucky word is hula. Jia lives in Kharagpur. Jia likes the color brown. Jia's lucky word is hula."
+   ]
+  ]
+ },
+ "training words, 2 people": {
+  "objective": "zip",
+  "vectors per card": 8,
+  "Qwen tokens per card as text": 71.98,
+  "text tokens per vector": 9.0,
+  "answers from vectors": 0.0039,
+  "answers from unpacked": 0.0078,
+  "answers from text": 0.7793,
+  "answers from control": 0.0078,
+  "answers from vectors, city": 0.0,
+  "answers from vectors, color": 0.0156,
+  "answers from vectors, number": 0.0,
+  "answers from vectors, word": 0.0,
+  "repeat word for word": 0.0,
+  "facts kept in the repeat": 0.0,
+  "vector norm / mean embedding norm": 2.09,
+  "example repeats": [
+   [
+    "Rutoka's lucky word is terrorists. Rutoka's lucky number is 23. Draash likes the color reddish. Draash's lucky number is 58. Rutoka likes the color chartreuse. Draash's lucky word is acrobat. Rutoka lives in Idlib. Draash lives in Wellington.",
+    "Zeng's lucky number is 10. Zeng's lucky word is huk. Zeng lives in Kharagpur. Zeng's lucky word is huk. Zeng likes the color blue. Zeng likes the word huk. Zeng's lucky number is 10. Zeng lives in Kharagpur"
+   ],
+   [
+    "Zoka's lucky number is 62. Zoka's lucky word is faster. Zoka lives in Ulanqab. Zoka likes the color orangish. Selrutam lives in Ilobu. Selrutam's lucky word is pine. Selrutam's lucky number is 77. Selrutam likes the color liliac.",
+    "Zeng's lucky number is 10. Zeng's lucky word is huk. Zeng lives in Kharagpur. Zeng's lucky word is huk. Zeng's lucky number is 10. Zeng likes the color brown. Zeng likes the word huk. Zeng lives in Kharagpur."
+   ],
+   [
+    "Selor likes the color blood. Nofenmi's lucky number is 81. Nofenmi's lucky word is resist. Nofenmi likes the color white. Selor's lucky word is immigrants. Selor's lucky number is 83. Selor lives in Sofia. Nofenmi lives in Orumiyeh.",
+    "Zeng's lucky number is 10. Zeng's lucky word is water. Zeng lives in Kharagpur. Zeng's lucky word is haka. Zeng's lucky number is 10. Zeng likes the color brown. Zeng likes the word haka. Zeng lives in Kharagpur."
+   ]
+  ]
+ },
+ "encoder numbers": 24176001,
+ "train_minutes": 144.9
+}

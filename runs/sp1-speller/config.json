@@ -1,0 +1,10 @@
+{
+  "out": "runs/sp1-speller",
+  "steps": 12000,
+  "batch": 512,
+  "lr": 0.001,
+  "d": 512,
+  "layers": 3,
+  "eval_every": 1000,
+  "seed": 5
+}

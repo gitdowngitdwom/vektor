@@ -1,0 +1,311 @@
+gpu_lock: waiting; busy for 3 min: pid 10109: python3 -u babel.py v15a --langs en de fr es ru --conds vektor wrong message text qwen text --out runs/babel-v15a
+  waiting: python3 -u telepathy.py --steps 600 --eval-every 150 --out runs/telepathy-a
+gpu_lock: got the GPU after 8.0 min
+device=mps; receiver context: 'Question: {q}
+Answer:' only; message: v15a's 8 vectors x 960 (7680 floats) -> rank-8 update of down_proj in layers [4, 7, 10, 12, 15, 18, 21, 24] (28160 floats per layer, 225280 in all); trained params 21.2M
+step     1  loss 5.635  grad 20.27  |added| per layer [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  0.76s/step  eta 8 min
+step 2 per-parameter grad norms: pos 0.0156  gates 0.0424  inp.1.weight 1.07  inp.1.bias 0.0429  blocks.0.norm_attn.gamma 0.011  blocks.0.norm_attn.beta 0.0141  blocks.0.norm_mlp.gamma 0.00548  blocks.0.norm_mlp.beta 0.00601  blocks.0.attn.in_proj_weight 0.368  blocks.0.attn.in_proj_bias 0.0203  blocks.0.attn.out_proj.weight 0.46  blocks.0.attn.out_proj.bias 0.0345  blocks.0.mlp.0.weight 0.209  blocks.0.mlp.0.bias 0.0107  blocks.0.mlp.2.weight 0.443  blocks.0.mlp.2.bias 0.0333  blocks.1.norm_attn.gamma 0.0103  blocks.1.norm_attn.beta 0.0118  blocks.1.norm_mlp.gamma 0.00442  blocks.1.norm_mlp.beta 0.00488  blocks.1.attn.in_proj_weight 0.322  blocks.1.attn.in_proj_bias 0.0166  blocks.1.attn.out_proj.weight 0.387  blocks.1.attn.out_proj.bias 0.0279  blocks.1.mlp.0.weight 0.173  blocks.1.mlp.0.bias 0.00855  blocks.1.mlp.2.weight 0.372  blocks.1.mlp.2.bias 0.0269  norm.gamma 0.0207  norm.beta 0.0227  keys.0.weight 0.242  keys.0.bias 0.012  keys.1.weight 0.209  keys.1.bias 0.0104  keys.2.weight 0.337  keys.2.bias 0.0167  keys.3.weight 0.211  keys.3.bias 0.0103  keys.4.weight 0.429  keys.4.bias 0.0212  keys.5.weight 0.286  keys.5.bias 0.0142  keys.6.weight 0.13  keys.6.bias 0.00647  keys.7.weight 0.163  keys.7.bias 0.00812  values.0.weight 6.41  values.0.bias 0.317  values.1.weight 7.3  values.1.bias 0.36  values.2.weight 13.1  values.2.bias 0.651  values.3.weight 4.9  values.3.bias 0.237  values.4.weight 7.57  values.4.bias 0.369  values.5.weight 6.45  values.5.bias 0.322  values.6.weight 4.45  values.6.bias 0.22  values.7.weight 5.08  values.7.bias 0.253
+step    25  loss 3.406  grad 17.79  |added| per layer [5.98, 13.17, 8.76, 8.0, 14.03, 14.88, 34.87, 37.68]  0.45s/step  eta 4 min
+step    50  loss 2.005  grad 12.45  |added| per layer [16.29, 16.76, 19.29, 19.85, 13.23, 23.8, 42.31, 80.06]  0.44s/step  eta 4 min
+step    75  loss 1.604  grad 10.82  |added| per layer [26.56, 26.8, 22.72, 28.28, 22.19, 52.41, 66.1, 103.5]  0.43s/step  eta 4 min
+step 100 per-parameter grad norms: pos 0.00189  gates 0.186  inp.1.weight 0.115  inp.1.bias 0.00456  blocks.0.norm_attn.gamma 0.0024  blocks.0.norm_attn.beta 0.00241  blocks.0.norm_mlp.gamma 0.00402  blocks.0.norm_mlp.beta 0.0046  blocks.0.attn.in_proj_weight 0.0643  blocks.0.attn.in_proj_bias 0.00291  blocks.0.attn.out_proj.weight 0.117  blocks.0.attn.out_proj.bias 0.00446  blocks.0.mlp.0.weight 0.0677  blocks.0.mlp.0.bias 0.00306  blocks.0.mlp.2.weight 0.112  blocks.0.mlp.2.bias 0.00506  blocks.1.norm_attn.gamma 0.00278  blocks.1.norm_attn.beta 0.00325  blocks.1.norm_mlp.gamma 0.00448  blocks.1.norm_mlp.beta 0.00637  blocks.1.attn.in_proj_weight 0.076  blocks.1.attn.in_proj_bias 0.00339  blocks.1.attn.out_proj.weight 0.12  blocks.1.attn.out_proj.bias 0.00514  blocks.1.mlp.0.weight 0.0863  blocks.1.mlp.0.bias 0.00385  blocks.1.mlp.2.weight 0.138  blocks.1.mlp.2.bias 0.0058  norm.gamma 0.0415  norm.beta 0.0405  keys.0.weight 0.299  keys.0.bias 0.0133  keys.1.weight 0.205  keys.1.bias 0.00913  keys.2.weight 0.213  keys.2.bias 0.00947  keys.3.weight 0.251  keys.3.bias 0.0112  keys.4.weight 0.36  keys.4.bias 0.016  keys.5.weight 0.212  keys.5.bias 0.00943  keys.6.weight 0.337  keys.6.bias 0.015  keys.7.weight 0.428  keys.7.bias 0.0191  values.0.weight 1.54  values.0.bias 0.0686  values.1.weight 1.05  values.1.bias 0.0465  values.2.weight 0.86  values.2.bias 0.0383  values.3.weight 0.548  values.3.bias 0.0244  values.4.weight 0.645  values.4.bias 0.0287  values.5.weight 1.42  values.5.bias 0.0631  values.6.weight 1.99  values.6.bias 0.0887  values.7.weight 2.48  values.7.bias 0.11
+step   100  loss 1.495  grad 9.80  |added| per layer [36.78, 34.78, 25.01, 24.93, 33.2, 64.77, 106.87, 125.82]  0.43s/step  eta 4 min
+step   125  loss 1.475  grad 8.92  |added| per layer [46.0, 49.05, 19.04, 35.72, 39.41, 33.87, 98.96, 130.96]  0.42s/step  eta 3 min
+step   150  loss 1.395  grad 6.35  |added| per layer [44.81, 40.41, 31.02, 26.1, 39.66, 45.05, 85.88, 145.56]  0.43s/step  eta 3 min
+  eval@150 (64): telepathy 6/64  wrong weights 5/64  outcomes {'something else': 57, 'right': 6, 'other person': 1}
+step   175  loss 1.370  grad 4.86  |added| per layer [40.89, 56.72, 49.86, 39.38, 61.44, 33.91, 61.48, 145.84]  0.47s/step  eta 3 min
+step   200  loss 1.361  grad 8.60  |added| per layer [53.8, 53.82, 47.89, 38.56, 43.66, 64.82, 81.95, 240.05]  0.48s/step  eta 3 min
+step   225  loss 1.341  grad 4.29  |added| per layer [50.19, 58.29, 37.36, 49.97, 51.93, 55.16, 88.95, 191.32]  0.48s/step  eta 3 min
+step   250  loss 1.312  grad 3.22  |added| per layer [49.82, 51.46, 38.48, 52.31, 36.91, 60.69, 78.84, 219.74]  0.49s/step  eta 3 min
+step   275  loss 1.338  grad 3.51  |added| per layer [50.56, 32.85, 39.22, 45.05, 40.99, 81.82, 88.59, 172.74]  0.49s/step  eta 3 min
+step   300  loss 1.312  grad 2.86  |added| per layer [39.64, 34.06, 45.01, 40.57, 36.32, 59.32, 92.07, 193.83]  0.49s/step  eta 2 min
+  eval@300 (64): telepathy 3/64  wrong weights 2/64  outcomes {'something else': 60, 'right': 3, 'other person': 1}
+step   325  loss 1.239  grad 2.40  |added| per layer [46.4, 47.21, 48.02, 44.64, 34.26, 60.12, 100.04, 183.92]  0.50s/step  eta 2 min
+step   350  loss 1.258  grad 2.33  |added| per layer [54.33, 56.07, 44.87, 43.33, 62.68, 68.31, 128.73, 248.32]  0.50s/step  eta 2 min
+step   375  loss 1.246  grad 2.54  |added| per layer [48.96, 38.16, 45.51, 27.95, 43.5, 81.71, 102.02, 289.08]  0.50s/step  eta 2 min
+step   400  loss 1.232  grad 2.40  |added| per layer [47.29, 43.17, 38.17, 32.97, 39.27, 69.65, 89.5, 246.33]  0.51s/step  eta 2 min
+step   425  loss 1.229  grad 2.41  |added| per layer [42.79, 47.67, 34.11, 30.17, 34.95, 68.27, 103.88, 218.55]  0.51s/step  eta 1 min
+step   450  loss 1.225  grad 2.12  |added| per layer [39.89, 45.36, 30.4, 28.86, 37.63, 72.8, 104.02, 191.0]  0.51s/step  eta 1 min
+  eval@450 (64): telepathy 2/64  wrong weights 2/64  outcomes {'something else': 60, 'right': 2, 'other person': 2}
+step   475  loss 1.249  grad 2.31  |added| per layer [43.92, 46.84, 32.06, 29.88, 37.34, 75.55, 118.58, 229.16]  0.51s/step  eta 1 min
+step   500  loss 1.230  grad 2.14  |added| per layer [40.33, 39.65, 34.61, 27.6, 38.91, 65.64, 112.5, 219.23]  0.51s/step  eta 1 min
+step   525  loss 1.204  grad 2.21  |added| per layer [44.82, 47.09, 32.42, 29.07, 39.24, 81.39, 118.85, 245.07]  0.51s/step  eta 1 min
+step   550  loss 1.217  grad 2.37  |added| per layer [42.12, 45.23, 33.51, 32.26, 38.06, 84.14, 112.8, 213.64]  0.51s/step  eta 0 min
+step   575  loss 1.200  grad 2.18  |added| per layer [42.52, 46.36, 37.16, 27.23, 37.54, 75.65, 107.05, 258.67]  0.51s/step  eta 0 min
+step   600  loss 1.207  grad 2.19  |added| per layer [41.86, 48.63, 35.13, 31.81, 35.79, 76.47, 112.03, 209.56]  0.51s/step  eta 0 min
+final evaluation ...
+{
+  "telepathy": 0.06333333333333334,
+  "telepathy_right": 19,
+  "telepathy_city": "10 of 112",
+  "telepathy_color": "7 of 74",
+  "telepathy_number": "2 of 114",
+  "telepathy_outcomes": {
+    "something else": 268,
+    "other person": 13,
+    "right": 19
+  },
+  "wrong_weights": 0.06666666666666667,
+  "wrong_weights_right": 20,
+  "wrong_weights_city": "8 of 112",
+  "wrong_weights_color": "10 of 74",
+  "wrong_weights_number": "2 of 114",
+  "wrong_weights_outcomes": {
+    "something else": 268,
+    "other person": 12,
+    "right": 20
+  },
+  "no_weights": 0.0,
+  "no_weights_right": 0,
+  "no_weights_city": "0 of 112",
+  "no_weights_color": "0 of 74",
+  "no_weights_number": "0 of 114",
+  "no_weights_outcomes": {
+    "empty": 295,
+    "something else": 5
+  },
+  "v15a_context": 0.96,
+  "v15a_context_right": 288,
+  "v15a_context_city": "110 of 112",
+  "v15a_context_color": "73 of 74",
+  "v15a_context_number": "105 of 114",
+  "v15a_context_outcomes": {
+    "right": 288,
+    "something else": 9,
+    "other person": 3
+  },
+  "n": 300,
+  "wrong_weights_from_written_card": 30,
+  "persist_cards": 300,
+  "persist_questions": 1800,
+  "persist_right": 90,
+  "persist_acc": 0.05,
+  "persist_all_six": 0,
+  "persist_right_per_card": {
+    "0": 220,
+    "1": 70,
+    "2": 10
+  },
+  "persist_by_kind": {
+    "city": "37 of 600",
+    "color": "47 of 600",
+    "number": "6 of 600"
+  },
+  "persist_by_person": {
+    "first": "35 of 900",
+    "second": "55 of 900"
+  },
+  "chance": 0.052314814814814814,
+  "train_minutes": 5.1,
+  "eval_minutes": 1.1,
+  "steps": 600,
+  "skipped_steps": 0,
+  "sizes": {
+    "message_floats": 7680,
+    "layers": [
+      4,
+      7,
+      10,
+      12,
+      15,
+      18,
+      21,
+      24
+    ],
+    "rank_per_layer": 8,
+    "update_floats_factored": 225280,
+    "update_dense_entries": 19660800,
+    "receiver_params": 361821120,
+    "writer_params": 21248008
+  },
+  "fire_map": {
+    "categories": [
+      "first token",
+      "asked name",
+      "rest of question",
+      "\\nAnswer:",
+      "answer"
+    ],
+    "by_position": [
+      [
+        1.32,
+        26.26,
+        60.88,
+        68.85,
+        43.64
+      ],
+      [
+        6.0,
+        36.76,
+        63.57,
+        81.7,
+        58.25
+      ],
+      [
+        12.17,
+        20.9,
+        36.68,
+        64.95,
+        41.51
+      ],
+      [
+        6.7,
+        37.46,
+        34.08,
+        24.77,
+        57.51
+      ],
+      [
+        18.12,
+        29.8,
+        24.3,
+        61.67,
+        41.52
+      ],
+      [
+        36.06,
+        17.77,
+        84.91,
+        146.45,
+        80.77
+      ],
+      [
+        23.44,
+        123.34,
+        100.9,
+        87.36,
+        252.9
+      ],
+      [
+        63.1,
+        128.0,
+        219.97,
+        492.3,
+        210.96
+      ]
+    ],
+    "memory_groups": [
+      "asked person: asked kind",
+      "asked person: other kinds",
+      "other person: asked kind",
+      "other person: other kinds",
+      "asked person's name",
+      "other person's name"
+    ],
+    "by_memory": {
+      "asked name": [
+        63.91,
+        63.94,
+        63.91,
+        63.93,
+        63.61,
+        63.62
+      ],
+      "last prompt position": [
+        138.93,
+        139.06,
+        138.86,
+        139.02,
+        138.73,
+        138.67
+      ]
+    }
+  },
+  "verify": [
+    {
+      "question": "What is Draash's lucky number?",
+      "answer": "49",
+      "max_abs_logit_diff_hook_vs_patched": 6.580352783203125e-05,
+      "max_abs_logit": 29.456581115722656,
+      "max_abs_logit_change_from_base": 23.42259979248047,
+      "dW_rank_per_layer": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "dW_over_W_frobenius_per_layer": [
+        0.7585,
+        0.66814,
+        0.62366,
+        0.56636,
+        0.57561,
+        0.69158,
+        0.66301,
+        0.88453
+      ],
+      "answer_hooked_fp32": "10",
+      "answer_patched_fp32": "10"
+    },
+    {
+      "question": "Where does Tomi live?",
+      "answer": "Lima",
+      "max_abs_logit_diff_hook_vs_patched": 5.7220458984375e-05,
+      "max_abs_logit": 23.11455535888672,
+      "max_abs_logit_change_from_base": 25.39167022705078,
+      "dW_rank_per_layer": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "dW_over_W_frobenius_per_layer": [
+        0.75923,
+        0.66873,
+        0.62427,
+        0.56692,
+        0.57611,
+        0.69212,
+        0.66368,
+        0.88545
+      ],
+      "answer_hooked_fp32": "Nairobi",
+      "answer_patched_fp32": "Nairobi"
+    },
+    {
+      "question": "What is Fenpolash's lucky number?",
+      "answer": "39",
+      "max_abs_logit_diff_hook_vs_patched": 7.677078247070312e-05,
+      "max_abs_logit": 24.338695526123047,
+      "max_abs_logit_change_from_base": 24.162063598632812,
+      "dW_rank_per_layer": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "dW_over_W_frobenius_per_layer": [
+        0.75859,
+        0.66823,
+        0.62376,
+        0.56648,
+        0.57569,
+        0.69164,
+        0.66311,
+        0.88468
+      ],
+      "answer_hooked_fp32": "10",
+      "answer_patched_fp32": "10"
+    }
+  ],
+  "context": {
+    "telepathy_prompt_tokens": 12.8,
+    "telepathy_message_positions": 0,
+    "v15a_prompt_positions": 23.8,
+    "v15a_message_positions": 8,
+    "text_prompt_tokens": 67.16,
+    "text_message_tokens": 51.36
+  }
+}

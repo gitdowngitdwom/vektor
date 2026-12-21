@@ -1,0 +1,16 @@
+{
+  "held-out cities": 0.8016443987667009,
+  "held-out colors": 0.6521739130434783,
+  "held-out words": 0.9078478002378121,
+  "training words (all kinds)": 0.9295,
+  "numbers": 1.0,
+  "made-up names (learned: there are only so many)": 0.967,
+  "held-out cities (beam-recut)": 0.9311408016443987,
+  "held-out colors (beam-recut)": 0.8695652173913043,
+  "held-out words (beam-recut)": 0.93935790725327,
+  "training words (all kinds) (beam-recut)": 0.975,
+  "numbers (beam-recut)": 1.0,
+  "made-up names (learned: there are only so many) (beam-recut)": 0.995,
+  "readout": "Latin-script pieces",
+  "train_minutes": 94.98953096469243
+}

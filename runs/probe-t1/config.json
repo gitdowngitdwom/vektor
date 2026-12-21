@@ -1,0 +1,40 @@
+{
+  "hub": "runs/t1-round-table",
+  "tests": [
+    "base",
+    "relay",
+    "long3",
+    "newfacts",
+    "newwords",
+    "long4",
+    "reverse",
+    "compare"
+  ],
+  "pairs": [
+    "Q>S",
+    "S>Q",
+    "L>S",
+    "Q>L"
+  ],
+  "base_pairs": [
+    "Q>S"
+  ],
+  "chains": [
+    "Q>S>L",
+    "Q>L>S",
+    "S>Q>L",
+    "S>L>Q",
+    "L>Q>S",
+    "L>S>Q",
+    "Q>S>Q",
+    "Q>S>L>Q",
+    "Q>L>S>Q"
+  ],
+  "text": [
+    "S",
+    "Q",
+    "L"
+  ],
+  "n": 300,
+  "out": "runs/probe-t1"
+}

@@ -1,0 +1,234 @@
+{
+ "device": "mps",
+ "torch": "2.11.0",
+ "n_cards": 50,
+ "batch16_batches": 6,
+ "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+ "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "sender_dtype": "bfloat16",
+ "receiver_dtype": "bfloat16",
+ "other_gpu_jobs": [
+  {
+   "phase": "start",
+   "minute": 0.0,
+   "others": [
+    "python3 -u telepathy.py --steps 600 --eval-every 150 --out runs/telepathy-a"
+   ]
+  },
+  {
+   "phase": "vector route timed",
+   "minute": 0.6,
+   "others": [
+    "python3 -u telepathy.py --steps 600 --eval-every 150 --out runs/telepathy-a"
+   ]
+  },
+  {
+   "phase": "words route timed",
+   "minute": 5.8,
+   "others": [
+    "python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1"
+   ]
+  },
+  {
+   "phase": "receiver timed",
+   "minute": 7.3,
+   "others": [
+    "python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1"
+   ]
+  },
+  {
+   "phase": "batch 16 timed",
+   "minute": 8.9,
+   "others": [
+    "python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1"
+   ]
+  }
+ ],
+ "sender_vectors_b1": {
+  "median": 73.9431040128693,
+  "p10": 59.287416050210595,
+  "p90": 112.35195794142783,
+  "mean": 81.07461497187614,
+  "n": 50
+ },
+ "sender_qwen_forward_only_b1": {
+  "median": 68.19489598274231,
+  "p10": 52.46083391830325,
+  "p90": 119.69437496736646,
+  "mean": 76.83126246090978,
+  "n": 50
+ },
+ "sender_write_text_b1": {
+  "median": 1979.2599375359714,
+  "p10": 1862.2095838654786,
+  "p90": 2120.204957900569,
+  "mean": 1999.2470642505214,
+  "n": 50
+ },
+ "sender_write_text_b1_prefill": {
+  "median": 94.25702097360045,
+  "p10": 82.20595796592534,
+  "p90": 123.28429194167256,
+  "mean": 99.16433171834797,
+  "n": 50
+ },
+ "sender_write_text_b1_ms_per_new_token": {
+  "median": 38.45719682780758,
+  "p10": 37.18847794202613,
+  "p90": 39.44000076417896,
+  "mean": 38.6087947977226,
+  "n": 50
+ },
+ "sender_write_text_prompt_tokens": {
+  "median": 84.0,
+  "p10": 82,
+  "p90": 87,
+  "mean": 84.22,
+  "n": 50
+ },
+ "sender_write_text_new_tokens": {
+  "median": 50.0,
+  "p10": 48,
+  "p90": 53,
+  "mean": 50.22,
+  "n": 50
+ },
+ "sender_write_text_forced_length_copied_exactly": 11,
+ "sender_write_text_free_tokens": {
+  "median": 55.0,
+  "p10": 43,
+  "p90": 89,
+  "mean": 62.58,
+  "n": 50
+ },
+ "sender_write_text_free_copied_exactly": 11,
+ "sender_write_text_free_examples": [
+  {
+   "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+   "written": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red.",
+   "tokens": 42,
+   "card_tokens": 49
+  },
+  {
+   "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+   "written": "Tomi lives in Lima, Peru. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi, Kenya.",
+   "tokens": 53,
+   "card_tokens": 49
+  },
+  {
+   "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+   "written": "Miquino lives in Dublin, Ireland. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul, South Korea. Miquino likes the color white. Miquino's lucky number is 86.",
+   "tokens": 57,
+   "card_tokens": 52
+  }
+ ],
+ "receiver_read_vectors_b1": {
+  "median": 69.2087288480252,
+  "p10": 50.527624785900116,
+  "p90": 83.31004111096263,
+  "mean": 67.70989834796637,
+  "n": 50
+ },
+ "receiver_read_text_b1": {
+  "median": 99.24295800738037,
+  "p10": 76.64733286947012,
+  "p90": 114.9400828871876,
+  "mean": 97.25680669769645,
+  "n": 50
+ },
+ "receiver_answer_vectors_b1": {
+  "median": 138.33454146515578,
+  "p10": 99.18070887215436,
+  "p90": 193.44470789656043,
+  "mean": 145.95394755713642,
+  "n": 50
+ },
+ "receiver_answer_text_b1": {
+  "median": 94.95539544150233,
+  "p10": 75.71454183198512,
+  "p90": 384.5275000203401,
+  "mean": 133.0948134046048,
+  "n": 50
+ },
+ "receiver_answer_text_demo_b1": {
+  "median": 184.44493738934398,
+  "p10": 141.3896658923477,
+  "p90": 245.53670804016292,
+  "mean": 190.0925133563578,
+  "n": 50
+ },
+ "receiver_text_tokens": {
+  "median": 68.0,
+  "p10": 63,
+  "p90": 71,
+  "mean": 67.56,
+  "n": 50
+ },
+ "receiver_vector_prompt_positions": {
+  "median": 24.0,
+  "p10": 22,
+  "p90": 25,
+  "mean": 23.8,
+  "n": 50
+ },
+ "answers_right": {
+  "vectors": 49,
+  "text": 1,
+  "text_demo": 29,
+  "n": 50
+ },
+ "end_to_end_vectors_b1": {
+  "median": 231.49016709066927,
+  "p10": 172.23424976691604,
+  "p90": 268.84141587652266,
+  "mean": 227.02856252901256,
+  "n": 50
+ },
+ "end_to_end_words_b1": {
+  "median": 2184.3943959102035,
+  "p10": 2028.2128339167684,
+  "p90": 2303.0334999784827,
+  "mean": 2189.339577606879,
+  "n": 50
+ },
+ "end_to_end_words_nodemo_b1": {
+  "median": 2110.1077920757234,
+  "p10": 1934.4490841031075,
+  "p90": 2363.0541670136154,
+  "mean": 2132.341877655126,
+  "n": 50
+ },
+ "sender_vectors_b16": {
+  "median": 573.9070620620623,
+  "p10": 544.5653339847922,
+  "p90": 597.7886249311268,
+  "mean": 578.1620138247187,
+  "n": 6
+ },
+ "sender_write_text_b16": {
+  "median": 5355.626604519784,
+  "p10": 5198.15866695717,
+  "p90": 5372.321832925081,
+  "mean": 5325.470944478487,
+  "n": 6
+ },
+ "sender_write_text_b16_same_tokens_as_b1": [
+  15,
+  16
+ ],
+ "receiver_read_vectors_b16": {
+  "median": 267.2207705909386,
+  "p10": 226.9908341113478,
+  "p90": 285.89587518945336,
+  "mean": 261.2070209579542,
+  "n": 6
+ },
+ "receiver_read_text_b16": {
+  "median": 571.5751454699785,
+  "p10": 539.3882081843913,
+  "p90": 589.6148749161512,
+  "mean": 571.9762221754839,
+  "n": 6
+ },
+ "seconds": 533.4344036579132
+}

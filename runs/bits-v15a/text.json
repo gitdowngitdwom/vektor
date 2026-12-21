@@ -1,0 +1,150 @@
+{
+ "n_cards": 300,
+ "qwen": {
+  "tokenizer": "Qwen/Qwen2.5-0.5B-Instruct",
+  "vocab": 151665,
+  "bits_per_token": 17.21052866514822,
+  "tokens": {
+   "median": 50.0,
+   "p10": 47,
+   "p90": 54,
+   "mean": 50.32666666666667,
+   "n": 300
+  },
+  "tokens_bits": {
+   "median": 860.5264332574111,
+   "p10": 808.8948472619663,
+   "p90": 929.368547918004,
+   "mean": 866.1485392880261,
+   "n": 300
+  },
+  "tokens_with_prefix": {
+   "median": 53.0,
+   "p10": 49,
+   "p90": 56,
+   "mean": 53.156666666666666,
+   "n": 300
+  }
+ },
+ "smol": {
+  "tokenizer": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "vocab": 49152,
+  "bits_per_token": 15.584962500721156,
+  "tokens": {
+   "median": 52.0,
+   "p10": 47,
+   "p90": 56,
+   "mean": 51.556666666666665,
+   "n": 300
+  },
+  "tokens_bits": {
+   "median": 810.4180500375002,
+   "p10": 732.4932375338943,
+   "p90": 872.7579000403847,
+   "mean": 803.5087166621804,
+   "n": 300
+  }
+ },
+ "utf8_bytes": {
+  "median": 165.0,
+  "p10": 156,
+  "p90": 173,
+  "mean": 164.7,
+  "n": 300
+ },
+ "utf8_bits": {
+  "median": 1320.0,
+  "p10": 1248,
+  "p90": 1384,
+  "mean": 1317.6,
+  "n": 300
+ },
+ "deflate_bits": {
+  "median": 784.0,
+  "p10": 752,
+  "p90": 816,
+  "mean": 784.5866666666667,
+  "n": 300
+ },
+ "information": {
+  "distinct_names": 8400,
+  "syllable_sequences": 8400,
+  "bits_per_name": 11.804820237218408,
+  "bits_ordered_pair": 23.60997789893287,
+  "bits_per_value": {
+   "city": 4.0,
+   "color": 3.584962500721156,
+   "number": 6.491853096329675
+  },
+  "values_bits": 28.153631194101663,
+  "facts_bits": 50.76360909303453,
+  "sentence_order_bits": 9.491853096329674,
+  "card_text_bits": 60.25546218936421,
+  "lists": {
+   "cities": 16,
+   "colors": 12,
+   "numbers": 90
+  },
+  "note": "facts_bits: both names and all six values with their owners (the pair of names unordered); card_text_bits adds the order of the six sentences (6! orders). Answering any question needs the six values (values_bits) plus enough of the names to tell the asked person from the other."
+ },
+ "lm_code_length": {
+  "qwen": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "context": "Facts:",
+   "n_cards": 300,
+   "bits_per_card": {
+    "median": 202.23583554867668,
+    "p10": 182.4423880332674,
+    "p90": 223.08125553599393,
+    "mean": 202.55381141923803,
+    "n": 300
+   },
+   "bits_per_fact": {
+    "median": 33.70597259144611,
+    "p10": 30.407064672211234,
+    "p90": 37.18020925599899,
+    "mean": 33.758968569873005,
+    "n": 300
+   },
+   "bits_per_token": {
+    "median": 4.072910475366115,
+    "p10": 3.609781318727822,
+    "p90": 4.383818391341525,
+    "mean": 4.043717546360665,
+    "n": 300
+   }
+  },
+  "smol": {
+   "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "context": "Facts:",
+   "n_cards": 300,
+   "bits_per_card": {
+    "median": 218.36735691713227,
+    "p10": 199.75173464994876,
+    "p90": 238.26836375825235,
+    "mean": 219.25155650657422,
+    "n": 300
+   },
+   "bits_per_fact": {
+    "median": 36.39455948618871,
+    "p10": 33.29195577499146,
+    "p90": 39.71139395970872,
+    "mean": 36.541926084429036,
+    "n": 300
+   },
+   "bits_per_token": {
+    "median": 4.278912031975891,
+    "p10": 3.849710614735587,
+    "p90": 4.694671417115593,
+    "mean": 4.278154160895488,
+    "n": 300
+   }
+  },
+  "headline": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "bits_per_card": 202.55381141923803,
+   "bits_per_fact": 33.758968569873005,
+   "note": "the smaller of the two models' mean code lengths"
+  }
+ }
+}

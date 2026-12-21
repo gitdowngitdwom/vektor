@@ -1,0 +1,89 @@
+{"step": 1, "loss": 10.249223709106445, "ce": 10.249223709106445, "skipped": 0}
+{"step": 25, "loss": 8.622955258048707, "ce": 8.622955258048707, "skipped": 0}
+{"step": 50, "loss": 7.019351448990753, "ce": 7.019351448990753, "skipped": 0}
+{"step": 75, "loss": 5.94439730501417, "ce": 5.94439730501417, "skipped": 0}
+{"step": 100, "loss": 5.7051713578610865, "ce": 5.7051713578610865, "skipped": 0}
+{"step": 125, "loss": 5.516542878199917, "ce": 5.516542878199917, "skipped": 0}
+{"step": 150, "loss": 5.275428398097928, "ce": 5.275428398097928, "skipped": 0}
+{"step": 175, "loss": 5.177999360548805, "ce": 5.177999360548805, "skipped": 0}
+{"step": 200, "loss": 5.203592014650673, "ce": 5.203592014650673, "skipped": 0}
+{"step": 225, "loss": 5.039148574483851, "ce": 5.039148574483851, "skipped": 0}
+{"step": 250, "loss": 5.002033700549566, "ce": 5.002033700549566, "skipped": 0}
+{"step": 250, "eval": {"vektor": 0.46875, "r1 for the other job": 0.46875, "r1 from another card": 0.5, "name in words": 0.96875, "round 1 in words": 0.46875, "vektor: city": 0.6, "vektor: color": 0.4583333333333333, "vektor: number": 0.35, "r1 for the other job: gives the other person's value": 0.4444444444444444, "Qwen's own answer, round 1: the name": 0.46875, "Qwen's own answer, round 2: the value": 0.5625, "r1 nearest the name's first piece": 0.0, "round 2 query at r1's place nearest the name's first piece": 0.0, "the receiver reads r1: the name": 0.0, "the receiver reads r1 for the other job: the other name": 0.0}}
+{"step": 275, "loss": 4.874153224811698, "ce": 4.874153224811698, "skipped": 0}
+{"step": 300, "loss": 4.971936856234296, "ce": 4.971936856234296, "skipped": 0}
+{"step": 325, "loss": 4.9561683743236395, "ce": 4.9561683743236395, "skipped": 0}
+{"step": 350, "loss": 4.86689881601706, "ce": 4.86689881601706, "skipped": 0}
+{"step": 375, "loss": 4.739128583573105, "ce": 4.739128583573105, "skipped": 0}
+{"step": 400, "loss": 4.795603963655935, "ce": 4.795603963655935, "skipped": 0}
+{"step": 425, "loss": 4.72579009851415, "ce": 4.72579009851415, "skipped": 0}
+{"step": 450, "loss": 4.765619409385433, "ce": 4.765619409385433, "skipped": 0}
+{"step": 475, "loss": 4.6385517979717825, "ce": 4.6385517979717825, "skipped": 0}
+{"step": 500, "loss": 4.646144113077692, "ce": 4.646144113077692, "skipped": 0}
+{"step": 500, "eval": {"vektor": 0.453125, "r1 for the other job": 0.4375, "r1 from another card": 0.453125, "name in words": 0.96875, "round 1 in words": 0.46875, "vektor: city": 0.5, "vektor: color": 0.5, "vektor: number": 0.35, "r1 for the other job: gives the other person's value": 0.47619047619047616, "Qwen's own answer, round 1: the name": 0.5, "Qwen's own answer, round 2: the value": 0.5, "r1 nearest the name's first piece": 0.0, "round 2 query at r1's place nearest the name's first piece": 0.015625, "the receiver reads r1: the name": 0.0, "the receiver reads r1 for the other job: the other name": 0.0}}
+{"step": 525, "loss": 4.545691539751726, "ce": 4.545691539751726, "skipped": 0}
+{"step": 550, "loss": 4.4491321428549035, "ce": 4.4491321428549035, "skipped": 0}
+{"step": 575, "loss": 4.423533461609797, "ce": 4.423533461609797, "skipped": 0}
+{"step": 600, "loss": 4.305287063710232, "ce": 4.305287063710232, "skipped": 0}
+{"step": 625, "loss": 4.4943466875591636, "ce": 4.4943466875591636, "skipped": 0}
+{"step": 650, "loss": 4.403429368795451, "ce": 4.403429368795451, "skipped": 0}
+{"step": 675, "loss": 4.338409791210904, "ce": 4.338409791210904, "skipped": 0}
+{"step": 700, "loss": 4.351718166773788, "ce": 4.351718166773788, "skipped": 0}
+{"step": 725, "loss": 4.23909626284125, "ce": 4.23909626284125, "skipped": 0}
+{"step": 750, "loss": 4.336526515968387, "ce": 4.336526515968387, "skipped": 0}
+{"step": 750, "eval": {"vektor": 0.4375, "r1 for the other job": 0.421875, "r1 from another card": 0.46875, "name in words": 0.96875, "round 1 in words": 0.46875, "vektor: city": 0.45, "vektor: color": 0.4583333333333333, "vektor: number": 0.4, "r1 for the other job: gives the other person's value": 0.4444444444444444, "Qwen's own answer, round 1: the name": 0.5, "Qwen's own answer, round 2: the value": 0.546875, "r1 nearest the name's first piece": 0.0, "round 2 query at r1's place nearest the name's first piece": 0.015625, "the receiver reads r1: the name": 0.0, "the receiver reads r1 for the other job: the other name": 0.0}}
+{"step": 775, "loss": 4.208578862365421, "ce": 4.208578862365421, "skipped": 0}
+{"step": 800, "loss": 4.215989615957537, "ce": 4.215989615957537, "skipped": 0}
+{"step": 825, "loss": 4.104061019335824, "ce": 4.104061019335824, "skipped": 0}
+{"step": 850, "loss": 3.95202907750648, "ce": 3.95202907750648, "skipped": 0}
+{"step": 875, "loss": 4.073962231209802, "ce": 4.073962231209802, "skipped": 0}
+{"step": 900, "loss": 4.036493251568545, "ce": 4.036493251568545, "skipped": 0}
+{"step": 925, "loss": 3.9160699756236865, "ce": 3.9160699756236865, "skipped": 0}
+{"step": 950, "loss": 3.9310210522196067, "ce": 3.9310210522196067, "skipped": 0}
+{"step": 975, "loss": 3.8546196113810174, "ce": 3.8546196113810174, "skipped": 0}
+{"step": 1000, "loss": 3.9014842697549637, "ce": 3.9014842697549637, "skipped": 0}
+{"step": 1000, "eval": {"vektor": 0.4375, "r1 for the other job": 0.453125, "r1 from another card": 0.515625, "name in words": 0.96875, "round 1 in words": 0.515625, "vektor: city": 0.5, "vektor: color": 0.4583333333333333, "vektor: number": 0.35, "r1 for the other job: gives the other person's value": 0.3968253968253968, "Qwen's own answer, round 1: the name": 0.5625, "Qwen's own answer, round 2: the value": 0.546875, "r1 nearest the name's first piece": 0.0, "round 2 query at r1's place nearest the name's first piece": 0.0, "the receiver reads r1: the name": 0.0, "the receiver reads r1 for the other job: the other name": 0.0}}
+{"step": 1025, "loss": 3.772108649840179, "ce": 3.772108649840179, "skipped": 0}
+{"step": 1050, "loss": 3.7884274807650784, "ce": 3.7884274807650784, "skipped": 0}
+{"step": 1075, "loss": 3.8657989368791013, "ce": 3.8657989368791013, "skipped": 0}
+{"step": 1100, "loss": 3.765725723335845, "ce": 3.765725723335845, "skipped": 0}
+{"step": 1125, "loss": 3.6933872091347326, "ce": 3.6933872091347326, "skipped": 0}
+{"step": 1150, "loss": 3.667375123435561, "ce": 3.667375123435561, "skipped": 0}
+{"step": 1175, "loss": 3.7606583242973186, "ce": 3.7606583242973186, "skipped": 0}
+{"step": 1200, "loss": 3.602693442808446, "ce": 3.602693442808446, "skipped": 0}
+{"step": 1225, "loss": 3.66241554386515, "ce": 3.66241554386515, "skipped": 0}
+{"step": 1250, "loss": 3.6325043848141325, "ce": 3.6325043848141325, "skipped": 0}
+{"step": 1250, "eval": {"vektor": 0.46875, "r1 for the other job": 0.484375, "r1 from another card": 0.484375, "name in words": 0.96875, "round 1 in words": 0.515625, "vektor: city": 0.7, "vektor: color": 0.375, "vektor: number": 0.35, "r1 for the other job: gives the other person's value": 0.4126984126984127, "Qwen's own answer, round 1: the name": 0.578125, "Qwen's own answer, round 2: the value": 0.59375, "r1 nearest the name's first piece": 0.0, "round 2 query at r1's place nearest the name's first piece": 0.0, "the receiver reads r1: the name": 0.0, "the receiver reads r1 for the other job: the other name": 0.0}}
+{"step": 1275, "loss": 3.6055184788696497, "ce": 3.6055184788696497, "skipped": 0}
+{"step": 1300, "loss": 3.5306479326499742, "ce": 3.5306479326499742, "skipped": 0}
+{"step": 1325, "loss": 3.5918500111326392, "ce": 3.5918500111326392, "skipped": 0}
+{"step": 1350, "loss": 3.4821308617617794, "ce": 3.4821308617617794, "skipped": 0}
+{"step": 1375, "loss": 3.6423562798826277, "ce": 3.6423562798826277, "skipped": 0}
+{"step": 1400, "loss": 3.450068697190645, "ce": 3.450068697190645, "skipped": 0}
+{"step": 1425, "loss": 3.50017589601477, "ce": 3.50017589601477, "skipped": 0}
+{"step": 1450, "loss": 3.4935118417160824, "ce": 3.4935118417160824, "skipped": 0}
+{"step": 1475, "loss": 3.3776798058290294, "ce": 3.3776798058290294, "skipped": 0}
+{"step": 1500, "loss": 3.5204282347735205, "ce": 3.5204282347735205, "skipped": 0}
+{"step": 1500, "eval": {"vektor": 0.484375, "r1 for the other job": 0.515625, "r1 from another card": 0.421875, "name in words": 0.96875, "round 1 in words": 0.484375, "vektor: city": 0.7, "vektor: color": 0.4166666666666667, "vektor: number": 0.35, "r1 for the other job: gives the other person's value": 0.36507936507936506, "Qwen's own answer, round 1: the name": 0.515625, "Qwen's own answer, round 2: the value": 0.53125, "r1 nearest the name's first piece": 0.0, "round 2 query at r1's place nearest the name's first piece": 0.0, "the receiver reads r1: the name": 0.0, "the receiver reads r1 for the other job: the other name": 0.0}}
+{"step": 1525, "loss": 3.3899165509536915, "ce": 3.3899165509536915, "skipped": 0}
+{"step": 1550, "loss": 3.4766766984141126, "ce": 3.4766766984141126, "skipped": 0}
+{"step": 1575, "loss": 3.4557222811043, "ce": 3.4557222811043, "skipped": 0}
+{"step": 1600, "loss": 3.4325107087267206, "ce": 3.4325107087267206, "skipped": 0}
+{"step": 1625, "loss": 3.563398098000965, "ce": 3.563398098000965, "skipped": 0}
+{"step": 1650, "loss": 3.330596608859535, "ce": 3.330596608859535, "skipped": 0}
+{"step": 1675, "loss": 3.220150493377496, "ce": 3.220150493377496, "skipped": 0}
+{"step": 1700, "loss": 3.3507991870712055, "ce": 3.3507991870712055, "skipped": 0}
+{"step": 1725, "loss": 3.359625369697446, "ce": 3.359625369697446, "skipped": 0}
+{"step": 1750, "loss": 3.361457427384684, "ce": 3.361457427384684, "skipped": 0}
+{"step": 1750, "eval": {"vektor": 0.484375, "r1 for the other job": 0.5, "r1 from another card": 0.390625, "name in words": 0.96875, "round 1 in words": 0.4375, "vektor: city": 0.65, "vektor: color": 0.4583333333333333, "vektor: number": 0.35, "r1 for the other job: gives the other person's value": 0.38095238095238093, "Qwen's own answer, round 1: the name": 0.53125, "Qwen's own answer, round 2: the value": 0.578125, "r1 nearest the name's first piece": 0.0, "round 2 query at r1's place nearest the name's first piece": 0.0, "the receiver reads r1: the name": 0.0, "the receiver reads r1 for the other job: the other name": 0.015625}}
+{"step": 1775, "loss": 3.2467106160530403, "ce": 3.2467106160530403, "skipped": 0}
+{"step": 1800, "loss": 3.2737858332754524, "ce": 3.2737858332754524, "skipped": 0}
+{"step": 1825, "loss": 3.1836313879847395, "ce": 3.1836313879847395, "skipped": 0}
+{"step": 1850, "loss": 3.213565161957024, "ce": 3.213565161957024, "skipped": 0}
+{"step": 1875, "loss": 3.1266185066887235, "ce": 3.1266185066887235, "skipped": 0}
+{"step": 1900, "loss": 3.209168801960382, "ce": 3.209168801960382, "skipped": 0}
+{"step": 1925, "loss": 3.2676530418210294, "ce": 3.2676530418210294, "skipped": 0}
+{"step": 1950, "loss": 3.2779477178552807, "ce": 3.2779477178552807, "skipped": 0}
+{"step": 1975, "loss": 3.326115677619103, "ce": 3.326115677619103, "skipped": 0}
+{"step": 2000, "loss": 3.2436899499220377, "ce": 3.2436899499220377, "skipped": 0}
+{"step": 2000, "final": {"vektor": 0.43666666666666665, "r1 for the other job": 0.43, "r1 from another card": 0.42333333333333334, "name in words": 0.9466666666666667, "round 1 in words": 0.42333333333333334, "vektor: city": 0.5, "vektor: color": 0.47368421052631576, "vektor: number": 0.3565217391304348, "r1 for the other job: gives the other person's value": 0.43448275862068964, "Qwen's own answer, round 1: the name": 0.5166666666666667, "Qwen's own answer, round 2: the value": 0.53, "r1 nearest the name's first piece": 0.0, "round 2 query at r1's place nearest the name's first piece": 0.0, "the receiver reads r1: the name": 0.013333333333333334, "the receiver reads r1 for the other job: the other name": 0.01, "train_minutes": 45.79527986844381, "skipped_steps": 0}}

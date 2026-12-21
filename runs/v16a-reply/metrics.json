@@ -1,0 +1,14 @@
+{
+  "vektor": 0.6533333333333333,
+  "text question": 0.63,
+  "other query": 0.056666666666666664,
+  "no query": 0.02,
+  "wrong reply": 0.03,
+  "sender's own answer": 0.9533333333333334,
+  "vektor: city": 0.9910714285714286,
+  "vektor: color": 0.9594594594594594,
+  "vektor: number": 0.12280701754385964,
+  "other query: gives the other person's value": 0.624561403508772,
+  "train_minutes": 26.28540868361791,
+  "skipped_steps": 0
+}

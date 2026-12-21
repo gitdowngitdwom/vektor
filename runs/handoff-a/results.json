@@ -1,0 +1,51 @@
+{
+ "ms per card (median)": {
+  "Qwen reads the card": 124.31,
+  "Qwen writes a note": 5567.73,
+  "S reads the card": 118.52,
+  "S reads the note": 150.95,
+  "maps, memory": 5.3,
+  "maps, own": 5.56
+ },
+ "multiply-adds (median card)": {
+  "Qwen reads the card": 25410702336,
+  "Qwen writes a note": 109389434880,
+  "S reads the card": 22968299520,
+  "S reads the note": 39643914240,
+  "maps, memory": 1302855680,
+  "maps, own": 1339555840
+ },
+ "sizes (median)": {
+  "note pieces": 120.0,
+  "prompt pieces": 140.0,
+  "card pieces, Qwen": 71.0,
+  "note bytes": 518.5,
+  "card bytes": 235.5,
+  "memory bytes": 1781248.0
+ },
+ "notes keep facts": 0.533203125,
+ "device": "cpu",
+ "accuracy": {
+  "card to S": {
+   "original": 0.509765625,
+   "reworded": 0.44921875
+  },
+  "card to S trained": {
+   "original": 0.98828125,
+   "reworded": 0.984375
+  },
+  "note to S": {
+   "original": 0.388671875,
+   "reworded": 0.3525390625
+  },
+  "note to S trained": {
+   "original": 0.4375,
+   "reworded": 0.439453125
+  },
+  "memory to S": {
+   "original": 0.828125,
+   "reworded": 0.818359375
+  }
+ },
+ "done": true
+}

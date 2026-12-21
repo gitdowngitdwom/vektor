@@ -1,0 +1,12 @@
+from 8627 value vectors and 5227 name vectors of 1,000 training cards:
+  the direction alone tells first from second for 98.2% of value vectors, 99.9% of name vectors
+  mirroring moves a value vector by 1.25 on average (its length is 3.73); cosine between the value and name directions +0.92
+
+300 held-out questions    Vektor  other person   the first sentence's kind   position decides   position cannot
+as sent                    99.3%         1/284                        0/96              1/102              0/86
+values flipped             10.3%       267/283                       85/96             97/101             85/86
+names flipped               6.3%       281/285                       95/96            101/103             85/86
+both flipped               94.7%        16/285                       10/96              6/103              0/86
+values moved at random     87.0%        16/263                        8/85               6/99              2/79
+
+other person = answers that are the other person's value, of those that are either person's value, where the two differ

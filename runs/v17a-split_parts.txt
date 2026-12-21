@@ -1,0 +1,9 @@
+v17a-split: the receiver's answers on 300 held-out questions
+                                  original owner  other person  something else
+full                                         299             1               0
+question part only                           139           119              42
+swapped notes, same question                 183           107              10
+same notes, swapped question                 134           160               6
+question read without notes                  147           112              41
+
+query vector at the question's job word: cosine to the owner's first name piece -0.011, to the other person's -0.014; higher for the owner in 52.0% of questions

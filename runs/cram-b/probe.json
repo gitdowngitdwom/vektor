@@ -1,0 +1,72 @@
+{
+ "text": {
+  "original": 0.7969,
+  "reworded": 0.7969,
+  "reverse": 0.5156,
+  "yes/no": 0.4922,
+  "original n": 64,
+  "reworded n": 128,
+  "reverse n": 64,
+  "yes/no n": 128
+ },
+ "qa:1": {
+  "original": 1.0,
+  "reworded": 0.0938,
+  "reverse": 0.0,
+  "yes/no": 0.1719,
+  "original n": 64,
+  "reworded n": 128,
+  "reverse n": 64,
+  "yes/no n": 128
+ },
+ "qa:1 control": {
+  "original": 0.0,
+  "reworded": 0.0,
+  "reverse": 0.0,
+  "yes/no": 0.1484,
+  "original n": 64,
+  "reworded n": 128,
+  "reverse n": 64,
+  "yes/no n": 128
+ },
+ "both:1": {
+  "original": 0.9062,
+  "reworded": 0.125,
+  "reverse": 0.0,
+  "yes/no": 0.2891,
+  "original n": 64,
+  "reworded n": 128,
+  "reverse n": 64,
+  "yes/no n": 128
+ },
+ "both:1 control": {
+  "original": 0.0,
+  "reworded": 0.0,
+  "reverse": 0.0,
+  "yes/no": 0.2969,
+  "original n": 64,
+  "reworded n": 128,
+  "reverse n": 64,
+  "yes/no n": 128
+ },
+ "qa:10": {
+  "original": 1.0,
+  "reworded": 0.4531,
+  "reverse": 0.0,
+  "yes/no": 0.4062,
+  "original n": 64,
+  "reworded n": 128,
+  "reverse n": 64,
+  "yes/no n": 128
+ },
+ "qa:10 control": {
+  "original": 0.0,
+  "reworded": 0.0,
+  "reverse": 0.0,
+  "yes/no": 0.4297,
+  "original n": 64,
+  "reworded n": 128,
+  "reverse n": 64,
+  "yes/no n": 128
+ }
+}

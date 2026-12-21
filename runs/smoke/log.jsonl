@@ -1,0 +1,4 @@
+{"step": 1, "loss": 3.5345497131347656, "lr": 9.97534852915723e-06}
+{"step": 15, "eval": {"vektor": 0.015625, "wrong_message": 0.015625, "vektor_city": 0.0, "vektor_color": 0.07692307692307693, "vektor_number": 0.0}}
+{"step": 25, "loss": 3.4353234227504434, "lr": 2.0837513878610336e-05}
+{"step": 30, "final": {"vektor": 0.0, "wrong_message": 0.0, "text": 0.625, "vektor_city": 0.0, "vektor_number": 0.0, "recon_word_overlap": 0.0, "chance": 0.052314814814814814, "avg_card_tokens_receiver": 50.875, "message_vectors": 16, "train_minutes": 1.2141613801320394}}

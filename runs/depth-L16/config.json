@@ -1,0 +1,35 @@
+{
+  "command": "train",
+  "layers": [
+    0,
+    8,
+    16
+  ],
+  "mode": "replace",
+  "steps": 1500,
+  "warm": 250,
+  "aux": 0.0,
+  "batch": 8,
+  "lr": 0.0005,
+  "lr_warmup": 100,
+  "recon_frac": 0.25,
+  "eval_every": 250,
+  "eval_small": 64,
+  "eval_n": 300,
+  "seed": 31,
+  "out": "runs/depth-pilot",
+  "out_prefix": "runs/depth",
+  "tag": "",
+  "pilot_layers": [
+    8
+  ],
+  "check_layers": [
+    0,
+    12,
+    20
+  ],
+  "check_n": 16,
+  "oracle_n": 64,
+  "v15a": "runs/v15a-last-pieces/translator.pt",
+  "layer": 16
+}

@@ -1,0 +1,96 @@
+{
+ "metrics": {
+  "vektor": {
+   "right": 187,
+   "n": 300,
+   "other_person": 16,
+   "local": 0,
+   "wrong_but_a_value": 101,
+   "right_where_local_differs": [
+    96,
+    190
+   ],
+   "city": [
+    27,
+    93
+   ],
+   "city local": 0,
+   "city wrong but a value": 54,
+   "color": [
+    69,
+    97
+   ],
+   "color local": 0,
+   "color wrong but a value": 28,
+   "number": [
+    91,
+    110
+   ],
+   "number local": 0,
+   "number wrong but a value": 19
+  },
+  "wrong reply": {
+   "right": 10,
+   "n": 300,
+   "other_person": 6,
+   "local": 0,
+   "wrong_but_a_value": 143,
+   "right_where_local_differs": [
+    10,
+    190
+   ],
+   "city": [
+    4,
+    93
+   ],
+   "city local": 0,
+   "city wrong but a value": 18,
+   "color": [
+    6,
+    97
+   ],
+   "color local": 0,
+   "color wrong but a value": 58,
+   "number": [
+    0,
+    110
+   ],
+   "number local": 0,
+   "number wrong but a value": 67
+  },
+  "sender's own answer": {
+   "right": 125,
+   "n": 300,
+   "other_person": 15,
+   "local": 32,
+   "wrong_but_a_value": 15,
+   "right_where_local_differs": [
+    26,
+    190
+   ],
+   "city": [
+    1,
+    93
+   ],
+   "city local": 21,
+   "city wrong but a value": 0,
+   "color": [
+    25,
+    97
+   ],
+   "color local": 11,
+   "color wrong but a value": 5,
+   "number": [
+    99,
+    110
+   ],
+   "number local": 0,
+   "number wrong but a value": 10
+  }
+ },
+ "run": "runs/v17a-split",
+ "task": "split",
+ "style": "demo-space",
+ "prefix": "事実：",
+ "seconds": 67.73592400550842
+}

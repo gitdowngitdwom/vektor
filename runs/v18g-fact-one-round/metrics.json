@@ -1,0 +1,16 @@
+{
+  "vektor": 0.8066666666666666,
+  "text question": 0.5766666666666667,
+  "other query": 0.21666666666666667,
+  "no query": 0.02,
+  "wrong reply": 0.01,
+  "sender's own answer": 0.7633333333333333,
+  "vektor: city": 0.7555555555555555,
+  "vektor: color": 0.7263157894736842,
+  "vektor: number": 0.9130434782608695,
+  "query align_acc": 0.5939232048235441,
+  "query align_cos": 0.32301553299552516,
+  "other query: gives the other person's value": 0.7793103448275862,
+  "train_minutes": 35.01868026256561,
+  "skipped_steps": 0
+}

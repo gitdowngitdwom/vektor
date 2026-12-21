@@ -1,0 +1,275 @@
+{
+  "telepathy": 0.06333333333333334,
+  "telepathy_right": 19,
+  "telepathy_city": "10 of 112",
+  "telepathy_color": "7 of 74",
+  "telepathy_number": "2 of 114",
+  "telepathy_outcomes": {
+    "something else": 268,
+    "other person": 13,
+    "right": 19
+  },
+  "wrong_weights": 0.06666666666666667,
+  "wrong_weights_right": 20,
+  "wrong_weights_city": "8 of 112",
+  "wrong_weights_color": "10 of 74",
+  "wrong_weights_number": "2 of 114",
+  "wrong_weights_outcomes": {
+    "something else": 268,
+    "other person": 12,
+    "right": 20
+  },
+  "no_weights": 0.0,
+  "no_weights_right": 0,
+  "no_weights_city": "0 of 112",
+  "no_weights_color": "0 of 74",
+  "no_weights_number": "0 of 114",
+  "no_weights_outcomes": {
+    "empty": 295,
+    "something else": 5
+  },
+  "v15a_context": 0.96,
+  "v15a_context_right": 288,
+  "v15a_context_city": "110 of 112",
+  "v15a_context_color": "73 of 74",
+  "v15a_context_number": "105 of 114",
+  "v15a_context_outcomes": {
+    "right": 288,
+    "something else": 9,
+    "other person": 3
+  },
+  "n": 300,
+  "wrong_weights_from_written_card": 30,
+  "persist_cards": 300,
+  "persist_questions": 1800,
+  "persist_right": 90,
+  "persist_acc": 0.05,
+  "persist_all_six": 0,
+  "persist_right_per_card": {
+    "0": 220,
+    "1": 70,
+    "2": 10
+  },
+  "persist_by_kind": {
+    "city": "37 of 600",
+    "color": "47 of 600",
+    "number": "6 of 600"
+  },
+  "persist_by_person": {
+    "first": "35 of 900",
+    "second": "55 of 900"
+  },
+  "chance": 0.052314814814814814,
+  "train_minutes": 5.1,
+  "eval_minutes": 1.1,
+  "steps": 600,
+  "skipped_steps": 0,
+  "sizes": {
+    "message_floats": 7680,
+    "layers": [
+      4,
+      7,
+      10,
+      12,
+      15,
+      18,
+      21,
+      24
+    ],
+    "rank_per_layer": 8,
+    "update_floats_factored": 225280,
+    "update_dense_entries": 19660800,
+    "receiver_params": 361821120,
+    "writer_params": 21248008
+  },
+  "fire_map": {
+    "categories": [
+      "first token",
+      "asked name",
+      "rest of question",
+      "\\nAnswer:",
+      "answer"
+    ],
+    "by_position": [
+      [
+        1.32,
+        26.26,
+        60.88,
+        68.85,
+        43.64
+      ],
+      [
+        6.0,
+        36.76,
+        63.57,
+        81.7,
+        58.25
+      ],
+      [
+        12.17,
+        20.9,
+        36.68,
+        64.95,
+        41.51
+      ],
+      [
+        6.7,
+        37.46,
+        34.08,
+        24.77,
+        57.51
+      ],
+      [
+        18.12,
+        29.8,
+        24.3,
+        61.67,
+        41.52
+      ],
+      [
+        36.06,
+        17.77,
+        84.91,
+        146.45,
+        80.77
+      ],
+      [
+        23.44,
+        123.34,
+        100.9,
+        87.36,
+        252.9
+      ],
+      [
+        63.1,
+        128.0,
+        219.97,
+        492.3,
+        210.96
+      ]
+    ],
+    "memory_groups": [
+      "asked person: asked kind",
+      "asked person: other kinds",
+      "other person: asked kind",
+      "other person: other kinds",
+      "asked person's name",
+      "other person's name"
+    ],
+    "by_memory": {
+      "asked name": [
+        63.91,
+        63.94,
+        63.91,
+        63.93,
+        63.61,
+        63.62
+      ],
+      "last prompt position": [
+        138.93,
+        139.06,
+        138.86,
+        139.02,
+        138.73,
+        138.67
+      ]
+    }
+  },
+  "verify": [
+    {
+      "question": "What is Draash's lucky number?",
+      "answer": "49",
+      "max_abs_logit_diff_hook_vs_patched": 6.580352783203125e-05,
+      "max_abs_logit": 29.456581115722656,
+      "max_abs_logit_change_from_base": 23.42259979248047,
+      "dW_rank_per_layer": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "dW_over_W_frobenius_per_layer": [
+        0.7585,
+        0.66814,
+        0.62366,
+        0.56636,
+        0.57561,
+        0.69158,
+        0.66301,
+        0.88453
+      ],
+      "answer_hooked_fp32": "10",
+      "answer_patched_fp32": "10"
+    },
+    {
+      "question": "Where does Tomi live?",
+      "answer": "Lima",
+      "max_abs_logit_diff_hook_vs_patched": 5.7220458984375e-05,
+      "max_abs_logit": 23.11455535888672,
+      "max_abs_logit_change_from_base": 25.39167022705078,
+      "dW_rank_per_layer": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "dW_over_W_frobenius_per_layer": [
+        0.75923,
+        0.66873,
+        0.62427,
+        0.56692,
+        0.57611,
+        0.69212,
+        0.66368,
+        0.88545
+      ],
+      "answer_hooked_fp32": "Nairobi",
+      "answer_patched_fp32": "Nairobi"
+    },
+    {
+      "question": "What is Fenpolash's lucky number?",
+      "answer": "39",
+      "max_abs_logit_diff_hook_vs_patched": 7.677078247070312e-05,
+      "max_abs_logit": 24.338695526123047,
+      "max_abs_logit_change_from_base": 24.162063598632812,
+      "dW_rank_per_layer": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "dW_over_W_frobenius_per_layer": [
+        0.75859,
+        0.66823,
+        0.62376,
+        0.56648,
+        0.57569,
+        0.69164,
+        0.66311,
+        0.88468
+      ],
+      "answer_hooked_fp32": "10",
+      "answer_patched_fp32": "10"
+    }
+  ],
+  "context": {
+    "telepathy_prompt_tokens": 12.8,
+    "telepathy_message_positions": 0,
+    "v15a_prompt_positions": 23.8,
+    "v15a_message_positions": 8,
+    "text_prompt_tokens": 67.16,
+    "text_message_tokens": 51.36
+  }
+}

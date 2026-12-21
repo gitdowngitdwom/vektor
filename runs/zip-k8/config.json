@@ -1,0 +1,18 @@
+{
+ "k": 8,
+ "people": "2",
+ "steps": 2000,
+ "batch": 16,
+ "qa_per_card": 4,
+ "recon_weight": 1.0,
+ "qa_weight": 1.0,
+ "lr": 0.0003,
+ "d": 512,
+ "enc_layers": 2,
+ "query_layers": 4,
+ "eval_every": 250,
+ "eval_cards": 64,
+ "seed": 0,
+ "receiver": "Q",
+ "out": "runs/zip-k8"
+}

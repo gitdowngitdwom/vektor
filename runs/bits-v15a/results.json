@@ -1,0 +1,2298 @@
+{
+ "description": "Rate-distortion of the v15a message (8 vectors per card), text baselines and timing. Accuracy: run.is_correct on the 300 held-out questions of run.evaluate (random.Random(10_000)).",
+ "commands": [
+  "python3 gpu_lock.py --timeout 1800 -- sh -c 'python3 -u bits.py collect --out runs/bits-smoke --n-fit 200 --n-eval 32 && python3 -u bits.py fit --out runs/bits-smoke --vq-codes 256 --kmeans-iter 20 && python3 -u bits.py eval --out runs/bits-smoke --only full wrong text text-nodemo pq-pca-M8 pca64-b2 pca512 vq-256 pq-pca-M4@names && python3 -u bits.py speed --out runs/bits-smoke --n 6 --batches 2 && python3 -u bits.py collect' > runs/bits-smoke/smoke2.log 2>&1",
+  "python3 -u bits.py fit > runs/bits-v15a/fit.log 2>&1   # CPU only",
+  "python3 gpu_lock.py --timeout 3600 -- sh -c 'python3 -u bits.py speed; python3 -u bits.py eval --wait-fit 15 --max-minutes 17 --only \"*\" pq-pca-M1@names pq-pca-M1@values pq-pca-M2@names pq-pca-M2@values vq-4096@names vq-4096@values' > runs/bits-v15a/gpu1.log 2>&1   # its speed.json (shared GPU, sequential) kept as speed-run1-shared-sequential.json",
+  "python3 gpu_lock.py -- sh -c 'python3 -u bits.py eval --max-minutes 15 --only \"*\" pq-pca-M1@names pq-pca-M1@values pq-pca-M2@names pq-pca-M2@values; python3 -u bits.py speed --n 3 --batches 1 --out runs/bits-smoke-interleave && python3 -u bits.py speed' > runs/bits-v15a/gpu2.log 2>&1",
+  "python3 bits.py text",
+  "python3 bits.py report"
+ ],
+ "setup": {
+  "run": "runs/v15a-last-pieces",
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "sender_layer": 16,
+  "fit_cards": 3000,
+  "fit_vectors": 24000,
+  "fit_seed": 123,
+  "eval_cards": 300,
+  "eval_seed": 10000,
+  "questions_per_kind": {
+   "city": 112,
+   "color": 74,
+   "number": 114
+  },
+  "fit_eval_card_overlap": 0,
+  "direct_vs_out_z": {
+   "max_abs_diff": 6.556510925292969e-07,
+   "bf16_equal": 0.9998741319444444
+  },
+  "pca_variance_explained": {
+   "512": 1.0,
+   "128": 0.9955045230989928,
+   "64": 0.9811713768116752,
+   "32": 0.9258514202370088,
+   "16": 0.8307565400065711,
+   "8": 0.7391395720100249
+  }
+ },
+ "rate_distortion": [
+  {
+   "name": "full",
+   "label": "full message (z in float32)",
+   "bits_per_vector": 16384,
+   "quantized_vectors": 8,
+   "bits_per_card": 131072,
+   "entropy_bits_per_card": null,
+   "correct": 290,
+   "n": 300,
+   "accuracy": 0.9666666666666667,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     74,
+     74
+    ],
+    "number": [
+     106,
+     114
+    ]
+   },
+   "rel_mse": null,
+   "rel_mse_fit": null,
+   "cos_msg": null,
+   "same_answers_as_v15a": 298
+  },
+  {
+   "name": "wrong",
+   "label": "wrong card's message (control)",
+   "bits_per_vector": 0,
+   "quantized_vectors": 8,
+   "bits_per_card": 0,
+   "entropy_bits_per_card": null,
+   "correct": 12,
+   "n": 300,
+   "accuracy": 0.04,
+   "by_kind": {
+    "city": [
+     5,
+     112
+    ],
+    "color": [
+     6,
+     74
+    ],
+    "number": [
+     1,
+     114
+    ]
+   },
+   "rel_mse": null,
+   "rel_mse_fit": null,
+   "cos_msg": null,
+   "same_answers_as_v15a": 299
+  },
+  {
+   "name": "text",
+   "label": "English: the card in words (run.py's text prompt, one worked example)",
+   "bits_per_vector": null,
+   "quantized_vectors": null,
+   "bits_per_card": 202.55381141923803,
+   "entropy_bits_per_card": null,
+   "correct": 168,
+   "n": 300,
+   "accuracy": 0.56,
+   "by_kind": {
+    "city": [
+     69,
+     112
+    ],
+    "color": [
+     35,
+     74
+    ],
+    "number": [
+     64,
+     114
+    ]
+   },
+   "rel_mse": null,
+   "rel_mse_fit": null,
+   "cos_msg": null,
+   "same_answers_as_v15a": 40
+  },
+  {
+   "name": "text-nodemo",
+   "label": "English: the card in words, in the vectors' prompt",
+   "bits_per_vector": null,
+   "quantized_vectors": null,
+   "bits_per_card": 202.55381141923803,
+   "entropy_bits_per_card": null,
+   "correct": 28,
+   "n": 300,
+   "accuracy": 0.09333333333333334,
+   "by_kind": {
+    "city": [
+     11,
+     112
+    ],
+    "color": [
+     17,
+     74
+    ],
+    "number": [
+     0,
+     114
+    ]
+   },
+   "rel_mse": null,
+   "rel_mse_fit": null,
+   "cos_msg": null
+  },
+  {
+   "name": "pq-pca-M64",
+   "label": "PQ after PCA, M=64 x 256 codes",
+   "bits_per_vector": 512.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 4096.0,
+   "entropy_bits_per_card": 3894.5792482219404,
+   "correct": 289,
+   "n": 300,
+   "accuracy": 0.9633333333333334,
+   "by_kind": {
+    "city": [
+     109,
+     112
+    ],
+    "color": [
+     74,
+     74
+    ],
+    "number": [
+     106,
+     114
+    ]
+   },
+   "rel_mse": 0.004820387617732854,
+   "rel_mse_fit": 0.004414902794804598,
+   "cos_msg": 0.9998701214790344
+  },
+  {
+   "name": "pq-pca-M32",
+   "label": "PQ after PCA, M=32 x 256 codes",
+   "bits_per_vector": 256.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 2048.0,
+   "entropy_bits_per_card": 1959.6803396378566,
+   "correct": 288,
+   "n": 300,
+   "accuracy": 0.96,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     105,
+     114
+    ]
+   },
+   "rel_mse": 0.014339711833846752,
+   "rel_mse_fit": 0.013370685552377828,
+   "cos_msg": 0.9995017647743225
+  },
+  {
+   "name": "pq-pca-M16",
+   "label": "PQ after PCA, M=16 x 256 codes",
+   "bits_per_vector": 128.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 1024.0,
+   "entropy_bits_per_card": 991.7190109252779,
+   "correct": 283,
+   "n": 300,
+   "accuracy": 0.9433333333333334,
+   "by_kind": {
+    "city": [
+     109,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     101,
+     114
+    ]
+   },
+   "rel_mse": 0.03259534121433099,
+   "rel_mse_fit": 0.030926105914608197,
+   "cos_msg": 0.9984989166259766
+  },
+  {
+   "name": "pq-pca-M8",
+   "label": "PQ after PCA, M=8 x 256 codes",
+   "bits_per_vector": 64.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 512.0,
+   "entropy_bits_per_card": 498.2162133318151,
+   "correct": 281,
+   "n": 300,
+   "accuracy": 0.9366666666666666,
+   "by_kind": {
+    "city": [
+     108,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     100,
+     114
+    ]
+   },
+   "rel_mse": 0.05484299109609233,
+   "rel_mse_fit": 0.05259553331487608,
+   "cos_msg": 0.9968253374099731
+  },
+  {
+   "name": "pq-pca-M4",
+   "label": "PQ after PCA, M=4 x 256 codes",
+   "bits_per_vector": 32.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 256.0,
+   "entropy_bits_per_card": 249.38579056188027,
+   "correct": 265,
+   "n": 300,
+   "accuracy": 0.8833333333333333,
+   "by_kind": {
+    "city": [
+     108,
+     112
+    ],
+    "color": [
+     70,
+     74
+    ],
+    "number": [
+     87,
+     114
+    ]
+   },
+   "rel_mse": 0.07394324820641925,
+   "rel_mse_fit": 0.07103579235771207,
+   "cos_msg": 0.9950602054595947
+  },
+  {
+   "name": "pq-pca-M2",
+   "label": "PQ after PCA, M=2 x 256 codes",
+   "bits_per_vector": 16.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 128.0,
+   "entropy_bits_per_card": 124.78239794843964,
+   "correct": 239,
+   "n": 300,
+   "accuracy": 0.7966666666666666,
+   "by_kind": {
+    "city": [
+     107,
+     112
+    ],
+    "color": [
+     69,
+     74
+    ],
+    "number": [
+     63,
+     114
+    ]
+   },
+   "rel_mse": 0.08867637684965649,
+   "rel_mse_fit": 0.0859883727451305,
+   "cos_msg": 0.9935365915298462
+  },
+  {
+   "name": "pq-pca-M1",
+   "label": "PQ after PCA, M=1 x 256 codes",
+   "bits_per_vector": 8.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 64.0,
+   "entropy_bits_per_card": 62.78144754426998,
+   "correct": 210,
+   "n": 300,
+   "accuracy": 0.7,
+   "by_kind": {
+    "city": [
+     105,
+     112
+    ],
+    "color": [
+     68,
+     74
+    ],
+    "number": [
+     37,
+     114
+    ]
+   },
+   "rel_mse": 0.09869821743867503,
+   "rel_mse_fit": 0.09656082043720496,
+   "cos_msg": 0.9926337599754333
+  },
+  {
+   "name": "pq-raw-M64",
+   "label": "PQ, M=64 x 256 codes",
+   "bits_per_vector": 512.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 4096.0,
+   "entropy_bits_per_card": 4042.323970232012,
+   "correct": 275,
+   "n": 300,
+   "accuracy": 0.9166666666666666,
+   "by_kind": {
+    "city": [
+     109,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     93,
+     114
+    ]
+   },
+   "rel_mse": 0.07056351866293545,
+   "rel_mse_fit": 0.0673370150304289,
+   "cos_msg": 0.9972984790802002
+  },
+  {
+   "name": "pq-raw-M32",
+   "label": "PQ, M=32 x 256 codes",
+   "bits_per_vector": 256.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 2048.0,
+   "entropy_bits_per_card": 2018.6246667758596,
+   "correct": 258,
+   "n": 300,
+   "accuracy": 0.86,
+   "by_kind": {
+    "city": [
+     109,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     76,
+     114
+    ]
+   },
+   "rel_mse": 0.08748946549823641,
+   "rel_mse_fit": 0.0846183014801898,
+   "cos_msg": 0.9956932663917542
+  },
+  {
+   "name": "pq-raw-M16",
+   "label": "PQ, M=16 x 256 codes",
+   "bits_per_vector": 128.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 1024.0,
+   "entropy_bits_per_card": 1008.7522635244962,
+   "correct": 240,
+   "n": 300,
+   "accuracy": 0.8,
+   "by_kind": {
+    "city": [
+     108,
+     112
+    ],
+    "color": [
+     71,
+     74
+    ],
+    "number": [
+     61,
+     114
+    ]
+   },
+   "rel_mse": 0.09422269141303648,
+   "rel_mse_fit": 0.09168663459620127,
+   "cos_msg": 0.9946870803833008
+  },
+  {
+   "name": "pq-raw-M8",
+   "label": "PQ, M=8 x 256 codes",
+   "bits_per_vector": 64.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 512.0,
+   "entropy_bits_per_card": 503.8419262329354,
+   "correct": 233,
+   "n": 300,
+   "accuracy": 0.7766666666666666,
+   "by_kind": {
+    "city": [
+     107,
+     112
+    ],
+    "color": [
+     71,
+     74
+    ],
+    "number": [
+     55,
+     114
+    ]
+   },
+   "rel_mse": 0.09675213162752692,
+   "rel_mse_fit": 0.0945847225388518,
+   "cos_msg": 0.9940941333770752
+  },
+  {
+   "name": "pq-raw-M4",
+   "label": "PQ, M=4 x 256 codes",
+   "bits_per_vector": 32.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 256.0,
+   "entropy_bits_per_card": 251.64854915155902,
+   "correct": 226,
+   "n": 300,
+   "accuracy": 0.7533333333333333,
+   "by_kind": {
+    "city": [
+     108,
+     112
+    ],
+    "color": [
+     70,
+     74
+    ],
+    "number": [
+     48,
+     114
+    ]
+   },
+   "rel_mse": 0.09845642286528943,
+   "rel_mse_fit": 0.09600684482076507,
+   "cos_msg": 0.9936379790306091
+  },
+  {
+   "name": "pq-raw-M2",
+   "label": "PQ, M=2 x 256 codes",
+   "bits_per_vector": 16.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 128.0,
+   "entropy_bits_per_card": 125.95590297896393,
+   "correct": 222,
+   "n": 300,
+   "accuracy": 0.74,
+   "by_kind": {
+    "city": [
+     104,
+     112
+    ],
+    "color": [
+     71,
+     74
+    ],
+    "number": [
+     47,
+     114
+    ]
+   },
+   "rel_mse": 0.09848092387483456,
+   "rel_mse_fit": 0.09647218545078712,
+   "cos_msg": 0.9932346343994141
+  },
+  {
+   "name": "pq-raw-M1",
+   "label": "PQ, M=1 x 256 codes",
+   "bits_per_vector": 8.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 64.0,
+   "entropy_bits_per_card": 62.78144754426998,
+   "correct": 210,
+   "n": 300,
+   "accuracy": 0.7,
+   "by_kind": {
+    "city": [
+     105,
+     112
+    ],
+    "color": [
+     68,
+     74
+    ],
+    "number": [
+     37,
+     114
+    ]
+   },
+   "rel_mse": 0.09869821740288395,
+   "rel_mse_fit": 0.09656082043720583,
+   "cos_msg": 0.9926337599754333
+  },
+  {
+   "name": "vq-4096",
+   "label": "VQ, one k-means of 4096 codes",
+   "bits_per_vector": 12.0,
+   "quantized_vectors": 8,
+   "bits_per_card": 96.0,
+   "entropy_bits_per_card": 90.53412245461121,
+   "correct": 289,
+   "n": 300,
+   "accuracy": 0.9633333333333334,
+   "by_kind": {
+    "city": [
+     109,
+     112
+    ],
+    "color": [
+     74,
+     74
+    ],
+    "number": [
+     106,
+     114
+    ]
+   },
+   "rel_mse": 0.03194495798472286,
+   "rel_mse_fit": 0.014923817922476079,
+   "cos_msg": 0.9975757002830505
+  },
+  {
+   "name": "pca512",
+   "label": "PCA 512 (float32)",
+   "bits_per_vector": 16384,
+   "quantized_vectors": 8,
+   "bits_per_card": 131072,
+   "entropy_bits_per_card": null,
+   "correct": 290,
+   "n": 300,
+   "accuracy": 0.9666666666666667,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     74,
+     74
+    ],
+    "number": [
+     106,
+     114
+    ]
+   },
+   "rel_mse": 4.908011791752107e-30,
+   "rel_mse_fit": null,
+   "cos_msg": 1.0
+  },
+  {
+   "name": "pca512-b8",
+   "label": "PCA 512 x 8 bit",
+   "bits_per_vector": 4096,
+   "quantized_vectors": 8,
+   "bits_per_card": 32768,
+   "entropy_bits_per_card": 25860.229843357978,
+   "correct": 288,
+   "n": 300,
+   "accuracy": 0.96,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     105,
+     114
+    ]
+   },
+   "rel_mse": 3.6658033314663095e-05,
+   "rel_mse_fit": 3.516913660970302e-05,
+   "cos_msg": 0.9999967217445374
+  },
+  {
+   "name": "pca512-b4",
+   "label": "PCA 512 x 4 bit",
+   "bits_per_vector": 2048,
+   "quantized_vectors": 8,
+   "bits_per_card": 16384,
+   "entropy_bits_per_card": 9676.950481312479,
+   "correct": 288,
+   "n": 300,
+   "accuracy": 0.96,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     74,
+     74
+    ],
+    "number": [
+     104,
+     114
+    ]
+   },
+   "rel_mse": 0.008981121491513675,
+   "rel_mse_fit": 0.008978175055047726,
+   "cos_msg": 0.9991775751113892
+  },
+  {
+   "name": "pca512-b2",
+   "label": "PCA 512 x 2 bit",
+   "bits_per_vector": 1024,
+   "quantized_vectors": 8,
+   "bits_per_card": 8192,
+   "entropy_bits_per_card": 3691.590761932379,
+   "correct": 257,
+   "n": 300,
+   "accuracy": 0.8566666666666667,
+   "by_kind": {
+    "city": [
+     104,
+     112
+    ],
+    "color": [
+     71,
+     74
+    ],
+    "number": [
+     82,
+     114
+    ]
+   },
+   "rel_mse": 0.14009595327895225,
+   "rel_mse_fit": 0.13987967194219203,
+   "cos_msg": 0.9879998564720154
+  },
+  {
+   "name": "pca512-b1",
+   "label": "PCA 512 x 1 bit",
+   "bits_per_vector": 512,
+   "quantized_vectors": 8,
+   "bits_per_card": 4096,
+   "entropy_bits_per_card": 3157.682051300392,
+   "correct": 99,
+   "n": 300,
+   "accuracy": 0.33,
+   "by_kind": {
+    "city": [
+     41,
+     112
+    ],
+    "color": [
+     35,
+     74
+    ],
+    "number": [
+     23,
+     114
+    ]
+   },
+   "rel_mse": 0.7090619170688353,
+   "rel_mse_fit": 0.7058114548746921,
+   "cos_msg": 0.9404749274253845
+  },
+  {
+   "name": "pq-pca-M1@names",
+   "label": "PQ after PCA, M=1 x 256 codes, only the names quantized",
+   "bits_per_vector": 8.0,
+   "quantized_vectors": 2,
+   "bits_per_card": 16.0,
+   "entropy_bits_per_card": 15.695361886067495,
+   "correct": 273,
+   "n": 300,
+   "accuracy": 0.91,
+   "by_kind": {
+    "city": [
+     104,
+     112
+    ],
+    "color": [
+     70,
+     74
+    ],
+    "number": [
+     99,
+     114
+    ]
+   },
+   "rel_mse": 0.09869821743867503,
+   "rel_mse_fit": 0.09656082043720496,
+   "cos_msg": 0.9926337599754333
+  },
+  {
+   "name": "pq-pca-M1@values",
+   "label": "PQ after PCA, M=1 x 256 codes, only the values quantized",
+   "bits_per_vector": 8.0,
+   "quantized_vectors": 6,
+   "bits_per_card": 48.0,
+   "entropy_bits_per_card": 47.086085658202485,
+   "correct": 223,
+   "n": 300,
+   "accuracy": 0.7433333333333333,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     72,
+     74
+    ],
+    "number": [
+     41,
+     114
+    ]
+   },
+   "rel_mse": 0.09869821743867503,
+   "rel_mse_fit": 0.09656082043720496,
+   "cos_msg": 0.9926337599754333
+  },
+  {
+   "name": "pq-pca-M2@names",
+   "label": "PQ after PCA, M=2 x 256 codes, only the names quantized",
+   "bits_per_vector": 16.0,
+   "quantized_vectors": 2,
+   "bits_per_card": 32.0,
+   "entropy_bits_per_card": 31.19559948710991,
+   "correct": 278,
+   "n": 300,
+   "accuracy": 0.9266666666666666,
+   "by_kind": {
+    "city": [
+     107,
+     112
+    ],
+    "color": [
+     69,
+     74
+    ],
+    "number": [
+     102,
+     114
+    ]
+   },
+   "rel_mse": 0.08867637684965649,
+   "rel_mse_fit": 0.0859883727451305,
+   "cos_msg": 0.9935365915298462
+  },
+  {
+   "name": "pq-pca-M2@values",
+   "label": "PQ after PCA, M=2 x 256 codes, only the values quantized",
+   "bits_per_vector": 16.0,
+   "quantized_vectors": 6,
+   "bits_per_card": 96.0,
+   "entropy_bits_per_card": 93.58679846132972,
+   "correct": 248,
+   "n": 300,
+   "accuracy": 0.8266666666666667,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     72,
+     74
+    ],
+    "number": [
+     66,
+     114
+    ]
+   },
+   "rel_mse": 0.08867637684965649,
+   "rel_mse_fit": 0.0859883727451305,
+   "cos_msg": 0.9935365915298462
+  },
+  {
+   "name": "pca8-b1",
+   "label": "PCA 8 x 1 bit",
+   "bits_per_vector": 8,
+   "quantized_vectors": 8,
+   "bits_per_card": 64,
+   "entropy_bits_per_card": 58.72603334535709,
+   "correct": 9,
+   "n": 300,
+   "accuracy": 0.03,
+   "by_kind": {
+    "city": [
+     2,
+     112
+    ],
+    "color": [
+     5,
+     74
+    ],
+    "number": [
+     2,
+     114
+    ]
+   },
+   "rel_mse": 0.4878922372339862,
+   "rel_mse_fit": 0.48658382342547596,
+   "cos_msg": 0.9445132613182068
+  },
+  {
+   "name": "pca16-b1",
+   "label": "PCA 16 x 1 bit",
+   "bits_per_vector": 16,
+   "quantized_vectors": 8,
+   "bits_per_card": 128,
+   "entropy_bits_per_card": 122.09618871783655,
+   "correct": 34,
+   "n": 300,
+   "accuracy": 0.11333333333333333,
+   "by_kind": {
+    "city": [
+     4,
+     112
+    ],
+    "color": [
+     18,
+     74
+    ],
+    "number": [
+     12,
+     114
+    ]
+   },
+   "rel_mse": 0.5052187636535539,
+   "rel_mse_fit": 0.5016918282625897,
+   "cos_msg": 0.9435206055641174
+  },
+  {
+   "name": "pca8-b2",
+   "label": "PCA 8 x 2 bit",
+   "bits_per_vector": 16,
+   "quantized_vectors": 8,
+   "bits_per_card": 128,
+   "entropy_bits_per_card": 101.53367168655852,
+   "correct": 24,
+   "n": 300,
+   "accuracy": 0.08,
+   "by_kind": {
+    "city": [
+     5,
+     112
+    ],
+    "color": [
+     14,
+     74
+    ],
+    "number": [
+     5,
+     114
+    ]
+   },
+   "rel_mse": 0.30866567100706777,
+   "rel_mse_fit": 0.30937811233872065,
+   "cos_msg": 0.9789634346961975
+  },
+  {
+   "name": "pca32-b1",
+   "label": "PCA 32 x 1 bit",
+   "bits_per_vector": 32,
+   "quantized_vectors": 8,
+   "bits_per_card": 256,
+   "entropy_bits_per_card": 244.318731509801,
+   "correct": 78,
+   "n": 300,
+   "accuracy": 0.26,
+   "by_kind": {
+    "city": [
+     31,
+     112
+    ],
+    "color": [
+     32,
+     74
+    ],
+    "number": [
+     15,
+     114
+    ]
+   },
+   "rel_mse": 0.5421934828341636,
+   "rel_mse_fit": 0.538893042833564,
+   "cos_msg": 0.9421565532684326
+  },
+  {
+   "name": "pca16-b2",
+   "label": "PCA 16 x 2 bit",
+   "bits_per_vector": 32,
+   "quantized_vectors": 8,
+   "bits_per_card": 256,
+   "entropy_bits_per_card": 193.39857827022715,
+   "correct": 144,
+   "n": 300,
+   "accuracy": 0.48,
+   "by_kind": {
+    "city": [
+     51,
+     112
+    ],
+    "color": [
+     52,
+     74
+    ],
+    "number": [
+     41,
+     114
+    ]
+   },
+   "rel_mse": 0.24018353936560752,
+   "rel_mse_fit": 0.23956983946066543,
+   "cos_msg": 0.9831606149673462
+  },
+  {
+   "name": "pca8-b4",
+   "label": "PCA 8 x 4 bit",
+   "bits_per_vector": 32,
+   "quantized_vectors": 8,
+   "bits_per_card": 256,
+   "entropy_bits_per_card": 208.451807851868,
+   "correct": 30,
+   "n": 300,
+   "accuracy": 0.1,
+   "by_kind": {
+    "city": [
+     6,
+     112
+    ],
+    "color": [
+     16,
+     74
+    ],
+    "number": [
+     8,
+     114
+    ]
+   },
+   "rel_mse": 0.26340372159011693,
+   "rel_mse_fit": 0.2642811963586266,
+   "cos_msg": 0.9867903590202332
+  },
+  {
+   "name": "pca64-b1",
+   "label": "PCA 64 x 1 bit",
+   "bits_per_vector": 64,
+   "quantized_vectors": 8,
+   "bits_per_card": 512,
+   "entropy_bits_per_card": 467.8347222367889,
+   "correct": 106,
+   "n": 300,
+   "accuracy": 0.35333333333333333,
+   "by_kind": {
+    "city": [
+     44,
+     112
+    ],
+    "color": [
+     38,
+     74
+    ],
+    "number": [
+     24,
+     114
+    ]
+   },
+   "rel_mse": 0.6147246543083277,
+   "rel_mse_fit": 0.6120011441697915,
+   "cos_msg": 0.9414206743240356
+  },
+  {
+   "name": "pca32-b2",
+   "label": "PCA 32 x 2 bit",
+   "bits_per_vector": 64,
+   "quantized_vectors": 8,
+   "bits_per_card": 512,
+   "entropy_bits_per_card": 369.57269765225095,
+   "correct": 241,
+   "n": 300,
+   "accuracy": 0.8033333333333333,
+   "by_kind": {
+    "city": [
+     100,
+     112
+    ],
+    "color": [
+     68,
+     74
+    ],
+    "number": [
+     73,
+     114
+    ]
+   },
+   "rel_mse": 0.17164198707384268,
+   "rel_mse_fit": 0.17134671349651565,
+   "cos_msg": 0.9866310358047485
+  },
+  {
+   "name": "pca16-b4",
+   "label": "PCA 16 x 4 bit",
+   "bits_per_vector": 64,
+   "quantized_vectors": 8,
+   "bits_per_card": 512,
+   "entropy_bits_per_card": 417.3146322640584,
+   "correct": 197,
+   "n": 300,
+   "accuracy": 0.6566666666666666,
+   "by_kind": {
+    "city": [
+     69,
+     112
+    ],
+    "color": [
+     65,
+     74
+    ],
+    "number": [
+     63,
+     114
+    ]
+   },
+   "rel_mse": 0.1744936534030844,
+   "rel_mse_fit": 0.1740595169089925,
+   "cos_msg": 0.9922016263008118
+  },
+  {
+   "name": "pca8-b8",
+   "label": "PCA 8 x 8 bit",
+   "bits_per_vector": 64,
+   "quantized_vectors": 8,
+   "bits_per_card": 512,
+   "entropy_bits_per_card": 459.974514685994,
+   "correct": 33,
+   "n": 300,
+   "accuracy": 0.11,
+   "by_kind": {
+    "city": [
+     9,
+     112
+    ],
+    "color": [
+     16,
+     74
+    ],
+    "number": [
+     8,
+     114
+    ]
+   },
+   "rel_mse": 0.2600015244074407,
+   "rel_mse_fit": 0.2608737923644195,
+   "cos_msg": 0.987396240234375
+  },
+  {
+   "name": "pca128-b1",
+   "label": "PCA 128 x 1 bit",
+   "bits_per_vector": 128,
+   "quantized_vectors": 8,
+   "bits_per_card": 1024,
+   "entropy_bits_per_card": 849.0835523272052,
+   "correct": 102,
+   "n": 300,
+   "accuracy": 0.34,
+   "by_kind": {
+    "city": [
+     43,
+     112
+    ],
+    "color": [
+     37,
+     74
+    ],
+    "number": [
+     22,
+     114
+    ]
+   },
+   "rel_mse": 0.6817131836489554,
+   "rel_mse_fit": 0.678441332449659,
+   "cos_msg": 0.9405571222305298
+  },
+  {
+   "name": "pca64-b2",
+   "label": "PCA 64 x 2 bit",
+   "bits_per_vector": 128,
+   "quantized_vectors": 8,
+   "bits_per_card": 1024,
+   "entropy_bits_per_card": 657.4755770595685,
+   "correct": 252,
+   "n": 300,
+   "accuracy": 0.84,
+   "by_kind": {
+    "city": [
+     103,
+     112
+    ],
+    "color": [
+     70,
+     74
+    ],
+    "number": [
+     79,
+     114
+    ]
+   },
+   "rel_mse": 0.13973263006518744,
+   "rel_mse_fit": 0.1398043425246876,
+   "cos_msg": 0.9879200458526611
+  },
+  {
+   "name": "pca32-b4",
+   "label": "PCA 32 x 4 bit",
+   "bits_per_vector": 128,
+   "quantized_vectors": 8,
+   "bits_per_card": 1024,
+   "entropy_bits_per_card": 823.846641491653,
+   "correct": 280,
+   "n": 300,
+   "accuracy": 0.9333333333333333,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     97,
+     114
+    ]
+   },
+   "rel_mse": 0.08068863030663165,
+   "rel_mse_fit": 0.0805995370918276,
+   "cos_msg": 0.9968613982200623
+  },
+  {
+   "name": "pca16-b8",
+   "label": "PCA 16 x 8 bit",
+   "bits_per_vector": 128,
+   "quantized_vectors": 8,
+   "bits_per_card": 1024,
+   "entropy_bits_per_card": 923.818705145051,
+   "correct": 199,
+   "n": 300,
+   "accuracy": 0.6633333333333333,
+   "by_kind": {
+    "city": [
+     72,
+     112
+    ],
+    "color": [
+     66,
+     74
+    ],
+    "number": [
+     61,
+     114
+    ]
+   },
+   "rel_mse": 0.16971492657635667,
+   "rel_mse_fit": 0.16926233423872222,
+   "cos_msg": 0.9928820729255676
+  },
+  {
+   "name": "pca128-b2",
+   "label": "PCA 128 x 2 bit",
+   "bits_per_vector": 256,
+   "quantized_vectors": 8,
+   "bits_per_card": 2048,
+   "entropy_bits_per_card": 1101.4857932052096,
+   "correct": 255,
+   "n": 300,
+   "accuracy": 0.85,
+   "by_kind": {
+    "city": [
+     103,
+     112
+    ],
+    "color": [
+     71,
+     74
+    ],
+    "number": [
+     81,
+     114
+    ]
+   },
+   "rel_mse": 0.13934570006096178,
+   "rel_mse_fit": 0.1390997957123453,
+   "cos_msg": 0.9879984259605408
+  },
+  {
+   "name": "pca64-b4",
+   "label": "PCA 64 x 4 bit",
+   "bits_per_vector": 256,
+   "quantized_vectors": 8,
+   "bits_per_card": 2048,
+   "entropy_bits_per_card": 1551.2363788247546,
+   "correct": 286,
+   "n": 300,
+   "accuracy": 0.9533333333333334,
+   "by_kind": {
+    "city": [
+     109,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     104,
+     114
+    ]
+   },
+   "rel_mse": 0.026534085182098082,
+   "rel_mse_fit": 0.026736170374949644,
+   "cos_msg": 0.9988262057304382
+  },
+  {
+   "name": "pca32-b8",
+   "label": "PCA 32 x 8 bit",
+   "bits_per_vector": 256,
+   "quantized_vectors": 8,
+   "bits_per_card": 2048,
+   "entropy_bits_per_card": 1840.4763794212129,
+   "correct": 277,
+   "n": 300,
+   "accuracy": 0.9233333333333333,
+   "by_kind": {
+    "city": [
+     107,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     97,
+     114
+    ]
+   },
+   "rel_mse": 0.07426784576244695,
+   "rel_mse_fit": 0.0741738838715088,
+   "cos_msg": 0.9976114630699158
+  },
+  {
+   "name": "pca8",
+   "label": "PCA 8 (float32)",
+   "bits_per_vector": 256,
+   "quantized_vectors": 8,
+   "bits_per_card": 2048,
+   "entropy_bits_per_card": null,
+   "correct": 30,
+   "n": 300,
+   "accuracy": 0.1,
+   "by_kind": {
+    "city": [
+     8,
+     112
+    ],
+    "color": [
+     15,
+     74
+    ],
+    "number": [
+     7,
+     114
+    ]
+   },
+   "rel_mse": 0.2599880924177755,
+   "rel_mse_fit": null,
+   "cos_msg": 0.9873991012573242
+  },
+  {
+   "name": "pca128-b4",
+   "label": "PCA 128 x 4 bit",
+   "bits_per_vector": 512,
+   "quantized_vectors": 8,
+   "bits_per_card": 4096,
+   "entropy_bits_per_card": 2715.76250891123,
+   "correct": 289,
+   "n": 300,
+   "accuracy": 0.9633333333333334,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     74,
+     74
+    ],
+    "number": [
+     105,
+     114
+    ]
+   },
+   "rel_mse": 0.013223943971051512,
+   "rel_mse_fit": 0.013175150122495871,
+   "cos_msg": 0.9991364479064941
+  },
+  {
+   "name": "pca64-b8",
+   "label": "PCA 64 x 8 bit",
+   "bits_per_vector": 512,
+   "quantized_vectors": 8,
+   "bits_per_card": 4096,
+   "entropy_bits_per_card": 3585.8699828456934,
+   "correct": 284,
+   "n": 300,
+   "accuracy": 0.9466666666666667,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     72,
+     74
+    ],
+    "number": [
+     102,
+     114
+    ]
+   },
+   "rel_mse": 0.018658962133353503,
+   "rel_mse_fit": 0.01885961626091841,
+   "cos_msg": 0.9996269941329956
+  },
+  {
+   "name": "pca16",
+   "label": "PCA 16 (float32)",
+   "bits_per_vector": 512,
+   "quantized_vectors": 8,
+   "bits_per_card": 4096,
+   "entropy_bits_per_card": null,
+   "correct": 200,
+   "n": 300,
+   "accuracy": 0.6666666666666666,
+   "by_kind": {
+    "city": [
+     73,
+     112
+    ],
+    "color": [
+     66,
+     74
+    ],
+    "number": [
+     61,
+     114
+    ]
+   },
+   "rel_mse": 0.16969597473499337,
+   "rel_mse_fit": null,
+   "cos_msg": 0.9928851127624512
+  },
+  {
+   "name": "pca128-b8",
+   "label": "PCA 128 x 8 bit",
+   "bits_per_vector": 1024,
+   "quantized_vectors": 8,
+   "bits_per_card": 8192,
+   "entropy_bits_per_card": 6767.095875267831,
+   "correct": 290,
+   "n": 300,
+   "accuracy": 0.9666666666666667,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     74,
+     74
+    ],
+    "number": [
+     106,
+     114
+    ]
+   },
+   "rel_mse": 0.004576488925127793,
+   "rel_mse_fit": 0.004529482515200919,
+   "cos_msg": 0.9999533295631409
+  },
+  {
+   "name": "pca32",
+   "label": "PCA 32 (float32)",
+   "bits_per_vector": 1024,
+   "quantized_vectors": 8,
+   "bits_per_card": 8192,
+   "entropy_bits_per_card": null,
+   "correct": 278,
+   "n": 300,
+   "accuracy": 0.9266666666666666,
+   "by_kind": {
+    "city": [
+     108,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     97,
+     114
+    ]
+   },
+   "rel_mse": 0.07424216470573818,
+   "rel_mse_fit": null,
+   "cos_msg": 0.9976147413253784
+  },
+  {
+   "name": "pca64",
+   "label": "PCA 64 (float32)",
+   "bits_per_vector": 2048,
+   "quantized_vectors": 8,
+   "bits_per_card": 16384,
+   "entropy_bits_per_card": null,
+   "correct": 286,
+   "n": 300,
+   "accuracy": 0.9533333333333334,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     73,
+     74
+    ],
+    "number": [
+     103,
+     114
+    ]
+   },
+   "rel_mse": 0.018627546630271215,
+   "rel_mse_fit": null,
+   "cos_msg": 0.9996302127838135
+  },
+  {
+   "name": "pca128",
+   "label": "PCA 128 (float32)",
+   "bits_per_vector": 4096,
+   "quantized_vectors": 8,
+   "bits_per_card": 32768,
+   "entropy_bits_per_card": null,
+   "correct": 288,
+   "n": 300,
+   "accuracy": 0.96,
+   "by_kind": {
+    "city": [
+     110,
+     112
+    ],
+    "color": [
+     72,
+     74
+    ],
+    "number": [
+     106,
+     114
+    ]
+   },
+   "rel_mse": 0.004542034598811668,
+   "rel_mse_fit": null,
+   "cos_msg": 0.9999566674232483
+  }
+ ],
+ "text_baselines": {
+  "n_cards": 300,
+  "qwen": {
+   "tokenizer": "Qwen/Qwen2.5-0.5B-Instruct",
+   "vocab": 151665,
+   "bits_per_token": 17.21052866514822,
+   "tokens": {
+    "median": 50.0,
+    "p10": 47,
+    "p90": 54,
+    "mean": 50.32666666666667,
+    "n": 300
+   },
+   "tokens_bits": {
+    "median": 860.5264332574111,
+    "p10": 808.8948472619663,
+    "p90": 929.368547918004,
+    "mean": 866.1485392880261,
+    "n": 300
+   },
+   "tokens_with_prefix": {
+    "median": 53.0,
+    "p10": 49,
+    "p90": 56,
+    "mean": 53.156666666666666,
+    "n": 300
+   }
+  },
+  "smol": {
+   "tokenizer": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "vocab": 49152,
+   "bits_per_token": 15.584962500721156,
+   "tokens": {
+    "median": 52.0,
+    "p10": 47,
+    "p90": 56,
+    "mean": 51.556666666666665,
+    "n": 300
+   },
+   "tokens_bits": {
+    "median": 810.4180500375002,
+    "p10": 732.4932375338943,
+    "p90": 872.7579000403847,
+    "mean": 803.5087166621804,
+    "n": 300
+   }
+  },
+  "utf8_bytes": {
+   "median": 165.0,
+   "p10": 156,
+   "p90": 173,
+   "mean": 164.7,
+   "n": 300
+  },
+  "utf8_bits": {
+   "median": 1320.0,
+   "p10": 1248,
+   "p90": 1384,
+   "mean": 1317.6,
+   "n": 300
+  },
+  "deflate_bits": {
+   "median": 784.0,
+   "p10": 752,
+   "p90": 816,
+   "mean": 784.5866666666667,
+   "n": 300
+  },
+  "information": {
+   "distinct_names": 8400,
+   "syllable_sequences": 8400,
+   "bits_per_name": 11.804820237218408,
+   "bits_ordered_pair": 23.60997789893287,
+   "bits_per_value": {
+    "city": 4.0,
+    "color": 3.584962500721156,
+    "number": 6.491853096329675
+   },
+   "values_bits": 28.153631194101663,
+   "facts_bits": 50.76360909303453,
+   "sentence_order_bits": 9.491853096329674,
+   "card_text_bits": 60.25546218936421,
+   "lists": {
+    "cities": 16,
+    "colors": 12,
+    "numbers": 90
+   },
+   "note": "facts_bits: both names and all six values with their owners (the pair of names unordered); card_text_bits adds the order of the six sentences (6! orders). Answering any question needs the six values (values_bits) plus enough of the names to tell the asked person from the other."
+  },
+  "lm_code_length": {
+   "qwen": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "context": "Facts:",
+    "n_cards": 300,
+    "bits_per_card": {
+     "median": 202.23583554867668,
+     "p10": 182.4423880332674,
+     "p90": 223.08125553599393,
+     "mean": 202.55381141923803,
+     "n": 300
+    },
+    "bits_per_fact": {
+     "median": 33.70597259144611,
+     "p10": 30.407064672211234,
+     "p90": 37.18020925599899,
+     "mean": 33.758968569873005,
+     "n": 300
+    },
+    "bits_per_token": {
+     "median": 4.072910475366115,
+     "p10": 3.609781318727822,
+     "p90": 4.383818391341525,
+     "mean": 4.043717546360665,
+     "n": 300
+    }
+   },
+   "smol": {
+    "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "context": "Facts:",
+    "n_cards": 300,
+    "bits_per_card": {
+     "median": 218.36735691713227,
+     "p10": 199.75173464994876,
+     "p90": 238.26836375825235,
+     "mean": 219.25155650657422,
+     "n": 300
+    },
+    "bits_per_fact": {
+     "median": 36.39455948618871,
+     "p10": 33.29195577499146,
+     "p90": 39.71139395970872,
+     "mean": 36.541926084429036,
+     "n": 300
+    },
+    "bits_per_token": {
+     "median": 4.278912031975891,
+     "p10": 3.849710614735587,
+     "p90": 4.694671417115593,
+     "mean": 4.278154160895488,
+     "n": 300
+    }
+   },
+   "headline": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "bits_per_card": 202.55381141923803,
+    "bits_per_fact": 33.758968569873005,
+    "note": "the smaller of the two models' mean code lengths"
+   }
+  }
+ },
+ "speed": {
+  "device": "mps",
+  "torch": "2.11.0",
+  "n_cards": 50,
+  "batch16_batches": 6,
+  "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "sender_dtype": "bfloat16",
+  "receiver_dtype": "bfloat16",
+  "other_gpu_jobs": [
+   {
+    "phase": "start",
+    "minute": 0.0,
+    "others": []
+   },
+   {
+    "phase": "warmed up (batch 1)",
+    "minute": 1.4,
+    "others": []
+   },
+   {
+    "phase": "batch 1 timed",
+    "minute": 2.7,
+    "others": []
+   },
+   {
+    "phase": "batch 16 timed",
+    "minute": 4.8,
+    "others": []
+   }
+  ],
+  "mode": "interleaved: every step runs on card 1, then every step on card 2, ...; so each route meets the same background load if another job shares the GPU. A full warm-up pass of every step on every card comes first.",
+  "sender_vectors_b1": {
+   "median": 54.92652102839202,
+   "p10": 53.463999880477786,
+   "p90": 57.75041598826647,
+   "mean": 55.365027538500726,
+   "n": 50
+  },
+  "sender_qwen_forward_only_b1": {
+   "median": 46.41716694459319,
+   "p10": 46.16054194048047,
+   "p90": 46.899041859433055,
+   "mean": 46.48179754149169,
+   "n": 50
+  },
+  "sender_write_text_b1": {
+   "median": 1121.5109374606982,
+   "p10": 1075.2143750432879,
+   "p90": 1194.2287080455571,
+   "mean": 1130.0590666942298,
+   "n": 50
+  },
+  "receiver_read_vectors_b1": {
+   "median": 38.06487494148314,
+   "p10": 34.43862497806549,
+   "p90": 40.908082854002714,
+   "mean": 38.45281918998808,
+   "n": 50
+  },
+  "receiver_read_text_b1": {
+   "median": 51.45747947972268,
+   "p10": 43.48733299411833,
+   "p90": 52.67858295701444,
+   "mean": 49.99988258816302,
+   "n": 50
+  },
+  "receiver_answer_vectors_b1": {
+   "median": 70.74075005948544,
+   "p10": 51.62870907224715,
+   "p90": 92.1487919986248,
+   "mean": 73.17783835809678,
+   "n": 50
+  },
+  "receiver_answer_text_b1": {
+   "median": 47.43577097542584,
+   "p10": 39.62554200552404,
+   "p90": 179.14279201067984,
+   "mean": 65.9215725120157,
+   "n": 50
+  },
+  "receiver_answer_text_demo_b1": {
+   "median": 101.16464598104358,
+   "p10": 80.36199980415404,
+   "p90": 123.9836250897497,
+   "mean": 101.10500080510974,
+   "n": 50
+  },
+  "sender_write_text_b1_prefill": {
+   "median": 63.19445848930627,
+   "p10": 60.47395896166563,
+   "p90": 64.28958289325237,
+   "mean": 62.694505038671196,
+   "n": 50
+  },
+  "sender_write_text_b1_ms_per_new_token": {
+   "median": 21.664225963090928,
+   "p10": 21.561043370249017,
+   "p90": 21.817137674509507,
+   "mean": 21.68299568732032,
+   "n": 50
+  },
+  "sender_write_text_prompt_tokens": {
+   "median": 84.0,
+   "p10": 82,
+   "p90": 87,
+   "mean": 84.22,
+   "n": 50
+  },
+  "sender_write_text_new_tokens": {
+   "median": 50.0,
+   "p10": 48,
+   "p90": 53,
+   "mean": 50.22,
+   "n": 50
+  },
+  "sender_write_text_forced_length_copied_exactly": 11,
+  "sender_write_text_free_tokens": {
+   "median": 55.0,
+   "p10": 43,
+   "p90": 89,
+   "mean": 62.58,
+   "n": 50
+  },
+  "sender_write_text_free_copied_exactly": 11,
+  "sender_write_text_free_examples": [
+   {
+    "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+    "written": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red.",
+    "tokens": 42,
+    "card_tokens": 49
+   },
+   {
+    "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+    "written": "Tomi lives in Lima, Peru. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi, Kenya.",
+    "tokens": 53,
+    "card_tokens": 49
+   },
+   {
+    "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+    "written": "Miquino lives in Dublin, Ireland. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul, South Korea. Miquino likes the color white. Miquino's lucky number is 86.",
+    "tokens": 57,
+    "card_tokens": 52
+   }
+  ],
+  "receiver_text_tokens": {
+   "median": 68.0,
+   "p10": 63,
+   "p90": 71,
+   "mean": 67.56,
+   "n": 50
+  },
+  "receiver_vector_prompt_positions": {
+   "median": 24.0,
+   "p10": 22,
+   "p90": 25,
+   "mean": 23.8,
+   "n": 50
+  },
+  "answers_right": {
+   "vectors": 49,
+   "text": 1,
+   "text_demo": 29,
+   "n": 50
+  },
+  "end_to_end_vectors_b1": {
+   "median": 124.64697915129364,
+   "p10": 105.66245880909264,
+   "p90": 149.36691708862782,
+   "mean": 128.5428658965975,
+   "n": 50
+  },
+  "end_to_end_words_b1": {
+   "median": 1227.167166536674,
+   "p10": 1177.801457932219,
+   "p90": 1296.8820410314947,
+   "mean": 1231.1640674993396,
+   "n": 50
+  },
+  "end_to_end_words_nodemo_b1": {
+   "median": 1170.6155420979485,
+   "p10": 1116.0172510426491,
+   "p90": 1311.2950411159545,
+   "mean": 1195.9806392062455,
+   "n": 50
+  },
+  "sender_vectors_b16": {
+   "median": 385.3033329360187,
+   "p10": 367.3917499836534,
+   "p90": 386.9242910295725,
+   "mean": 382.1789303328842,
+   "n": 6
+  },
+  "sender_write_text_b16": {
+   "median": 2581.5135625889525,
+   "p10": 2441.2772920913994,
+   "p90": 2588.0223331041634,
+   "mean": 2555.009666713886,
+   "n": 6
+  },
+  "receiver_read_vectors_b16": {
+   "median": 151.0761040262878,
+   "p10": 149.43400002084672,
+   "p90": 151.8342918716371,
+   "mean": 151.19848602140942,
+   "n": 6
+  },
+  "receiver_read_text_b16": {
+   "median": 389.610979356803,
+   "p10": 375.4034168086946,
+   "p90": 394.5092500653118,
+   "mean": 389.66600693917525,
+   "n": 6
+  },
+  "sender_write_text_b16_same_tokens_as_b1": [
+   15,
+   16
+  ],
+  "seconds": 287.1298270225525
+ },
+ "speed_other_runs": {
+  "speed-run1-shared-sequential": {
+   "device": "mps",
+   "torch": "2.11.0",
+   "n_cards": 50,
+   "batch16_batches": 6,
+   "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+   "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "sender_dtype": "bfloat16",
+   "receiver_dtype": "bfloat16",
+   "other_gpu_jobs": [
+    {
+     "phase": "start",
+     "minute": 0.0,
+     "others": [
+      "python3 -u telepathy.py --steps 600 --eval-every 150 --out runs/telepathy-a"
+     ]
+    },
+    {
+     "phase": "vector route timed",
+     "minute": 0.6,
+     "others": [
+      "python3 -u telepathy.py --steps 600 --eval-every 150 --out runs/telepathy-a"
+     ]
+    },
+    {
+     "phase": "words route timed",
+     "minute": 5.8,
+     "others": [
+      "python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1"
+     ]
+    },
+    {
+     "phase": "receiver timed",
+     "minute": 7.3,
+     "others": [
+      "python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1"
+     ]
+    },
+    {
+     "phase": "batch 16 timed",
+     "minute": 8.9,
+     "others": [
+      "python3 -u hub.py --learn WS RQ --pairs S>S Q>Q --align-steps 300 --recon-frac 0.25 --steps 3000 --seed 22 --out runs/h1"
+     ]
+    }
+   ],
+   "sender_vectors_b1": {
+    "median": 73.9431040128693,
+    "p10": 59.287416050210595,
+    "p90": 112.35195794142783,
+    "mean": 81.07461497187614,
+    "n": 50
+   },
+   "sender_qwen_forward_only_b1": {
+    "median": 68.19489598274231,
+    "p10": 52.46083391830325,
+    "p90": 119.69437496736646,
+    "mean": 76.83126246090978,
+    "n": 50
+   },
+   "sender_write_text_b1": {
+    "median": 1979.2599375359714,
+    "p10": 1862.2095838654786,
+    "p90": 2120.204957900569,
+    "mean": 1999.2470642505214,
+    "n": 50
+   },
+   "sender_write_text_b1_prefill": {
+    "median": 94.25702097360045,
+    "p10": 82.20595796592534,
+    "p90": 123.28429194167256,
+    "mean": 99.16433171834797,
+    "n": 50
+   },
+   "sender_write_text_b1_ms_per_new_token": {
+    "median": 38.45719682780758,
+    "p10": 37.18847794202613,
+    "p90": 39.44000076417896,
+    "mean": 38.6087947977226,
+    "n": 50
+   },
+   "sender_write_text_prompt_tokens": {
+    "median": 84.0,
+    "p10": 82,
+    "p90": 87,
+    "mean": 84.22,
+    "n": 50
+   },
+   "sender_write_text_new_tokens": {
+    "median": 50.0,
+    "p10": 48,
+    "p90": 53,
+    "mean": 50.22,
+    "n": 50
+   },
+   "sender_write_text_forced_length_copied_exactly": 11,
+   "sender_write_text_free_tokens": {
+    "median": 55.0,
+    "p10": 43,
+    "p90": 89,
+    "mean": 62.58,
+    "n": 50
+   },
+   "sender_write_text_free_copied_exactly": 11,
+   "sender_write_text_free_examples": [
+    {
+     "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+     "written": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red.",
+     "tokens": 42,
+     "card_tokens": 49
+    },
+    {
+     "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+     "written": "Tomi lives in Lima, Peru. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi, Kenya.",
+     "tokens": 53,
+     "card_tokens": 49
+    },
+    {
+     "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+     "written": "Miquino lives in Dublin, Ireland. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul, South Korea. Miquino likes the color white. Miquino's lucky number is 86.",
+     "tokens": 57,
+     "card_tokens": 52
+    }
+   ],
+   "receiver_read_vectors_b1": {
+    "median": 69.2087288480252,
+    "p10": 50.527624785900116,
+    "p90": 83.31004111096263,
+    "mean": 67.70989834796637,
+    "n": 50
+   },
+   "receiver_read_text_b1": {
+    "median": 99.24295800738037,
+    "p10": 76.64733286947012,
+    "p90": 114.9400828871876,
+    "mean": 97.25680669769645,
+    "n": 50
+   },
+   "receiver_answer_vectors_b1": {
+    "median": 138.33454146515578,
+    "p10": 99.18070887215436,
+    "p90": 193.44470789656043,
+    "mean": 145.95394755713642,
+    "n": 50
+   },
+   "receiver_answer_text_b1": {
+    "median": 94.95539544150233,
+    "p10": 75.71454183198512,
+    "p90": 384.5275000203401,
+    "mean": 133.0948134046048,
+    "n": 50
+   },
+   "receiver_answer_text_demo_b1": {
+    "median": 184.44493738934398,
+    "p10": 141.3896658923477,
+    "p90": 245.53670804016292,
+    "mean": 190.0925133563578,
+    "n": 50
+   },
+   "receiver_text_tokens": {
+    "median": 68.0,
+    "p10": 63,
+    "p90": 71,
+    "mean": 67.56,
+    "n": 50
+   },
+   "receiver_vector_prompt_positions": {
+    "median": 24.0,
+    "p10": 22,
+    "p90": 25,
+    "mean": 23.8,
+    "n": 50
+   },
+   "answers_right": {
+    "vectors": 49,
+    "text": 1,
+    "text_demo": 29,
+    "n": 50
+   },
+   "end_to_end_vectors_b1": {
+    "median": 231.49016709066927,
+    "p10": 172.23424976691604,
+    "p90": 268.84141587652266,
+    "mean": 227.02856252901256,
+    "n": 50
+   },
+   "end_to_end_words_b1": {
+    "median": 2184.3943959102035,
+    "p10": 2028.2128339167684,
+    "p90": 2303.0334999784827,
+    "mean": 2189.339577606879,
+    "n": 50
+   },
+   "end_to_end_words_nodemo_b1": {
+    "median": 2110.1077920757234,
+    "p10": 1934.4490841031075,
+    "p90": 2363.0541670136154,
+    "mean": 2132.341877655126,
+    "n": 50
+   },
+   "sender_vectors_b16": {
+    "median": 573.9070620620623,
+    "p10": 544.5653339847922,
+    "p90": 597.7886249311268,
+    "mean": 578.1620138247187,
+    "n": 6
+   },
+   "sender_write_text_b16": {
+    "median": 5355.626604519784,
+    "p10": 5198.15866695717,
+    "p90": 5372.321832925081,
+    "mean": 5325.470944478487,
+    "n": 6
+   },
+   "sender_write_text_b16_same_tokens_as_b1": [
+    15,
+    16
+   ],
+   "receiver_read_vectors_b16": {
+    "median": 267.2207705909386,
+    "p10": 226.9908341113478,
+    "p90": 285.89587518945336,
+    "mean": 261.2070209579542,
+    "n": 6
+   },
+   "receiver_read_text_b16": {
+    "median": 571.5751454699785,
+    "p10": 539.3882081843913,
+    "p90": 589.6148749161512,
+    "mean": 571.9762221754839,
+    "n": 6
+   },
+   "seconds": 533.4344036579132
+  },
+  "smoke-exclusive-n6": {
+   "device": "mps",
+   "torch": "2.11.0",
+   "n_cards": 6,
+   "batch16_batches": 2,
+   "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+   "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "sender_dtype": "bfloat16",
+   "receiver_dtype": "bfloat16",
+   "sender_vectors_b1": {
+    "median": 49.28260459564626,
+    "p10": 48.673874931409955,
+    "p90": 49.53445796854794,
+    "mean": 49.24397236512353,
+    "n": 6
+   },
+   "sender_qwen_forward_only_b1": {
+    "median": 46.03222955483943,
+    "p10": 45.638290932402015,
+    "p90": 46.26174992881715,
+    "mean": 46.013715327717364,
+    "n": 6
+   },
+   "sender_write_text_b1": {
+    "median": 1123.2649375451729,
+    "p10": 1065.1363329961896,
+    "p90": 1155.0053330138326,
+    "mean": 1118.240708174805,
+    "n": 6
+   },
+   "sender_write_text_b1_prefill": {
+    "median": 59.013979393057525,
+    "p10": 58.6282501462847,
+    "p90": 59.979790821671486,
+    "mean": 59.702097166640065,
+    "n": 6
+   },
+   "sender_write_text_b1_ms_per_new_token": {
+    "median": 21.463118749214154,
+    "p10": 21.409229593391114,
+    "p90": 21.48926306022879,
+    "mean": 21.45581002710279,
+    "n": 6
+   },
+   "sender_write_text_prompt_tokens": {
+    "median": 84.5,
+    "p10": 82,
+    "p90": 86,
+    "mean": 84.33333333333333,
+    "n": 6
+   },
+   "sender_write_text_new_tokens": {
+    "median": 50.5,
+    "p10": 48,
+    "p90": 52,
+    "mean": 50.333333333333336,
+    "n": 6
+   },
+   "sender_write_text_copied_exactly": 1,
+   "sender_write_text_example": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red.",
+   "receiver_read_vectors_b1": {
+    "median": 30.990104074589908,
+    "p10": 30.495333950966597,
+    "p90": 31.01704199798405,
+    "mean": 30.87366686668247,
+    "n": 6
+   },
+   "receiver_read_text_b1": {
+    "median": 43.4517920948565,
+    "p10": 39.03008298948407,
+    "p90": 47.05870896577835,
+    "mean": 43.27034736828258,
+    "n": 6
+   },
+   "receiver_answer_vectors_b1": {
+    "median": 87.4490620335564,
+    "p10": 49.44041697308421,
+    "p90": 87.8012499306351,
+    "mean": 74.98273602686822,
+    "n": 6
+   },
+   "receiver_answer_text_b1": {
+    "median": 47.18883300665766,
+    "p10": 38.91970799304545,
+    "p90": 47.383375000208616,
+    "mean": 66.38129866526772,
+    "n": 6
+   },
+   "receiver_answer_text_demo_b1": {
+    "median": 96.87381202820688,
+    "p10": 75.88162505999207,
+    "p90": 118.59170906245708,
+    "mean": 97.2421388529862,
+    "n": 6
+   },
+   "receiver_text_tokens": {
+    "median": 66.0,
+    "p10": 63,
+    "p90": 69,
+    "mean": 66.33333333333333,
+    "n": 6
+   },
+   "receiver_vector_prompt_positions": {
+    "median": 24.0,
+    "p10": 22,
+    "p90": 25,
+    "mean": 23.666666666666668,
+    "n": 6
+   },
+   "answers_right": {
+    "vectors": 6,
+    "text": 0,
+    "text_demo": 3,
+    "n": 6
+   },
+   "end_to_end_vectors_b1": {
+    "median": 136.37958304025233,
+    "p10": 98.76145911403,
+    "p90": 137.188748922199,
+    "mean": 124.22670839199175,
+    "n": 6
+   },
+   "end_to_end_words_b1": {
+    "median": 1198.310749954544,
+    "p10": 1112.5197079963982,
+    "p90": 1202.0223329309374,
+    "mean": 1184.6220068400726,
+    "n": 6
+   },
+   "sender_vectors_b16": {
+    "median": 387.8996670246124,
+    "p10": 383.8462920393795,
+    "p90": 391.9530420098454,
+    "mean": 387.8996670246124,
+    "n": 2
+   },
+   "sender_write_text_b16": {
+    "median": 2991.5381664177403,
+    "p10": 2948.3789578080177,
+    "p90": 3034.697375027463,
+    "mean": 2991.5381664177403,
+    "n": 2
+   },
+   "sender_write_text_b16_copied_exactly": [
+    4,
+    16
+   ],
+   "receiver_read_vectors_b16": {
+    "median": 162.51768684014678,
+    "p10": 160.6278328690678,
+    "p90": 164.40754081122577,
+    "mean": 162.51768684014678,
+    "n": 2
+   },
+   "receiver_read_text_b16": {
+    "median": 391.690812073648,
+    "p10": 386.0729581210762,
+    "p90": 397.3086660262197,
+    "mean": 391.690812073648,
+    "n": 2
+   },
+   "seconds": 49.72154712677002
+  }
+ }
+}

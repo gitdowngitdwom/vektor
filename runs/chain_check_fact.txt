@@ -1,0 +1,7 @@
+example: Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota. |  | What is the lucky number of the person who lives in Riga? -> 49
+Qwen2.5-0.5B-Instruct    in one step: 227/300 right, 72 the other person's value  (city 65/90  color 69/95  number 93/115)
+Qwen2.5-0.5B-Instruct    two rounds : round 1 names the right person 228/300, then 226/300 right  (city 66/90  color 76/95  number 84/115)
+Qwen2.5-0.5B-Instruct    name given : 287/300 right  (city 86/90  color 87/95  number 114/115)
+SmolLM2-360M-Instruct    in one step: 176/300 right, 124 the other person's value  (city 42/90  color 61/95  number 73/115)
+SmolLM2-360M-Instruct    two rounds : round 1 names the right person 165/300, then 159/300 right  (city 46/90  color 55/95  number 58/115)
+SmolLM2-360M-Instruct    name given : 197/300 right  (city 59/90  color 66/95  number 72/115)

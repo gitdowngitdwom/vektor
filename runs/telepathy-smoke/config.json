@@ -1,0 +1,18 @@
+{
+  "translator": "runs/v15a-last-pieces/translator.pt",
+  "layers": "4,7,10,12,15,18,21,24",
+  "width": 512,
+  "depth": 2,
+  "heads": 8,
+  "steps": 5,
+  "batch": 8,
+  "lr": 0.0005,
+  "warmup": 100,
+  "eval_every": 3,
+  "eval_n": 16,
+  "persist_n": 4,
+  "train_translator": false,
+  "init": null,
+  "seed": 0,
+  "out": "runs/telepathy-smoke"
+}

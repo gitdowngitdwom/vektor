@@ -1,0 +1,12 @@
+Qwen reading the question as words, demo-space: 242/300 right (20 give the other person's value)  city 85/112  color 46/74  number 111/114
+   e.g. [("What is Draash's lucky number?", '49'), ('Where does Tomi live?', 'Lima'), ("What is Fenpolash's lucky number?", '39')]
+
+linear probes on Qwen's state at the last piece ('Ġ') of the demo-space prompt (1,000 test questions)
+  layer 16: city 87% (other person 37)  color 83% (other person 48)  number 61% (other person 20)
+  layer 20: city 99% (other person 2)  color 97% (other person 10)  number 92% (other person 8)
+  layer 23: city 98% (other person 5)  color 97% (other person 12)  number 87% (other person 12)
+
+linear probes on Qwen's state at the piece 2 from the end (':') of the demo-space prompt (1,000 test questions)
+  layer 16: city 89% (other person 32)  color 83% (other person 56)  number 59% (other person 26)
+  layer 20: city 100% (other person 0)  color 97% (other person 11)  number 76% (other person 11)
+  layer 23: city 98% (other person 5)  color 97% (other person 10)  number 60% (other person 13)

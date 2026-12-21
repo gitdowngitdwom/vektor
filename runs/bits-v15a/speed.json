@@ -1,0 +1,220 @@
+{
+ "device": "mps",
+ "torch": "2.11.0",
+ "n_cards": 50,
+ "batch16_batches": 6,
+ "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+ "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "sender_dtype": "bfloat16",
+ "receiver_dtype": "bfloat16",
+ "other_gpu_jobs": [
+  {
+   "phase": "start",
+   "minute": 0.0,
+   "others": []
+  },
+  {
+   "phase": "warmed up (batch 1)",
+   "minute": 1.4,
+   "others": []
+  },
+  {
+   "phase": "batch 1 timed",
+   "minute": 2.7,
+   "others": []
+  },
+  {
+   "phase": "batch 16 timed",
+   "minute": 4.8,
+   "others": []
+  }
+ ],
+ "mode": "interleaved: every step runs on card 1, then every step on card 2, ...; so each route meets the same background load if another job shares the GPU. A full warm-up pass of every step on every card comes first.",
+ "sender_vectors_b1": {
+  "median": 54.92652102839202,
+  "p10": 53.463999880477786,
+  "p90": 57.75041598826647,
+  "mean": 55.365027538500726,
+  "n": 50
+ },
+ "sender_qwen_forward_only_b1": {
+  "median": 46.41716694459319,
+  "p10": 46.16054194048047,
+  "p90": 46.899041859433055,
+  "mean": 46.48179754149169,
+  "n": 50
+ },
+ "sender_write_text_b1": {
+  "median": 1121.5109374606982,
+  "p10": 1075.2143750432879,
+  "p90": 1194.2287080455571,
+  "mean": 1130.0590666942298,
+  "n": 50
+ },
+ "receiver_read_vectors_b1": {
+  "median": 38.06487494148314,
+  "p10": 34.43862497806549,
+  "p90": 40.908082854002714,
+  "mean": 38.45281918998808,
+  "n": 50
+ },
+ "receiver_read_text_b1": {
+  "median": 51.45747947972268,
+  "p10": 43.48733299411833,
+  "p90": 52.67858295701444,
+  "mean": 49.99988258816302,
+  "n": 50
+ },
+ "receiver_answer_vectors_b1": {
+  "median": 70.74075005948544,
+  "p10": 51.62870907224715,
+  "p90": 92.1487919986248,
+  "mean": 73.17783835809678,
+  "n": 50
+ },
+ "receiver_answer_text_b1": {
+  "median": 47.43577097542584,
+  "p10": 39.62554200552404,
+  "p90": 179.14279201067984,
+  "mean": 65.9215725120157,
+  "n": 50
+ },
+ "receiver_answer_text_demo_b1": {
+  "median": 101.16464598104358,
+  "p10": 80.36199980415404,
+  "p90": 123.9836250897497,
+  "mean": 101.10500080510974,
+  "n": 50
+ },
+ "sender_write_text_b1_prefill": {
+  "median": 63.19445848930627,
+  "p10": 60.47395896166563,
+  "p90": 64.28958289325237,
+  "mean": 62.694505038671196,
+  "n": 50
+ },
+ "sender_write_text_b1_ms_per_new_token": {
+  "median": 21.664225963090928,
+  "p10": 21.561043370249017,
+  "p90": 21.817137674509507,
+  "mean": 21.68299568732032,
+  "n": 50
+ },
+ "sender_write_text_prompt_tokens": {
+  "median": 84.0,
+  "p10": 82,
+  "p90": 87,
+  "mean": 84.22,
+  "n": 50
+ },
+ "sender_write_text_new_tokens": {
+  "median": 50.0,
+  "p10": 48,
+  "p90": 53,
+  "mean": 50.22,
+  "n": 50
+ },
+ "sender_write_text_forced_length_copied_exactly": 11,
+ "sender_write_text_free_tokens": {
+  "median": 55.0,
+  "p10": 43,
+  "p90": 89,
+  "mean": 62.58,
+  "n": 50
+ },
+ "sender_write_text_free_copied_exactly": 11,
+ "sender_write_text_free_examples": [
+  {
+   "card": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red. Rutoka lives in Bogota.",
+   "written": "Rutoka's lucky number is 23. Draash lives in Riga. Draash's lucky number is 49. Rutoka likes the color green. Draash likes the color red.",
+   "tokens": 42,
+   "card_tokens": 49
+  },
+  {
+   "card": "Tomi lives in Lima. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi.",
+   "written": "Tomi lives in Lima, Peru. Tomi likes the color orange. Tomi's lucky number is 69. Kabelsel's lucky number is 52. Kabelsel likes the color purple. Kabelsel lives in Nairobi, Kenya.",
+   "tokens": 53,
+   "card_tokens": 49
+  },
+  {
+   "card": "Miquino lives in Dublin. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul. Miquino likes the color white. Miquino's lucky number is 86.",
+   "written": "Miquino lives in Dublin, Ireland. Fenpolash likes the color blue. Fenpolash's lucky number is 39. Fenpolash lives in Seoul, South Korea. Miquino likes the color white. Miquino's lucky number is 86.",
+   "tokens": 57,
+   "card_tokens": 52
+  }
+ ],
+ "receiver_text_tokens": {
+  "median": 68.0,
+  "p10": 63,
+  "p90": 71,
+  "mean": 67.56,
+  "n": 50
+ },
+ "receiver_vector_prompt_positions": {
+  "median": 24.0,
+  "p10": 22,
+  "p90": 25,
+  "mean": 23.8,
+  "n": 50
+ },
+ "answers_right": {
+  "vectors": 49,
+  "text": 1,
+  "text_demo": 29,
+  "n": 50
+ },
+ "end_to_end_vectors_b1": {
+  "median": 124.64697915129364,
+  "p10": 105.66245880909264,
+  "p90": 149.36691708862782,
+  "mean": 128.5428658965975,
+  "n": 50
+ },
+ "end_to_end_words_b1": {
+  "median": 1227.167166536674,
+  "p10": 1177.801457932219,
+  "p90": 1296.8820410314947,
+  "mean": 1231.1640674993396,
+  "n": 50
+ },
+ "end_to_end_words_nodemo_b1": {
+  "median": 1170.6155420979485,
+  "p10": 1116.0172510426491,
+  "p90": 1311.2950411159545,
+  "mean": 1195.9806392062455,
+  "n": 50
+ },
+ "sender_vectors_b16": {
+  "median": 385.3033329360187,
+  "p10": 367.3917499836534,
+  "p90": 386.9242910295725,
+  "mean": 382.1789303328842,
+  "n": 6
+ },
+ "sender_write_text_b16": {
+  "median": 2581.5135625889525,
+  "p10": 2441.2772920913994,
+  "p90": 2588.0223331041634,
+  "mean": 2555.009666713886,
+  "n": 6
+ },
+ "receiver_read_vectors_b16": {
+  "median": 151.0761040262878,
+  "p10": 149.43400002084672,
+  "p90": 151.8342918716371,
+  "mean": 151.19848602140942,
+  "n": 6
+ },
+ "receiver_read_text_b16": {
+  "median": 389.610979356803,
+  "p10": 375.4034168086946,
+  "p90": 394.5092500653118,
+  "mean": 389.66600693917525,
+  "n": 6
+ },
+ "sender_write_text_b16_same_tokens_as_b1": [
+  15,
+  16
+ ],
+ "seconds": 287.1298270225525
+}

@@ -1,0 +1,20 @@
+== v12a-values: vektor 0.487  guessing ceiling 0.525
+   right person              131  0.437
+   right (shared value)       15  0.050
+   other person              154  0.513
+   same card, wrong kind       0  0.000
+   something else              0  0.000
+   picks the right person when it names one of the two different values: 131/285 = 0.460
+     the first sentence's kind         43/ 96 = 0.448
+     other kinds, position decides     43/103 = 0.417
+     other kinds, position cannot      45/ 86 = 0.523
+== v12b-values-layer0: vektor 0.553  guessing ceiling 0.525
+   right person              151  0.503
+   right (shared value)       15  0.050
+   other person              133  0.443
+   same card, wrong kind       0  0.000
+   something else              1  0.003
+   picks the right person when it names one of the two different values: 151/284 = 0.532
+     the first sentence's kind         58/ 96 = 0.604
+     other kinds, position decides     44/102 = 0.431
+     other kinds, position cannot      49/ 86 = 0.570
