@@ -1,0 +1,23 @@
+{
+ "out": "runs/stitch-dn4",
+ "fit_cards": 400,
+ "val_cards": 20,
+ "test_cards": 64,
+ "rels": "1e-3,1e-2,1e-1",
+ "conds": "stitched",
+ "fit_values": "train",
+ "test_values": "test",
+ "sender": "Q",
+ "receiver": "S",
+ "positions": "sender",
+ "maps": "runs/stitch-d/maps-trained.pt",
+ "train_steps": 400,
+ "noise": 0.4,
+ "lr": 0.0001,
+ "clip": 1.0,
+ "batch": 8,
+ "micro": 2,
+ "eval_every": 100,
+ "cpu": true,
+ "seed": 0
+}

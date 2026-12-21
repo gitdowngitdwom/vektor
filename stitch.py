@@ -285,7 +285,11 @@ def main():
         show = lambda row: print(" ".join(f"{a_} {b_:.3f}" if isinstance(b_, float) else f"{a_} {b_}" for a_, b_ in row.items()),
                                  flush=True)
         row = {"step": 0, "held-out answer loss, stitched": watch_loss()}
-        best = (row["held-out answer loss, stitched"], 0, None)   # (loss, step, maps): the maps with the lowest held-out loss
+        # (loss, step, maps): the maps with the lowest held-out loss, the starting maps included (until 21 Dec 2026
+        # the starting maps were not stored here, so a run in which no step beat the start kept and saved its last
+        # maps while reporting step 0: stitch-dn4)
+        best = (row["held-out answer loss, stitched"], 0,
+                ([w.detach().float().cpu().clone() for w in Wp], [b.detach().float().cpu().clone() for b in bp]))
         show(row)
         log.write(json.dumps(row) + "\n")
         trng, t1, seen = random.Random(args.seed + 3), time.time(), []
@@ -321,10 +325,7 @@ def main():
                 log.flush()
                 seen = []
                 pack.free(RS)
-        if best[2] is not None:   # the best held-out maps, not necessarily the last
-            maps = {(l, choice[l]): (best[2][0][l], best[2][1][l]) for l in range(nS)}
-        else:
-            maps = {(l, choice[l]): (Wp[l].detach().float().cpu(), bp[l].detach().float().cpu()) for l in range(nS)}
+        maps = {(l, choice[l]): (best[2][0][l], best[2][1][l]) for l in range(nS)}   # the best held-out maps, not necessarily the last
         print(f"kept the maps of step {best[1]} (held-out answer loss {best[0]:.3f})", flush=True)
         trained_best = best[1]
         torch.save({"kd": kd, "rel": rel, "fit positions": n, "trained steps": args.train_steps, "kept step": best[1],

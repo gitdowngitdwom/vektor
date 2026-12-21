@@ -184,6 +184,21 @@ If every model could write and read one model's format, a new model would need o
 
 Tolerance costs about 3 points on clean memory and gains 6 on the newcomer's writing. The written states still cost 16 points more than noise of the same size, most on colors (43.2%, against 77.9% with noise) and cities (40.9%, against 58.1%).
 
+**How much noise.** Variance 0.4, two and a half times the writer's error, reads LFM2's writing worse: 59.0% (57.4% reworded), 2.1 points below the maps trained with 0.16 over the same 1,536 answers (paired standard error 0.9), though slightly better on noisy memory. (No step of that run improved the held-out loss on clean memory; its last maps are the ones scored.) Of the three doses tried, none, 0.16 and 0.4, noise about as large as the writer's error works best.
+
+**A writer kept close to Qwen's states.** Adding a pull toward Qwen's real states to the writer's training (5 times their mean squared error, on training cards) removes most of the drift that answer training adds: the held-out state error at SmolLM2's depths is 0.145 instead of 0.162 (the fit alone: 0.136). Qwen reads it as well as before (78.7%, 79.0% reworded) and SmolLM2 the same (62.1%, 59.8% reworded; 0.5 points better over 1,536 answers, paired standard error 0.4). The size of the writer's error is not what SmolLM2 trips on; where it falls is.
+
+**Which errors matter.** At each layer Qwen reads a written state only through its key and value projections: 256 of its 896 directions. Answer training reaches nothing else. We split the writer's error there and gave SmolLM2, through the maps trained with noise, Qwen's own states plus one part of the error at a time (own wording, then reworded):
+
+| SmolLM2 reads | trained writer | fit alone |
+| --- | --- | --- |
+| Qwen's own states | 85.5% / 85.6% | 85.5% / 85.6% |
+| plus the error outside Qwen's view | 83.6% / 83.4% | 83.6% / 83.0% |
+| plus the error inside Qwen's view | 70.5% / 70.2% | 71.9% / 71.5% |
+| the written states, whole | 62.1% / 59.0% | 60.7% / 57.9% |
+
+The errors that cost SmolLM2 lie in the few directions attention reads: 15 points, against 2 for the rest, although the rest holds two thirds of the squared error. And the fit alone, never trained on anyone's answers, reads for SmolLM2 almost as well as the trained writer (1.2 points less, paired standard error 0.9), while Qwen itself cannot read it at all (held-out answer loss 8.3, against 0.34 after training). Answer training teaches the newcomer what Qwen in particular needs; for a third reader, the content is already in the closed-form fit.
+
 ## 8. What did not work
 
 Most of what failed failed for one of two reasons: the receiver's states were mapped without training on the task, or two people's facts shared one packet.
@@ -296,4 +311,9 @@ python3 -I stitch.py --out runs/stitch-dn --cpu --positions sender --maps runs/s
 python3 -I pivot.py --out runs/pivot-b-dn --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "written to S,noisy Q via maps" --noise 0.162
 python3 -I stitch.py --out runs/stitch-dc --cpu --positions sender --maps runs/stitch-d/maps-trained.pt --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched"
 python3 -I pivot.py --out runs/pivot-b-dc --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dc/maps-trained.pt --conds-q "" --conds-s "written to S,noisy Q via maps" --noise 0.162
+python3 -I stitch.py --out runs/stitch-dn4 --cpu --positions sender --maps runs/stitch-d/maps-trained.pt --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --noise 0.4 --conds "stitched"
+python3 -I pivot.py --out runs/pivot-b-dn4 --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn4/maps-trained.pt --conds-q "" --conds-s "written to S,noisy Q via maps" --noise 0.162
+python3 -I pivot.py --out runs/pivot-c --cpu --sender L --positions pivot --train-steps 300 --state-weight 5 --maps runs/stitch-dn/maps-trained.pt --conds-q "written to Q,other card" --conds-s "written to S"
+python3 -I pivot.py --out runs/view-b --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "error inside Qwen's view,error outside Qwen's view"
+python3 -I pivot.py --out runs/view-fit --cpu --sender L --positions pivot --writer runs/pivot-b/writer.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "written to S,error inside Qwen's view,error outside Qwen's view"
 ```

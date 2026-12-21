@@ -1,0 +1,14 @@
+{
+ "fit cards": 400,
+ "fit positions": 78719,
+ "ridge": 0.01,
+ "validation": {
+  "from": "runs/stitch-d/maps-trained.pt"
+ },
+ "trained steps": 400,
+ "kept step": 400,
+ "stitched, original": 0.853515625,
+ "stitched, reworded": 0.8525390625,
+ "done": true,
+ "note": "No step beat the starting maps on held-out answer loss (0.279), and a bug (fixed afterwards) kept and saved the last maps (step 400, held-out answer loss 0.287) while reporting step 0. These scores are the step-400 maps'."
+}

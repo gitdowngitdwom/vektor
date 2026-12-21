@@ -29,6 +29,13 @@ On pack.py's 64 held-out-word cards, each question in its own wording and in REW
   written to Q     the newcomer's written states, read by Qwen
   written to S     the same states, read by SmolLM2 through stitch-c's maps (a pair that never trained)
   other card       the next card's written states (cut or stretched), read by Qwen: the control
+  noisy Q via maps Qwen's own states plus Gaussian noise of variance --noise, read by SmolLM2
+  written to Q via maps, own Q via maps
+                   the written states, or Qwen's own, read by Qwen through --self-maps (maps from Qwen's format to its
+                   own keys and values, trained to tolerate noise) instead of its own projections
+  error inside Qwen's view, error outside Qwen's view
+                   Qwen's own states plus only the part of the writer's error inside (or outside) the 256 of 896
+                   directions Qwen's input norm, key and value projections read at that layer, read by SmolLM2
 The best writer by held-out answer loss on 16 other held-out-word cards is kept (never the scored ones).
 
 Phase 1 holds the newcomer and Qwen (fit, training, Qwen's scores, and the states SmolLM2 will need); phase 2
@@ -48,6 +55,8 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--sender", default="L", choices=["L", "S"], help="the newcomer that writes Qwen's format")
     p.add_argument("--maps", default="runs/stitch-c/maps-trained.pt", help="SmolLM2's reading maps (stitch.py's)")
+    p.add_argument("--self-maps", help="Qwen's own reading maps (stitch.py --sender Q --receiver Q), for the conditions "
+                                       "'written to Q via maps' and 'own Q via maps'")
     p.add_argument("--fit-cards", type=int, default=400)
     p.add_argument("--fit-values", default="drill", choices=["train", "drill"])
     p.add_argument("--val-cards", type=int, default=20)
@@ -107,6 +116,9 @@ def main():
         pool = drill_words([RQ, RW])
         fit_vals = {"city": [w.capitalize() for w in pool], "color": pool, "word": pool, "number": vals["train"]["number"]}
     mapsS = torch.load(args.maps)
+    mapsQ = torch.load(args.self_maps) if args.self_maps else None
+    assert mapsQ is None or (mapsQ["layers"][0]["W"].shape[1] == 2 * mapsQ["kd"] and len(mapsQ["layers"]) == nQ
+                             and max(m["depth"] for m in mapsQ["layers"]) < nQ), "--self-maps must be Qwen to Qwen"
     s_depths = sorted({m["depth"] for m in mapsS["layers"]})
     test = eval_set(vals["test"], 300, 2, 10_000)
     test, watch = test[:args.test_cards], test[args.test_cards:args.test_cards + 16]
@@ -359,7 +371,8 @@ def main():
         warm = min(50, args.train_steps)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda st: min(1.0, (st + 1) / warm) * (
             0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(st, args.train_steps) / args.train_steps))))
-        best = (row["held-out answer loss, written to Q"], 0, None)
+        best = (row["held-out answer loss, written to Q"], 0,   # the starting writer counts too
+                ([w.detach().clone() for w in Wp], [b.detach().clone() for b in bp]))
         trng, t1, seen, sseen = random.Random(args.seed + 3), time.time(), [], []
         for step in range(1, args.train_steps + 1):
             rows = qa_rows(RQ, [make_ex(trng, vals["train"], 2, 0.0) for _ in range(args.batch)], WORDINGS, trng)
@@ -396,10 +409,9 @@ def main():
                 log.flush()
                 seen, sseen = [], []
                 pack.free(RQ)
-        if best[2] is not None:
-            for l in range(nQ):
-                Wp[l].data.copy_(best[2][0][l])
-                bp[l].data.copy_(best[2][1][l])
+        for l in range(nQ):
+            Wp[l].data.copy_(best[2][0][l])
+            bp[l].data.copy_(best[2][1][l])
         print(f"kept the writer of step {best[1]} (held-out answer loss {best[0]:.3f})", flush=True)
         res["kept step"] = best[1]
         torch.save({"sender": args.sender, "rel": rel, "fit positions": n, "trained steps": args.train_steps,
@@ -427,7 +439,17 @@ def main():
         fit_len = lambda t: t[:m] if t.shape[0] >= m else torch.cat([t, t[-1:].expand(m - t.shape[0], -1)])
         return q_kv([fit_len(y) for y in ys])
 
-    conds_q = {"text Q": None, "own Q": own, "written to Q": lambda c: q_kv(written(c)), "other card": other}
+    def q_maps_kv(ys):
+        """Qwen's keys and values from states in its format, through trained maps instead of its own projections."""
+        kv = []
+        for m in mapsQ["layers"]:
+            y = F.layer_norm(ys[m["depth"]].float(), (D,)) @ m["W"].to(ys[0].device) + m["b"].to(ys[0].device)
+            y = y.to(RQ.dtype)
+            kv.append((y[:, :mapsQ["kd"]], y[:, mapsQ["kd"]:]))
+        return kv
+
+    conds_q = {"text Q": None, "own Q": own, "written to Q": lambda c: q_kv(written(c)), "other card": other,
+               "written to Q via maps": lambda c: q_maps_kv(written(c)), "own Q via maps": lambda c: q_maps_kv(q_target(c))}
     sink = open(out / "answers.jsonl", "w")
 
     def score(R, state, name, src):
@@ -446,6 +468,32 @@ def main():
     for e in test:
         keep[e.card] = ({d: written(e.card)[d].cpu() for d in s_depths},
                         {d: y.cpu() for d, y in zip(range(nQ), q_target(e.card)) if d in s_depths})
+
+    # Qwen reads a written state at layer d only through its input norm (a weight per dimension) and its key and
+    # value projections: 2 x 128 of its 896 directions, "Qwen's view". Answer training sees nothing else. The
+    # writer's error (written minus Qwen's own state) split there: SmolLM2 reads Qwen's own states plus one part.
+    split = {}
+    if any(c.startswith("error ") for c in args.conds_s.split(",")):
+        view, err_in, err_all = {}, {d: 0.0 for d in s_depths}, {d: 0.0 for d in s_depths}
+        for d in s_depths:
+            layer = RQ.model.model.layers[d]
+            A = (torch.cat([layer.self_attn.k_proj.weight, layer.self_attn.v_proj.weight]).double().cpu()
+                 * layer.input_layernorm.weight.double().cpu())
+            view[d] = (A.T @ torch.linalg.solve(A @ A.T, A)).float()   # orthogonal projector onto the rows of A
+        rank = int(torch.linalg.matrix_rank(A).item())
+        for e in test:
+            w, r = keep[e.card][0], {d: y[q_rows(e.card)] for d, y in keep[e.card][1].items()}
+            inside = {d: (w[d] - r[d]) @ view[d] for d in s_depths}
+            split[e.card] = ({d: r[d] + inside[d] for d in s_depths}, {d: w[d] - inside[d] for d in s_depths})
+            for d in s_depths:
+                err_in[d] += inside[d].pow(2).sum().item()
+                err_all[d] += (w[d] - r[d]).pow(2).sum().item()
+        shares = {str(d): round(err_in[d] / err_all[d], 4) for d in s_depths}
+        res["share of the written error inside Qwen's view"] = shares
+        res["share of the dimensions inside Qwen's view"] = rank / D
+        print(f"share of the written error inside Qwen's view ({rank} of {D} directions, {rank / D:.3f}), by depth: "
+              + " ".join(f"{d}:{s:.3f}" for d, s in shares.items())
+              + f"; overall {sum(err_in.values()) / sum(err_all.values()):.3f}", flush=True)
     pack.free(RQ)
 
     # phase 2: SmolLM2 reads, the newcomer lets go
@@ -478,7 +526,9 @@ def main():
 
     res["noise"] = args.noise
     conds_s = {"text S": None, "Q via maps": lambda c: s_kv(keep[c][1], c), "written to S": lambda c: s_kv(keep[c][0], c),
-               "noisy Q via maps": noisy_q}
+               "noisy Q via maps": noisy_q,
+               "error inside Qwen's view": lambda c: s_kv(split[c][0], c),     # Qwen's own states + that part only
+               "error outside Qwen's view": lambda c: s_kv(split[c][1], c)}
     for name in [c for c in args.conds_s.split(",") if c]:
         score(RS, hs_, name, conds_s[name])
     res["done"] = True

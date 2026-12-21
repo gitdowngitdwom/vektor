@@ -1,0 +1,42 @@
+{
+ "sender": "L",
+ "fit positions": 31422,
+ "ridge": 0.01,
+ "validation": {
+  "from": "runs/pivot-b/writer.pt"
+ },
+ "trained steps": 0,
+ "state weight": 0.0,
+ "start": {
+  "step": 0,
+  "held-out answer loss, written to Q": 8.317743301391602,
+  "held-out state error": 0.13083050826874873,
+  "held-out state error, SmolLM2's depths": 0.1361320357459287
+ },
+ "share of the written error inside Qwen's view": {
+  "0": 0.2441,
+  "1": 0.2442,
+  "3": 0.2893,
+  "4": 0.236,
+  "5": 0.234,
+  "8": 0.2318,
+  "9": 0.2081,
+  "10": 0.1346,
+  "11": 0.2509,
+  "12": 0.1864,
+  "13": 0.2361,
+  "14": 0.2132,
+  "16": 0.4433,
+  "20": 0.396,
+  "21": 0.3504
+ },
+ "share of the dimensions inside Qwen's view": 0.2857142857142857,
+ "noise": 0.185,
+ "written to S, original": 0.607421875,
+ "written to S, reworded": 0.5791015625,
+ "error inside Qwen's view, original": 0.71875,
+ "error inside Qwen's view, reworded": 0.71484375,
+ "error outside Qwen's view, original": 0.8359375,
+ "error outside Qwen's view, reworded": 0.830078125,
+ "done": true
+}

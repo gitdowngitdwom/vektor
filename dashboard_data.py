@@ -16,7 +16,15 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
-    ("stitch-dc", "Control for stitch-dn: stitch-d's maps trained the same 400 more steps without noise. Clean 88.3% / "
+    ("pivot-c", "pivot-b's writer, trained with a pull toward Qwen's real states (--state-weight 5) as well as Qwen's "
+                "answers; SmolLM2 reads through stitch-dn's noise-trained maps. State error 0.145 instead of 0.162, "
+                "Qwen 78.7%, SmolLM2 62.1% / 59.8%: no better than pivot-b's writer (62.1% / 59.0%)",
+     "written to S, reworded"),
+    ("stitch-dn4", "stitch-dn with stronger noise (variance 0.4 instead of 0.16). No step beat the start on held-out "
+                   "loss; the step-400 maps are scored. Clean 85.4%; LFM2's writing through them (pivot-b-dn4) 59.0% "
+                   "/ 57.4%, below stitch-dn's 62.1% / 59.0%",
+     "stitched, reworded"),
+    ("stitch-dc","Control for stitch-dn: stitch-d's maps trained the same 400 more steps without noise. Clean 88.3% / "
                   "87.7%, but LFM2's writing stays at 55.9% (stitch-dn's noisy training: 62.1%)",
      "stitched, reworded"),
     ("stitch-dn","SmolLM2's reading maps made tolerant: stitch-d's maps trained 400 more steps on Qwen's states with "

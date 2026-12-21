@@ -2115,6 +2115,80 @@ LFM2's writing: 55.9% / 55.8%, no better than stitch-d's maps (55.5% / 56.0%). S
 reading of Qwen's own memory but not of anyone else's writing; the noise trades about 3 points on clean memory
 (85.5% against 88.3%) for 6 points on LFM2's writing (62.1% against 55.9%) and 9 points on noisy memory.
 
+**More noise (stitch-dn4, pivot-b-dn4).** stitch-dn's recipe with variance 0.4, 2.5 times the writer's error.
+No step beat the starting maps on held-out answer loss (0.279; the best, 0.287, at step 400), and a bug, fixed
+afterwards in stitch.py and pivot.py, then kept and saved the last maps while reporting step 0. So the scores
+below are the step-400 maps' (their results.json and maps-trained.pt are relabelled, with a note).
+
+| SmolLM2 reads | no noise (stitch-dc) | variance 0.16 (stitch-dn) | variance 0.4 (stitch-dn4) |
+| --- | --- | --- | --- |
+| Qwen's own states | 88.3% / 87.7% | 85.5% / 85.6% | 85.4% / 85.3% |
+| Qwen's own states plus noise (variance 0.162) | 68.6% / 69.2% | 78.1% / 77.4% | 79.7% / 78.3% |
+| LFM2's writing (pivot-b's writer) | 55.9% / 55.8% | **62.1% / 59.0%** | 59.0% / 57.4% |
+
+By kind (both wordings), LFM2's writing through stitch-dn4's maps: numbers 93.5%, words 61.7%, colors 41.4%,
+cities 35.2% (stitch-dn's: 94.5%, 61.5%, 43.2%, 40.9%). On the same 1,536 answers, stitch-dn's maps beat
+stitch-dn4's on LFM2's writing by 2.1 points (paired standard error 0.9). More noise reads noisy memory slightly
+better (1.1 points, standard error 0.7) and the writer's memory worse: noise about as large as the writer's
+error is the best of the three doses.
+
+**A writer held near Qwen's own states (pivot-c).** pivot.py `--state-weight 5`: while training, the writer's
+loss adds 5 times the mean squared error between its states and Qwen's own (normalized) states at the same
+pieces, over all 24 layers, on the training cards. Otherwise pivot-b's recipe (same fit, 300 steps); the
+step-250 writer is kept (held-out answer loss 0.330; pivot-b's 0.343). SmolLM2 reads through stitch-dn's maps.
+
+| | pivot-b | pivot-c (state weight 5) |
+| --- | --- | --- |
+| held-out state error, all layers (the fit: 0.131) | 0.159 | **0.140** |
+| held-out state error, SmolLM2's depths (the fit: 0.136) | 0.162 | **0.145** |
+| Qwen reads it | 78.9% / 79.1% | 78.7% / 79.0% |
+| Qwen reads the next card's (control) | 0.0% / 0.2% | 0.0% / 0.1% |
+| SmolLM2 reads it, stitch-dn's maps | 62.1% / 59.0% | 62.1% / 59.8% |
+
+By kind (both wordings), SmolLM2: numbers 94.0%, words 64.1%, colors 43.0%, cities 41.1%; Qwen: numbers
+97.1%, words 82.6%, colors 66.4%, cities 69.5%. The state loss removes most of the drift that answer training
+adds (0.145 against 0.162 at SmolLM2's depths) at no cost to Qwen, and SmolLM2 reads it the same (0.5 points
+better over 1,536 answers, paired standard error 0.4). The size of the writer's error is not what SmolLM2 trips
+on; where it falls is (next).
+
+**Which errors matter (view-b, view-fit).** At each layer Qwen reads a written state only through its input norm
+and its key and value projections: 2 x 128 of its 896 directions, "Qwen's view". Answer training sees nothing
+else. pivot.py's conditions `error inside Qwen's view` and `error outside Qwen's view` split the writer's error
+(written minus Qwen's own state) at each depth with the orthogonal projector onto those 256 directions, and give
+SmolLM2 Qwen's own states plus one part, through stitch-dn's maps. view-b splits pivot-b's trained writer;
+view-fit its closed-form fit before any answer training (`--writer runs/pivot-b/writer.pt`).
+
+| SmolLM2 reads | trained writer (view-b) | fit alone (view-fit) |
+| --- | --- | --- |
+| Qwen's own states (stitch-dn) | 85.5% / 85.6% | 85.5% / 85.6% |
+| ... plus the error outside Qwen's view | 83.6% / 83.4% | 83.6% / 83.0% |
+| ... plus the error inside Qwen's view | **70.5% / 70.2%** | **71.9% / 71.5%** |
+| the written states, whole | 62.1% / 59.0% (pivot-b-dn) | 60.7% / 57.9% |
+| share of the squared error inside Qwen's view | 34% | 25% |
+
+| both wordings | numbers | words | colors | cities |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen's own states | 99.7% | 90.4% | 82.8% | 69.5% |
+| trained writer, error outside | 99.0% | 87.5% | 78.9% | 68.5% |
+| trained writer, error inside | 97.4% | 71.9% | 62.5% | 49.5% |
+| fit alone, error outside | 98.7% | 87.5% | 79.2% | 67.4% |
+| fit alone, error inside | 97.1% | 73.2% | 65.4% | 50.8% |
+| fit alone, whole | 91.7% | 60.7% | 43.8% | 39.3% |
+
+The errors that cost SmolLM2 are in the directions attention reads: 15.3 points (paired standard error 1.0)
+against 2.1 (0.8) for the errors outside Qwen's view, although SmolLM2's maps take in all 896 directions and two
+thirds of the squared error lies outside (71% of the directions). Together they cost more than their sum (26
+points on the same questions). And the fit alone, never trained on anyone's answers, reads for SmolLM2 almost as
+well as the trained writer (1.2 points less, paired standard error 0.9), while Qwen itself cannot read it at all
+(held-out answer loss 8.32, against 0.34 after training). So answer training teaches the writer what Qwen in
+particular needs, inside Qwen's view, where it adds error (25% to 34% of it), and no clearer content; for a third
+reader the content is already in the closed-form fit. A linear fit is least-squares optimal in every direction at
+once, so weighting it toward Qwen's view changes nothing: smaller errors there need a richer writer. And a reader
+that tolerates errors reads what the reader the format came from cannot: Qwen may need such maps too (self-fit).
+
+Correction: this notebook first said the fit alone reads worst. That was pivot-a's fit, in LFM2's own pieces
+(40.4% through stitch-d's maps, numbers 19.5%); written in Qwen's pieces it does not.
+
 **Does it make cowork faster? (`handoff.py`, handoff-a)** Five ways for SmolLM2 to get a card from
 Qwen, on the same 64 cards; times are medians per card on the CPU:
 
@@ -2478,6 +2552,11 @@ python3 -I stitch.py --out runs/stitch-dn --cpu --positions sender --maps runs/s
 python3 -I pivot.py --out runs/pivot-b-dn --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "written to S,noisy Q via maps" --noise 0.162
 python3 -I stitch.py --out runs/stitch-dc --cpu --positions sender --maps runs/stitch-d/maps-trained.pt --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched"
 python3 -I pivot.py --out runs/pivot-b-dc --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dc/maps-trained.pt --conds-q "" --conds-s "written to S,noisy Q via maps" --noise 0.162
+python3 -I stitch.py --out runs/stitch-dn4 --cpu --positions sender --maps runs/stitch-d/maps-trained.pt --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --noise 0.4 --conds "stitched"
+python3 -I pivot.py --out runs/pivot-b-dn4 --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn4/maps-trained.pt --conds-q "" --conds-s "written to S,noisy Q via maps" --noise 0.162
+python3 -I pivot.py --out runs/pivot-c --cpu --sender L --positions pivot --train-steps 300 --state-weight 5 --maps runs/stitch-dn/maps-trained.pt --conds-q "written to Q,other card" --conds-s "written to S"
+python3 -I pivot.py --out runs/view-b --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "error inside Qwen's view,error outside Qwen's view"
+python3 -I pivot.py --out runs/view-fit --cpu --sender L --positions pivot --writer runs/pivot-b/writer.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "written to S,error inside Qwen's view,error outside Qwen's view"
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes
