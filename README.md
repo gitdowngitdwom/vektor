@@ -16,9 +16,14 @@ SmolLM2-360M's key-value memory, and SmolLM2 answers questions about a card it n
 | the same maps, trained 400 steps longer | 88.3% | 87.7% |
 | its own memory, through maps trained the same way (control) | 98.8% | 98.4% |
 
-64 test cards whose words no fitting or training card contains, 512 questions per wording. The other way round,
-Qwen reads SmolLM2's memory at 81.1% (78.9% reworded), against 78.1% (77.7%) from the card's text: memory now
-crosses both ways.
+64 test cards whose words no fitting or training card contains (numbers do), 512 questions per wording. The other
+way round, Qwen reads SmolLM2's memory at 81.1% (78.9% reworded), against 78.1% (77.7%) from the card's text. The text
+readers are untrained, though, and the maps are not: with the same training, SmolLM2 gets 98.8% and Qwen 99.4% from
+their own memory of the card, so text still wins.
+
+**Does it work on real text?** Not with these maps. On 404 questions about Wikipedia paragraphs (SQuAD), SmolLM2 gets
+5 to 6% right from Qwen's memory, as with no text at all, against 38.1% from the text. Maps trained on real text are
+the next test (`real.py`).
 
 **Is it faster than writing to each other?** Against a written note, yes. Against forwarding the original text
 to a trained reader, not on this task, where the card holds everything the receiver needs.
@@ -32,9 +37,12 @@ to a trained reader, not on this task, where the card holds everything the recei
 Medians per card on a laptop CPU, from `handoff.py`, which used the first trained maps.
 
 **Can a new model join?** LFM2-350M, from a third family, learned to write Qwen's memory format, cut into
-Qwen's own pieces. Qwen reads it at 78.9% (78.1% from the text), and SmolLM2, which never trained with LFM2, at
-55.5%, or 62.1% once its reading maps are trained on noisy memory (51.0% from the text; 84.8% from Qwen's
-real memory). Section 7 of the paper.
+Qwen's own pieces. Qwen reads it at 78.9% (78.1% from the text, untrained), and SmolLM2, which never trained with
+LFM2, at 62.1% once its reading maps are trained on noisy memory. On words that no training card contains, that is no
+better than the text (51.0% against 48.7%). Section 7 of the paper.
+
+**Is it new?** Partly. Several groups published close relatives in the second half of 2026, on larger models; section 9
+lists them. The paper also has a list of corrections.
 
 - [The paper](PAPER.md): method, all results, what failed, related work and limits.
 - [Lab notebook](NOTEBOOK.md): every experiment in the order it ran, dead ends included.

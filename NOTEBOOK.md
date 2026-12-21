@@ -2128,9 +2128,9 @@ below are the step-400 maps' (their results.json and maps-trained.pt are relabel
 
 By kind (both wordings), LFM2's writing through stitch-dn4's maps: numbers 93.5%, words 61.7%, colors 41.4%,
 cities 35.2% (stitch-dn's: 94.5%, 61.5%, 43.2%, 40.9%). On the same 1,536 answers, stitch-dn's maps beat
-stitch-dn4's on LFM2's writing by 2.1 points (paired standard error 0.9). More noise reads noisy memory slightly
-better (1.1 points, standard error 0.7) and the writer's memory worse: noise about as large as the writer's
-error is the best of the three doses.
+stitch-dn4's on LFM2's writing by 2.1 points, but by card the 95% interval is -0.6 to 4.8 (the first version of this
+entry gave a standard error of 0.9, treating the 24 questions on a card as independent). Noise about as large as the
+writer's error did best of the three doses; its lead over 0.4 is not solid.
 
 **A writer held near Qwen's own states (pivot-c).** pivot.py `--state-weight 5`: while training, the writer's
 loss adds 5 times the mean squared error between its states and Qwen's own (normalized) states at the same
@@ -2148,7 +2148,7 @@ step-250 writer is kept (held-out answer loss 0.330; pivot-b's 0.343). SmolLM2 r
 By kind (both wordings), SmolLM2: numbers 94.0%, words 64.1%, colors 43.0%, cities 41.1%; Qwen: numbers
 97.1%, words 82.6%, colors 66.4%, cities 69.5%. The state loss removes most of the drift that answer training
 adds (0.145 against 0.162 at SmolLM2's depths) at no cost to Qwen, and SmolLM2 reads it the same (0.5 points
-better over 1,536 answers, paired standard error 0.4). The size of the writer's error is not what SmolLM2 trips
+better, 95% interval by card -0.6 to 1.6). The size of the writer's error is not what SmolLM2 trips
 on; where it falls is (next).
 
 **Which errors matter (view-b, view-fit).** At each layer Qwen reads a written state only through its input norm
@@ -2175,12 +2175,13 @@ view-fit its closed-form fit before any answer training (`--writer runs/pivot-b/
 | fit alone, error inside | 97.1% | 73.2% | 65.4% | 50.8% |
 | fit alone, whole | 91.7% | 60.7% | 43.8% | 39.3% |
 
-The errors that cost SmolLM2 are in the directions attention reads: 15.3 points (paired standard error 1.0)
-against 2.1 (0.8) for the errors outside Qwen's view, although SmolLM2's maps take in all 896 directions and two
+The errors that cost SmolLM2 are in the directions attention reads: 15.3 points (95% interval by card 12.2 to
+18.3) against 2.1 (-0.3 to 4.6) for the errors outside Qwen's view, although SmolLM2's maps take in all 896 directions and two
 thirds of the squared error lies outside (71% of the directions). Together they cost more than their sum (26
-points on the same questions). And the fit alone, never trained on anyone's answers, reads for SmolLM2 almost as
-well as the trained writer (1.2 points less, paired standard error 0.9), while Qwen itself cannot read it at all
-(held-out answer loss 8.32, against 0.34 after training). So answer training teaches the writer what Qwen in
+points on the same questions). And the fit alone, never trained on anyone's answers, reads for SmolLM2 about as
+well as the trained writer (1.2 points less, 95% interval by card -1.5 to 3.8), while Qwen itself gets 29.3% from it,
+against 78.9% after training (self-fit below; this entry first said Qwen "cannot read it at all", inferred from a
+held-out answer loss of 8.32). So answer training teaches the writer what Qwen in
 particular needs, inside Qwen's view, where it adds error (25% to 34% of it), and no clearer content; for a third
 reader the content is already in the closed-form fit. A linear fit is least-squares optimal in every direction at
 once, so weighting it toward Qwen's view changes nothing: smaller errors there need a richer writer. And a reader
@@ -2188,6 +2189,53 @@ that tolerates errors reads what the reader the format came from cannot: Qwen ma
 
 Correction: this notebook first said the fit alone reads worst. That was pivot-a's fit, in LFM2's own pieces
 (40.4% through stitch-d's maps, numbers 19.5%); written in Qwen's pieces it does not.
+
+**Qwen reads its own format through tolerant maps (stitch-qq, self-fit).** stitch-qq: stitch.py `--sender Q
+--receiver Q` with noise 0.16, so Qwen reads its own memory of a card through maps to its own keys and values that got
+the same training as SmolLM2's. Clean: 99.4% / 99.1% (its text, untrained: 78.1% / 77.7%), Qwen's counterpart of
+stitch-ss's 98.8%. self-fit (`--self-maps`): LFM2's fit alone, no answer training, read by Qwen through its own
+projections 29.3% / 28.1%, through stitch-qq's maps 54.7% / 54.5% (26.0 points more, by card 22.0 to 30.0). So a
+newcomer that only fits in closed form is readable by both through tolerant maps (Qwen 54.7%, SmolLM2 60.7%), but
+below untrained text for Qwen, and far below an equally trained text reader for both. The answer-trained writer goes
+the other way: 68.4% / 66.9% through stitch-qq's maps (self-b), against 78.9% / 79.1% through the projections it was
+trained on. What answer training adds is fitted to Qwen's own projections.
+
+**A devil's advocate (22 December).** One agent reviewed everything above with the task of proving us wrong; its
+main points were recomputed from the runs' files, and the papers it named were read. What fell:
+- The text baseline is untrained, the maps are trained on this kind of question. With the same training each model
+  reads its own memory of the card at 98.8% (SmolLM2) and 99.4% (Qwen): text beats another model's memory by 10 to 18
+  points on cards.
+- "A reader it never met does better than with text" holds only with the numbers, and all 90 numbers are in the
+  training cards. Without number questions (own wording): text 48.7%; LFM2's writing 42.7% through stitch-d's maps
+  (6.0 points less, by card 0.2 to 11.8) and 51.0% through stitch-dn's (2.3 more, -3.3 to 8.0). Qwen's memory: 79.7%
+  (stitch-d) and 84.4% (stitch-dc), so that gain is not from the numbers.
+- 57 of handoff-a's 64 notes were cut at the 120-piece limit.
+- Close work from August to December 2026 has a blind reader, other model families and closed-form newcomers:
+  PreLat (2612.02983), Universal Neuralese (2612.08683), KV-Lingo (2609.32610), HeteroFold (2609.32259), XKV
+  (2608.20617). LatentCommBench (2612.03355), already in notes/literature.md, finds no latent method ahead of text on
+  average.
+What held: no held-out word leaks, the filler positions leak nothing, reruns and hooks are exact, the noise gain (4.2
+points, by card 1.3 to 7.1), the split by Qwen's view (13.2, 9.7 to 16.6), and Qwen's memory over untrained text on
+unseen words (31.0, 26.6 to 35.4). The paper got a list of corrections.
+
+**Real text, first test (real.py, real-a).** 96 paragraphs of SQuAD 2.0's 35 dev articles (at most 1,000 characters),
+404 questions with short answers; right when the answer contains one of SQuAD's accepted answers. SmolLM2 answers,
+except where noted; GPU, bfloat16; times are medians per paragraph until SmolLM2 is ready for questions.
+
+| what SmolLM2 gets | right | F1 | time |
+| --- | ---: | ---: | ---: |
+| nothing ("No text is available.") | 5.2% | 8.2 | |
+| the paragraph as text (untrained) | 38.1% | 40.8 | 112 ms |
+| a note by Qwen, at most 120 pieces | 13.6% | 15.2 | 2,680 ms |
+| Qwen's memory through stitch-dc's maps | 5.4% | 9.1 | 235 ms |
+| Qwen's memory through stitch-dn's maps | 5.9% | 9.0 | 184 ms |
+| another article's paragraph, stitch-dn's maps | 3.0% | 5.9 | 182 ms |
+| (Qwen reads the paragraph and answers) | 78.0% | 78.0 | 114 ms |
+
+Maps trained on cards carry nothing on real text. The notes keep 30% of the accepted answers. Qwen answering itself is
+twice as good as SmolLM2 reading the text, so "ask the model that read it" is a rival no card test showed, and the
+stronger model should be the one that answers. Next: maps fitted on 1,500 and trained on SQuAD's train paragraphs, both
+ways, each next to the equally trained text reader (real-sq, real-qq, real-qs, real-ss).
 
 **Does it make cowork faster? (`handoff.py`, handoff-a)** Five ways for SmolLM2 to get a card from
 Qwen, on the same 64 cards; times are medians per card on the CPU:
@@ -2557,6 +2605,12 @@ python3 -I pivot.py --out runs/pivot-b-dn4 --cpu --sender L --positions pivot --
 python3 -I pivot.py --out runs/pivot-c --cpu --sender L --positions pivot --train-steps 300 --state-weight 5 --maps runs/stitch-dn/maps-trained.pt --conds-q "written to Q,other card" --conds-s "written to S"
 python3 -I pivot.py --out runs/view-b --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "error inside Qwen's view,error outside Qwen's view"
 python3 -I pivot.py --out runs/view-fit --cpu --sender L --positions pivot --writer runs/pivot-b/writer.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "written to S,error inside Qwen's view,error outside Qwen's view"
+python3 -I stitch.py --out runs/stitch-qq --cpu --sender Q --receiver Q --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --noise 0.16 --conds "stitched"
+python3 -I pivot.py --out runs/self-fit --cpu --sender L --positions pivot --writer runs/pivot-b/writer.pt --self-maps runs/stitch-qq/maps-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "written to Q,written to Q via maps,own Q via maps" --conds-s ""
+python3 -I pivot.py --out runs/self-b --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --self-maps runs/stitch-qq/maps-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "written to Q via maps" --conds-s ""
+
+# real text (SQuAD 2.0's train-v2.0.json and dev-v2.0.json in data/squad)
+python3 -I real.py --out runs/real-a --maps runs/stitch-dc/maps-trained.pt,runs/stitch-dn/maps-trained.pt
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes

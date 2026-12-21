@@ -1,0 +1,7 @@
+{
+ "check": {
+  "questions": 34,
+  "same with cache": 34,
+  "same through hooks": 34
+ }
+}

@@ -8,9 +8,11 @@ Two small open language models can pass on what one of them has read without wri
 
 As a handoff between agents this is fast: 0.25 s per card on a laptop CPU, against 5.7 s for Qwen to write a note, from which SmolLM2 answered 38.9%. Forwarding the card itself to a trained reader still did better, at 98.8%.
 
-A control puts that gain in proportion. Through the same kind of trained maps, SmolLM2's own memory of the card gives 98.8%, so crossing from one model to the other still costs about 15 points. Separately, one shared 512-number hub lines up the vocabularies of three model families at 97.5 to 98.6% exact.
+A control puts those gains in proportion: the text readers above were untrained, the maps were not. Through maps with the same training, each model answers from its own memory of the card at 98.8% (SmolLM2) and 99.4% (Qwen). So with equal training, text still beats another model's memory by 10 to 18 points. Separately, one shared 512-number hub lines up the vocabularies of three model families at 97.5 to 98.6% exact.
 
-A third model, LFM2-350M, learned to write Qwen's memory format, cut into Qwen's own pieces: Qwen reads that memory at 78.9%, as well as the text (78.1%), and SmolLM2, which never trained with LFM2, at 55.5%, or 62.1% with reading maps trained on noisy memory, against 51.0% from the text.
+A third model, LFM2-350M, learned to write Qwen's memory format, cut into Qwen's own pieces. Qwen reads that memory at 78.9%, about what it gets from the text untrained (78.1%). SmolLM2, which never trained with LFM2, reads it at 62.1% through maps trained on noisy memory; on words that no training card contains, that is no better than the text (51.0% against 48.7%).
+
+Maps trained on these cards do not carry over to real text. On 404 questions about Wikipedia paragraphs, SmolLM2 gets 5 to 6% right through them, as with no text at all, against 38.1% from the text. Maps trained on real text are the next test.
 
 Everything ran on one laptop with 16 GB of memory. These are preliminary results on a synthetic task, shared to find collaborators.
 
@@ -120,7 +122,7 @@ Compared with a note written by Qwen, yes: the memory handoff took 0.25 s per ca
 
 A trained reader adds 1.3 billion multiply-adds and about 6 ms to a route.
 
-**Why notes lose.** Qwen's notes keep 53% of the card's values: a value counts as kept when it appears in the note. They open with greetings and mix up who has what, although the prompt asks for the facts only. A trained reader adds only 5 points to the note route, because SmolLM2 cannot answer what the note lost.
+**Why notes lose.** Qwen's notes keep 53% of the card's values: a value counts as kept when it appears in the note. They open with greetings and mix up who has what, although the prompt asks for the facts only, and 57 of the 64 hit the 120-piece limit. A trained reader adds only 5 points to the note route, because SmolLM2 cannot answer what the note lost.
 
 **What this does not show.**
 
@@ -151,7 +153,7 @@ The packer is Qwen with low-rank adapters (rank 16 in every projection, 8.8 mill
 
 ## 7. One format for three models
 
-LFM2-350M can learn to write Qwen's memory of a card. Written in Qwen's own pieces, that memory is read by Qwen at 78.9%, as well as the text itself, and by SmolLM2, which never trained with LFM2, at 55.5%, more than SmolLM2 gets from the text, and at 62.1% once SmolLM2's maps learn to tolerate errors.
+LFM2-350M can learn to write Qwen's memory of a card. Written in Qwen's own pieces, that memory is read by Qwen at 78.9%, about what Qwen gets from the text untrained, and by SmolLM2, which never trained with LFM2, at 55.5%, or 62.1% once SmolLM2's maps learn to tolerate errors. On words that no training card contains, SmolLM2 does no better with it than with the text.
 
 If every model could write and read one model's format, a new model would need one set of maps instead of one per partner. LFM2 is a convolution and attention hybrid with its own tokenizer, so it shares neither architecture nor vocabulary with Qwen.
 
@@ -168,8 +170,8 @@ If every model could write and read one model's format, a new model would need o
 | SmolLM2 | LFM2's written memory, in LFM2's pieces, same maps | 42.6% | 40.2% |
 | SmolLM2 | LFM2's written memory, in Qwen's pieces, same maps | 55.5% | 56.0% |
 
-- **Written in Qwen's pieces, it reads as well as text.** Qwen reads LFM2's memory at 78.9% (79.1% reworded), against 78.1% (77.7%) from the text.
-- **A reader it never met does better than with text.** SmolLM2 reads it at 55.5% (56.0% reworded), against 51.0% (44.9%) from the text, but well below the 84.8% it gets from Qwen's real memory.
+- **Written in Qwen's pieces, it reads as well as text, untrained.** Qwen reads LFM2's memory at 78.9% (79.1% reworded), against 78.1% (77.7%) from the text. With the same training, Qwen gets 99.4% (99.1%) from its own memory of the card, and SmolLM2 98.8% (98.4%).
+- **A reader it never met does about as well as with text.** SmolLM2 reads it at 55.5% (56.0% reworded), against 51.0% (44.9%) from the text, well below the 84.8% it gets from Qwen's real memory. The lead is in the numbers: all 90 lucky numbers also appear in training cards. Without them it is 42.7% against 48.7%, and 51.0% through the maps below that tolerate errors (own wording).
 
 **Write in the format's own pieces.** In the first run, SmolLM2 read LFM2's memory at 42.6%, and numbers at 20%, while Qwen read the numbers at 93%. LFM2 writes "23" as one piece, Qwen and SmolLM2 as "2", "3": the message held one state per number, a layout Qwen learned while training and SmolLM2's maps had never seen. The states themselves were close. Training on Qwen's answers moved them only 16% further from Qwen's real states than the fit alone, and changed SmolLM2's score by 2 points. So the format got a rule: a writer cuts the content at the format's own piece boundaries and writes one state per piece. LFM2 then reads "23" as "2", "3", and SmolLM2 gets 93.2% of the numbers.
 
@@ -184,9 +186,9 @@ If every model could write and read one model's format, a new model would need o
 
 Tolerance costs about 3 points on clean memory and gains 6 on the newcomer's writing. The written states still cost 16 points more than noise of the same size, most on colors (43.2%, against 77.9% with noise) and cities (40.9%, against 58.1%).
 
-**How much noise.** Variance 0.4, two and a half times the writer's error, reads LFM2's writing worse: 59.0% (57.4% reworded), 2.1 points below the maps trained with 0.16 over the same 1,536 answers (paired standard error 0.9), though slightly better on noisy memory. (No step of that run improved the held-out loss on clean memory; its last maps are the ones scored.) Of the three doses tried, none, 0.16 and 0.4, noise about as large as the writer's error works best.
+**How much noise.** Variance 0.4, two and a half times the writer's error, reads LFM2's writing at 59.0% (57.4% reworded), 2.1 points below the maps trained with 0.16 (95% interval by card: -0.6 to 4.8), and noisy memory slightly better. (No step of that run improved the held-out loss on clean memory; its last maps are the ones scored.) So noise about as large as the writer's error did best of the three doses tried, none, 0.16 and 0.4, but its lead over 0.4 is within what 64 cards can resolve.
 
-**A writer kept close to Qwen's states.** Adding a pull toward Qwen's real states to the writer's training (5 times their mean squared error, on training cards) removes most of the drift that answer training adds: the held-out state error at SmolLM2's depths is 0.145 instead of 0.162 (the fit alone: 0.136). Qwen reads it as well as before (78.7%, 79.0% reworded) and SmolLM2 the same (62.1%, 59.8% reworded; 0.5 points better over 1,536 answers, paired standard error 0.4). The size of the writer's error is not what SmolLM2 trips on; where it falls is.
+**A writer kept close to Qwen's states.** Adding a pull toward Qwen's real states to the writer's training (5 times their mean squared error, on training cards) removes most of the drift that answer training adds: the held-out state error at SmolLM2's depths is 0.145 instead of 0.162 (the fit alone: 0.136). Qwen reads it as well as before (78.7%, 79.0% reworded) and SmolLM2 the same (62.1%, 59.8% reworded; 0.5 points better, 95% interval by card -0.6 to 1.6). The size of the writer's error is not what SmolLM2 trips on; where it falls is.
 
 **Which errors matter.** At each layer Qwen reads a written state only through its key and value projections: 256 of its 896 directions. Answer training reaches nothing else. We split the writer's error there and gave SmolLM2, through the maps trained with noise, Qwen's own states plus one part of the error at a time (own wording, then reworded):
 
@@ -197,7 +199,7 @@ Tolerance costs about 3 points on clean memory and gains 6 on the newcomer's wri
 | plus the error inside Qwen's view | 70.5% / 70.2% | 71.9% / 71.5% |
 | the written states, whole | 62.1% / 59.0% | 60.7% / 57.9% |
 
-The errors that cost SmolLM2 lie in the few directions attention reads: 15 points, against 2 for the rest, although the rest holds two thirds of the squared error. And the fit alone, never trained on anyone's answers, reads for SmolLM2 almost as well as the trained writer (1.2 points less, paired standard error 0.9), while Qwen itself cannot read it at all (held-out answer loss 8.3, against 0.34 after training). Answer training teaches the newcomer what Qwen in particular needs; for a third reader, the content is already in the closed-form fit.
+The errors that cost SmolLM2 lie in the few directions attention reads: 15 points, against 2 for the rest, although the rest holds two thirds of the squared error. And the fit alone, never trained on anyone's answers, reads for SmolLM2 about as well as the trained writer (1.2 points less, 95% interval by card -1.5 to 3.8), while Qwen itself gets only 29.3% from it (28.1% reworded), against 78.9% after training. Through maps trained to tolerate errors, like SmolLM2's, Qwen gets 54.7% (54.5%) from the fit alone. Answer training teaches the newcomer what Qwen in particular needs; for a third reader, the content is already in the closed-form fit.
 
 ## 8. What did not work
 
@@ -218,7 +220,18 @@ Most of what failed failed for one of two reasons: the receiver's states were ma
 
 ## 9. Related work
 
-Passing internal states between models instead of text has recent precedents. Vektor differs in three ways: the receiver never reads the input, the models come from different families with different tokenizers, and the test facts use words that no fitting or training card contains.
+Passing internal states between models instead of text is a busy field. Since August 2026 several groups have published close relatives of this work, on larger models and real questions. A receiver that never reads the input and models from different families, two of the differences earlier versions of this paper claimed, are no longer new. What is left is narrower: a control in which the text reader gets the same training, messages cut at the format's own piece boundaries, and a split of a writer's errors by what the reader can see.
+
+| Closest work, 2026 | What it does | Nearest part of Vektor |
+| --- | --- | --- |
+| [PreLat](https://arxiv.org/abs/2612.02983) (Lei et al.) | One model's states become soft tokens for a frozen model of another family that never sees the evidence; pairs that never trained together work too | Memory maps and the shared format, on real questions |
+| [Universal Neuralese](https://arxiv.org/abs/2612.08683) (Bandyopadhyay et al.) | New models join one model's cache format with a closed-form fit, without training; ahead of written summaries at routing code, well behind text at finding the right article | The shared format (section 7) |
+| [KV-Lingo](https://arxiv.org/abs/2609.32610) (Castin et al.) | One linear map per layer translates a key-value cache for another model, mostly within one family | Memory maps (section 4) |
+| [HeteroFold](https://arxiv.org/abs/2609.32259) (Yun et al.) | Key-value caches mapped between three families of frozen models; text stays ahead on most tasks | Memory maps |
+| [XKV](https://arxiv.org/abs/2608.20617) (Liu et al.) | Models of different families, each holding half of the evidence, share their caches; ahead of text messages on four of five question sets | Memory handoff (section 5) |
+| [LatentCommBench](https://arxiv.org/abs/2612.03355) (Tao et al.) | A benchmark of seven latent methods: none beats text on average | The case against this approach |
+
+Earlier work:
 
 | Work | What it does | Nearest part of Vektor |
 | --- | --- | --- |
@@ -239,7 +252,9 @@ Passing internal states between models instead of text has recent precedents. Ve
 
 These results come from three models under 0.5 billion parameters and one synthetic task. They show that a working memory can cross between model families; they do not yet show that this helps real agents.
 
-- **One task.** Cards hold eight short facts. Reasoning, long documents, code and instructions are untested.
+- **Cards only.** Maps trained on cards fail on real text: on 404 SQuAD questions about Wikipedia paragraphs, SmolLM2 gets 5.4 to 5.9% through them, against 5.2% with no text and 38.1% from the text (`real.py`, run real-a). Whether maps trained on real text do better is the next test. Reasoning, long documents, code and instructions are untested.
+- **Numbers are not held out.** The 90 lucky numbers also appear in training cards; cities, colors and words do not. Without the number questions, SmolLM2 gets 79.7% instead of 84.8% from Qwen's memory, and 48.7% instead of 51.0% from the text.
+- **One seed.** Every map was trained once, and the same 64 cards were scored under many conditions.
 - **A small test set.** 64 cards give 512 questions per wording, so differences under about 5 points are within noise.
 - **One set of maps per direction.** The trained maps serve Qwen and SmolLM2 only, one set per direction. Ten models would need 90 sets, unless every model learns one shared format; through Qwen's format (section 7), two models that never trained together reach 55.5%, or 62.1% with maps that tolerate errors: more than from text but well below trained maps.
 - **Large payloads.** A memory handoff carries 1.8 MB per card: 71 positions × 14 Qwen depths × 896 numbers in bfloat16. The card itself is 236 bytes of text. Within one machine this is cheap; across a network it would need compressing.
@@ -249,11 +264,11 @@ These results come from three models under 0.5 billion parameters and one synthe
 
 ## 11. What next, and how to help
 
-The next step is a better shared format. Section 7 shows that a newcomer can write Qwen's format as well as text for Qwen, and better than text for a reader it never met, but that reader gets only about three quarters of what Qwen's real memory gives it, even with maps that tolerate errors.
+The next step is real text. A benchmark on Wikipedia paragraphs (`real.py`, SQuAD 2.0) compares another model's memory with the text read by an equally trained reader, with a written note, and with simply asking the model that read the source. A better shared format comes after that: writers that are more accurate in the directions attention reads (section 7).
 
 Next on this laptop:
 
-1. **A better shared format.** Maps trained on noisy memory read the written states at 62.1%, still 16 points below noise of the same size: the writer's errors are not random, and fall hardest on colors and cities. Next: writers with smaller errors (more fitting cards, several depths per layer), and training noise shaped like a writer's errors.
+1. **Real text.** Train the maps on 15,000 paragraphs and score them on articles they never saw. To be worth it, memory has to come close to an equally trained text reader and beat what the model that read the source answers itself.
 2. **A sender that does more than read.** A task where the sender's work is more than its input: a long document, a calculation or a plan.
 3. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
 
@@ -265,6 +280,15 @@ Where help would make the biggest difference:
 - **Review.** Independent checks of the evaluation and the baselines.
 
 Contact: open an issue at https://github.com/gitdowngitdwom/vektor/issues.
+
+## Corrections
+
+22 December 2026, after a review that looked for our own mistakes:
+
+- The abstract and section 7 said that a model which never trained with the newcomer reads it better than text. On words that no training card contains it does not; the lead was in the numbers, which all appear in training cards.
+- Section 7 said that Qwen cannot read the newcomer's writing before answer training. That was inferred from a loss. Scored, it answers 29.3%.
+- Standard errors treated the questions about one card as independent. Differences are now judged by card, and noise of variance 0.16 is no longer called better than 0.4.
+- The abstract now gives the equally trained text reader for both models, and section 9 covers close work from the second half of 2026 that earlier versions missed.
 
 ## Contributions
 
@@ -316,4 +340,9 @@ python3 -I pivot.py --out runs/pivot-b-dn4 --cpu --sender L --positions pivot --
 python3 -I pivot.py --out runs/pivot-c --cpu --sender L --positions pivot --train-steps 300 --state-weight 5 --maps runs/stitch-dn/maps-trained.pt --conds-q "written to Q,other card" --conds-s "written to S"
 python3 -I pivot.py --out runs/view-b --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "error inside Qwen's view,error outside Qwen's view"
 python3 -I pivot.py --out runs/view-fit --cpu --sender L --positions pivot --writer runs/pivot-b/writer.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "written to S,error inside Qwen's view,error outside Qwen's view"
+python3 -I stitch.py --out runs/stitch-qq --cpu --sender Q --receiver Q --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --noise 0.16 --conds "stitched"
+python3 -I pivot.py --out runs/self-fit --cpu --sender L --positions pivot --writer runs/pivot-b/writer.pt --self-maps runs/stitch-qq/maps-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "written to Q,written to Q via maps,own Q via maps" --conds-s ""
+
+# Section 10: real text (SQuAD 2.0's two json files in data/squad)
+python3 -I real.py --out runs/real-a --maps runs/stitch-dc/maps-trained.pt,runs/stitch-dn/maps-trained.pt
 ```
