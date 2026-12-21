@@ -16,7 +16,15 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
-    ("stitch-d", "stitch-c without any text on SmolLM2's side: one position per Qwen piece (SmolLM2's card positions "
+    ("stitch-sq", "The other direction: SmolLM2's memory read by Qwen, no card text on Qwen's side. 24 maps fitted on "
+                  "1,000 drill cards, trained 400 steps on Qwen's answers. Scored in stitch-sq-eval: 81.1% / 78.9% "
+                  "(Qwen from the text: 78.1% / 77.7%)",
+     "stitched, reworded"),
+    ("pivot-a","One format for three models: LFM2 learns to write Qwen's memory of a card (one map per Qwen layer, "
+                "fitted on 400 drill cards, then trained 300 steps on Qwen's answers alone). Qwen reads it at 75.0%; "
+                "SmolLM2 reads it through stitch-d's maps, never trained with LFM2. Headline: SmolLM2's share",
+     "written to S, reworded"),
+    ("stitch-d","stitch-c without any text on SmolLM2's side: one position per Qwen piece (SmolLM2's card positions "
                  "hold plain filler pieces whose keys and values are all replaced). Maps fitted in closed form on 1,000 "
                  "drill-word cards, then trained 400 steps on SmolLM2's answers",
      "stitched, reworded"),

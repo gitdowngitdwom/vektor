@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Two small open language models can pass on what one of them has read without writing text. Qwen2.5-0.5B reads a card of eight invented facts. One linear map per layer turns Qwen's internal states into SmolLM2-360M's key-value memory, and SmolLM2 answers 83.6% of questions about cards whose words it never saw in training. Reading the card itself, it answers 51.0%.
+Two small open language models can pass on what one of them has read without writing text. Qwen2.5-0.5B reads a card of eight invented facts. One linear map per layer turns Qwen's internal states into SmolLM2-360M's key-value memory, and SmolLM2 answers 83.6% of questions about cards whose words it never saw in training. Reading the card itself, it answers 51.0%. The other way round, Qwen reads SmolLM2's memory at 81.1%, against 78.1% from the text.
 
 As a handoff between agents this is fast: 0.25 s per card on a laptop CPU, against 5.7 s for Qwen to write a note, from which SmolLM2 answered 38.9%. Forwarding the card itself to a trained reader still did better, at 98.8%.
 
@@ -91,6 +91,16 @@ Trained linear maps let SmolLM2 read Qwen's working memory of a card at 83.6%, a
 - **What crosses:** with trained maps, 99.0% of number answers are right, 87.8% of lucky words, 76.0% of colors and 69.0% of cities. 18.2% of city answers are misspelled: long names that the two tokenizers split differently.
 - **The control:** the trained maps are mostly a reading adapter. On SmolLM2's own memory they take it from 51.0% to 98.8%. Qwen's memory, through maps trained the same way, gives 15 points less: that is the price of the model boundary here.
 - **No text at all:** the positions above follow SmolLM2's own splitting of the card, which hints at how its pieces spell each word. In the text-free variant, SmolLM2 gets one position per Qwen piece, filled with plain filler pieces whose keys and values are all replaced. The same maps then give 82.8% (81.8% reworded), so almost nothing depended on that hint. Maps trained in that setting from the start give 84.8% (84.3% reworded).
+
+**Both directions.** The same recipe works the other way round. 24 maps from SmolLM2's residual stream to Qwen's keys and values (5.9 million weights), fitted on 1,000 cards and trained for 400 steps with no card text on Qwen's side, let Qwen read SmolLM2's memory of a card:
+
+| Qwen answers from | Own wording | Reworded |
+| --- | --- | --- |
+| the card, read as text | 78.1% | 77.7% |
+| SmolLM2's memory, trained maps | 81.1% | 78.9% |
+| the next card's memory, trained maps | 0.0% | 0.0% |
+
+Across both wordings, numbers cross at 98.2%, lucky words at 86.5%, colors at 67.7% and cities at 66.1%. In each direction the receiver now does at least as well from the other model's memory as from the text.
 
 ## 5. Does it make cowork more efficient?
 
@@ -201,7 +211,7 @@ These results come from three models under 0.5 billion parameters and one synthe
 
 - **One task.** Cards hold eight short facts. Reasoning, long documents, code and instructions are untested.
 - **A small test set.** 64 cards give 512 questions per wording, so differences under about 5 points are within noise.
-- **One set of maps per direction.** The trained maps serve Qwen to SmolLM2 only. Ten models would need 90 sets, unless every model learns one shared format; a first try (section 7) reaches 42.6% between two models that never trained together.
+- **One set of maps per direction.** The trained maps serve Qwen and SmolLM2 only, one set per direction. Ten models would need 90 sets, unless every model learns one shared format; a first try (section 7) reaches 42.6% between two models that never trained together.
 - **Large payloads.** A memory handoff carries 1.8 MB per card: 71 positions × 14 Qwen depths × 896 numbers in bfloat16. The card itself is 236 bytes of text. Within one machine this is cheap; across a network it would need compressing.
 - **One machine.** Both models ran in one process on one laptop. Times are medians for one card at a time on its CPU, without batching.
 - **Spelling.** City names that the two tokenizers split differently come out misspelled in 18% of city answers.
@@ -214,9 +224,8 @@ The next step is a better shared format. Section 7 shows that a newcomer can lea
 Next on this laptop:
 
 1. **A better shared format.** Train the writer to match Qwen's states as well as Qwen's answers, so that readers it never met can read it too.
-2. **Both directions.** Maps from SmolLM2's memory into Qwen, for a two-way channel.
-3. **A sender that does more than read.** A task where the sender's work is more than its input: a long document, a calculation or a plan.
-4. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
+2. **A sender that does more than read.** A task where the sender's work is more than its input: a long document, a calculation or a plan.
+3. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
 
 Where help would make the biggest difference:
 
@@ -248,6 +257,7 @@ python3 -I stitch.py --out runs/stitch-b --cpu --fit-values drill --fit-cards 10
 python3 -I stitch.py --out runs/stitch-c --cpu --maps runs/stitch-b/maps.pt --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched,other card"
 python3 -I stitch.py --out runs/stitch-ss --cpu --sender S --receiver S --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched,other card"
 python3 -I stitch.py --out runs/stitch-d --cpu --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched,other card"
+python3 -I stitch.py --out runs/stitch-sq --cpu --sender S --receiver Q --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "text Q,stitched,other card"
 
 # Section 5: the handoff benchmark (uses the stitch-c and stitch-ss maps)
 python3 -I handoff.py --out runs/handoff-a --cpu

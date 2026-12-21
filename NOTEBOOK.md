@@ -2040,6 +2040,16 @@ SmolLM2's own splitting of the card, a hint at spelling. With one position per Q
 with " the" pieces whose keys and values are all replaced, stitch-c's maps give 82.8% (81.8%), and maps
 fitted and trained that way from the start give **84.8% (84.3%)**; another card's memory, 0.4% (0.3%).
 
+**The other direction (stitch-sq: `--sender S --receiver Q --positions sender`).** 24 maps from SmolLM2's
+residual stream to Qwen's keys and values (5.9 million weights), fitted on 1,000 drill cards and trained
+400 steps on Qwen's answers, with no card text on Qwen's side: Qwen answers **81.1% (78.9%)** from
+SmolLM2's memory, against 78.1% (77.7%) from the text; another card's memory, 0.0%. Numbers 98.2% right,
+lucky words 86.5%, colors 67.7%, cities 66.1% (both wordings). Memory now crosses both ways, at least as
+well as the text each way. The training run's own scoring stopped at its first condition (`text S` does
+not exist when Qwen reads: the text condition is named after the receiver), so two more runs scored the
+trained maps: stitch-sq-textq (`text Q`; run as `runs/stitch-sq-eval`, renamed; its `own Q` check needs
+the receiver's own positions and stopped there) and stitch-sq-eval (`stitched,other card`).
+
 **Does it make cowork faster? (`handoff.py`, handoff-a)** Five ways for SmolLM2 to get a card from
 Qwen, on the same 64 cards; times are medians per card on the CPU:
 
@@ -2392,6 +2402,9 @@ python3 -I handoff.py --out runs/handoff-a --cpu
 python3 -I stitch.py --out runs/stitch-d --cpu --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched,other card"
 python3 gpu_lock.py -- python3 -I -u bridge.py --out runs/bridge-c --init runs/pack-b --k 8 --steps 1000 --stitch runs/stitch-c/maps-trained.pt --lr 1e-4 --clip 1
 python3 -I pivot.py --out runs/pivot-a --cpu --sender L --train-steps 300 --maps runs/stitch-d/maps-trained.pt
+python3 -I stitch.py --out runs/stitch-sq --cpu --sender S --receiver Q --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1
+python3 -I stitch.py --out runs/stitch-sq-eval --cpu --sender S --receiver Q --positions sender --maps runs/stitch-sq/maps-trained.pt --conds "text Q,own Q,stitched,other card"   # renamed stitch-sq-textq
+python3 -I stitch.py --out runs/stitch-sq-eval --cpu --sender S --receiver Q --positions sender --maps runs/stitch-sq/maps-trained.pt --conds "stitched,other card"
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes

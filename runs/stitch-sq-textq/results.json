@@ -1,0 +1,11 @@
+{
+ "fit cards": 400,
+ "fit positions": 81220,
+ "ridge": 0.001,
+ "validation": {
+  "from": "runs/stitch-sq/maps-trained.pt"
+ },
+ "trained steps": 0,
+ "text Q, original": 0.78125,
+ "text Q, reworded": 0.77734375
+}

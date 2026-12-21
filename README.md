@@ -15,7 +15,9 @@ SmolLM2-360M's key-value memory, and SmolLM2 answers questions about a card it n
 | Qwen's memory, with no card text on SmolLM2's side, maps trained for that | 84.8% | 84.3% |
 | its own memory, through maps trained the same way (control) | 98.8% | 98.4% |
 
-64 test cards whose words no fitting or training card contains, 512 questions per wording.
+64 test cards whose words no fitting or training card contains, 512 questions per wording. The other way round,
+Qwen reads SmolLM2's memory at 81.1% (78.9% reworded), against 78.1% (77.7%) from the card's text: memory now
+crosses both ways.
 
 **Is it faster than writing to each other?** Against a written note, yes. Against forwarding the original text
 to a trained reader, not on this task, where the card holds everything the receiver needs.
