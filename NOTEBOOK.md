@@ -2090,6 +2090,31 @@ with. The remaining gap to Qwen's real memory (84.8%) is in words, colors and ci
 from Qwen's states with noise of the same size (67.7%, 64.3%, 41.4%): the writer's errors fall where SmolLM2's
 maps look. Colors fell 8 points from pivot-a (384 questions each, about 3 standard errors); not explained yet.
 
+**Reading maps that tolerate errors (stitch-dn, pivot-b-dn).** stitch.py `--noise v`: while training, Gaussian
+noise of variance v per element is added to Qwen's normalized states at each depth, which are then normalized
+again (held-out losses and scores stay clean). stitch-dn starts from stitch-d's trained maps and trains 400 more
+steps with v = 0.16 (about the size of the writer's error); the step-300 maps are kept (held-out answer loss
+0.224; stitch-d's maps start at 0.279). LFM2 plays no part in it. pivot-b-dn scores pivot-b's writer
+through them (`--writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn/maps-trained.pt`).
+
+| SmolLM2 reads | stitch-d's maps | stitch-dn's maps |
+| --- | --- | --- |
+| Qwen's own states | 84.8% / 84.3% | **85.5% / 85.6%** |
+| Qwen's own states plus noise | 66.4% / 65.3% (variance 0.185) | **78.1% / 77.4%** (variance 0.162) |
+| LFM2's writing, in Qwen's pieces (pivot-b) | 55.5% / 56.0% | **62.1% / 59.0%** |
+
+By kind (both wordings), LFM2's writing through stitch-dn's maps: numbers 94.5%, words 61.5%, colors 43.2%,
+cities 40.9% (Qwen's own states: 99.7%, 90.4%, 82.8%, 69.5%). The noise costs nothing on clean states. The
+writer's errors still cost 16 to 18 points more than noise of the same size, most of all on colors (43.2%
+against 77.9% with noise).
+
+**Control (stitch-dc, pivot-b-dc): the same 400 extra steps without noise.** Same start, batches and selection
+(step-300 maps kept, held-out answer loss 0.236). Qwen's own states: **88.3% / 87.7%** (numbers 99.5%, words
+93.5%, colors 87.8%, cities 70.8%), the best clean score so far. With noise (variance 0.162): 68.6% / 69.2%.
+LFM2's writing: 55.9% / 55.8%, no better than stitch-d's maps (55.5% / 56.0%). So longer training sharpens the
+reading of Qwen's own memory but not of anyone else's writing; the noise trades about 3 points on clean memory
+(85.5% against 88.3%) for 6 points on LFM2's writing (62.1% against 55.9%) and 9 points on noisy memory.
+
 **Does it make cowork faster? (`handoff.py`, handoff-a)** Five ways for SmolLM2 to get a card from
 Qwen, on the same 64 cards; times are medians per card on the CPU:
 
@@ -2449,6 +2474,10 @@ python3 -I pivot.py --out runs/drift-fit --cpu --sender L --maps runs/stitch-d/m
 python3 -I pivot.py --out runs/drift-trained --cpu --sender L --maps runs/stitch-d/maps-trained.pt --writer runs/pivot-a/writer-trained.pt --conds-q "" --conds-s ""
 python3 -I pivot.py --out runs/fit-to-s --cpu --sender L --maps runs/stitch-d/maps-trained.pt --writer runs/pivot-a/writer.pt --conds-q "" --conds-s "written to S,noisy Q via maps"
 python3 -I pivot.py --out runs/pivot-b --cpu --sender L --positions pivot --train-steps 300 --maps runs/stitch-d/maps-trained.pt --conds-q "written to Q,other card" --conds-s "written to S"
+python3 -I stitch.py --out runs/stitch-dn --cpu --positions sender --maps runs/stitch-d/maps-trained.pt --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --noise 0.16 --conds "stitched"
+python3 -I pivot.py --out runs/pivot-b-dn --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "" --conds-s "written to S,noisy Q via maps" --noise 0.162
+python3 -I stitch.py --out runs/stitch-dc --cpu --positions sender --maps runs/stitch-d/maps-trained.pt --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --conds "stitched"
+python3 -I pivot.py --out runs/pivot-b-dc --cpu --sender L --positions pivot --writer runs/pivot-b/writer-trained.pt --maps runs/stitch-dc/maps-trained.pt --conds-q "" --conds-s "written to S,noisy Q via maps" --noise 0.162
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes

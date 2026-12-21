@@ -63,6 +63,10 @@ def main():
     p.add_argument("--train-steps", type=int, default=0,
                    help="then train the maps (W and b of every layer) on SmolLM2's answers, each training-word card read "
                         "whole through them; the trained maps go to maps-trained.pt and are the ones scored")
+    p.add_argument("--noise", type=float, default=0.0,
+                   help="while training (--train-steps), add Gaussian noise of this variance per element to Qwen's "
+                        "normalized states at each depth, then normalize again, so that the maps learn to read "
+                        "imperfect states such as another model's writing; held-out losses and scores stay clean")
     p.add_argument("--lr", type=float, default=1e-4, help="Adam, the maps (--train-steps)")
     p.add_argument("--clip", type=float, default=1.0, help="clip the maps' gradient norm (--train-steps); 0: no clipping")
     p.add_argument("--batch", type=int, default=16)
@@ -252,6 +256,8 @@ def main():
 
         def through_maps(card):
             a, x = src_rows(card), qwen_states(card)
+            if args.noise and torch.is_grad_enabled():   # training steps only: watch_loss runs without gradients
+                x = {d: F.layer_norm(v + args.noise ** 0.5 * torch.randn_like(v), (D,)) for d, v in x.items()}
             kv = []
             for l in range(nS):
                 y = x[choice[l]][a] @ Wp[l] + bp[l]

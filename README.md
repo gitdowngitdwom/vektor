@@ -13,6 +13,7 @@ SmolLM2-360M's key-value memory, and SmolLM2 answers questions about a card it n
 | the card, read as text | 51.0% | 44.9% |
 | Qwen's memory, through trained maps | 83.6% | 82.6% |
 | Qwen's memory, with no card text on SmolLM2's side, maps trained for that | 84.8% | 84.3% |
+| the same maps, trained 400 steps longer | 88.3% | 87.7% |
 | its own memory, through maps trained the same way (control) | 98.8% | 98.4% |
 
 64 test cards whose words no fitting or training card contains, 512 questions per wording. The other way round,
@@ -32,7 +33,8 @@ Medians per card on a laptop CPU, from `handoff.py`, which used the first traine
 
 **Can a new model join?** LFM2-350M, from a third family, learned to write Qwen's memory format, cut into
 Qwen's own pieces. Qwen reads it at 78.9% (78.1% from the text), and SmolLM2, which never trained with LFM2, at
-55.5% (51.0% from the text; 84.8% from Qwen's real memory). Section 7 of the paper.
+55.5%, or 62.1% once its reading maps are trained on noisy memory (51.0% from the text; 84.8% from Qwen's
+real memory). Section 7 of the paper.
 
 - [The paper](PAPER.md): method, all results, what failed, related work and limits.
 - [Lab notebook](NOTEBOOK.md): every experiment in the order it ran, dead ends included.

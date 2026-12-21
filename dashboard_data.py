@@ -16,7 +16,14 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
-    ("pivot-b", "One format for three models, written in the format's own pieces: LFM2 reads the card cut at Qwen's "
+    ("stitch-dc", "Control for stitch-dn: stitch-d's maps trained the same 400 more steps without noise. Clean 88.3% / "
+                  "87.7%, but LFM2's writing stays at 55.9% (stitch-dn's noisy training: 62.1%)",
+     "stitched, reworded"),
+    ("stitch-dn","SmolLM2's reading maps made tolerant: stitch-d's maps trained 400 more steps on Qwen's states with "
+                  "noise (variance 0.16, about the size of LFM2's writing error). Headline: clean score; pivot-b-dn "
+                  "scores LFM2's writing through them",
+     "stitched, reworded"),
+    ("pivot-b","One format for three models, written in the format's own pieces: LFM2 reads the card cut at Qwen's "
                 "piece boundaries (\"23\" as \"2\", \"3\") and writes one state per Qwen piece. Headline: SmolLM2's "
                 "share (pivot-a: 42.6% / 40.2%)",
      "written to S, reworded"),

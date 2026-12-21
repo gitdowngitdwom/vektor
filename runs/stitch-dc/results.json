@@ -1,0 +1,13 @@
+{
+ "fit cards": 400,
+ "fit positions": 78719,
+ "ridge": 0.01,
+ "validation": {
+  "from": "runs/stitch-d/maps-trained.pt"
+ },
+ "trained steps": 400,
+ "kept step": 300,
+ "stitched, original": 0.8828125,
+ "stitched, reworded": 0.876953125,
+ "done": true
+}
