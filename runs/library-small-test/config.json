@@ -1,0 +1,14 @@
+{
+ "out": "runs/library-small-test",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "folder": "data/covid/test",
+ "chars": 800,
+ "sizes": "10,20,40,60",
+ "best": 3,
+ "letters": 10,
+ "ways": "memories,texts,keywords,BM25,found,quick,MiniLM,bge,Qwen3",
+ "quick": 30,
+ "max_bytes": 80,
+ "half": false,
+ "first": 0
+}

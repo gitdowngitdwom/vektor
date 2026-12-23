@@ -2799,7 +2799,7 @@ The question alone does as well on papers and a little worse among paragraphs of
 | memories of 800 characters | 52.5 / 85.2% | 61.1 / 99.4% | +8.6 (4.2 to 14.2) |
 | whole texts | 65.4 / 93.2% | 68.5 / 99.4% | +3.1 (0.6 to 6.5) |
 
-The memory gives 90% of the text's score (-6.8, -14.0 to 0.7).
+The memory gives 90% of the text's score (-6.8, -14.0 to 0.7). The small Qwen, ten letters: whole memories 47.5 / 99.4%, short ones 48.1 / 98.1%, texts 56.2 / 99.4% either way.
 
 **The real review once more, now with what we know (not a clean test any more: we have looked at it all night).** Big Qwen, soup-longer, whole papers, ten letters: **39 of 50 from memory, the right paper 49 times**
 (before: 33 and 44), from the texts 47 and 50. The small Qwen: 29 and 50 from memory, 28 and 49 from the texts (frozen: 27 and 48; 26 and 47).
@@ -2823,6 +2823,14 @@ three that explain it best are answered, ten letters decide. 294 questions, big 
 - **For answering it is not:** 8.2 points behind the text (2.1 to 14.3). Finding with memories and answering from the text is level with the search model (+1.7, -1.4 to 4.8).
 - **It is slow:** 1.26 s on an A10 to hold one question against 120 memories (the texts: 1.30 s), and that grows with the shelf. The search models need milliseconds.
 
+
+**The ten papers in full (`data/papers`, `library.py`; library-papers-small, library-papers-big).** So far the models had read titles, abstracts and conclusions (28,000 characters). Now all the running
+text, appendices included: 430,000 characters in 715 passages, cut at the papers' own paragraphs (at most 1,000 characters), each behind its paper's title and its heading. SmolLM2 reads every passage once.
+Written down at 08:35 on 23 December, before the exam existed (`runs/frozen-papers.txt` has the code, the maps, the texts and the commands): two separate Claudes, not shown the method, write six questions
+per paper about details that are not in the abstract or conclusion, with every passage that answers them. Then each reader runs once. What we expect, and call a success:
+1. from memory at least 85% of the right answers that the same reader gives when it goes through the texts in the same way;
+2. the memories have the right passage among their best three at least as often as the best search method (BM25, MiniLM, bge-small, Qwen3-Embedding-0.6B);
+3. and a rival we expect to lose against: the best search method with the text in hand gives more right answers than the memory, by 5 to 10 points.
 
 **Where the two models cut words differently.** SmolLM2 reads "dextrose" as " de", "xt", "rose", Qwen as " d", "ext", "rose". The answer
 came out as "dehydrated". On SQuAD, where the first piece of the answer differs (28 of 404 answers), SmolLM2's memory gives 32% and the

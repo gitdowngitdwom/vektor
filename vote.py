@@ -299,6 +299,29 @@ class Reader:
                       hide[:, None, None].to(kv.device))
         return [Place(shelf, i) for i in range(len(texts))]
 
+    def explain(self, places, asks, chunk=32):
+        """How likely each question (its pieces from the second on) is behind each place: log-probabilities [places, asks]. The same numbers as ahead()
+        gives when it scores the pieces, several times faster: nothing else is computed, and rows behind the same text go together."""
+        import torch
+        dev, out = self.R.device, np.zeros((len(places), len(asks)))
+        order = sorted(range(len(asks)), key=lambda i: len(asks[i]))   # questions of the same length together
+        with torch.no_grad():
+            for k in range(0, len(order), chunk):
+                some = order[k:k + chunk]
+                part = [asks[i] for i in some]
+                part += part[-1:] * (chunk - len(part))   # few distinct sizes: the GPU keeps memory for every new one
+                w = max(map(len, part))
+                w += -w % 16
+                at, to, y = (torch.tensor(v, device=dev) for v in zip(*[(i, j, r[j + 1]) for i, r in enumerate(part) for j in range(len(r) - 1)]))
+                for p, place in enumerate(places):
+                    h, _, _ = self.go(place.shelf, [place.row] * chunk, part, w)
+                    lp = []
+                    for s in range(0, len(y), 256):
+                        z = self.R.model.lm_head(h[at[s:s + 256], to[s:s + 256]]).float()
+                        lp.append(z.gather(1, y[s:s + 256, None])[:, 0] - z.logsumexp(-1))
+                    out[p, some] = torch.zeros(chunk, device=dev).index_add_(0, at, torch.cat(lp)).cpu().numpy()[:len(some)]
+        return out
+
     def ahead(self, asks, chunk=SIZES[-1]):
         """asks: [(place, pieces that follow, whether to stay there, whether to score the pieces)]. For each: the next piece's
         probabilities (a running sum in byte order), the probability of ending here, the pieces' own log-probability (from the

@@ -2,23 +2,29 @@
 
 One model read every paper, passage by passage, before any question was known. Its memories stand side by side on a shelf. A question goes past all of
 them: the reader sees how much better each one explains the question than no memory does, answers behind the three best, and the answer that makes question
-and answer together most likely counts (vote.choose); its paper is the one the reader names. The shelf grows from the ten papers of a question's own
-review to all of them (data/covid: six reviews of ten papers, questions by experts). Rivals, who all give the reader the passages as text:
-  texts      the same with texts in place of the memories
-  keywords   the passage that shares the rarest words with the question
-  a search model   (--search) the three passages closest to the question, then as above: MiniLM (2021), bge-small (2023), Qwen3-Embedding-0.6B (2025, larger than
-             the model that reads here)
-And "found" (memories find, texts answer): the passage the memories lead to is then read as text.
+and answer together most likely counts (vote.choose); its paper is the one the reader names. Two kinds of shelves:
+  data/covid    six reviews of ten papers (abstracts), questions by experts. The shelf grows from the ten papers of a question's own review to all of them.
+  data/papers   ten papers in full, cut at their own paragraphs, questions about details; the passage that holds the answer is known.
+Ways to an answer (--ways):
+  memories   the memories find the passage, the reader answers from the memory
+  found      the memories find it, the reader answers from its text
+  texts      the reader goes through the texts in the same way, and answers from the text
+  quick      as memories, but only among the 30 passages that a small search model (bge) puts first
+  keywords   the passage that shares the rarest words with the question, read as text
+  BM25, MiniLM, bge, Qwen3   the three best passages of a search method, read as text: BM25 (1994) goes by words, the others by vectors: MiniLM (2021),
+             bge-small (2023), Qwen3-Embedding-0.6B (2025, larger than the model that reads here)
+  given: memory, given: text   the right passage given: what is left when nothing has to be found (data/papers)
 
     python3 -I library.py --out runs/library-small --memory S:Q:runs/soup-book/maps-trained.pt
 """
-import argparse, json, sys, time
+import argparse, json, re, sys, time, unicodedata
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gaps import passages
+from gaps import digits, passages
 from real import NOTHING, norm
 from review import score
 from vote import PROMPTS, Reader, choose, memories, patch, spans, write
@@ -27,6 +33,13 @@ SEARCH = {   # search models: where to get them, how they pool a text's pieces, 
     "MiniLM": ("sentence-transformers/all-MiniLM-L6-v2", "mean", ""),
     "bge": ("BAAI/bge-small-en-v1.5", "first", "Represent this sentence for searching relevant passages: "),
     "Qwen3": ("Qwen/Qwen3-Embedding-0.6B", "last", "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:")}
+GROUP = 20   # passages on the GPU at a time
+
+
+def clear(s):
+    """Typographic dashes and quotes as plain ones and no possessive, on both sides of the grading: "‘Nervous’" is "Nervous", "Llama‑4‑Scout's" is "Llama-4-Scout"."""
+    s = re.sub(r"[‐‑‒–−]", "-", re.sub(r"[‘’‚“”„′″`]", "'", unicodedata.normalize("NFKC", s)))
+    return re.sub(r"(?<=\w)'s\b", "", re.sub(r"[—―…]", " ", s))
 
 
 def close(which, questions, texts, device):
@@ -49,114 +62,174 @@ def close(which, questions, texts, device):
     return (out[0] @ out[1].T).numpy(), took
 
 
+def bm25(questions, texts, k=1.5, b=0.75):
+    """Okapi BM25 over the given texts [questions, texts]."""
+    docs = [norm(digits(t)).split() for t in texts]
+    count, length = [Counter(d) for d in docs], np.array([len(d) for d in docs])
+    df = Counter(w for c in count for w in c)
+    out = np.zeros((len(questions), len(texts)))
+    for i, q in enumerate(questions):
+        for w in set(norm(digits(q)).split()):
+            if w in df:
+                f = np.array([c[w] for c in count])
+                out[i] += np.log(1 + (len(docs) - df[w] + 0.5) / (df[w] + 0.5)) * f * (k + 1) / (f + k * (1 - b + b * length / length.mean()))
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True)
     p.add_argument("--memory", required=True, help="sender:reader:maps file")
-    p.add_argument("--folder", default="data/covid/test", help="sources and questions, each question with the numbers of the sources of its own review (\"among\")")
-    p.add_argument("--chars", type=int, default=800, help="longest passage")
+    p.add_argument("--folder", default="data/covid/test", help="sources and questions; with \"among\", the numbers of the sources of a question's own review")
+    p.add_argument("--chars", type=int, default=800, help="longest passage, where a source is not cut into \"parts\" yet")
     p.add_argument("--sizes", default="10,20,40,60", help="papers on the shelf")
     p.add_argument("--best", type=int, default=3, help="passages the reader answers behind")
     p.add_argument("--letters", type=int, default=10, help="see vote.choose")
+    p.add_argument("--ways", default="memories,texts,keywords,found,MiniLM,bge,Qwen3")
+    p.add_argument("--quick", type=int, default=30, help="how many passages the search model leaves for \"quick\"")
     p.add_argument("--max-bytes", type=int, default=80)
-    p.add_argument("--search", default="MiniLM,bge,Qwen3", help="search models to compare with")
+    p.add_argument("--half", action="store_true", help="the reader in bfloat16 (the bigger one on a Mac)")
     p.add_argument("--first", type=int, default=0, help="only so many questions (a trial)")
     args = p.parse_args()
     import torch
     patch()
     out, folder, key = Path(args.out), Path(args.folder), args.memory.split(":")[1]
     out.mkdir(parents=True, exist_ok=True)
+    same = (out / "config.json").exists() and json.loads((out / "config.json").read_text()) == vars(args)   # a run that broke off keeps its scan
     (out / "config.json").write_text(json.dumps(vars(args), indent=1))
     sources, questions = (json.load(open(folder / f"{x}.json")) for x in ("sources", "questions"))
-    reviews = list(dict.fromkeys(tuple(q["among"]) for q in questions))
+    everyone = tuple(s["n"] for s in sources)
+    reviews = list(dict.fromkeys(tuple(q.get("among") or everyone) for q in questions))
     questions = questions[::max(1, len(questions) // args.first)][:args.first] if args.first else questions
-    parts = [{"n": s["n"], "part": j, "text": f"{s['title']}: {t}"} for s in sources for j, t in enumerate(passages(s["text"], args.chars))]
-    sizes = [int(x) for x in args.sizes.split(",")]
-    print(f"{len(sources)} papers in {len(parts)} passages, {len(reviews)} reviews, {len(questions)} questions", flush=True)
+    parts = [{"n": s["n"], "part": j, "text": f"{s['title']}{' (' + t['section'] + ')' if 'section' in t else ''}: {t['text']}"}
+             for s in sources for j, t in enumerate(s.get("parts") or [{"text": t} for t in passages(s["text"], args.chars)])]
+    n_of, place_of = np.array([x["n"] for x in parts]), {(x["n"], x["part"]): j for j, x in enumerate(parts)}
+    sizes, ways = [int(x) for x in args.sizes.split(",") if int(x) <= len(sources)], args.ways.split(",")
+    print(f"{len(sources)} papers in {len(parts)} passages, {sum(len(x['text']) for x in parts)} characters, {len(reviews)} reviews, {len(questions)} questions", flush=True)
 
-    reader = Reader(key, torch.float32, "three")
+    reader = Reader(key, torch.bfloat16 if args.half else torch.float32, "three")
     m, = memories(args.memory, {key: reader}).values()
     dev, head = reader.R.device, PROMPTS["one"][0]
     sync = torch.mps.synchronize if dev.type == "mps" else torch.cuda.synchronize if dev.type == "cuda" else (lambda: None)
     empty = torch.mps.empty_cache if dev.type == "mps" else (lambda: None)
 
-    def shelve(f):
-        got = []
-        for k in range(0, len(parts), 20):   # twenty passages to a shelf
-            got += f([x["text"] for x in parts[k:k + 20]])
-            m.known.clear()
-            empty()
+    def shelve(route, some):
+        """Places behind these passages: behind another model's memories of them, or behind the texts."""
+        got = m.read([[parts[j]["text"]] for j in some], head) if route == "memories" else reader.read([parts[j]["text"] for j in some])
+        m.known.clear()
         return got
-    pages = {"memories": shelve(lambda ts: m.read([[t] for t in ts], head)), "texts": shelve(reader.read)}
+    kinds = [r for r in ("memories", "texts") if r in ways or r == "memories" and {"found", "quick"} & set(ways)]
     none = {"memories": reader.read([NOTHING], [head])[0], "texts": reader.read([NOTHING])[0]}
-    ctx = {(key, (route, j)): c for route, v in pages.items() for j, c in enumerate(v)} | {(key, ("nothing", route)): c for route, c in none.items()}
 
     # how well does every passage explain every question?
-    asked, took = {}, {}
-    for route in pages:
-        sync()
-        t = time.perf_counter()
-        a = np.zeros((len(questions), len(parts)))
-        for i, q in enumerate(questions):
-            ids = reader.R.ids(reader.ask.format(q=q["q"]))
-            got = [r[2] for r in reader.ahead([(c, ids, False, True) for c in [none[route], *pages[route]]])]
-            a[i] = np.array(got[1:]) - got[0]
-        sync()
-        asked[route], took[route] = a, 1000 * (time.perf_counter() - t) / len(questions)
-        empty()
-        print(f"{route}: {took[route]:.0f} ms to hold one question against all {len(parts)} passages", flush=True)
-    near = {w: close(w, [q["q"] for q in questions], [x["text"] for x in parts], dev) for w in args.search.split(",") if w}
-    empty()
-    print("; ".join(f"{w} reads a passage in {t:.0f} ms" for w, (_, t) in near.items()), flush=True)
-    words = [set(norm(x["text"]).split()) for x in parts]
+    ids, asked, res = [reader.R.ids(reader.ask.format(q=q["q"])) for q in questions], {}, {"passages": len(parts)}
+    for route in kinds:
+        kept = out / f"asked-{route}.npy"
+        if same and kept.exists() and np.load(kept).shape == (len(questions), len(parts)):
+            asked[route] = np.load(kept)
+            print(f"{route}: scanned before", flush=True)
+            continue
+        a, t0, read = np.zeros((len(questions), len(parts))), time.time(), 0.0
+        alone = reader.explain([none[route]], ids)[0]
+        for k in range(0, len(parts), GROUP):
+            some = range(k, min(k + GROUP, len(parts)))
+            sync()
+            t = time.perf_counter()
+            places = shelve(route, some)
+            sync()
+            read += time.perf_counter() - t
+            a[:, k:k + len(places)] = reader.explain(places, ids).T - alone[:, None]
+            del places
+            empty()
+        asked[route] = a
+        np.save(kept, a)
+        res[f"{route}: ms to take in a passage"], res[f"{route}: minutes for all questions"] = 1000 * read / len(parts), (time.time() - t0) / 60
+        print(f"{route}: {len(questions)} questions held against {len(parts)} passages in {(time.time() - t0) / 60:.1f} minutes; {1000 * read / len(parts):.0f} ms to take in a passage", flush=True)
+    texts, asks = [x["text"] for x in parts], [q["q"] for q in questions]
+    near = {}
+    for w in SEARCH:
+        if w in ways or w == "bge" and "quick" in ways:
+            near[w], took = close(w, asks, texts, dev if dev.type == "cuda" else "cpu")   # no room for them beside the others on the Mac's GPU
+            res[f"{w}: ms to read a passage"] = took
+            empty()
+    np.savez_compressed(out / "scores.npz", **asked, **near, n=n_of)
+    words = [set(norm(x).split()) for x in texts]
 
     # who is on the shelf, and which passages are worth an answer
-    n_of, plans = np.array([x["n"] for x in parts]), []
+    plans, need = [], {}
     for i, q in enumerate(questions):
-        at = reviews.index(tuple(q["among"]))
+        at = reviews.index(tuple(q.get("among") or everyone))
+        gold = [place_of[(q["sources"][0], j)] for j in q.get("passages", [])]
         for size in sizes:
             on = [n for r in reviews[at:] + reviews[:at] for n in r][:size]   # its own review first
             idx = np.flatnonzero(np.isin(n_of, on))
-            rare = lambda w: np.log((len(idx) + 1) / (1 + sum(w in words[j] for j in idx)))
-            mine = set(norm(q["q"]).split())
-            hits = [sum(rare(w) for w in mine & words[j]) for j in idx]
-            top = lambda v: [int(idx[k]) for k in np.argsort(-v[idx], kind="stable")[:args.best]]
-            plans.append({"i": i, "size": size, "memories": ("memories", top(asked["memories"][i])), "texts": ("texts", top(asked["texts"][i])),
-                          "keywords": ("texts", [int(idx[int(np.argmax(hits))])]),
-                          "found": ("texts", top(asked["memories"][i])), **{w: ("texts", top(v[i])) for w, (v, _) in near.items()}})
-    ways = ("memories", "texts", "keywords", "found", *near)
-    np.savez_compressed(out / "scores.npz", **asked, **{w: v for w, (v, _) in near.items()}, n=n_of)
-    need = {}
-    for x in plans:
-        for w in ways:
-            for j in x[w][1]:
-                need[(x["i"], x[w][0], j)] = None
-    print(f"{len(need)} answers to write", flush=True)
-    t0, todo = time.time(), list(need)
-    for k in range(0, len(todo), 48):
-        jobs = [{"at": at, "q": questions[at[0]]["q"], "rule": "solo", "team": [(reader, (key, (at[1], at[2])))]} for at in todo[k:k + 48]]
-        write(jobs, ctx, {}, args.max_bytes, 400)
-        for j in jobs:
-            i, route, part = j["at"]
-            right, f1, em = score(j["said"], questions[i]["a"])
-            need[j["at"]] = {"n": int(n_of[part]), "part": part, "said": j["said"], "right": right, "f1": f1, "em": em, "ll": round(float(j["ll"][0]), 3), "asked": round(float(asked[route][i, part]), 3), "who": ""}
-        empty()
-        if k // 48 % 10 == 9:
-            print(f"{k + 48} answers, {time.time() - t0:.0f} s", flush=True)
+            top = lambda v, idx=idx, k=args.best: [int(idx[j]) for j in np.argsort(-v[idx], kind="stable")[:k]]
+            x = {"i": i, "size": size, "gold": gold}
+            for w in ways:
+                if w in ("memories", "found", "texts"):
+                    x[w] = ("texts" if w == "texts" else "memories", top(asked["texts" if w == "texts" else "memories"][i]))
+                elif w == "quick":
+                    x[w] = ("memories", top(asked["memories"][i], np.array(top(near["bge"][i], idx, args.quick))))
+                elif w == "keywords":
+                    rare = lambda u: np.log((len(idx) + 1) / (1 + sum(u in words[j] for j in idx)))
+                    mine = set(norm(q["q"]).split())
+                    weight = {u: rare(u) for u in mine}
+                    x[w] = ("texts", [int(idx[int(np.argmax([sum(weight[u] for u in mine & words[j]) for j in idx]))])])
+                elif w == "BM25":
+                    if (tuple(on),) not in near:
+                        near[(tuple(on),)] = bm25(asks, [texts[j] for j in idx])
+                    x[w] = ("texts", [int(idx[j]) for j in np.argsort(-near[(tuple(on),)][i], kind="stable")[:args.best]])
+                elif w.startswith("given"):
+                    x[w] = ("memories" if "memory" in w else "texts", gold)
+                else:
+                    x[w] = ("texts", top(near[w][i]))
+                need.update({(i, x[w][0], j): None for j in x[w][1]})
+            plans.append(x)
 
-    rows, res = [], {"ms to hold a question against every passage": took, "passages": len(parts)}
+    def answer(todo):
+        """Fills need[(question, route, passage)] with what the reader says there."""
+        t0 = time.time()
+        for route in ("memories", "texts"):
+            mine = sorted((j, i) for i, r, j in todo if r == route)
+            held = sorted({j for j, _ in mine})
+            for k in range(0, len(held), GROUP):
+                some = held[k:k + GROUP]
+                ctx = {(key, (route, j)): c for j, c in zip(some, shelve(route, some))}
+                jobs = [{"at": (i, route, j), "q": asks[i], "rule": "solo", "team": [(reader, (key, (route, j)))]} for j, i in mine if some[0] <= j <= some[-1]]
+                for s in range(0, len(jobs), 48):
+                    write(jobs[s:s + 48], ctx, {}, args.max_bytes, 400)
+                for j in jobs:
+                    i, _, part = j["at"]
+                    right, f1, em = score(clear(j["said"]), [clear(a) for a in questions[i]["a"]])
+                    need[j["at"]] = {"n": int(n_of[part]), "part": part, "said": j["said"], "right": right, "f1": f1, "em": em, "ll": round(float(j["ll"][0]), 3), "asked": round(float(asked[route][i, part]), 3) if route in asked else 0.0, "who": ""}
+                del ctx
+                empty()
+            print(f"{len(mine)} answers behind {len(held)} {route}, {time.time() - t0:.0f} s", flush=True)
+    answer(list(need))
+    pick = lambda x, w: choose([need[(x["i"], x[w][0], j)] for j in x[w][1]], letters=args.letters)
+    if "found" in ways:   # the text of the passage that the memories lead to
+        more = {(x["i"], "texts", pick(x, "found")["part"]) for x in plans} - set(need)
+        need.update(dict.fromkeys(more))
+        answer(more)
+
+    rows = []
     for x in plans:
         q = questions[x["i"]]
         for w in ways:
-            kind = "memories" if w == "found" else x[w][0]
-            r = choose([need[(x["i"], kind, j)] for j in x[w][1]], letters=args.letters)
+            if not x[w][1]:
+                continue
+            r = pick(x, w)
             r = need[(x["i"], "texts", r["part"])] if w == "found" else r
-            rows.append({"i": x["i"], "size": x["size"], "way": w, **r, "group": q["sources"][0], "named": r["n"] in q["sources"], "among the best": any(int(n_of[j]) in q["sources"] for j in x[w][1])})
+            rows.append({"i": x["i"], "size": x["size"], "way": w, **r, "group": q["sources"][0], "named": r["n"] in q["sources"], "among the best": any(int(n_of[j]) in q["sources"] for j in x[w][1]),
+                         **({"passage": r["part"] in x["gold"], "passage among the best": bool(set(x[w][1]) & set(x["gold"]))} if x["gold"] else {})})
     for size in sizes:
         by = {w: [r for r in rows if r["way"] == w and r["size"] == size] for w in ways}
         res[size] = {w: {"right": np.mean([r["right"] for r in v]), "names the paper": np.mean([r["named"] for r in v]), "paper among the best": np.mean([r["among the best"] for r in v]),
-                         **({"against memories": [round(100 * z, 1) for z in spans(by, w, "memories")]} if w != "memories" else {})} for w, v in by.items()}
-        print(f"{size} papers: " + "; ".join(f"{w} {100 * v['right']:.1f}% right, {100 * v['names the paper']:.1f}% named" + (f" {v['against memories']}" if "against memories" in v else "") for w, v in res[size].items()), flush=True)
+                         **({a: np.mean([r[b] for r in v]) for a, b in (("finds the passage", "passage"), ("passage among the best", "passage among the best"))} if v and "passage" in v[0] else {}),
+                         **({"against memories": [round(100 * z, 1) for z in spans(by, w, "memories")]} if w != "memories" and "memories" in by else {})} for w, v in by.items() if v}
+        print(f"{size} papers", flush=True)
+        for w, v in res[size].items():
+            print(f"  {w}: " + ", ".join(f"{a} {100 * b:.1f}%" if isinstance(b, float) else f"{a} {b}" for a, b in v.items()), flush=True)
     (out / "answers.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     (out / "results.json").write_text(json.dumps(res, indent=1, default=float))
     print("done", flush=True)

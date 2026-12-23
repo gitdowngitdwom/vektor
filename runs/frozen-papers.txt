@@ -1,0 +1,27 @@
+8d736401260b5b22a07b2eaccd6b5ec71ddfee27dbcb577b4fd873496429baad  library.py
+0144e7b75fba0649c5b83057f1e070d375d8dec476fb6fae9e62312cba0a5079  vote.py
+ebbde202917ef4415889db85e41bfb7000fd3efda3046151aae2b14624c5cf92  memory.py
+3ff6b1eb5f0ddbf01aceed81ded35fb6046ffb5596854d8714fd2bc80f537919  real.py
+0e060b86450f04d3b9f7f2296edc0b79203e481d89f125706a57bda7c56a0edd  gaps.py
+5ff60a085ad82ec3b73d9101f68a64d2c27f0590846afbc26d49a9a43f1af671  review.py
+fb908775c5f142a562510611a8cd139b154a109672e0e6aea02a3a4b8edb43d4  hub.py
+21cbb583bb17a1dbf6ab4989c0780b8353fd0d0dc820cc41c478405fe7b43200  jobs/papers-mac.sh
+594fe41484010e90407f0272df000842e4648bd56cfac58202bf9c97746d2522  data/papers/make.py
+856f1efa9e9d856d0d646e3076c5be1f646de6f5a75f5b7b7df46881936eff98  data/papers/sources.json
+e30cd8486b726cbd0a9858126b8c3e7a51d6887441483a7e162a27e1d08d3dd7  runs/soup-book/maps-trained.pt
+0f36877e9b24c0b5eda5adc83b7ede191c88c53f88476f4aece2e37a0fb82c82  runs/soup-big/maps-trained.pt
+Wed Dec 23 08:33:32 CET 2026
+
+Wed Dec 23 08:40, the examiners still at work, nothing answered: library.py ran out of memory on the Mac when it loaded the search models beside the others.
+They now run on the processor, and a scan is kept in case a run breaks off. Nothing else changed.
+5a9e81794f1ffe8e1c6e5d3cc32afb8f500a6aad9d8e39432dc0cb02ae7d3dfc  library.py
+
+Wed Dec 23 08:50, the finished exam, before any model saw it:
+1b16fff69e29e7e1c33d1b68ddf62bb036f492557267391bf5f72426c285047d  data/papers/questions.json
+27b9e61c613044b027e792b391a3f711b68d9deb2f3c6c0be44eb0432cbbbd9d  data/papers/exam.py
+5a9e81794f1ffe8e1c6e5d3cc32afb8f500a6aad9d8e39432dc0cb02ae7d3dfc  library.py
+
+Wed Dec 23 08:51, nothing answered yet: the grader now treats typographic dashes and quotes as plain ones and ignores a possessive 's, for all routes alike (six passages did not match their own answers). The exam is unchanged.
+ca682fa4ca4690dc99f65129bb4eb8e0d377f9e9e0c2f84400b4f21bc8d532fc  library.py
+84cc7a47ef8f1b90ba0ec0c9a3eb772c83ac66dc85f67b597832e7289fa92a06  data/papers/exam.py
+1b16fff69e29e7e1c33d1b68ddf62bb036f492557267391bf5f72426c285047d  data/papers/questions.json
