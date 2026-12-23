@@ -660,4 +660,10 @@ python3 -I review.py --out runs/review-practice-final --folder data/practice --t
 python3 -I review.py --out runs/review-agents --folder data/agents --team S --memory S:Q:runs/soup-book/maps-trained.pt --chars 4000
 python3 -I point.py --run runs/review-agents
 python3 -I page.py --folder data/agents --memories runs/review-agents --out page/agents.html
+# 23 December, from 03:30 (review.py chose the old way until 06:20: add --letters 0 to the review commands above for the same numbers)
+python3 -I real.py --out runs/length-4 --float32 --sender-bf16 --sender S --receiver Q --maps runs/soup-book/maps-trained.pt --routes memory,text --join 4   # length-1, length-2: --join 1, 2
+python3 -I late.py --out runs/late-4 --memory S:Q:runs/soup-book/maps-trained.pt --join 4
+python3 -I review.py --out runs/pieces-practice-small-early --folder data/practice --chars 800 --routes memories,texts --team S --memory S:Q:runs/soup-book/maps-trained.pt
+#   pieces-covid-small-whole, -early: --folder data/covid/dev --chars 4000, 800; pieces-covidtest-small: data/covid/test, 800; pieces-agents-small: data/agents, 800
+python3 -I library.py --out runs/library-small-test --memory S:Q:runs/soup-book/maps-trained.pt --folder data/covid/test   # library-small-dev: data/covid/dev
 ```

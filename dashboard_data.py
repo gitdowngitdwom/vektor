@@ -16,6 +16,10 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
+    ("longer-0", "SmolLM2 to the bigger Qwen, practice on texts of up to 6,500 characters, on a rented GPU. Averaged with a sister run: long texts get better (55 to 63% at eight "
+                 "paragraphs), short ones do not. On the review of ten papers 78% right from memory (94% from the texts)", "memory, trained: right"),
+    ("big-book-0", "SmolLM2 to the bigger Qwen, second round on a rented GPU: twice the texts, and a dictionary. Averaged with two sister runs: 83% on Wikipedia (from the texts: "
+                   "85%), 61% of the experts' questions kept aside (69%)", "memory, trained: right"),
     ("calm-big", "SmolLM2 to a Qwen three times as big (1.5B), on a rented GPU: 80% of the practice review from memory (98% from the texts), 56% of the experts' "
                  "questions (67%)", "memory, trained: right"),
     ("calm-lfm", "LFM2 to Qwen, long training on a rented GPU: 68% on Wikipedia, 43% of the experts' questions", "memory, trained: right"),
@@ -304,7 +308,7 @@ def main():
         train = [e for e in entries if "eval" not in e and "final" not in e]
         checks = [e for e in entries if "eval" in e or "check" in e]
         metrics = json.loads((d / "metrics.json").read_text()) if (d / "metrics.json").exists() else None
-        there = RUNS / f"squad-{run}" / "results.json"   # trained on a rented card, scored by a run of its own
+        there = RUNS / {"big-book-0": "squad-soup-big", "longer-0": "length-longer-1"}.get(run, f"squad-{run}") / "results.json"   # trained on a rented card, scored by a run of its own
         if metrics is None and ((d / "results.json").exists() or there.exists()):   # cram.py, zip.py: {set or config: {metric: value}}
             res = {"memory, trained": next(v for v in json.loads(there.read_text()).values() if isinstance(v, dict) and "right" in v)} if there.exists() else \
                 json.loads((d / "results.json").read_text())
