@@ -386,7 +386,7 @@ Is it the length? We asked the 404 SQuAD questions again, with their paragraph s
 - **Cutting after reading is worse than reading in pieces.** We had expected the opposite, because then every piece knows what came before it. It costs 6.2 points (1.9 to 10.8).
 - **Papers are different.** Their parts lean on each other. In pieces of 800 characters the ten papers of the real review give the bigger Qwen 66% instead of 70% from memory, and 84% instead of 94% from the text.
 
-**The mistake.** When a question goes to several memories, the answer that makes question and answer together most likely wins. But every letter of an answer costs probability, so a short wrong answer from another paper beat a long right one. Now each answer counts as if it had ten letters. We found this on the experts' practice questions and then tested it on six ten-paper reviews that the bigger reader had never seen (162 questions):
+**The mistake.** When a question goes to several memories, the answer that makes question and answer together most likely wins. But every letter of an answer costs probability, so a short wrong answer from another paper beat a long right one. Now each answer counts as if it had ten letters. We found this on the experts' practice questions and then tested it on the papers kept aside, as six ten-paper reviews (162 questions). The bigger reader had been asked about each of these papers on its own before, but never had to choose between them:
 
 | Qwen2.5-1.5B answers from | Old way: right | Names the paper | New way: right | Names the paper |
 | --- | --- | --- | --- | --- |

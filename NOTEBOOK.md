@@ -2790,7 +2790,8 @@ The question alone does as well on papers and a little worse among paragraphs of
   every question was written about one of them. The parts of a paper lean on each other. The small Qwen says the same (real review: 48% from pieces, 58% from whole papers).
 - So: one memory per paper up to about 4,000 characters, through the maps that practised on longer texts; one per paragraph where paragraphs stand alone.
 
-**The test nobody had looked at with this reader (pieces-covidtest-*; `runs/frozen-pieces.txt`).** Six reviews of ten papers, 162 questions by experts, big Qwen:
+**The papers kept aside, as reviews (pieces-covidtest-*; `runs/frozen-pieces.txt`).** Six reviews of ten papers, 162 questions by experts. The big Qwen had been asked about each of these papers on its own
+(61.2%) but never had to choose between them; the small one's answers there had been chosen again the new way before (43.8 to 47.5%).
 
 | | the old way of choosing: right / names the paper | ten letters | |
 | --- | ---: | ---: | --- |
