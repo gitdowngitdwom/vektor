@@ -247,7 +247,7 @@ Ten memories side by side in one view are useless (15.6%). Kept apart, with Qwen
 | the same, without a zero point for each reader | 42.7% | 59.9% |
 
 - **Each reader needs its own zero point.** Any foreign memory disturbs how Qwen reads the question, and LFM2's do so more than SmolLM2's: behind an unrelated memory the question loses 30 nats instead of 10. Even LFM2's right memories then score below SmolLM2's wrong ones. Subtracting one number per reader, measured on training articles, adds 10.8 points (8.4 to 13.2).
-- **Plain search still wins here.** Finding the text by its rarest words and reading only that one is 14 points better than the best memories (9 to 19), and one reading takes about as long as taking over ten memories. Where the text is short and at hand, a memory is not worth it yet.
+- **Plain search still won here.** Finding the text by its rarest words and reading only that one was 14 points better than the best memories (9 to 19), and one reading takes about as long as taking over ten memories. Where the text is short and at hand, a memory is not worth it yet.
 
 ### Two memories in one view clash (first maps)
 
