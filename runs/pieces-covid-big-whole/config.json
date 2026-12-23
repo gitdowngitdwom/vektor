@@ -1,0 +1,18 @@
+{
+ "reader": "R",
+ "out": "runs/pieces-covid-big-whole",
+ "folder": "data/covid/dev",
+ "team": "S",
+ "score_only": false,
+ "memory": "S:R:runs/soup-big/maps-trained.pt",
+ "level": "",
+ "both": false,
+ "prompt": "three",
+ "chars": 4000,
+ "late": false,
+ "note_tokens": 120,
+ "routes": "memories,texts",
+ "batch": 2,
+ "max_bytes": 80,
+ "cpu": false
+}

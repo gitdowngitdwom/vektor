@@ -1,0 +1,11 @@
+{
+ "train paragraphs": 15130,
+ "memory soup-both": {
+  "right": 0.7128712871287128,
+  "f1": 0.7632188630951007,
+  "em": 0.6782178217821783,
+  "questions": 404,
+  "handoff ms, median": 60.285005000007885
+ },
+ "done": true
+}

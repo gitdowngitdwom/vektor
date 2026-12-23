@@ -2721,6 +2721,108 @@ vectors are longer than SmolLM2's, so it takes two slots), twice the texts for i
 - **On the reviews it is not.** The likely reason is length. The practice texts end at 2,000 characters, the review's papers go up to 3,800. Behind the right paper the memory gives 13 of 15 answers for the three papers under
   2,200 characters (the text: 14), and 23 of 35 for the seven longer ones (the text: 33). Fifteen questions are few, so this is a guess to test: practise on longer texts.
 
+**What a longer text costs (`real.py --join k`; length-1 to 4, length-big-1 to 8).** The same 404 SQuAD questions, but their paragraph now stands somewhere among its neighbours in one text of k paragraphs:
+
+| text (median) | small Qwen, text | small, memory (soup-book) | big Qwen, text | big, memory (soup-big) |
+| --- | ---: | ---: | ---: | ---: |
+| 1 paragraph, 700 characters | 77.5% | 77.0% (-0.5, -3.9 to 3.1) | 84.9% | 83.4% (-1.5, -5.4 to 2.4) |
+| 2, 1,430 characters | 70.8% | 69.6% (-1.2, -5.3 to 3.0) | 81.2% | 74.8% (-6.4, -10.8 to -2.2) |
+| 4, 2,955 characters | 66.3% | 55.9% (-10.4, -16.1 to -5.0) | 79.2% | 71.5% (-7.7, -12.3 to -3.0) |
+| 8, 6,049 characters | | | 76.2% | 55.0% (-21.3, -26.7 to -16.3) |
+
+So the guess from the review holds: a memory fades with the length of its text, much faster than reading does. The maps never practised on more than 2,000 characters.
+
+**The expensive answer: practise on longer texts (`asks.py --join`; longer-0, longer-1, soup-longer).** The big reader wrote its exam about 2,500 runs of SQuAD paragraphs of up to 6,500 characters and
+1,500 pairs of abstracts (15 minutes on an A100); two branches of 4,000 steps from soup-big, a third of the texts still short; their mean:
+
+| behind SmolLM2's memory, the big Qwen answers | soup-big | soup-longer | |
+| --- | ---: | ---: | --- |
+| 1 paragraph | 83.4% | 81.9% | -1.5 (-4.0 to 1.0) |
+| 2 | 74.8% | 75.7% | +1.0 (-2.1 to 4.1) |
+| 4 | 71.5% | 72.0% | +0.5 (-2.7 to 3.6) |
+| 8 | 55.0% | 63.1% | **+8.2 (4.3 to 12.1)**, still -13.1 (-17.1 to -9.3) against the text |
+| experts' questions (312) | 63.5% | 61.2% | |
+| practice review / the real review (50 each) | 82 / 66% | 80 / 72% | the real one: 6 won, 3 lost |
+
+It helps at the longest texts only. The mean of both sets of maps (soup-both) is no better than soup-big: 82.4, 71.3 (four paragraphs), 63.8% (experts).
+
+**The cheap answer: many short memories instead of a long one (`late.py`; late-4, late-big-8, late-longer-8).** The same long texts, but the reader stands behind one paragraph's memory at a time and
+the most likely answer counts. "Late": the sender reads the whole text in one go and its memory is cut afterwards, so every piece knows what came before it. "Early": it reads every paragraph on its own.
+
+| | small Qwen, 4 paragraphs: memory (soup-book) | text | big Qwen, 8 paragraphs: memory (soup-big) | text |
+| --- | ---: | ---: | ---: | ---: |
+| in one piece | 56.7% | 64.6% | 55.2% | 77.2% |
+| cut late, picked | 65.8% | 70.5% | 73.0% | 81.7% |
+| **cut early, picked** | **74.5%** | 76.7% | **79.2%** | 83.9% |
+| cut late, the right piece given | 68.6% | 73.8% | 77.5% | 85.4% |
+| cut early, the right piece given | 76.2% | 79.2% | 83.2% | 85.6% |
+
+- **+24 points (18.5 to 30.3) for the big reader, +17.8 (13.2 to 22.7) for the small one, without any training.** Three times what the longer practice brought, and with short memories that practice brings
+  nothing (78.2%). Most of the loss was never in the memory: the right paragraph's share of the long memory alone gives 77.5% where the whole gives 55.2%. The reader gets lost among the places.
+- **My favourite lost:** a piece that knows its context sounded better than one that does not. But a small sender reads worse late in a long text: cut late is 5 to 9 points behind cut early, for memories
+  and for the small reader's own text alike.
+- The text gains from it as well, so the fair rival is the text cut the same way: -2.2 for the small reader (-6.1 to 2.1), -4.7 for the big one (-8.9 to -0.3).
+- It finds the right one of eight paragraphs of the same article in 95% of the cases. (Picked the old way, see below; ten letters change this table by at most 0.5 points.)
+
+**A mistake of ours: long answers were punished (`vote.choose`, `review.py --letters`).** Which paper an answer comes from was decided by how likely question *and* answer are behind it. Every letter of an
+answer costs likelihood, so a short wrong answer from another paper beats a long right one. Where the two ways differ in the experts' practice reviews (23 of 132 questions), the answer picked
+the old way had 24 letters on average, the one from the paper that explains the question best 79. Now every answer counts as if it had ten letters:
+
+| big Qwen, right / names the paper | the old way | ten letters | |
+| --- | ---: | ---: | --- |
+| experts' practice reviews (132), memories | 53.0 / 81.8% | 62.1 / 98.5% | +9.1 (4.7 to 13.8) |
+| the same, texts | 69.7 / 96.2% | 71.2 / 98.5% | +1.5 (-1.4 to 4.7) |
+| the same, memories of at most 800 characters | 51.5 / 85.6% | 64.4 / 98.5% | +12.9 (6.1 to 20.5) |
+| practice review (50), memories | 82 / 92% | 90 / 100% | +8.0 (2.0 to 14.0) |
+
+The question alone does as well on papers and a little worse among paragraphs of one article; anything from 5 to 20 letters gives nearly the same. The small Qwen gains less (practice review 72 to 74%). The real review of
+23 December was frozen with the old way, and its numbers stay as they are.
+
+**Do short memories help with papers, too? No (pieces-*; `review.py --chars 800`, `--late`).** The experts' practice reviews (132 questions, papers of 1,100 to 1,500 characters) and the practice review (50):
+
+| big Qwen, soup-big, ten letters | whole papers | cut early, 800 characters | cut late |
+| --- | ---: | ---: | ---: |
+| experts' practice reviews, memories / texts | 62.1 / 71.2% | 64.4 / 71.2% | 65.2% |
+| practice review, memories / texts | 90 / 96% | 88 / 98% | 82% |
+| the real review (papers of 1,800 to 3,800 characters), memories / texts | 70 / 94% | 66 / 84% | |
+
+- The recipe that gave 24 points on SQuAD gives nothing here, and on the longest papers even the text reader loses 10 points (4 to 16) when they are cut. SQuAD's paragraphs stand on their own and
+  every question was written about one of them. The parts of a paper lean on each other. The small Qwen says the same (real review: 48% from pieces, 58% from whole papers).
+- So: one memory per paper up to about 4,000 characters, through the maps that practised on longer texts; one per paragraph where paragraphs stand alone.
+
+**The test nobody had looked at with this reader (pieces-covidtest-*; `runs/frozen-pieces.txt`).** Six reviews of ten papers, 162 questions by experts, big Qwen:
+
+| | the old way of choosing: right / names the paper | ten letters | |
+| --- | ---: | ---: | --- |
+| whole memories | 50.6 / 79.0% | **61.7 / 98.8%** | +11.1 (6.5 to 16.1) |
+| memories of 800 characters | 52.5 / 85.2% | 61.1 / 99.4% | +8.6 (4.2 to 14.2) |
+| whole texts | 65.4 / 93.2% | 68.5 / 99.4% | +3.1 (0.6 to 6.5) |
+
+The memory gives 90% of the text's score (-6.8, -14.0 to 0.7).
+
+**The real review once more, now with what we know (not a clean test any more: we have looked at it all night).** Big Qwen, soup-longer, whole papers, ten letters: **39 of 50 from memory, the right paper 49 times**
+(before: 33 and 44), from the texts 47 and 50. The small Qwen: 29 and 50 from memory, 28 and 49 from the texts (frozen: 27 and 48; 26 and 47).
+
+**A shelf of sixty papers (`library.py`; library-big-test, library-big-dev).** All sixty papers of a split side by side, 120 and 125 passages with a memory each; a question goes past all of them, the
+three that explain it best are answered, ten letters decide. 294 questions, big Qwen:
+
+| papers on the shelf | 10 | 20 | 40 | 60 |
+| --- | ---: | ---: | ---: | ---: |
+| **memories: names the paper / right** | 99.0 / 62.6% | 96.3 / 61.2% | 95.9 / 61.6% | **93.5 / 59.9%** |
+| texts, found the same way | 99.0 / 70.1% | 97.6 / 69.7% | 95.9 / 69.4% | 94.2 / 68.0% |
+| memories find, the text answers | 99.0 / 69.4% | 96.3 / 67.7% | 95.9 / 67.3% | 93.5 / 66.0% |
+| Qwen3-Embedding-0.6B finds three, then as above from the text | 97.6 / 69.7% | 93.9 / 67.7% | 91.5 / 66.0% | 88.8 / 64.3% |
+| bge-small | 95.2 / 67.7% | 91.5 / 65.6% | 86.1 / 62.9% | 82.3 / 60.2% |
+| MiniLM | 94.9 / 68.4% | 91.5 / 66.0% | 86.7 / 61.9% | 83.0 / 59.2% |
+| keywords | 91.8 / 64.3% | 90.1 / 62.6% | 84.4 / 57.1% | 81.0 / 55.1% |
+
+- **From ten to sixty papers the memories lose 2.7 points (0.7 to 5.1).** All at once in one context they gave 0%.
+- **For finding, a memory is as good as the text** (93.5 against 94.2%) and better than a modern search model that is larger than SmolLM2 (+4.8, 0.6 to 9.2). Holding the question against every passage
+  with a language model is an old idea (Sachan et al. 2022, https://arxiv.org/abs/2204.07496); new here is that the passages are another model's memories, so the big model never reads them.
+- **For answering it is not:** 8.2 points behind the text (2.1 to 14.3). Finding with memories and answering from the text is level with the search model (+1.7, -1.4 to 4.8).
+- **It is slow:** 1.26 s on an A10 to hold one question against 120 memories (the texts: 1.30 s), and that grows with the shelf. The search models need milliseconds.
+
+
 **Where the two models cut words differently.** SmolLM2 reads "dextrose" as " de", "xt", "rose", Qwen as " d", "ext", "rose". The answer
 came out as "dehydrated". On SQuAD, where the first piece of the answer differs (28 of 404 answers), SmolLM2's memory gives 32% and the
 text 64%; where the cuts agree 67% and 78%. Every map may now also read the sender at the last piece of the word (`--wide wnear`): the
@@ -3289,6 +3391,12 @@ python3 -I review.py --out runs/review-practice-final --folder data/practice --t
 python3 -I review.py --out runs/review-agents --folder data/agents --team S --memory S:Q:runs/soup-book/maps-trained.pt --chars 4000
 python3 -I point.py --run runs/review-agents
 python3 -I page.py --folder data/agents --memories runs/review-agents --out page/agents.html
+# 23 December, from 03:30. review.py chose the old way until 06:20: add --letters 0 to the review commands above for the same numbers
+python3 -I real.py --out runs/length-4 --float32 --sender-bf16 --sender S --receiver Q --maps runs/soup-book/maps-trained.pt --routes memory,text --join 4   # length-1, length-2: --join 1, 2
+python3 -I late.py --out runs/late-4 --memory S:Q:runs/soup-book/maps-trained.pt --join 4
+python3 -I review.py --out runs/pieces-practice-small-early --folder data/practice --chars 800 --routes memories,texts --team S --memory S:Q:runs/soup-book/maps-trained.pt
+#   pieces-covid-small-whole, -early: --folder data/covid/dev --chars 4000, 800; pieces-covidtest-small: data/covid/test, 800; pieces-agents-small: data/agents, 800
+python3 -I library.py --out runs/library-small-test --memory S:Q:runs/soup-book/maps-trained.pt --folder data/covid/test   # library-small-dev: data/covid/dev
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes

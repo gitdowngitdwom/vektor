@@ -1,0 +1,4 @@
+real.py --out runs/length-big-1 --float32 --sender-bf16 --sender S --receiver R --maps runs/soup-big/maps-trained.pt --routes memory,text --join 1
+real.py --out runs/length-big-2 --float32 --sender-bf16 --sender S --receiver R --maps runs/soup-big/maps-trained.pt --routes memory,text --join 2
+real.py --out runs/length-big-4 --float32 --sender-bf16 --sender S --receiver R --maps runs/soup-big/maps-trained.pt --routes memory,text --join 4
+real.py --out runs/length-big-8 --float32 --sender-bf16 --sender S --receiver R --maps runs/soup-big/maps-trained.pt --routes memory,text --join 8

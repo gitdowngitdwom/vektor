@@ -1,0 +1,10 @@
+{
+ "out": "runs/late-both-8",
+ "memory": "S:R:runs/soup-both/maps-trained.pt",
+ "join": 8,
+ "test": 96,
+ "per": 5,
+ "routes": "memory,memory early",
+ "max_bytes": 80,
+ "seed": 0
+}

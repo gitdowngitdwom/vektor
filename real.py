@@ -192,6 +192,18 @@ def spread(arts, n, per, rng):
     return out
 
 
+def neighbours(test, join, seed=0):
+    """The same questions, but their paragraph now stands somewhere among its neighbours: every text becomes `join` paragraphs in a row ("parts"),
+    of which number "at" is the one asked about."""
+    whole, rng = load("dev", 0, 10 ** 9), random.Random(seed + 60)
+    for e in test:
+        ps = [q["text"] for q in whole[e["title"]]]
+        at = ps.index(e["text"])
+        lo = rng.randint(max(0, at - join + 1), min(at, max(0, len(ps) - join)))
+        e["parts"], e["at"] = ps[lo:lo + join], at - lo
+        e["text"] = " ".join(e["parts"])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True)
@@ -227,6 +239,7 @@ def main():
     p.add_argument("--routes", default="none,text,text sender,note,memory,other,sibling")
     p.add_argument("--test", type=int, default=96, help="scored paragraphs, spread over the dev articles")
     p.add_argument("--watch", type=int, default=24, help="paragraphs of 12 held-out train articles that pick the maps")
+    p.add_argument("--join", type=int, default=1, help="score on longer texts: this many neighbouring paragraphs of an article as one text")
     p.add_argument("--per", type=int, default=5, help="questions per paragraph, at most")
     p.add_argument("--max-chars", type=int, default=1000, help="longest paragraph, in characters")
     p.add_argument("--max-new", type=int, default=16)
@@ -273,6 +286,9 @@ def main():
     dev_arts, train_arts = load("dev", 3, args.max_chars), load("train", 1, args.max_chars)
     watch_titles = set(random.Random(args.seed + 5).sample(sorted(train_arts), 12))
     test = spread(dev_arts, args.test, args.per, random.Random(args.seed + 6))
+    if args.join > 1:   # what does a longer text cost?
+        neighbours(test, args.join, args.seed)
+        print(f"texts of {args.join} paragraphs, {sorted(len(e['text']) for e in test)[len(test) // 2]} characters (median)", flush=True)
     watch = spread({t: train_arts[t] for t in watch_titles}, args.watch, args.per, random.Random(args.seed + 7))
     pool = [q for t, ps in sorted(train_arts.items()) if t not in watch_titles for q in ps]
     science, science_watch = [], []   # passages of study abstracts; those of 200 abstracts are never trained on

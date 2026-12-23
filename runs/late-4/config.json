@@ -1,0 +1,10 @@
+{
+ "out": "runs/late-4",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "join": 4,
+ "test": 96,
+ "per": 5,
+ "routes": "memory,memory late,memory early,text,text late,text early",
+ "max_bytes": 80,
+ "seed": 0
+}

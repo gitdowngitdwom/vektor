@@ -503,13 +503,16 @@ def team_memories(recall, team):
     return out
 
 
-def choose(rows, level=None):
+def choose(rows, level=None, letters=0):
     """The answer to give, out of one per memory (or text): the one that is most likely together with the question. rows: each with
     "asked" (how much better its source explains the question than no source does, in nats), "ll" (the answer's log-probability
-    behind the source) and "who" (whose memory). level: {who: "asked" behind an unrelated memory, on average}. It differs between
+    behind the source), "said" and "who" (whose memory). level: {who: "asked" behind an unrelated memory, on average}. It differs between
     the senders by more than right and wrong memories do (every model's memories disturb the reader in their own way), so it is
-    taken off before memories of different senders are compared."""
-    return max(rows, key=lambda r: r["asked"] - (level or {}).get(r["who"], 0.0) + r["ll"])
+    taken off before memories of different senders are compared.
+    letters: count every answer's log-probability as if it had this many letters. Without it (0: as it is) a long right answer loses against a short
+    wrong one from another source, simply because every letter costs something."""
+    said = lambda r: r["ll"] * letters / max(1, len(r["said"])) if letters else r["ll"]
+    return max(rows, key=lambda r: r["asked"] - (level or {}).get(r["who"], 0.0) + said(r))
 
 
 def levels(spec):

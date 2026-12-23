@@ -70,6 +70,7 @@ def main():
     p.add_argument("--abstract-chars", type=int, default=2000)
     p.add_argument("--max-chars", type=int, default=1000)
     p.add_argument("--reader", default="Q", help="who asks: the model that will stand behind the memories (hub.py's letters)")
+    p.add_argument("--join", type=int, default=1, help="longer texts: this many abstracts on a similar topic, or two to this many neighbouring paragraphs, as one")
     p.add_argument("--part", default="0/1", help="1/4: only the second quarter of the topics, so that four processes can share the work")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--cpu", action="store_true")
@@ -89,11 +90,27 @@ def main():
         every = load_abstracts(args.abstract_chars)
         away = set(random.Random(78).sample(sorted({e["id"] for e in every}), 200))
         texts = [e for e in every if (e["id"] in away) == args.held_out]
+        if args.join > 1:   # several abstracts on a similar topic as one text
+            texts = [{"text": " ".join(e["text"] for e in g), "id": "+".join(str(e["id"]) for e in g), "title": g[0]["title"]} for g in similar(texts, random.Random(args.seed + 50), args.join)]
     else:   # the same 12 held-out articles
-        arts = load_squad("train", 1, args.max_chars)
+        arts = load_squad("train", 1, min(1000, args.max_chars))
         away = set(random.Random(5).sample(sorted(arts), 12))
         texts = [{"text": q["text"], "id": f"{t} {i}", "title": t, "qs": q["qs"]} for t, ps in sorted(arts.items()) if (t in away) == args.held_out
                  for i, q in enumerate(ps)]
+        if args.join > 1:   # two to --join neighbouring paragraphs as one text, with everybody's questions, up to --max-chars
+            texts, jr = [], random.Random(args.seed + 50)
+            for t, ps in sorted(load_squad("train", 0, 10 ** 9).items()):
+                i = 0
+                while i < len(ps) and (t in away) == args.held_out:
+                    some, k = [ps[i]], jr.randint(2, args.join)
+                    i += 1
+                    while len(some) < k and i < len(ps) and sum(len(p_["text"]) + 1 for p_ in some) + len(ps[i]["text"]) <= args.max_chars:
+                        some.append(ps[i])
+                        i += 1
+                    qs = [q for p_ in some for q in p_["qs"]]
+                    if qs and sum(len(p_["text"]) for p_ in some) <= args.max_chars:
+                        texts.append({"text": " ".join(p_["text"] for p_ in some), "id": f"{t} {i}", "title": t, "qs": qs})
+    print(f"{len(texts)} texts, {sorted(len(e['text']) for e in texts)[len(texts) // 2]} characters (median)", flush=True)
     groups = similar(texts, rng)
     ends = torch.zeros(R.emb.weight.shape[0], dtype=torch.bool)   # pieces that end a line, and those that end a question
     marks = torch.zeros_like(ends)

@@ -1,0 +1,1 @@
+library.py --out runs/library-big-test --memory S:R:runs/soup-big/maps-trained.pt --folder data/covid/test && library.py --out runs/library-big-dev --memory S:R:runs/soup-big/maps-trained.pt --folder data/covid/dev

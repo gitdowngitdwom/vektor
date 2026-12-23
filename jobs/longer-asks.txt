@@ -1,0 +1,2 @@
+asks.py --reader R --kind abstracts --abstract-chars 4000 --join 2 --texts 16 --held-out --out runs/asks/big-long-watch.pt && asks.py --reader R --kind abstracts --abstract-chars 4000 --join 2 --texts 1500 --seed 3 --out runs/asks/big-long-abstracts.pt
+asks.py --reader R --kind squad --join 8 --max-chars 6500 --texts 2500 --seed 3 --out runs/asks/big-long-squad.pt

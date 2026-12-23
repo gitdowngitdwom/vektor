@@ -1,0 +1,156 @@
+{
+ "memory, whole": {
+  "right": 0.6386138613861386,
+  "f1": 0.6968366336633663,
+  "em": 0.6138613861386139,
+  "questions": 404,
+  "against text, whole": [
+   -13.4,
+   -18.3,
+   -8.8
+  ]
+ },
+ "memory late, picked": {
+  "right": 0.7351485148514851,
+  "f1": 0.7856262376237625,
+  "em": 0.7004950495049505,
+  "questions": 404,
+  "finds the paragraph": 0.9405940594059405,
+  "against memory, whole": [
+   9.7,
+   5.3,
+   14.4
+  ],
+  "against text, whole": [
+   -3.7,
+   -8.4,
+   0.7
+  ]
+ },
+ "memory late, given": {
+  "right": 0.7772277227722773,
+  "f1": 0.8261039603960397,
+  "em": 0.7400990099009901,
+  "questions": 404,
+  "against memory, whole": [
+   13.9,
+   9.6,
+   18.5
+  ],
+  "against text, whole": [
+   0.5,
+   -4.2,
+   4.8
+  ]
+ },
+ "memory early, picked": {
+  "right": 0.7821782178217822,
+  "f1": 0.8311386138613861,
+  "em": 0.7698019801980198,
+  "questions": 404,
+  "finds the paragraph": 0.943069306930693,
+  "against memory, whole": [
+   14.4,
+   9.4,
+   19.5
+  ],
+  "against text, whole": [
+   1.0,
+   -3.5,
+   5.7
+  ]
+ },
+ "memory early, given": {
+  "right": 0.8193069306930693,
+  "f1": 0.8664950495049506,
+  "em": 0.8044554455445545,
+  "questions": 404,
+  "against memory, whole": [
+   18.1,
+   13.7,
+   22.8
+  ],
+  "against text, whole": [
+   4.7,
+   0.5,
+   9.0
+  ]
+ },
+ "text, whole": {
+  "right": 0.7722772277227723,
+  "f1": 0.7818638613861386,
+  "em": 0.6658415841584159,
+  "questions": 404,
+  "against memory, whole": [
+   13.4,
+   8.8,
+   18.3
+  ]
+ },
+ "text late, picked": {
+  "right": 0.8168316831683168,
+  "f1": 0.8175816831683168,
+  "em": 0.7153465346534653,
+  "questions": 404,
+  "finds the paragraph": 0.9356435643564357,
+  "against memory, whole": [
+   17.8,
+   12.1,
+   23.5
+  ],
+  "against text, whole": [
+   4.5,
+   0.7,
+   8.5
+  ]
+ },
+ "text late, given": {
+  "right": 0.8539603960396039,
+  "f1": 0.8570742574257426,
+  "em": 0.7425742574257426,
+  "questions": 404,
+  "against memory, whole": [
+   21.5,
+   15.5,
+   27.5
+  ],
+  "against text, whole": [
+   8.2,
+   4.3,
+   12.1
+  ]
+ },
+ "text early, picked": {
+  "right": 0.8391089108910891,
+  "f1": 0.84509900990099,
+  "em": 0.7475247524752475,
+  "questions": 404,
+  "finds the paragraph": 0.9579207920792079,
+  "against memory, whole": [
+   20.0,
+   14.3,
+   25.9
+  ],
+  "against text, whole": [
+   6.7,
+   3.2,
+   10.2
+  ]
+ },
+ "text early, given": {
+  "right": 0.8564356435643564,
+  "f1": 0.8634405940594059,
+  "em": 0.7623762376237624,
+  "questions": 404,
+  "against memory, whole": [
+   21.8,
+   16.5,
+   27.2
+  ],
+  "against text, whole": [
+   8.4,
+   5.1,
+   11.7
+  ]
+ }
+}

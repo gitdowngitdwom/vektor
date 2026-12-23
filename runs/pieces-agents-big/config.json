@@ -1,0 +1,19 @@
+{
+ "reader": "R",
+ "out": "runs/pieces-agents-big",
+ "folder": "data/agents",
+ "team": "S",
+ "score_only": false,
+ "memory": "S:R:runs/soup-big/maps-trained.pt",
+ "level": "",
+ "letters": 10,
+ "both": false,
+ "prompt": "three",
+ "chars": 800,
+ "late": false,
+ "note_tokens": 120,
+ "routes": "memories,texts",
+ "batch": 2,
+ "max_bytes": 80,
+ "cpu": false
+}

@@ -1,0 +1,275 @@
+{
+ "ms to hold a question against every passage": {
+  "memories": 1258.2306357098764,
+  "texts": 1297.500255049383
+ },
+ "passages": 120,
+ "10": {
+  "memories": {
+   "right": 0.6111111111111112,
+   "names the paper": 0.9938271604938271,
+   "paper among the best": 1.0
+  },
+  "texts": {
+   "right": 0.691358024691358,
+   "names the paper": 1.0,
+   "paper among the best": 1.0,
+   "against memories": [
+    8.0,
+    0.7,
+    15.3
+   ]
+  },
+  "keywords": {
+   "right": 0.6358024691358025,
+   "names the paper": 0.9012345679012346,
+   "paper among the best": 0.9012345679012346,
+   "against memories": [
+    2.5,
+    -7.0,
+    11.4
+   ]
+  },
+  "found": {
+   "right": 0.6975308641975309,
+   "names the paper": 0.9938271604938271,
+   "paper among the best": 1.0,
+   "against memories": [
+    8.6,
+    1.3,
+    15.8
+   ]
+  },
+  "MiniLM": {
+   "right": 0.6790123456790124,
+   "names the paper": 0.9444444444444444,
+   "paper among the best": 0.9444444444444444,
+   "against memories": [
+    6.8,
+    -0.8,
+    14.3
+   ]
+  },
+  "bge": {
+   "right": 0.6851851851851852,
+   "names the paper": 0.9691358024691358,
+   "paper among the best": 0.9753086419753086,
+   "against memories": [
+    7.4,
+    0.0,
+    15.0
+   ]
+  },
+  "Qwen3": {
+   "right": 0.691358024691358,
+   "names the paper": 0.9814814814814815,
+   "paper among the best": 0.9814814814814815,
+   "against memories": [
+    8.0,
+    0.6,
+    15.6
+   ]
+  }
+ },
+ "20": {
+  "memories": {
+   "right": 0.5987654320987654,
+   "names the paper": 0.9691358024691358,
+   "paper among the best": 1.0
+  },
+  "texts": {
+   "right": 0.691358024691358,
+   "names the paper": 0.9876543209876543,
+   "paper among the best": 1.0,
+   "against memories": [
+    9.3,
+    1.9,
+    16.6
+   ]
+  },
+  "keywords": {
+   "right": 0.6111111111111112,
+   "names the paper": 0.8888888888888888,
+   "paper among the best": 0.8888888888888888,
+   "against memories": [
+    1.2,
+    -9.0,
+    10.7
+   ]
+  },
+  "found": {
+   "right": 0.6851851851851852,
+   "names the paper": 0.9691358024691358,
+   "paper among the best": 1.0,
+   "against memories": [
+    8.6,
+    1.3,
+    16.1
+   ]
+  },
+  "MiniLM": {
+   "right": 0.6481481481481481,
+   "names the paper": 0.9074074074074074,
+   "paper among the best": 0.9135802469135802,
+   "against memories": [
+    4.9,
+    -4.1,
+    13.6
+   ]
+  },
+  "bge": {
+   "right": 0.6604938271604939,
+   "names the paper": 0.9320987654320988,
+   "paper among the best": 0.9444444444444444,
+   "against memories": [
+    6.2,
+    -2.6,
+    14.1
+   ]
+  },
+  "Qwen3": {
+   "right": 0.6790123456790124,
+   "names the paper": 0.9567901234567902,
+   "paper among the best": 0.9691358024691358,
+   "against memories": [
+    8.0,
+    0.0,
+    15.7
+   ]
+  }
+ },
+ "40": {
+  "memories": {
+   "right": 0.6049382716049383,
+   "names the paper": 0.9691358024691358,
+   "paper among the best": 0.9876543209876543
+  },
+  "texts": {
+   "right": 0.691358024691358,
+   "names the paper": 0.9753086419753086,
+   "paper among the best": 0.9938271604938271,
+   "against memories": [
+    8.6,
+    1.3,
+    15.8
+   ]
+  },
+  "keywords": {
+   "right": 0.5555555555555556,
+   "names the paper": 0.8271604938271605,
+   "paper among the best": 0.8271604938271605,
+   "against memories": [
+    -4.9,
+    -16.2,
+    6.0
+   ]
+  },
+  "found": {
+   "right": 0.6851851851851852,
+   "names the paper": 0.9691358024691358,
+   "paper among the best": 0.9876543209876543,
+   "against memories": [
+    8.0,
+    0.6,
+    15.3
+   ]
+  },
+  "MiniLM": {
+   "right": 0.6234567901234568,
+   "names the paper": 0.8703703703703703,
+   "paper among the best": 0.8827160493827161,
+   "against memories": [
+    1.9,
+    -7.1,
+    10.6
+   ]
+  },
+  "bge": {
+   "right": 0.6296296296296297,
+   "names the paper": 0.8703703703703703,
+   "paper among the best": 0.8950617283950617,
+   "against memories": [
+    2.5,
+    -6.9,
+    11.4
+   ]
+  },
+  "Qwen3": {
+   "right": 0.6666666666666666,
+   "names the paper": 0.9444444444444444,
+   "paper among the best": 0.9567901234567902,
+   "against memories": [
+    6.2,
+    -2.3,
+    14.0
+   ]
+  }
+ },
+ "60": {
+  "memories": {
+   "right": 0.5987654320987654,
+   "names the paper": 0.9567901234567902,
+   "paper among the best": 0.9753086419753086
+  },
+  "texts": {
+   "right": 0.6851851851851852,
+   "names the paper": 0.9691358024691358,
+   "paper among the best": 0.9753086419753086,
+   "against memories": [
+    8.6,
+    1.3,
+    15.8
+   ]
+  },
+  "keywords": {
+   "right": 0.5308641975308642,
+   "names the paper": 0.7839506172839507,
+   "paper among the best": 0.7839506172839507,
+   "against memories": [
+    -6.8,
+    -18.7,
+    4.5
+   ]
+  },
+  "found": {
+   "right": 0.6790123456790124,
+   "names the paper": 0.9567901234567902,
+   "paper among the best": 0.9753086419753086,
+   "against memories": [
+    8.0,
+    0.6,
+    15.3
+   ]
+  },
+  "MiniLM": {
+   "right": 0.5987654320987654,
+   "names the paper": 0.845679012345679,
+   "paper among the best": 0.8641975308641975,
+   "against memories": [
+    0.0,
+    -9.7,
+    9.5
+   ]
+  },
+  "bge": {
+   "right": 0.6111111111111112,
+   "names the paper": 0.8271604938271605,
+   "paper among the best": 0.8580246913580247,
+   "against memories": [
+    1.2,
+    -8.7,
+    10.4
+   ]
+  },
+  "Qwen3": {
+   "right": 0.654320987654321,
+   "names the paper": 0.9135802469135802,
+   "paper among the best": 0.9382716049382716,
+   "against memories": [
+    5.6,
+    -3.3,
+    13.7
+   ]
+  }
+ }
+}

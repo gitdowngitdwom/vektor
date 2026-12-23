@@ -1,0 +1,2 @@
+late.py --out runs/late-longer-8 --memory S:R:runs/soup-longer/maps-trained.pt --join 8
+late.py --out runs/late-big-8 --memory S:R:runs/soup-big/maps-trained.pt --join 8 --routes "memory,memory late,memory early"

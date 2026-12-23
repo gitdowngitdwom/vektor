@@ -1,0 +1,1 @@
+review.py --out runs/pieces-agents-big --folder data/agents --chars 800 --routes "memories,texts" --team S --memory S:R:runs/soup-big/maps-trained.pt --reader R && review.py --out runs/pieces-covidtest-big-whole --folder data/covid/test --chars 4000 --routes "memories,texts" --team S --memory S:R:runs/soup-big/maps-trained.pt --reader R

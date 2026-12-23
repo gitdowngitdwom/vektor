@@ -26,7 +26,7 @@
  "table text": "Each cell shows the finding, written by Claude from the paper, and below it what Qwen said from memory alone.",
  "score title": "As good as reading",
  "score text": "The same 50 questions, answered by the same Qwen. Only what it had to go by was different.",
- "fair": "With the text in front of it, the same Qwen gets 52% right. So the limit here is this tiny Qwen, not the memory it was handed. A Qwen three times as big gets 66% right from SmolLM2’s memory of the papers, but 94% from the text: for a stronger reader the memory still loses too much, above all from the longer papers. With 50 questions, differences of a few points mean nothing.",
+ "fair": "With the text in front of it, the same Qwen gets 52% right. So the limit here is this tiny Qwen, not the memory it was handed. A Qwen three times as big gets 78% right from SmolLM2’s memory of the papers and 94% from the text, so a stronger reader still loses something on the way. That test came later and uses improvements made after we had seen this review. With 50 questions, differences of a few points mean nothing.",
  "search": "A one-page review of ten 2026 papers on whether teams of AI agents beat a single agent. A tiny language model read the papers, another one answered 50 questions from its memory without seeing the text. Shows the short answer, a table of findings with the model's mistakes marked, every question with its source, and scores against full text and notes.",
  "answer by": "This answer is Claude’s, from the same ten texts. The rest of the page shows what two small models made of them.",
  "facts": [

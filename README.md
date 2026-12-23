@@ -29,12 +29,15 @@ no human questions or answers, only texts.
 **Is it just the text in disguise?** No. Maps that see only SmolLM2's word vectors reach 26% on Wikipedia, the full ones 73%.
 What travels is what SmolLM2 understood.
 
-**What does not work?** Several memories side by side: they mix up who has what, so each question has to go to one memory. Thinking
-without words. And both models are tiny: from the text, too, this Qwen gets only half of a hard exam right.
+**And with a bigger reader?** Qwen2.5-1.5B, four times SmolLM2's size, answers 61% of the experts' questions from SmolLM2's memory
+(69% from the text), more than the small Qwen does with the text in view. So a tiny model can read for a bigger one. And the shelf holds:
+with the memories of sixty papers side by side it still finds the right paper for 94% of the questions, as often as by going through the texts,
+and more often than a modern search model (89%).
 
-**And with a bigger reader?** Qwen2.5-1.5B, three times as big, answers 61% of the experts' questions from SmolLM2's memory (69% from
-the text), more than the small Qwen does with the text in view. So a tiny model can read for a bigger one. On the ten papers of the
-review it gets 66% from memory and 94% from the text: longer texts still lose too much.
+**What does not work?** Several memories in one view: they mix up who has what, so each question has to go to one memory. Long texts: a memory
+fades faster than reading does, and on the ten papers of the review the bigger Qwen gets 78% from memory and 94% from the text (measured after
+we had seen that review, so not a clean test). Thinking without words. And the small models are tiny: from the text, too, the small Qwen gets
+only half of a hard exam right.
 
 **Is it new?** Partly. Several groups published close relatives in the second half of 2026, on larger models; section 10
 of the paper lists them. The paper also has a list of corrections.
@@ -45,7 +48,7 @@ of the paper lists them. The paper also has a list of corrections.
 
 ## Run it
 
-The runs used Python 3.14 on one Mac mini with 16 GB of memory; the last trainings ran on rented GPUs (about 20 dollars). The models download from Hugging Face on
+The runs used Python 3.14 on one Mac mini with 16 GB of memory; the last trainings and tests ran on rented GPUs (about 28 dollars). The models download from Hugging Face on
 first use: Qwen/Qwen2.5-0.5B-Instruct, HuggingFaceTB/SmolLM2-360M-Instruct, LiquidAI/LFM2-350M and, for the bigger reader,
 Qwen/Qwen2.5-1.5B-Instruct.
 
@@ -66,7 +69,7 @@ used the Mac's GPU, one job at a time through `gpu_lock.py`.
 ## What is where
 
 - `*.py`: one script per experiment, each described in its docstring. For real text: `real.py` (maps, training, tests), `asks.py` (the exam
-  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `point.py` (which sentence an answer came
+  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (sixty papers on a shelf, against search models), `point.py` (which sentence an answer came
   from), `page.py` (the review as a web page), `cloud.py` (rented GPUs). For the invented cards: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
   `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format

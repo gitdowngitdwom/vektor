@@ -14,7 +14,8 @@ from pathlib import Path
 import modal
 
 GPU = os.environ.get("VEKTOR_GPU", "A10")   # two trainings side by side on an A10 cost less per step than five on an A100, and each is faster
-MODELS = ("Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-360M-Instruct", "LiquidAI/LFM2-350M", "Qwen/Qwen2.5-1.5B-Instruct")
+MODELS = ("Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-360M-Instruct", "LiquidAI/LFM2-350M", "Qwen/Qwen2.5-1.5B-Instruct",
+          "sentence-transformers/all-MiniLM-L6-v2", "BAAI/bge-small-en-v1.5", "Qwen/Qwen3-Embedding-0.6B")
 image = modal.Image.debian_slim(python_version="3.13").uv_pip_install("torch==2.11.0", "transformers==5.5.4", "numpy==2.4.4", "scipy==1.17.1")
 if modal.is_local():   # what is sent along; runs/ stays at home
     here = Path(__file__).resolve().parent
@@ -35,7 +36,7 @@ def work(commands, at_once, hours, batch):
     from huggingface_hub import snapshot_download
     os.environ["HF_HOME"] = "/keep/hf"
     for m in MODELS:
-        snapshot_download(m, cache_dir="/keep/hf/hub", ignore_patterns=["onnx/*", "*.onnx*", "*.gguf", "runs/*"])
+        snapshot_download(m, cache_dir="/keep/hf/hub", ignore_patterns=["onnx/*", "*.onnx*", "openvino/*", "*.h5", "*.ot", "pytorch_model.bin", "*.gguf", "runs/*"])
     shutil.copytree("/lab", "/work")
     Path("/keep/runs").mkdir(exist_ok=True)
     Path("/work/runs").symlink_to("/keep/runs")

@@ -1,0 +1,54 @@
+{
+ "memory, whole": {
+  "right": 0.551980198019802,
+  "f1": 0.6222450495049505,
+  "em": 0.5222772277227723,
+  "questions": 404
+ },
+ "memory late, picked": {
+  "right": 0.7301980198019802,
+  "f1": 0.7681707920792079,
+  "em": 0.6806930693069307,
+  "questions": 404,
+  "finds the paragraph": 0.9381188118811881,
+  "against memory, whole": [
+   17.8,
+   13.1,
+   22.8
+  ]
+ },
+ "memory late, given": {
+  "right": 0.7747524752475248,
+  "f1": 0.8074356435643565,
+  "em": 0.7178217821782178,
+  "questions": 404,
+  "against memory, whole": [
+   22.3,
+   17.0,
+   27.9
+  ]
+ },
+ "memory early, picked": {
+  "right": 0.7920792079207921,
+  "f1": 0.8333094059405941,
+  "em": 0.7772277227722773,
+  "questions": 404,
+  "finds the paragraph": 0.9455445544554455,
+  "against memory, whole": [
+   24.0,
+   18.5,
+   30.3
+  ]
+ },
+ "memory early, given": {
+  "right": 0.8316831683168316,
+  "f1": 0.8704975247524753,
+  "em": 0.8118811881188119,
+  "questions": 404,
+  "against memory, whole": [
+   28.0,
+   22.9,
+   33.8
+  ]
+ }
+}

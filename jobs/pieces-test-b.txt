@@ -1,0 +1,1 @@
+review.py --out runs/pieces-covidtest-big --folder data/covid/test --chars 800 --routes "memories,texts" --team S --memory S:R:runs/soup-big/maps-trained.pt --reader R

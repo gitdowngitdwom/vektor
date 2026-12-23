@@ -10,11 +10,14 @@ and so on; each passage is read once, before any question is known. Qwen then an
   ... at once   all of them one after another in one context (texts: the whole sources)
   nothing    no source
   keywords   (with texts) the passage that shares the rarest words with the question, read as text: a router without a model
+With --late the readers of the team read every source in one go, and only their memory of it is cut into the passages (late.py), each with the title's
+share in front. The passages of the texts are cut before Qwen reads them, as ever.
 Questions may carry "among": the numbers of the sources they are asked of, for several reviews in one folder (data/covid/make.py).
 A folder may also hold table.json {"columns": [{"name", "q"}], "gold": per source and column accepted answers, or null}: the review's
 table, where every source is asked the same questions behind its own text or memory only.
 Kept apart: Qwen stands behind one passage at a time and answers from each; the answer it gives is the one from the passage
-that makes question and answer together most likely (vote.choose), and that passage's source is the source it names.
+that makes question and answer together most likely (vote.choose; long answers are not held against it: --letters), and that passage's source is the
+source it names.
 
     python3 -I data/practice/make.py
     python3 -I review.py --out runs/review-practice --folder data/practice --memory S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt
@@ -26,6 +29,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gaps import digits, passages
+from late import cut_memory
 from real import NOTE_PROMPT, NOTHING, grade, norm
 from vote import PROMPTS, Reader, choose, levels, memories, patch, write
 
@@ -63,10 +67,12 @@ def main():
     p.add_argument("--score-only", action="store_true", help="grade and choose again from the answers of a finished run in --out")
     p.add_argument("--memory", default="", help="sender:Q:maps file, comma-separated, for every reader of the team")
     p.add_argument("--level", default="", help="S=-9.4,L=-28.5: see vote.choose")
+    p.add_argument("--letters", type=int, default=10, help="see vote.choose (0: as in every run before 23 December 2026, 06:20, the frozen one too)")
     p.add_argument("--both", action="store_true", help="one more route: every reader of --memory reads every passage, and Qwen answers behind all their memories of "
                    "one passage at once, their votes added up at every letter")
     p.add_argument("--prompt", default="three")
     p.add_argument("--chars", type=int, default=800, help="longest passage")
+    p.add_argument("--late", action="store_true", help="the team reads whole sources; their memories are cut into passages afterwards")
     p.add_argument("--note-tokens", type=int, default=120)
     p.add_argument("--routes", default="texts,memories,notes,texts at once,memories at once,notes at once,nothing")
     p.add_argument("--batch", type=int, default=2, help="questions at a time")
@@ -81,7 +87,7 @@ def main():
             r["right"], r["f1"], r["em"] = score(r["said"], questions[r["i"]]["a"])
         times = json.loads((out / "results.json").read_text())["milliseconds per passage, median"]
         texts = {(s["n"], j): f"{s['title']}: {t}" for s in json.load(open(Path(old["folder"]) / "sources.json")) for j, t in enumerate(passages(s["text"], old["chars"]))}
-        return report(rows, questions, times, out, levels(args.level or old["level"]), texts)
+        return report(rows, questions, times, out, levels(args.level or old["level"]), texts, args.letters)
     import torch
     if args.cpu:
         torch.backends.mps.is_available = lambda: False
@@ -115,6 +121,12 @@ def main():
         sync()
         return r, 1000 * (time.perf_counter() - t)
 
+    by_n = {s["n"]: s for s in sources}
+
+    def cut_source(m, n):
+        """m reads source n as a whole; its passages' shares of the memory are what m knows of them."""
+        cut_memory(m, passages(by_n[n]["text"], args.chars), [x["text"] for x in parts if x["n"] == n], by_n[n]["title"] + ":")
+
     # reading: each passage once, before any question
     ms = {"memories": [], "texts": [], "notes": []}
     kept = out / "notes.json"
@@ -122,6 +134,20 @@ def main():
     routes = args.routes.split(",")
     for x in parts:   # one after another, to time each; then again together on one shelf
         m = recall[x["who"]]
+        if args.late:   # per source, then: reading it, and cutting and handing over all of its passages
+            if x["part"] == 0:
+                whole = f"{by_n[x['n']]['title']}: {by_n[x['n']]['text']}"
+                states, a = timed(lambda: m.states(whole))
+
+                def hand_over():
+                    m.known[(whole, 0)] = m.translate(states)
+                    cut_source(m, x["n"])
+                    return m.read([[y["text"]] for y in parts if y["n"] == x["n"]], PROMPTS["one"][0])
+                ms["memories"].append((a, timed(hand_over)[1]))
+                m.known.clear()
+            if "texts" in routes:
+                ms["texts"].append(timed(lambda: reader.read([x["text"]]))[1])
+            continue
         states, a = timed(lambda: m.states(x["text"]))
 
         def hand_over():
@@ -146,7 +172,12 @@ def main():
                 m.known.clear()
             empty()
         return got
-    recalled = lambda m, at: tens(lambda some: m.read([[parts[i]["text"]] for i in some], PROMPTS["one"][0]), at)
+
+    def recall_some(m, some):
+        for n in dict.fromkeys(parts[i]["n"] for i in some) if args.late else ():
+            cut_source(m, n)
+        return m.read([[parts[i]["text"]] for i in some], PROMPTS["one"][0])
+    recalled = lambda m, at: tens(lambda some: recall_some(m, some), at)
     pages = {"memories": [None] * len(parts)}
     for s, m in recall.items():
         at = [i for i, x in enumerate(parts) if x["who"] == s]
@@ -212,7 +243,7 @@ def main():
                     for route in pages if route != "notes" for c, col in enumerate(table["columns"]) for j, x in enumerate(parts) if x["n"] == s["n"]]
             write(jobs, ctx, {}, args.max_bytes, 400)
             for cell in dict.fromkeys(j["cell"] for j in jobs):
-                j = choose([{**j, "who": "", "asked": j["asked"][0], "ll": j["ll"][0]} for j in jobs if j["cell"] == cell])
+                j = choose([{**j, "who": "", "asked": j["asked"][0], "ll": j["ll"][0]} for j in jobs if j["cell"] == cell], letters=args.letters)
                 route, n, c = cell
                 gold = table["gold"][n - 1][c]
                 cells.append({"route": route, "n": n, "column": table["columns"][c]["name"], "said": j["said"], "ll": round(j["ll"], 3),
@@ -227,7 +258,7 @@ def main():
     med = lambda v: float(np.median(v)) if len(v) else None
     times = {"the reader reads it": med([a for a, _ in ms["memories"]]), "handing over the memory": med([b for _, b in ms["memories"]]),
              "Qwen reads the text": med(ms["texts"]), "writing a note": med(ms["notes"])}
-    report(rows, questions, times, out, level, {(x["n"], x["part"]): x["text"] for x in parts})
+    report(rows, questions, times, out, level, {(x["n"], x["part"]): x["text"] for x in parts}, args.letters)
 
 
 def by_keywords(rows, questions, texts):
@@ -244,14 +275,14 @@ def by_keywords(rows, questions, texts):
     return out
 
 
-def report(rows, questions, times, out, level, texts=None):
+def report(rows, questions, times, out, level, texts=None, letters=0):
     res, final = {}, []
     rows = rows + (by_keywords(rows, questions, texts) if texts else [])
     for route in dict.fromkeys(r["route"] for r in rows):
         got = []
         for i, q in enumerate(questions):
             mine = [r for r in rows if r["route"] == route and r["i"] == i]
-            r = choose(mine, level if route == "memories" else None) if mine[0]["n"] else mine[0]
+            r = choose(mine, level if route == "memories" else None, letters) if mine[0]["n"] else mine[0]
             got.append({**r, "q": q["q"], "named": r["n"] in q["sources"] if r["n"] else None})
         final += got
         res[route] = {"right": np.mean([g["right"] for g in got]), "f1": np.mean([g["f1"] for g in got]), "em": np.mean([g["em"] for g in got]), "questions": len(got)}

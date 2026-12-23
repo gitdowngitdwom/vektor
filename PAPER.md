@@ -14,9 +14,11 @@ Small language models can pass on what they have read without writing text. One 
 
 **A review of ten papers,** on a topic and with questions fixed after the method was frozen: do teams of AI agents beat a single one? From SmolLM2's memories Qwen gets 54% of 50 questions right and names the right paper 96% of the time, from the texts themselves 52% and 94%, from written notes 12%. Taking over a memory takes 33 ms, writing a note 3.2 s.
 
-**Limits.** Two memories side by side confuse who has what, so each question has to go to one of them. Both models are tiny, and half right is no researcher. A reader three times as big (Qwen2.5-1.5B) shows the next limit: behind the same memory it answers 61.2% of the experts' questions, more than the small reader does from the text, but on the ten longer papers it gets 66% where the text gives 94%.
+**A bigger model can use a tiny one's reading.** Behind SmolLM2's memory Qwen2.5-1.5B, four times SmolLM2's size, answers 61.2% of the experts' questions, more than the small Qwen does with the text in view. From the text itself it gets 68.7%. With the memories of sixty papers on the shelf it still finds the right paper for 94% of the questions, as often as by going through the texts.
 
-Everything ran on one Mac mini with 16 GB of memory, except the last trainings, which took about 20 dollars of rented GPU time. These are preliminary results, shared to find collaborators.
+**Limits.** Two memories in one view confuse who has what, so each question has to go to one of them. A memory fades as its text gets longer. And the small reader gets only half of the review right, from the texts too.
+
+Everything ran on one Mac mini with 16 GB of memory, except the last trainings and tests, which took about 28 dollars of rented GPU time. These are preliminary results, shared to find collaborators.
 
 ## 1. The question
 
@@ -366,7 +368,50 @@ We did it twice. The *practice review* asks whether creatine helps you think (te
 | real review (50) | 94% | 66% | 52% |
 
 - **A tiny model can read for a bigger one.** Behind SmolLM2's memory the bigger Qwen answers more of the experts' questions than the small Qwen does with the text in view (+4.6, 0.2 to 8.8). From the text itself it still gets more: 1.5 points on SQuAD (−2.3 to 5.3) and 7.5 on the experts' questions (3.0 to 12.1).
-- **On the reviews it falls behind.** The bigger reader gets nearly everything from the texts, and a third of that is lost on the way through the memory. Length may be the reason: the maps practised on texts of up to 2,000 characters, the papers have up to 3,800. For the three papers under 2,200 characters the memory gives 13 of 15 answers and the text 14, for the seven longer ones 23 and 33 of 35. That is a guess from few questions.
+- **On the reviews it falls behind.** The bigger reader gets nearly everything from the texts, and a third of that is lost on the way through the memory. Length may be the reason: the maps practised on texts of up to 2,000 characters, the papers have up to 3,800. For the three papers under 2,200 characters the memory gives 13 of 15 answers and the text 14, for the seven longer ones 23 and 33 of 35.
+
+### Longer texts, and a mistake of ours
+
+Is it the length? We asked the 404 SQuAD questions again, with their paragraph standing somewhere among its neighbours in one longer text:
+
+| Text | Small Qwen: text | Memory | Bigger Qwen: text | Memory | Memory, after practice on longer texts |
+| --- | --- | --- | --- | --- | --- |
+| 1 paragraph, 700 characters | 77.5% | 77.0% | 84.9% | 83.4% | 81.9% |
+| 2 paragraphs, 1,430 | 70.8% | 69.6% | 81.2% | 74.8% | 75.7% |
+| 4 paragraphs, 2,955 | 66.3% | 55.9% | 79.2% | 71.5% | 72.0% |
+| 8 paragraphs, 6,049 | | | 76.2% | 55.0% | 63.1% |
+
+- **A memory fades with the length of its text,** much faster than reading does. Practice on texts of up to 6,500 characters (two more branches of 4,000 steps) helps at the longest texts only: +8.2 points (4.3 to 12.1).
+- **Many short memories beat one long one, where paragraphs stand on their own.** With one memory per paragraph, and the reader picking the paragraph, the bigger Qwen gets 79.2% at eight paragraphs instead of 55.2% (+24.0, 18.5 to 30.3), without any new training. The text cut the same way gives 83.9%. Most of the loss was never in the memory: the right paragraph's share of the long memory, alone, gives 77.5%. The reader gets lost among the places.
+- **Cutting after reading is worse than reading in pieces.** We had expected the opposite, because then every piece knows what came before it. It costs 6.2 points (1.9 to 10.8).
+- **Papers are different.** Their parts lean on each other. In pieces of 800 characters the ten papers of the real review give the bigger Qwen 66% instead of 70% from memory, and 84% instead of 94% from the text.
+
+**The mistake.** When a question goes to several memories, the answer that makes question and answer together most likely wins. But every letter of an answer costs probability, so a short wrong answer from another paper beat a long right one. Now each answer counts as if it had ten letters. We found this on the experts' practice questions and then tested it on six ten-paper reviews that the bigger reader had never seen (162 questions):
+
+| Qwen2.5-1.5B answers from | Old way: right | Names the paper | New way: right | Names the paper |
+| --- | --- | --- | --- | --- |
+| SmolLM2's memories | 50.6% | 79.0% | 61.7% | 98.8% |
+| the texts | 65.4% | 93.2% | 68.5% | 99.4% |
+
+From memory that is +11.1 points (6.5 to 16.1). Everything above that picks among several sources did it the old way. The real review was frozen with it, so its numbers stay. With the new way and the longer practice, the bigger Qwen gets 39 of the 50 questions right from memory instead of 33 and names the right paper 49 times instead of 44; from the texts it gets 47. By then we had looked at this review many times, so that is no clean test.
+
+### A shelf of sixty papers
+
+How many papers can be kept side by side? In each of two sets of 60 papers every passage got its own memory, 120 and 125 of them. Each of 294 experts' questions went past all of them: the bigger Qwen measures how much better each memory explains the question than no memory does, and answers behind the best three.
+
+| What finds the passage | 10 papers: finds the right one | 60 papers: finds the right one | 60 papers: answers right |
+| --- | --- | --- | --- |
+| SmolLM2's memories, answers from memory | 99.0% | 93.5% | 59.9% |
+| SmolLM2's memories, answers from the text | 99.0% | 93.5% | 66.0% |
+| the texts, gone through the same way | 99.0% | 94.2% | 68.0% |
+| Qwen3-Embedding-0.6B, a search model | 97.6% | 88.8% | 64.3% |
+| bge-small, a smaller one | 95.2% | 82.3% | 60.2% |
+| shared rare words | 91.8% | 81.0% | 55.1% |
+
+- **The shelf holds.** From ten to sixty papers the answers from memory lose 2.7 points (0.7 to 5.1). In one context together, ten memories gave nothing.
+- **For finding, a memory is as good as the text,** and better than a search model that is larger than SmolLM2 (+4.8 points, 0.6 to 9.2). The bigger Qwen reads no paper for it.
+- **For answering it is not:** 8.2 points behind the text (2.1 to 14.3).
+- **It is slow.** Holding one question against 120 memories takes 1.3 seconds on a rented A10, as long as against the texts, and it grows with the shelf. A search model needs milliseconds.
 
 ## 9. What did not work
 
@@ -393,6 +438,9 @@ Most of what failed failed for one of two reasons: the receiver's states were ma
 | Maps with a bent path beside the straight one (4,096 hidden units) | explain 0.4 to 3 points more of the reader's keys and values | Straight maps are nearly enough |
 | Two readers of the same studies, one answer behind both memories | 58% against 64% from the better reader alone | The weaker one blurs more than it adds |
 | Thinking without words: the last vector straight back in, through one trained matrix | 54.8 to 56.2%, as without thinking (55.8%) | A word between two steps cleans the thought up |
+| One long memory for a long text of separate paragraphs | 55.2% at 6,000 characters, 79.2% with one memory per paragraph | The reader gets lost among the places |
+| Reading a long text in one go and cutting its memory afterwards | 73.0%, against 79.2% for reading in pieces | A small model reads worse late in a long text |
+| Choosing between papers by the full probability of the answer | the right paper in 79% instead of 99% | Long right answers lose against short wrong ones |
 
 ## 10. Related work
 
@@ -434,16 +482,17 @@ Section 8 builds on this work:
 - **How much a source changes the next word** as a signal comes from [context-aware decoding](https://arxiv.org/abs/2305.14739) (Shi et al.); exact next-byte probabilities for models with different vocabularies from [Hayase et al.](https://arxiv.org/abs/2506.14123).
 - **Practice a model sets itself** is the self-study of [Cartridges](https://arxiv.org/abs/2506.06266) (Eyuboglu et al., ICLR 2026): a model talks with itself about a document, and one small cache for that document is trained until the model says what it says with the document in view. Here the same signal trains maps that write the memory of any text, from another model's reading.
 - **Whole words at their last piece.** Models put the pieces of a word together at its last one ([Kaplan et al.](https://arxiv.org/abs/2410.05864), ICLR 2025), which is why the maps may read ahead to it. HeteroFold and KVPort above pair the pieces of two tokenizers by where they end; where no piece ends at the same place, HeteroFold falls back to the piece before.
+- **Holding a question against every passage** with a language model is zero-shot re-ranking ([Sachan et al.](https://arxiv.org/abs/2204.07496), EMNLP 2022). In section 8 the passages are another model's memories. Cutting a text after reading it is [late chunking](https://arxiv.org/abs/2409.04701) (Günther et al.), which helps search vectors and did not help here.
 
 ## 11. Limits
 
-These results come from four models of 0.35 to 1.5 billion parameters. They show that a working memory can cross between model families, on real text nearly without loss. They do not show that this is the best way to give a model a text.
+These results come from four models of 0.35 to 1.5 billion parameters. They show that a working memory can cross between model families, on short real texts nearly without loss. They do not show that this is the best way to give a model a text.
 
 - **The text was always at hand.** In every test the answering model could have read the source itself, and reading the right source is at least as good as its memory. A memory should pay where the sender's work is more than its input: a long document already read, a calculation, a plan. That is untested.
-- **Short texts.** Paragraphs of up to 1,000 characters, abstracts and conclusions of up to 3,800. Long documents, code and instructions are untested.
+- **Short texts.** Paragraphs of up to 1,000 characters, abstracts and conclusions of up to 3,800. A memory falls behind the text as texts get longer (section 8). Whole papers, code and instructions are untested.
 - **Detail gets lost.** Rare words, and which of two numbers belongs to what (section 8).
 - **The maps had practice with the kind of question, the text reader had none.** On SQuAD that is worth about 6 points. On the experts' and the reviews' questions it is unknown.
-- **Two reviews, 50 questions each.** Differences under about 14 points are within noise there. The practice review was looked at all through development; the real one was run once.
+- **Two reviews, 50 questions each.** Differences under about 14 points are within noise there. The practice review was looked at all through development. The small reader's numbers on the real one come from a single frozen run, the bigger reader's do not.
 - **Few repeats.** The long training was repeated with other orders of the texts (71 to 74% on SQuAD); most other maps were trained once, and the same test sets were used under many conditions. The two-source result was repeated on fresh questions.
 - **Numbers on the cards are not held out.** The 90 lucky numbers also appear in training cards; cities, colors and words do not. Without the number questions, SmolLM2 gets 79.7% instead of 84.8% from Qwen's memory, and 48.7% instead of 51.0% from the text.
 - **A small card test.** 64 cards give 512 questions per wording, so differences under about 5 points are within noise.
@@ -456,7 +505,7 @@ These results come from four models of 0.35 to 1.5 billion parameters. They show
 ## 12. What next, and how to help
 
 1. **A sender that does more than read.** A larger model reads and works something out, small ones answer from its memory. This is where a memory could beat the text.
-2. **Longer documents,** where reading again is expensive.
+2. **Whole papers,** where reading again is expensive: a shelf with the memories of every section.
 3. **A sign for when to split a question.**
 4. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
 
@@ -474,6 +523,7 @@ Contact: open an issue at https://github.com/gitdowngitdwom/vektor/issues.
 23 December 2026:
 
 - Earlier versions said that maps trained on real text were the next test. Section 8 has them.
+- Until that morning, answers from several memories or texts were chosen in a way that punished long answers. Section 8 has the size of the effect.
 - Earlier versions said "laptop". The machine is a Mac mini with an M4 chip and 16 GB of memory.
 - SmolLM2 answers more real questions from Qwen's memory than from the text (60.4% against 38.1%). That is the training of the maps, not Qwen's help: its own memory gives 80.7% through maps trained the same way.
 
