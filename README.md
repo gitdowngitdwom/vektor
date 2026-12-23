@@ -81,7 +81,7 @@ used the Mac's GPU, one job at a time through `gpu_lock.py`.
 ## What is where
 
 - `*.py`: one script per experiment, each described in its docstring. For real text: `real.py` (maps, training, tests), `asks.py` (the exam
-  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `point.py` (which sentence an answer came
+  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `point.py` (which sentence an answer came
   from), `page.py` (the review as a web page), `cloud.py` (rented GPUs). For the invented cards: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
   `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format

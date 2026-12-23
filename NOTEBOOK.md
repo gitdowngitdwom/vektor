@@ -2868,6 +2868,7 @@ passage before it, but not where an answer came from (`data/papers/by-meaning.js
 - **What it saves is the reader's reading.** Taking in a passage on the Mac: the small Qwen reads it in 125 ms, the big one in 277 ms (half precision); SmolLM2 reading it and handing it over takes 112 and
   124 ms, however big the reader is. All 715: 89 s instead of 198 s for the big one. A question then takes 20 s (small) or 38 s (big) against the whole shelf, a twentieth of that behind a search that leaves 30.
 - The page with every question and the shelf lighting up: `page/papers.html` (`shelf_page.py`).
+- `ask.py` puts any question to the ten papers: the search model leaves 30 passages, SmolLM2 reads those, the big Qwen answers from the memories and names paper and section, in 8 to 11 seconds on the Mac.
 
 **Where the two models cut words differently.** SmolLM2 reads "dextrose" as " de", "xt", "rose", Qwen as " d", "ext", "rose". The answer
 came out as "dehydrated". On SQuAD, where the first piece of the answer differs (28 of 404 answers), SmolLM2's memory gives 32% and the
