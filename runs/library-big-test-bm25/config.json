@@ -1,0 +1,15 @@
+{
+ "out": "runs/library-big-test-bm25",
+ "memory": "S:R:runs/soup-big/maps-trained.pt",
+ "folder": "data/covid/test",
+ "chars": 800,
+ "sizes": "10,20,40,60",
+ "best": 3,
+ "letters": 10,
+ "ways": "BM25",
+ "quick": 30,
+ "max_bytes": 80,
+ "scans": "",
+ "half": true,
+ "first": 0
+}

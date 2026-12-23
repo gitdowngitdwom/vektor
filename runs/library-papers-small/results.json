@@ -1,0 +1,139 @@
+{
+ "passages": 715,
+ "memories: ms to take in a passage": 111.93992832148044,
+ "memories: minutes for all questions": 20.790767312049866,
+ "texts: ms to take in a passage": 124.63357278530101,
+ "texts: minutes for all questions": 21.62351919809977,
+ "MiniLM: ms to read a passage": 7.89418484904914,
+ "bge: ms to read a passage": 15.277222844518043,
+ "Qwen3: ms to read a passage": 178.14487336770065,
+ "10": {
+  "memories": {
+   "right": 0.4666666666666667,
+   "names the paper": 0.9666666666666667,
+   "paper among the best": 1.0,
+   "finds the passage": 0.5666666666666667,
+   "passage among the best": 0.75
+  },
+  "texts": {
+   "right": 0.5,
+   "names the paper": 1.0,
+   "paper among the best": 1.0,
+   "finds the passage": 0.75,
+   "passage among the best": 0.8333333333333334,
+   "against memories": [
+    3.3,
+    -11.7,
+    16.7
+   ]
+  },
+  "keywords": {
+   "right": 0.23333333333333334,
+   "names the paper": 0.7,
+   "paper among the best": 0.7,
+   "finds the passage": 0.4,
+   "passage among the best": 0.4,
+   "against memories": [
+    -23.3,
+    -41.7,
+    -3.3
+   ]
+  },
+  "BM25": {
+   "right": 0.35,
+   "names the paper": 0.8666666666666667,
+   "paper among the best": 0.8666666666666667,
+   "finds the passage": 0.5,
+   "passage among the best": 0.55,
+   "against memories": [
+    -11.7,
+    -25.0,
+    1.7
+   ]
+  },
+  "found": {
+   "right": 0.35,
+   "names the paper": 0.9666666666666667,
+   "paper among the best": 1.0,
+   "finds the passage": 0.5666666666666667,
+   "passage among the best": 0.75,
+   "against memories": [
+    -11.7,
+    -25.0,
+    0.0
+   ]
+  },
+  "quick": {
+   "right": 0.45,
+   "names the paper": 0.95,
+   "paper among the best": 1.0,
+   "finds the passage": 0.55,
+   "passage among the best": 0.6666666666666666,
+   "against memories": [
+    -1.7,
+    -6.7,
+    3.3
+   ]
+  },
+  "MiniLM": {
+   "right": 0.25,
+   "names the paper": 0.8833333333333333,
+   "paper among the best": 0.95,
+   "finds the passage": 0.4166666666666667,
+   "passage among the best": 0.43333333333333335,
+   "against memories": [
+    -21.7,
+    -35.0,
+    -8.3
+   ]
+  },
+  "bge": {
+   "right": 0.2833333333333333,
+   "names the paper": 0.9333333333333333,
+   "paper among the best": 0.95,
+   "finds the passage": 0.48333333333333334,
+   "passage among the best": 0.5166666666666667,
+   "against memories": [
+    -18.3,
+    -33.3,
+    -3.3
+   ]
+  },
+  "Qwen3": {
+   "right": 0.3,
+   "names the paper": 0.95,
+   "paper among the best": 0.9833333333333333,
+   "finds the passage": 0.5,
+   "passage among the best": 0.5,
+   "against memories": [
+    -16.7,
+    -31.7,
+    -1.7
+   ]
+  },
+  "given: memory": {
+   "right": 0.7166666666666667,
+   "names the paper": 1.0,
+   "paper among the best": 1.0,
+   "finds the passage": 1.0,
+   "passage among the best": 1.0,
+   "against memories": [
+    25.0,
+    16.7,
+    35.0
+   ]
+  },
+  "given: text": {
+   "right": 0.7,
+   "names the paper": 1.0,
+   "paper among the best": 1.0,
+   "finds the passage": 1.0,
+   "passage among the best": 1.0,
+   "against memories": [
+    23.3,
+    1.7,
+    45.0
+   ]
+  }
+ }
+}

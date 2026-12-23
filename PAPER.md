@@ -14,7 +14,9 @@ Small language models can pass on what they have read without writing text. One 
 
 **A review of ten papers,** on a topic and with questions fixed after the method was frozen: do teams of AI agents beat a single one? From SmolLM2's memories Qwen gets 54% of 50 questions right and names the right paper 96% of the time, from the texts themselves 52% and 94%, from written notes 12%. Taking over a memory takes 33 ms, writing a note 3.2 s.
 
-**A bigger model can use a tiny one's reading.** Behind SmolLM2's memory Qwen2.5-1.5B, four times SmolLM2's size, answers 61.2% of the experts' questions, more than the small Qwen does with the text in view. From the text itself it gets 68.7%. With the memories of sixty papers on the shelf it still finds the right paper for 94% of the questions, as often as by going through the texts.
+**A bigger model can use a tiny one's reading.** Behind SmolLM2's memory Qwen2.5-1.5B, four times SmolLM2's size, answers 61.2% of the experts' questions, more than the small Qwen does with the text in view. From the text itself it gets 68.7%.
+
+**Ten papers in full.** SmolLM2 kept a memory of each of their 715 passages. On 60 new questions about details, the bigger Qwen finds the right passage as often with these memories (70%) as by going through the texts (72%). From memory it answers 53%. When a search method picks three passages for it to read, it answers 42 to 48%, when it goes through all the texts 63%, and through 30 passages that a search model picks 67%.
 
 **Limits.** Two memories in one view confuse who has what, so each question has to go to one of them. A memory fades as its text gets longer. And the small reader gets only half of the review right, from the texts too.
 
@@ -368,6 +370,7 @@ We did it twice. The *practice review* asks whether creatine helps you think (te
 | real review (50) | 94% | 66% | 52% |
 
 - **A tiny model can read for a bigger one.** Behind SmolLM2's memory the bigger Qwen answers more of the experts' questions than the small Qwen does with the text in view (+4.6, 0.2 to 8.8). From the text itself it still gets more: 1.5 points on SQuAD (−2.3 to 5.3) and 7.5 on the experts' questions (3.0 to 12.1).
+- **Strict grading hides part of it, not the gap.** Graded by meaning, by a separate Claude that did not know where an answer came from, the bigger Qwen gets 79.4% of the experts' questions right from memory and 87.1% from the text (−7.8 points, −12.5 to −3.5).
 - **On the reviews it falls behind.** The bigger reader gets nearly everything from the texts, and a third of that is lost on the way through the memory. Length may be the reason: the maps practised on texts of up to 2,000 characters, the papers have up to 3,800. For the three papers under 2,200 characters the memory gives 13 of 15 answers and the text 14, for the seven longer ones 23 and 33 of 35.
 
 ### Longer texts, and a mistake of ours
@@ -406,12 +409,33 @@ How many papers can be kept side by side? In each of two sets of 60 papers every
 | the texts, gone through the same way | 99.0% | 94.2% | 68.0% |
 | Qwen3-Embedding-0.6B, a search model | 97.6% | 88.8% | 64.3% |
 | bge-small, a smaller one | 95.2% | 82.3% | 60.2% |
-| shared rare words | 91.8% | 81.0% | 55.1% |
+| word search (BM25) | 97.6% | 90.1% | 63.6% |
 
 - **The shelf holds.** From ten to sixty papers the answers from memory lose 2.7 points (0.7 to 5.1). In one context together, ten memories gave nothing.
-- **For finding, a memory is as good as the text,** and better than a search model that is larger than SmolLM2 (+4.8 points, 0.6 to 9.2). The bigger Qwen reads no paper for it.
+- **For finding, a memory is as good as the text,** better than a search model that is larger than SmolLM2 (+4.8 points, 0.6 to 9.2) and just about better than word search (+3.4, 0.0 to 7.6). The bigger Qwen reads no paper for it.
 - **For answering it is not:** 8.2 points behind the text (2.1 to 14.3).
 - **It is slow.** Holding one question against 120 memories takes 1.3 seconds on a rented A10, as long as against the texts, and it grows with the shelf. A search model needs milliseconds.
+
+### Ten papers in full
+
+The real review had used titles, abstracts and conclusions. Now SmolLM2 read everything: 430,000 characters in 715 passages, cut at the papers' own paragraphs. The method, the maps and the texts were fixed and public before the exam existed. Two separate Claudes then wrote 60 questions about details that are not in the abstracts or conclusions, and marked the passages that answer them. Each reader ran once. Afterwards another Claude graded all answers by meaning, without knowing where they came from.
+
+| What Qwen goes by | Small Qwen: right | Finds the passage | Bigger Qwen: right | Finds the passage |
+| --- | --- | --- | --- | --- |
+| SmolLM2's memories alone | 45% | 57% | 53% | 70% |
+| all the texts, gone through the same way | 50% | 75% | 63% | 72% |
+| memories find the passage, its text answers | 35% | 57% | 62% | 70% |
+| word search (BM25) picks three passages, read as text | 35% | 50% | 48% | 50% |
+| Qwen3-Embedding-0.6B picks three, read as text | 30% | 50% | 42% | 48% |
+| Qwen3-Embedding-0.6B picks 30, Qwen goes through their texts | 50% | 77% | 67% | 75% |
+| the right passage given: its memory | 73% | | 75% | |
+| the right passage given: its text | 70% | | 90% | |
+
+- **Ahead of a quick search.** Against the search model that picks three passages the memories lead by 15.0 points (1.7 to 30.0) with the small Qwen and 11.7 (1.7 to 20.0) with the bigger one, against word search by 10.0 (−1.7 to 23.3) and 5.0 (−5.0 to 15.0). We had written down beforehand that we would lose here.
+- **Behind careful reading.** The row with 30 passages was not planned. We added it afterwards as the fairer rival, and it wins: by 13.3 points (3.3 to 23.3) with the bigger Qwen and 5.0 (−6.7 to 16.7) with the small one.
+- **Finding works, answering is where the memory loses.** The bigger Qwen finds one passage among 715 as well with memories as with the texts. With the right passage in hand it answers 90% from the text and 75% from the memory. For the small Qwen there is no difference.
+- **What it saves is reading.** On the Mac the bigger Qwen needs 277 ms to read a passage. SmolLM2 reads it and hands it over in 124 ms, however big the reader is.
+- **By the letter,** the way we had planned to grade, the memories give 47% and 57%, all the texts 50% and 60%.
 
 ## 9. What did not work
 
@@ -489,7 +513,7 @@ Section 8 builds on this work:
 These results come from four models of 0.35 to 1.5 billion parameters. They show that a working memory can cross between model families, on short real texts nearly without loss. They do not show that this is the best way to give a model a text.
 
 - **The text was always at hand.** In every test the answering model could have read the source itself, and reading the right source is at least as good as its memory. A memory should pay where the sender's work is more than its input: a long document already read, a calculation, a plan. That is untested.
-- **Short texts.** Paragraphs of up to 1,000 characters, abstracts and conclusions of up to 3,800. A memory falls behind the text as texts get longer (section 8). Whole papers, code and instructions are untested.
+- **Short texts.** Paragraphs of up to 1,000 characters, abstracts and conclusions of up to 3,800. A memory falls behind the text as texts get longer; whole papers went in as 715 short memories (section 8). Code and instructions are untested.
 - **Detail gets lost.** Rare words, and which of two numbers belongs to what (section 8).
 - **The maps had practice with the kind of question, the text reader had none.** On SQuAD that is worth about 6 points. On the experts' and the reviews' questions it is unknown.
 - **Two reviews, 50 questions each.** Differences under about 14 points are within noise there. The practice review was looked at all through development. The small reader's numbers on the real one come from a single frozen run, the bigger reader's do not.
@@ -505,7 +529,7 @@ These results come from four models of 0.35 to 1.5 billion parameters. They show
 ## 12. What next, and how to help
 
 1. **A sender that does more than read.** A larger model reads and works something out, small ones answer from its memory. This is where a memory could beat the text.
-2. **Whole papers,** where reading again is expensive: a shelf with the memories of every section.
+2. **Fewer losses in the answer.** Finding works. With the right passage in hand the bigger reader still loses one answer in six to the memory.
 3. **A sign for when to split a question.**
 4. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
 

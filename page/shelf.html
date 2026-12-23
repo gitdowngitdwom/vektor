@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ask ten papers</title>
+<meta name="claude:search" content="An interactive shelf of 715 memories. A tiny language model read ten research papers on teams of AI agents in full; another model answers 60 questions from its memories without seeing the text. Pick a question and the shelf lights up where the memories explain it best. Shows every answer with its source, the mistakes, and scores against search engines and the full text.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131217);--ink:light-dark(#17151c,#f4f1f7);--soft:light-dark(#625d6d,#aba5b8);--line:light-dark(#dcd8e2,#37333f);--S:light-dark(#e8431b,#ff7a52);--cell:light-dark(#ece8f0,#26232e);--field:light-dark(#f3f0f6,#1d1b23);--ok:light-dark(#11734a,#5fd39b);--bad:light-dark(#b3261e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.02;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,36px);line-height:1.08;letter-spacing:-.012em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 2px}
+p{margin:0 0 12px;max-width:66ch}
+.deck{font-size:clamp(17px,2vw,20px);line-height:1.45;max-width:60ch}
+.small{font-size:14px;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+.S{color:var(--S);font-weight:700}
+select,button{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;min-height:48px;padding:8px 12px}
+select{width:100%;font-size:16px}
+button{cursor:pointer;font-weight:700}
+button:hover{background:var(--field)}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--S);outline-offset:2px}
+.ask{display:grid;gap:12px;margin:20px 0 14px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top label{font-weight:700}
+.who{display:flex;gap:6px}.who button{min-height:44px;border-radius:999px;padding:6px 16px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:8px}
+.answer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 28px;border-top:1.5px solid var(--ink);padding-top:14px;min-height:118px}
+.asked{grid-column:1/-1;font-size:17px;font-weight:700;margin:0}
+.said{font-size:clamp(25px,4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.015em;overflow-wrap:anywhere}
+.said.long{font-size:clamp(20px,2.6vw,27px);line-height:1.2}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mark{font-weight:700}
+/* the shelf: one row per paper, one bar per passage */
+.shelf{display:grid;gap:13px;margin-top:14px}
+.row b{font-size:14px;font-weight:700;line-height:1.25;display:block}
+.row.hit b{color:var(--S)}
+.bars{display:grid;grid-template-columns:repeat(var(--most),minmax(0,1fr));height:clamp(20px,3.2vw,30px);position:relative;border-bottom:2px solid var(--ink)}
+.bars i{background:color-mix(in oklab,var(--S) calc(var(--v)*1%),var(--cell));margin-inline-end:clamp(0px,.12vw,1.5px)}
+.bars i.here{outline:2.5px solid var(--ink);outline-offset:1px;z-index:1}
+.bars i.gold::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--ink);position:relative;top:calc(100% + 4px);left:50%;translate:-50% 0}
+#over{min-height:1.5em;margin:12px 0 0}
+.fieldb{background:var(--field)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px 56px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;align-items:baseline;margin-top:11px}
+.hb b{font-size:21px;font-weight:800}
+.hb i{grid-column:1/-1;display:block;height:14px;background:var(--line)}
+.hb i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--ink))}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.filter button{min-height:44px;padding:6px 16px;border-radius:999px;background:var(--field)}.filter [aria-pressed=true]{background:var(--ink)}
+ol.qs{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
+.qs li{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line)}
+.qs b{display:block}
+.cites{padding-inline-start:22px;margin:12px 0 0;font-size:14px;line-height:1.45}.cites li{margin-bottom:8px;max-width:110ch}
+@media(max-width:760px){.answer{grid-template-columns:minmax(0,1fr)}ol.qs{columns:1}}
+</style></head><body>
+<header class="band"><div class="in">
+<h1>Ask ten papers</h1>
+<p class="deck" id="deck"></p>
+<div class="ask">
+<div class="top"><label for="q">A question about their details</label><div class="who" id="who" role="group" aria-label="Who answers"></div></div>
+<div class="pick"><select id="q"></select><button id="prev" aria-label="Previous question">←</button><button id="next" aria-label="Next question">→</button></div>
+<div class="answer" aria-live="polite"><p class="asked" id="asked"></p><div><div class="small" id="from"></div><div class="said" id="said"></div></div><div id="check"></div></div>
+</div>
+<div class="shelf" id="shelf"></div>
+<p class="small" id="over"></p>
+</div></header>
+
+<section class="band fieldb"><div class="in">
+<h2 id="findh"></h2><p id="findp"></p>
+<div class="two"><div><h3>Finds the right passage of 715</h3><div id="find"></div></div><div><h3>Answers right</h3><div id="right"></div></div></div>
+<p class="small" id="note" style="margin-top:18px"></p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>All <span id="count"></span> questions</h2>
+<div class="filter" id="filter"></div>
+<ol class="qs" id="list"></ol>
+</div></section>
+
+<section class="band fieldb"><div class="in">
+<h2>How it works</h2>
+<div class="two">
+<div><p>While a language model reads, every piece of the text leaves numbers behind: its working memory. SmolLM2 read each passage once, before any question existed. A small trained translator turned its numbers into Qwen’s, and that is all Qwen ever gets.</p>
+<p>A question goes past all 715 memories. Qwen measures how much better each one explains the question than no memory does, answers behind the best three and keeps the likeliest answer.</p></div>
+<div><p id="exam"></p><p id="care"></p></div>
+</div>
+<h2 style="margin-top:34px">The papers</h2>
+<ol class="cites" id="cites"></ol>
+</div></section>
+<script>
+{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const paper=n=>D.papers.find(p=>p.n===n),at=k=>{let p=D.papers[0];for(const x of D.papers)if(k>=x.first)p=x;return[p,k-p.first]};
+const pass=k=>{const[p,j]=at(k);return p.short+", “"+p.sections[p.of[j]]+"” (passage "+(j+1)+" of "+p.of.length+")"};
+$("deck").textContent=D.deck;$("findh").textContent=D.found_title;$("findp").textContent=D.found_text;$("note").textContent=D.note;$("exam").textContent=D.exam;$("care").textContent=D.care;$("count").textContent=D.questions.length;
+const most=Math.max(...D.papers.map(p=>p.of.length)),cells=[],rows={};
+const idle="Every bar is SmolLM2’s memory of one passage: the redder, the better it explains the question. The frame is where Qwen took its answer, the dot where the answer stands.";
+for(const p of D.papers){const r=el("div","row"),b=el("div","bars");b.style.setProperty("--most",most);r.append(el("b","",p.short),b);p.of.forEach((s,j)=>{const c=el("i"),k=p.first+j;c.dataset.k=k;b.append(c);cells[k]=c});rows[p.n]=r;$("shelf").append(r)}
+const over=k=>{const lit=D.questions[cur].by[who].lit;$("over").textContent=k==null?idle:pass(k)+": explains this question "+(1+[...lit].filter(x=>+x>+lit[k]).length===1?"best":"less well than "+[...lit].filter(x=>+x>+lit[k]).length+" others")+"."};
+$("shelf").onpointerover=e=>e.target.dataset.k&&over(+e.target.dataset.k);$("shelf").onpointerleave=()=>over();$("shelf").onclick=e=>e.target.dataset.k&&over(+e.target.dataset.k);
+let cur=D.start||0,who=D.readers.at(-1).key;
+const show=i=>{cur=(i+D.questions.length)%D.questions.length;const q=D.questions[cur],m=q.by[who];$("q").value=cur;$("asked").textContent=q.q;$("said").textContent=m.said||"(no answer)";$("said").classList.toggle("long",m.said.length>38);$("from").textContent=D.readers.find(r=>r.key===who).name+", from memory";
+const k=$("check");k.replaceChildren();const a=el("div");a.append(el("span","mark "+(m.right?"ok":"bad"),m.right?"✓ Right. ":"✗ Wrong. "));if(!m.right||m.said.toLowerCase()!==q.a.toLowerCase())a.append("The paper says: "+q.a+".");k.append(a);
+const z=el("div");z.append("Found in ",el("span","S",pass(m.at)));z.append(q.gold.includes(m.at)?" ✓":at(m.at)[0].n===q.n?", another passage of the right paper":" ✗, the wrong paper");k.append(z);
+k.append(el("div","small","With the texts to go through instead, it says: "+m.text+(m.text_right?" ✓":" ✗")));
+cells.forEach((c,j)=>{c.style.setProperty("--v",Math.round(100*(+m.lit[j]/9)**1.4));c.classList.toggle("here",j===m.at);c.classList.toggle("gold",q.gold.includes(j))});
+for(const p of D.papers)rows[p.n].classList.toggle("hit",at(m.at)[0].n===p.n);over()};
+D.questions.forEach((q,i)=>{const o=el("option","",q.q);o.value=i;$("q").append(o)});
+$("q").onchange=e=>show(+e.target.value);$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+const bars=(id,list)=>{$(id).replaceChildren(...list.map(r=>{const b=el("div","hb");b.append(el("span","",r.name),el("b","",r.v+"%"));const i=el("i");i.style.setProperty("--w",Math.max(.4,r.v)+"%");if(r.memory)i.style.setProperty("--c","var(--S)");b.append(i);return b}))};
+const kinds=[["All",()=>1],["Right",q=>q.by[who].right],["Wrong",q=>!q.by[who].right],["Wrong paper",q=>at(q.by[who].at)[0].n!==q.n]];let kind=0;
+const list=()=>{$("filter").replaceChildren(...kinds.map(([n,f],i)=>{const b=el("button","",n+" "+D.questions.filter(f).length);b.type="button";b.setAttribute("aria-pressed",i===kind);b.onclick=()=>{kind=i;list()};return b}));
+$("list").replaceChildren(...D.questions.filter(kinds[kind][1]).map(q=>{const l=el("li"),m=q.by[who];l.append(el("b","",q.q),el("span","mark "+(m.right?"ok":"bad"),m.right?"✓ ":"✗ "),m.said||"(no answer)");if(!m.right)l.append(el("span","small"," correct: "+q.a));l.append(" ",el("span","small",at(m.at)[0].short+(at(m.at)[0].n===q.n?"":" ✗")));return l}))};
+const turn=k=>{who=k;for(const b of $("who").children)b.setAttribute("aria-pressed",b.dataset.k===k);bars("find",D.scores[k].find);bars("right",D.scores[k].right);show(cur);list()};
+for(const r of D.readers){const b=el("button","",r.name);b.type="button";b.dataset.k=r.key;b.onclick=()=>turn(r.key);$("who").append(b)}
+$("who").hidden=D.readers.length<2;turn(who);
+D.papers.forEach(p=>{const l=el("li");l.append(el("b","",p.short+": "),p.authors+" (2026). ");const a=el("a","",p.title);a.href=p.url;l.append(a,". arXiv. "+p.license+".");$("cites").append(l)});
+}
+</script></body></html>

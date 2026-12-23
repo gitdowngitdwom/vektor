@@ -10,6 +10,7 @@ Ways to an answer (--ways):
   found      the memories find it, the reader answers from its text
   texts      the reader goes through the texts in the same way, and answers from the text
   quick      as memories, but only among the 30 passages that a small search model (bge) puts first
+  bge/30: texts, Qwen3/100: memories, ...   the same with another search method, another number, or the reader going through the texts of those passages
   keywords   the passage that shares the rarest words with the question, read as text
   BM25, MiniLM, bge, Qwen3   the three best passages of a search method, read as text: BM25 (1994) goes by words, the others by vectors: MiniLM (2021),
              bge-small (2023), Qwen3-Embedding-0.6B (2025, larger than the model that reads here)
@@ -88,6 +89,7 @@ def main():
     p.add_argument("--ways", default="memories,texts,keywords,found,MiniLM,bge,Qwen3")
     p.add_argument("--quick", type=int, default=30, help="how many passages the search model leaves for \"quick\"")
     p.add_argument("--max-bytes", type=int, default=80)
+    p.add_argument("--scans", default="", help="a finished run whose scans of the whole shelf to use again (same reader, maps, texts and questions)")
     p.add_argument("--half", action="store_true", help="the reader in bfloat16 (the bigger one on a Mac)")
     p.add_argument("--first", type=int, default=0, help="only so many questions (a trial)")
     args = p.parse_args()
@@ -118,14 +120,15 @@ def main():
         got = m.read([[parts[j]["text"]] for j in some], head) if route == "memories" else reader.read([parts[j]["text"] for j in some])
         m.known.clear()
         return got
-    kinds = [r for r in ("memories", "texts") if r in ways or r == "memories" and {"found", "quick"} & set(ways)]
+    narrow = {w: (m_[1], int(m_[2]), m_[3]) for w in ways if (m_ := re.fullmatch(r"(BM25|MiniLM|bge|Qwen3)/(\d+): (memories|texts)", w))} | ({"quick": ("bge", args.quick, "memories")} if "quick" in ways else {})
+    kinds = [r for r in ("memories", "texts") if r in ways or r in {k for _, _, k in narrow.values()} or r == "memories" and "found" in ways]
     none = {"memories": reader.read([NOTHING], [head])[0], "texts": reader.read([NOTHING])[0]}
 
     # how well does every passage explain every question?
     ids, asked, res = [reader.R.ids(reader.ask.format(q=q["q"])) for q in questions], {}, {"passages": len(parts)}
     for route in kinds:
-        kept = out / f"asked-{route}.npy"
-        if same and kept.exists() and np.load(kept).shape == (len(questions), len(parts)):
+        kept = Path(args.scans or args.out) / f"asked-{route}.npy"
+        if (same or args.scans) and kept.exists() and np.load(kept).shape == (len(questions), len(parts)):
             asked[route] = np.load(kept)
             print(f"{route}: scanned before", flush=True)
             continue
@@ -142,13 +145,13 @@ def main():
             del places
             empty()
         asked[route] = a
-        np.save(kept, a)
+        np.save(out / f"asked-{route}.npy", a)
         res[f"{route}: ms to take in a passage"], res[f"{route}: minutes for all questions"] = 1000 * read / len(parts), (time.time() - t0) / 60
         print(f"{route}: {len(questions)} questions held against {len(parts)} passages in {(time.time() - t0) / 60:.1f} minutes; {1000 * read / len(parts):.0f} ms to take in a passage", flush=True)
     texts, asks = [x["text"] for x in parts], [q["q"] for q in questions]
     near = {}
     for w in SEARCH:
-        if w in ways or w == "bge" and "quick" in ways:
+        if w in ways or w in {x for x, _, _ in narrow.values()}:
             near[w], took = close(w, asks, texts, dev if dev.type == "cuda" else "cpu")   # no room for them beside the others on the Mac's GPU
             res[f"{w}: ms to read a passage"] = took
             empty()
@@ -156,7 +159,13 @@ def main():
     words = [set(norm(x).split()) for x in texts]
 
     # who is on the shelf, and which passages are worth an answer
-    plans, need = [], {}
+    plans, need, found_by_words = [], {}, {}
+
+    def words_of(on, idx):
+        """BM25 over the passages of these papers."""
+        if tuple(on) not in found_by_words:
+            found_by_words[tuple(on)] = bm25(asks, [texts[j] for j in idx])
+        return found_by_words[tuple(on)]
     for i, q in enumerate(questions):
         at = reviews.index(tuple(q.get("among") or everyone))
         gold = [place_of[(q["sources"][0], j)] for j in q.get("passages", [])]
@@ -168,23 +177,36 @@ def main():
             for w in ways:
                 if w in ("memories", "found", "texts"):
                     x[w] = ("texts" if w == "texts" else "memories", top(asked["texts" if w == "texts" else "memories"][i]))
-                elif w == "quick":
-                    x[w] = ("memories", top(asked["memories"][i], np.array(top(near["bge"][i], idx, args.quick))))
+                elif w in narrow:
+                    by, k, route = narrow[w]
+                    first = [int(idx[j]) for j in np.argsort(-words_of(on, idx)[i], kind="stable")[:k]] if by == "BM25" else top(near[by][i], idx, k)
+                    x[w] = (route, top(asked[route][i], np.array(first)))
                 elif w == "keywords":
                     rare = lambda u: np.log((len(idx) + 1) / (1 + sum(u in words[j] for j in idx)))
                     mine = set(norm(q["q"]).split())
                     weight = {u: rare(u) for u in mine}
                     x[w] = ("texts", [int(idx[int(np.argmax([sum(weight[u] for u in mine & words[j]) for j in idx]))])])
                 elif w == "BM25":
-                    if (tuple(on),) not in near:
-                        near[(tuple(on),)] = bm25(asks, [texts[j] for j in idx])
-                    x[w] = ("texts", [int(idx[j]) for j in np.argsort(-near[(tuple(on),)][i], kind="stable")[:args.best]])
+                    x[w] = ("texts", [int(idx[j]) for j in np.argsort(-words_of(on, idx)[i], kind="stable")[:args.best]])
                 elif w.startswith("given"):
                     x[w] = ("memories" if "memory" in w else "texts", gold)
                 else:
                     x[w] = ("texts", top(near[w][i]))
                 need.update({(i, x[w][0], j): None for j in x[w][1]})
             plans.append(x)
+
+    alone = {}
+
+    def explains(route, places, mine):
+        """How well single passages explain single questions, for ways that need no scan of the whole shelf: {(question, passage): nats}."""
+        if route not in alone:
+            alone[route] = reader.explain([none[route]], ids)[0]
+        out = {}
+        for j, c in places.items():
+            some = [i for k, i in mine if k == j]
+            for i, v in zip(some, reader.explain([c], [ids[i] for i in some], 8)[0]):
+                out[(i, j)] = v - alone[route][i]
+        return out
 
     def answer(todo):
         """Fills need[(question, route, passage)] with what the reader says there."""
@@ -195,13 +217,14 @@ def main():
             for k in range(0, len(held), GROUP):
                 some = held[k:k + GROUP]
                 ctx = {(key, (route, j)): c for j, c in zip(some, shelve(route, some))}
+                known = {} if route in asked else explains(route, dict(zip(some, [ctx[(key, (route, j))] for j in some])), mine)
                 jobs = [{"at": (i, route, j), "q": asks[i], "rule": "solo", "team": [(reader, (key, (route, j)))]} for j, i in mine if some[0] <= j <= some[-1]]
                 for s in range(0, len(jobs), 48):
                     write(jobs[s:s + 48], ctx, {}, args.max_bytes, 400)
                 for j in jobs:
                     i, _, part = j["at"]
                     right, f1, em = score(clear(j["said"]), [clear(a) for a in questions[i]["a"]])
-                    need[j["at"]] = {"n": int(n_of[part]), "part": part, "said": j["said"], "right": right, "f1": f1, "em": em, "ll": round(float(j["ll"][0]), 3), "asked": round(float(asked[route][i, part]), 3) if route in asked else 0.0, "who": ""}
+                    need[j["at"]] = {"n": int(n_of[part]), "part": part, "said": j["said"], "right": right, "f1": f1, "em": em, "ll": round(float(j["ll"][0]), 3), "asked": round(float(asked[route][i, part] if route in asked else known[(i, part)]), 3), "who": ""}
                 del ctx
                 empty()
             print(f"{len(mine)} answers behind {len(held)} {route}, {time.time() - t0:.0f} s", flush=True)

@@ -1,0 +1,992 @@
+[
+ {
+  "q": "How low did the accuracy of some leading language models sink on patient stories about uncommon illnesses, according to earlier benchmarks?",
+  "a": [
+   "16.5%",
+   "16.5",
+   "16.5 percent",
+   "0.165"
+  ],
+  "sources": [
+   1
+  ],
+  "passages": [
+   2
+  ]
+ },
+ {
+  "q": "For which disease had an earlier trio of agents already done better than junior medical specialists?",
+  "a": [
+   "axial spondyloarthritis",
+   "spondyloarthritis",
+   "axSpA",
+   "axial SpA",
+   "axial spondylarthritis",
+   "spondylarthritis"
+  ],
+  "sources": [
+   1
+  ],
+  "passages": [
+   7
+  ]
+ },
+ {
+  "q": "In the hospital-style chain of command, who cuts the list of possible illnesses from three to two?",
+  "a": [
+   "Senior Resident",
+   "Sr. Resident"
+  ],
+  "sources": [
+   1
+  ],
+  "passages": [
+   14
+  ]
+ },
+ {
+  "q": "How high was the reasoning recall of the medical setup that most often brought up the right illness?",
+  "a": [
+   "54.0%",
+   "54%",
+   "54.0",
+   "54",
+   "54 percent",
+   "0.54"
+  ],
+  "sources": [
+   1
+  ],
+  "passages": [
+   20
+  ]
+ },
+ {
+  "q": "Besides heart malformations, which group of cases stumped every medical agent setup, with an average score of only 2.5?",
+  "a": [
+   "Abdominal Surgical",
+   "abdominal surgical cases",
+   "abdominal surgery",
+   "abdominal surgeries",
+   "surgical abdominal",
+   "abdominal operations"
+  ],
+  "sources": [
+   1
+  ],
+  "passages": [
+   24
+  ]
+ },
+ {
+  "q": "Besides DoctorAgent-RL, which framework could turn the one-shot test on patient cases into a longer conversation in future work?",
+  "a": [
+   "MedAgentSim",
+   "MedAgent-Sim",
+   "MedAgent Sim"
+  ],
+  "sources": [
+   1
+  ],
+  "passages": [
+   27
+  ]
+ },
+ {
+  "q": "The main test used 100 tables with planted errors; how many does that benchmark contain altogether?",
+  "a": [
+   "1,173",
+   "1173",
+   "1 173"
+  ],
+  "sources": [
+   2
+  ],
+  "passages": [
+   16
+  ]
+ },
+ {
+  "q": "On which dataset did a critic make the proposed table fixes 4.1 points more factually consistent, while menus got worse?",
+  "a": [
+   "Chicago Food Inspections",
+   "Chicago Food Inspection",
+   "Chicago",
+   "food inspections",
+   "food inspection"
+  ],
+  "sources": [
+   2
+  ],
+  "passages": [
+   24
+  ]
+ },
+ {
+  "q": "Which of the six critic prompts helped most in finding wrong table cells, yet did poorly when workflows had to be written?",
+  "a": [
+   "Constructive",
+   "C3"
+  ],
+  "sources": [
+   2
+  ],
+  "passages": [
+   41
+  ]
+ },
+ {
+  "q": "How many objections per data-cleaning task did the most aggressive critic raise on average, against about three from milder ones?",
+  "a": [
+   "23.5"
+  ],
+  "sources": [
+   2
+  ],
+  "passages": [
+   44,
+   85
+  ]
+ },
+ {
+  "q": "Besides panel discussions, which format for larger groups of agents was left untested on messy tables?",
+  "a": [
+   "tournament brackets",
+   "tournament bracket",
+   "tournament"
+  ],
+  "sources": [
+   2
+  ],
+  "passages": [
+   76
+  ]
+ },
+ {
+  "q": "On how many of 100 tables did majority voting over samples detect errors less well than the average single sample?",
+  "a": [
+   "62",
+   "62 of 100",
+   "62 tables",
+   "62%",
+   "sixty-two"
+  ],
+  "sources": [
+   2
+  ],
+  "passages": [
+   93
+  ]
+ },
+ {
+  "q": "Which earlier team of agents condensed GitHub READMEs into summaries, and did so better than agents working alone?",
+  "a": [
+   "Metagente"
+  ],
+  "sources": [
+   3
+  ],
+  "passages": [
+   8
+  ]
+ },
+ {
+  "q": "Which agent weeds out unimportant files of a repository before indexing, judging only by names and folders?",
+  "a": [
+   "Librarian",
+   "Librarian agent"
+  ],
+  "sources": [
+   3
+  ],
+  "passages": [
+   12,
+   32
+  ]
+ },
+ {
+  "q": "Which agent handles formal parts such as the licence when a whole team writes a repository's documentation?",
+  "a": [
+   "Optional Writer",
+   "OptionalWriter"
+  ],
+  "sources": [
+   3
+  ],
+  "passages": [
+   17
+  ]
+ },
+ {
+  "q": "After which month did GitHub projects have to be created so that the models could not know them yet?",
+  "a": [
+   "August 2025",
+   "Aug 2025",
+   "Aug. 2025",
+   "August of 2025",
+   "2025-08",
+   "08/2025",
+   "8/2025"
+  ],
+  "sources": [
+   3
+  ],
+  "passages": [
+   21,
+   33
+  ]
+ },
+ {
+  "q": "How many tokens per repository did the pipeline burn on average when a developer wrote the outline?",
+  "a": [
+   "79,196",
+   "79196",
+   "79 196",
+   "79.2k",
+   "79.2 thousand",
+   "79,200",
+   "79k"
+  ],
+  "sources": [
+   3
+  ],
+  "passages": [
+   25
+  ]
+ },
+ {
+  "q": "What failure rate did the original, human-written project documentation get when judged against the list of recommended sections?",
+  "a": [
+   "17.50%",
+   "17.5%",
+   "17.50",
+   "17.5",
+   "17.5 percent",
+   "0.175"
+  ],
+  "sources": [
+   3
+  ],
+  "passages": [
+   29
+  ]
+ },
+ {
+  "q": "On how many settled Polymarket questions did earlier researchers fine-tune a model?",
+  "a": [
+   "12,100",
+   "12100",
+   "12 100",
+   "12.1k",
+   "12.1 thousand"
+  ],
+  "sources": [
+   4
+  ],
+  "passages": [
+   10
+  ]
+ },
+ {
+  "q": "Toward which probability are the panel's averaged predictions pulled because the models say YES too confidently?",
+  "a": [
+   "0.30",
+   "0.3",
+   "30%",
+   "30 percent"
+  ],
+  "sources": [
+   4
+  ],
+  "passages": [
+   29
+  ]
+ },
+ {
+  "q": "Which rival system set eleven agents to work on the same prediction-market questions?",
+  "a": [
+   "AIA Forecaster",
+   "AIA-Forecaster",
+   "AIA"
+  ],
+  "sources": [
+   4
+  ],
+  "passages": [
+   40,
+   78
+  ]
+ },
+ {
+  "q": "With randomness in sampling switched off, how much of their normal first-round disagreement did the forecasting agents keep?",
+  "a": [
+   "72%",
+   "72",
+   "72 percent",
+   "0.72"
+  ],
+  "sources": [
+   4
+  ],
+  "passages": [
+   46
+  ]
+ },
+ {
+  "q": "Which model wrote the five web search queries for each Polymarket question?",
+  "a": [
+   "gpt-5-mini",
+   "GPT-5 mini",
+   "gpt5-mini",
+   "gpt5 mini",
+   "gpt‑5‑mini"
+  ],
+  "sources": [
+   4
+  ],
+  "passages": [
+   63
+  ]
+ },
+ {
+  "q": "Which word was at stake in the betting question about Sabrina Carpenter's appearance on live television?",
+  "a": [
+   "Nervous"
+  ],
+  "sources": [
+   4
+  ],
+  "passages": [
+   91,
+   92,
+   93
+  ]
+ },
+ {
+  "q": "From roughly what model size on does forcing agents to agree beat voting on questions of law?",
+  "a": [
+   "30B",
+   "30B+",
+   "30B parameters",
+   "30 billion",
+   "30-billion",
+   "30 B",
+   "30bn",
+   "30 bn",
+   "thirty billion"
+  ],
+  "sources": [
+   5
+  ],
+  "passages": [
+   4,
+   24
+  ]
+ },
+ {
+  "q": "What is the default template called that makes the legal agents weigh each other's arguments without hostility?",
+  "a": [
+   "Simple Response Generator",
+   "Simple Response",
+   "Simple Generator",
+   "Simple template"
+  ],
+  "sources": [
+   5
+  ],
+  "passages": [
+   15
+  ]
+ },
+ {
+  "q": "Which graphics card was used for all experiments on the Japanese Civil Code questions?",
+  "a": [
+   "A6000",
+   "RTX A6000"
+  ],
+  "sources": [
+   5
+  ],
+  "passages": [
+   20
+  ]
+ },
+ {
+  "q": "How often were mid-level models right about a statute when their agents' votes were split?",
+  "a": [
+   "48%",
+   "48",
+   "48 percent",
+   "0.48"
+  ],
+  "sources": [
+   5
+  ],
+  "passages": [
+   32
+  ]
+ },
+ {
+  "q": "What share of the law questions could the agent teams never get right, mostly for lack of outside knowledge?",
+  "a": [
+   "17-24%",
+   "17–24%",
+   "17 to 24",
+   "17% to 24%",
+   "17%-24%",
+   "17%–24%",
+   "17 and 24",
+   "17% and 24%",
+   "17‑24%",
+   "17 - 24%",
+   "17 – 24%"
+  ],
+  "sources": [
+   5
+  ],
+  "passages": [
+   35
+  ]
+ },
+ {
+  "q": "Which of the three courtroom personas must show that the statute does support the claim?",
+  "a": [
+   "Attorney",
+   "civil litigator",
+   "litigator"
+  ],
+  "sources": [
+   5
+  ],
+  "passages": [
+   42
+  ]
+ },
+ {
+  "q": "Claims from which dataset were bundled in fours, with one unsupported part enough to fail the whole bundle?",
+  "a": [
+   "WiCE"
+  ],
+  "sources": [
+   6
+  ],
+  "passages": [
+   11,
+   44
+  ]
+ },
+ {
+  "q": "In the main comparison across six benchmarks, which model acted as the lone judge set against the three debating evidence-checkers?",
+  "a": [
+   "GPT-5 mini",
+   "GPT-5-mini",
+   "GPT 5 mini",
+   "GPT5 mini",
+   "GPT5-mini"
+  ],
+  "sources": [
+   6
+  ],
+  "passages": [
+   15,
+   41
+  ]
+ },
+ {
+  "q": "On RAGTruth, how often was the debating panel right when its verdict differed from the single judge's?",
+  "a": [
+   "54.3%",
+   "54.3",
+   "54.3 percent",
+   "54.3 per cent",
+   "0.543",
+   "2,058/3,792",
+   "2,058 of 3,792",
+   "2,058 out of 3,792"
+  ],
+  "sources": [
+   6
+  ],
+  "passages": [
+   20
+  ]
+ },
+ {
+  "q": "What type of model was used to predict which evidence-checking cases would be harmed by further debate?",
+  "a": [
+   "gradient-boosted tree",
+   "gradient boosted tree",
+   "gradient-boosted decision tree",
+   "gradient boosted decision tree",
+   "gradient-boosted",
+   "gradient boosted",
+   "gradient boosting",
+   "gradient-boosting",
+   "boosted tree",
+   "boosted decision tree",
+   "GBDT"
+  ],
+  "sources": [
+   6
+  ],
+  "passages": [
+   28
+  ]
+ },
+ {
+  "q": "Out of 120 unseen claims, how many did the skeptic-advocate-expert panel get wrong under every persona prompt tried?",
+  "a": [
+   "49",
+   "49 of 120",
+   "49 out of 120",
+   "49/120",
+   "49 claims",
+   "49 examples",
+   "forty-nine",
+   "forty nine"
+  ],
+  "sources": [
+   6
+  ],
+  "passages": [
+   35
+  ]
+ },
+ {
+  "q": "How many examples in total went into testing the homogeneous three-agent panel as a groundedness judge?",
+  "a": [
+   "1,950",
+   "1950",
+   "1 950",
+   "1,950 examples"
+  ],
+  "sources": [
+   6
+  ],
+  "passages": [
+   48
+  ]
+ },
+ {
+  "q": "How many model calls did the evolved three-role team need per household task on average at test time?",
+  "a": [
+   "32.2",
+   "32.2 calls",
+   "32.2 evaluation calls",
+   "32.2 per task"
+  ],
+  "sources": [
+   7
+  ],
+  "passages": [
+   7,
+   44
+  ]
+ },
+ {
+  "q": "While evolving agent prompts, what kind of model call was taken to cancel out between the team and the single agent?",
+  "a": [
+   "reflection (mutation) calls",
+   "reflection calls",
+   "mutation calls",
+   "reflection",
+   "mutation"
+  ],
+  "sources": [
+   7
+  ],
+  "passages": [
+   29
+  ]
+ },
+ {
+  "q": "Where in the executor's prompt did the planner's sub-goals and the critic's notes end up?",
+  "a": [
+   "preamble",
+   "Executor's preamble",
+   "in the preamble"
+  ],
+  "sources": [
+   7
+  ],
+  "passages": [
+   33,
+   34
+  ]
+ },
+ {
+  "q": "Which family of household tasks was hardest for the agent with no evolved prompt, at a success rate of just 0.111?",
+  "a": [
+   "examine-in-light",
+   "examine in light",
+   "examine in-light",
+   "examining in light",
+   "examine under light",
+   "examine object in light",
+   "examine objects in light",
+   "examining objects in light",
+   "examining an object in light",
+   "look at object in light",
+   "look at obj in light"
+  ],
+  "sources": [
+   7
+  ],
+  "passages": [
+   47
+  ]
+ },
+ {
+  "q": "How many characters long was the text that evolution wrote for the executor, the only role whose prompt changed?",
+  "a": [
+   "420 characters",
+   "420",
+   "420-character",
+   "420 chars"
+  ],
+  "sources": [
+   7
+  ],
+  "passages": [
+   51
+  ]
+ },
+ {
+  "q": "What score did evolving only the critic's prompt give on WebShop?",
+  "a": [
+   "0.267",
+   ".267",
+   "26.7%",
+   "26.7 percent",
+   "26.7"
+  ],
+  "sources": [
+   7
+  ],
+  "passages": [
+   69
+  ]
+ },
+ {
+  "q": "Which extra biography judge was kept apart from the main panel because its vendor also supplied two of the debaters?",
+  "a": [
+   "Muse Glimmer",
+   "Muse Glimmer-30B",
+   "Muse Glimmer 30B",
+   "Meta Muse Glimmer",
+   "Meta Muse Glimmer-30B",
+   "Muse-Glimmer",
+   "Glimmer-30B",
+   "Glimmer"
+  ],
+  "sources": [
+   8
+  ],
+  "passages": [
+   17,
+   63
+  ]
+ },
+ {
+  "q": "In how many of 320 matchups did a debating team of different small models beat voting over equally many independent samples?",
+  "a": [
+   "83",
+   "83 of 320",
+   "83 out of 320",
+   "83/320",
+   "eighty-three",
+   "eighty three"
+  ],
+  "sources": [
+   8
+  ],
+  "passages": [
+   31
+  ]
+ },
+ {
+  "q": "What kind of near-identical personas made up the most redundant debate teams, which did even worse than those speaking in koans?",
+  "a": [
+   "single-metric evaluators",
+   "single metric evaluators",
+   "single-metric evaluator",
+   "single metric evaluator",
+   "single-metric",
+   "single metric",
+   "one-metric evaluators",
+   "evaluators of a single metric"
+  ],
+  "sources": [
+   8
+  ],
+  "passages": [
+   40
+  ]
+ },
+ {
+  "q": "Which model, the biggest one tested, beat equal-budget sampling on MMLU when its debaters took on maximally different personas?",
+  "a": [
+   "Llama-4-Scout",
+   "Llama 4 Scout",
+   "Llama-4 Scout",
+   "Llama4 Scout",
+   "Llama4-Scout"
+  ],
+  "sources": [
+   8
+  ],
+  "passages": [
+   44
+  ]
+ },
+ {
+  "q": "Which model family refused to write about some scientists it did not know, which made its claim precision look better?",
+  "a": [
+   "LFM",
+   "LFM family",
+   "LFMs",
+   "LFM2",
+   "LFM models",
+   "Liquid Foundation Model",
+   "Liquid Foundation Models",
+   "Liquid AI"
+  ],
+  "sources": [
+   8
+  ],
+  "passages": [
+   62
+  ]
+ },
+ {
+  "q": "By what factor did personas lengthen the wall-clock time of an ordinary debate on the maths, commonsense and biography tasks?",
+  "a": [
+   "1.26×",
+   "1.26x",
+   "1.26 times",
+   "1.26",
+   "1.26-fold",
+   "26% longer",
+   "26% more",
+   "26% slower",
+   "26 percent longer",
+   "26 percent more"
+  ],
+  "sources": [
+   8
+  ],
+  "passages": [
+   71
+  ]
+ },
+ {
+  "q": "With the invented ledger parameters, up to how many transactions is a lone agent still better than one agent per transaction?",
+  "a": [
+   "21 transactions",
+   "21",
+   "twenty-one",
+   "twenty one"
+  ],
+  "sources": [
+   9
+  ],
+  "passages": [
+   40
+  ]
+ },
+ {
+  "q": "Which model gained next to nothing when experts split up the investor price-table task for it?",
+  "a": [
+   "GPT-4o",
+   "GPT 4o",
+   "GPT4o"
+  ],
+  "sources": [
+   9
+  ],
+  "passages": [
+   69
+  ]
+ },
+ {
+  "q": "With the most filler placed before the arithmetic problem, what share of replies forgot the answer line they had been asked for?",
+  "a": [
+   "25.5 per cent",
+   "25.5%",
+   "25.5 percent",
+   "25.5",
+   "0.255",
+   "51 of 200",
+   "51 out of 200",
+   "51/200"
+  ],
+  "sources": [
+   9
+  ],
+  "passages": [
+   77
+  ]
+ },
+ {
+  "q": "What sort of text was used as filler to lengthen every entry in the synthetic ledgers?",
+  "a": [
+   "administrative memo lines",
+   "administrative memo",
+   "administrative memos",
+   "memo lines",
+   "memo line",
+   "memos",
+   "admin memo",
+   "admin memos"
+  ],
+  "sources": [
+   9
+  ],
+  "passages": [
+   84
+  ]
+ },
+ {
+  "q": "How many minutes did running all the ledger experiments take?",
+  "a": [
+   "27 minutes",
+   "27",
+   "27 min",
+   "27 mins",
+   "twenty-seven",
+   "twenty seven"
+  ],
+  "sources": [
+   9
+  ],
+  "passages": [
+   87
+  ]
+ },
+ {
+  "q": "On how many parameter combinations was it verified that a flat context curve always favours the single agent?",
+  "a": [
+   "2,358",
+   "2358",
+   "2 358",
+   "2,358 combinations"
+  ],
+  "sources": [
+   9
+  ],
+  "passages": [
+   114
+  ]
+ },
+ {
+  "q": "Which custom-built harness outdid DeepSeek's own by 8.3 points on the weaker of the two models?",
+  "a": [
+   "ScienceFlow",
+   "Science Flow",
+   "Science-Flow"
+  ],
+  "sources": [
+   10
+  ],
+  "passages": [
+   11
+  ]
+ },
+ {
+  "q": "How often did an agent improve on the Kaggle solution it took over from another provider's agent?",
+  "a": [
+   "18.8%",
+   "18.8",
+   "18.8 percent",
+   "18.8 per cent",
+   "0.188"
+  ],
+  "sources": [
+   10
+  ],
+  "passages": [
+   34
+  ]
+ },
+ {
+  "q": "Which two models took turns in the two-day run on the kernel-optimization puzzle?",
+  "a": [
+   "Claude Opus 5.5 and GPT-6-astra",
+   "Claude Opus 5.5 and GPT-6 astra",
+   "Claude Opus 5.5 and GPT 6 astra",
+   "Claude Opus 5.5, GPT-6-astra",
+   "Claude Opus 5.5, GPT-6 astra",
+   "Opus 5.5 and GPT-6-astra",
+   "Opus 5.5 and GPT-6 astra",
+   "Opus 5.5 and GPT 6 astra",
+   "Opus 5.5 and OpenAI's GPT-6-astra",
+   "GPT-6-astra and Claude Opus 5.5",
+   "GPT-6 astra and Claude Opus 5.5",
+   "GPT 6 astra and Claude Opus 5.5",
+   "GPT-6-astra, Claude Opus 5.5",
+   "GPT-6 astra, Claude Opus 5.5",
+   "GPT-6-astra and Opus 5.5",
+   "GPT-6 astra and Opus 5.5",
+   "GPT 6 astra and Opus 5.5",
+   "GPT-6-astra and Anthropic's Claude Opus 5.5"
+  ],
+  "sources": [
+   10
+  ],
+  "passages": [
+   37
+  ]
+ },
+ {
+  "q": "On average, how much of a session's eventual score gain had the Kaggle agents made after five experiments?",
+  "a": [
+   "97.62%",
+   "97.62",
+   "97.62 percent",
+   "97.62 per cent",
+   "97.6%",
+   "97.6",
+   "97.6 percent",
+   "0.9762"
+  ],
+  "sources": [
+   10
+  ],
+  "passages": [
+   56
+  ]
+ },
+ {
+  "q": "When sessions had no experiment cap and GPT went first, what role was mostly left for Kimi?",
+  "a": [
+   "terminal reviewer",
+   "final reviewer",
+   "reviewer",
+   "terminal review",
+   "final review",
+   "reviewing"
+  ],
+  "sources": [
+   10
+  ],
+  "passages": [
+   70
+  ]
+ },
+ {
+  "q": "In the smartphone positioning contest, what did Kimi swap for a route taken from the training data?",
+  "a": [
+   "straight-line extrapolation",
+   "straight line extrapolation",
+   "linear extrapolation",
+   "straight-line",
+   "straight line"
+  ],
+  "sources": [
+   10
+  ],
+  "passages": [
+   79
+  ]
+ }
+]

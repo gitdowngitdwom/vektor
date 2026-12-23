@@ -1,0 +1,9 @@
+{
+ "deck": "SmolLM2, a tiny language model, read ten research papers in full and kept a memory of each of their 715 passages. Qwen has never seen a word of them. Pick a question and see which memories light up.",
+ "found_title": "Better than a quick search, not yet as good as reading",
+ "found_text": "The same 60 questions, answered in five ways. The word search is BM25, the search model Qwen3-Embedding, which is larger than SmolLM2. Another separate Claude graded all answers by meaning, without knowing where they came from.",
+ "note": "With 60 questions, a lead of less than about 12 points can be luck.",
+ "exam": "The 60 questions and their answers were written by two separate Claudes that were not shown the method. They ask about details that are not in the abstracts or conclusions. The method and the texts had been fixed before the questions existed.",
+ "care": "This is a test of a method. The models are small and make mistakes, and the page marks every one of them. Tables and figures of the papers were left out. The papers come from arXiv under open licences.",
+ "start": 2
+}

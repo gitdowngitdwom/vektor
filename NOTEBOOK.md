@@ -2721,6 +2721,12 @@ vectors are longer than SmolLM2's, so it takes two slots), twice the texts for i
 - **On the reviews it is not.** The likely reason is length. The practice texts end at 2,000 characters, the review's papers go up to 3,800. Behind the right paper the memory gives 13 of 15 answers for the three papers under
   2,200 characters (the text: 14), and 23 of 35 for the seven longer ones (the text: 33). Fifteen questions are few, so this is a guess to test: practise on longer texts.
 
+**Graded by meaning (covid-test-soup-big).** An answer counts when an accepted wording stands in it, so "6 days" fails where the expert wrote "≈6 days". A separate Claude, which saw the questions, the
+accepted answers and both answers in shuffled order, but not where they came from, graded all pairs that were not both right by the letter (191 of 412), and 40 of the others as a control (all right). By
+meaning the big Qwen gets **79.4% from SmolLM2's memory and 87.1% from the text** (by the letter 61.2 and 68.7%). The gap is the same: -7.8 points (-12.5 to -3.5). I had expected it to shrink, because the
+memory's answers copy less exactly; but the letter cost both as many right answers (73 and 74). What the memory really loses: rare names (the gene SPG4 becomes "Fing"), numbers in long lists (which
+interval belongs to which country), and now and then the wrong one of two places.
+
 **What a longer text costs (`real.py --join k`; length-1 to 4, length-big-1 to 8).** The same 404 SQuAD questions, but their paragraph now stands somewhere among its neighbours in one text of k paragraphs:
 
 | text (median) | small Qwen, text | small, memory (soup-book) | big Qwen, text | big, memory (soup-big) |
@@ -2815,10 +2821,12 @@ three that explain it best are answered, ten letters decide. 294 questions, big 
 | Qwen3-Embedding-0.6B finds three, then as above from the text | 97.6 / 69.7% | 93.9 / 67.7% | 91.5 / 66.0% | 88.8 / 64.3% |
 | bge-small | 95.2 / 67.7% | 91.5 / 65.6% | 86.1 / 62.9% | 82.3 / 60.2% |
 | MiniLM | 94.9 / 68.4% | 91.5 / 66.0% | 86.7 / 61.9% | 83.0 / 59.2% |
-| keywords | 91.8 / 64.3% | 90.1 / 62.6% | 84.4 / 57.1% | 81.0 / 55.1% |
+| word search (BM25), the best three (added at noon, half precision on the Mac) | 97.6 / 68.4% | 95.6 / 67.3% | 92.2 / 65.3% | 90.1 / 63.6% |
+| rarest shared words, the best one | 91.8 / 64.3% | 90.1 / 62.6% | 84.4 / 57.1% | 81.0 / 55.1% |
 
 - **From ten to sixty papers the memories lose 2.7 points (0.7 to 5.1).** All at once in one context they gave 0%.
-- **For finding, a memory is as good as the text** (93.5 against 94.2%) and better than a modern search model that is larger than SmolLM2 (+4.8, 0.6 to 9.2). Holding the question against every passage
+- **For finding, a memory is as good as the text** (93.5 against 94.2%) better than a modern search model that is larger than SmolLM2 (+4.8, 0.6 to 9.2), and just about
+  better than plain word search (+3.4, 0.0 to 7.6), which is the stronger rival here. Holding the question against every passage
   with a language model is an old idea (Sachan et al. 2022, https://arxiv.org/abs/2204.07496); new here is that the passages are another model's memories, so the big model never reads them.
 - **For answering it is not:** 8.2 points behind the text (2.1 to 14.3). Finding with memories and answering from the text is level with the search model (+1.7, -1.4 to 4.8).
 - **It is slow:** 1.26 s on an A10 to hold one question against 120 memories (the texts: 1.30 s), and that grows with the shelf. The search models need milliseconds.
@@ -2831,6 +2839,35 @@ per paper about details that are not in the abstract or conclusion, with every p
 1. from memory at least 85% of the right answers that the same reader gives when it goes through the texts in the same way;
 2. the memories have the right passage among their best three at least as often as the best search method (BM25, MiniLM, bge-small, Qwen3-Embedding-0.6B);
 3. and a rival we expect to lose against: the best search method with the text in hand gives more right answers than the memory, by 5 to 10 points.
+
+Both runs went through once. Right answers of 60, by the letter (as planned) and by meaning: afterwards a separate Claude graded all 460 different answers, with the question, the accepted wordings and the
+passage before it, but not where an answer came from (`data/papers/by-meaning.json`):
+
+| | small Qwen: letter / meaning | finds the passage | big Qwen (1.5B): letter / meaning | finds the passage |
+| --- | ---: | ---: | ---: | ---: |
+| **SmolLM2's memories alone** | **28 / 27** | 34 | **34 / 32** | 42 |
+| the texts, gone through the same way | 30 / 30 | 45 | 36 / 38 | 43 |
+| memories find the passage, its text answers | 21 / 21 | 34 | 36 / 37 | 42 |
+| word search (BM25) picks 3, their text answers | 21 / 21 | 30 | 29 / 29 | 30 |
+| Qwen3-Embedding-0.6B picks 3, their text answers | 18 / 18 | 30 | 24 / 25 | 29 |
+| bge-small picks 3 / MiniLM picks 3 / rarest words | 17 / 15 / 14 | 29 / 25 / 24 | 25 / 24 / 23 | 29 / 26 / 24 |
+| the right passage given: memory | 43 / 44 | | 47 / 45 | |
+| the right passage given: text | 42 / 42 | | 52 / 54 | |
+| *not planned beforehand: a search method picks 30, then the reader goes through them* | | | | |
+| Qwen3 picks 30: memories / texts | 28 / 27, 30 / 30 | 35, 46 | 35 / 33, 38 / **40** | 43, 45 |
+| BM25 picks 30: memories / texts | 26 / 25, 29 / 29 | 32, 43 | 32 / 30, 33 / 35 | 40, 40 |
+| bge picks 30: memories / texts | 27 / 26, 26 / 26 | 33, 41 | 33 / 31, 34 / 36 | 40, 41 |
+
+- **Expectation 1 (85% of what the texts give):** met by the letter (93 and 94%), just missed by meaning for the big reader (90 and 84%).
+- **Expectation 2 (finds the passage at least as well as the best search method):** met. Among the best three: 45 and 52 of 60 against 33 for BM25.
+- **Expectation 3 (we lose against search and text) was wrong for the usual way** (search, then read three passages): the memories are ahead by 10 and 5 points against word search (-1.7 to 23.3, -5.0
+  to 15.0) and by 15 and 12 against the search model (1.7 to 30.0, 1.7 to 20.0), by meaning. **It was right for the fairer rival** that we added afterwards: when the search model hands on 30 passages and the
+  reader goes through their texts, the big reader gets 40, 13 points more than from memory (3.3 to 23.3), the small one 30 (5 more, -6.7 to 16.7).
+- **What a memory is good for shows here:** the big Qwen finds the passage among 715 as well with memories (42) as with texts (43). With the right passage in hand it loses 9 of 54 answers to the memory; the small
+  one loses none (44 against 42).
+- **What it saves is the reader's reading.** Taking in a passage on the Mac: the small Qwen reads it in 125 ms, the big one in 277 ms (half precision); SmolLM2 reading it and handing it over takes 112 and
+  124 ms, however big the reader is. All 715: 89 s instead of 198 s for the big one. A question then takes 20 s (small) or 38 s (big) against the whole shelf, a twentieth of that behind a search that leaves 30.
+- The page with every question and the shelf lighting up: `page/papers.html` (`shelf_page.py`).
 
 **Where the two models cut words differently.** SmolLM2 reads "dextrose" as " de", "xt", "rose", Qwen as " d", "ext", "rose". The answer
 came out as "dehydrated". On SQuAD, where the first piece of the answer differs (28 of 404 answers), SmolLM2's memory gives 32% and the
@@ -3405,7 +3442,12 @@ python3 -I real.py --out runs/length-4 --float32 --sender-bf16 --sender S --rece
 python3 -I late.py --out runs/late-4 --memory S:Q:runs/soup-book/maps-trained.pt --join 4
 python3 -I review.py --out runs/pieces-practice-small-early --folder data/practice --chars 800 --routes memories,texts --team S --memory S:Q:runs/soup-book/maps-trained.pt
 #   pieces-covid-small-whole, -early: --folder data/covid/dev --chars 4000, 800; pieces-covidtest-small: data/covid/test, 800; pieces-agents-small: data/agents, 800
-python3 -I library.py --out runs/library-small-test --memory S:Q:runs/soup-book/maps-trained.pt --folder data/covid/test   # library-small-dev: data/covid/dev
+python3 -I library.py --out runs/library-small-test --memory S:Q:runs/soup-book/maps-trained.pt --folder data/covid/test --ways memories,texts,keywords,BM25,found,quick,MiniLM,bge,Qwen3
+# the ten papers in full (the big Qwen in half precision on the Mac)
+python3 -I data/papers/make.py
+sh jobs/papers-mac.sh        # library-papers-small, library-papers-big: frozen before the exam existed, run with the library.py of commit 016fe69
+sh jobs/papers-more-mac.sh   # afterwards: searches that hand on 30 or 100 passages; word search for the big reader's shelves of sixty papers
+python3 -I shelf_page.py --runs small=runs/library-papers-small+runs/library-papers-small-more,big=runs/library-papers-big+runs/library-papers-big-more --graded data/papers/by-meaning.json --out page/papers.html
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes

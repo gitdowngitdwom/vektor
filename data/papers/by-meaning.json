@@ -1,0 +1,582 @@
+{
+"0": {
+"16.5% on rare disease tasks.": "right",
+"16.5%": "right",
+"16.5% on narrativebased rare disease tasks.": "right",
+"p_c is low": "wrong",
+"0.5": "wrong"
+},
+"1": {
+"rare disease": "wrong",
+"axial spondyloarthritis (as)": "right",
+"spagents": "wrong",
+"axial spondylarthritis": "right",
+"axial spondyloarthritis": "right",
+"rare disease diagnosis": "wrong",
+"neoplastic": "wrong"
+},
+"2": {
+"attending physician": "wrong",
+"senior resident": "right"
+},
+"3": {
+"330 metres": "wrong",
+"4.0": "wrong",
+"the reasoning recall of the medical setup that most often brought up the right": "wrong",
+"16.7 points": "wrong",
+"75.0%": "wrong",
+"16.7-point": "wrong",
+"54.0%": "right"
+},
+"4": {
+"cardiac malformation": "wrong",
+"respiratory and urogenital diseases": "wrong",
+"abdominal surgical cases (2.5) and hepatic diseases (8.3) were highly solvable": "wrong",
+"abdominal surgical cases": "right"
+},
+"5": {
+"multi-agent llm architectures for rare disease diagnosis (control (single agent": "wrong",
+"none of the frameworks mentioned in the message could turn the one-shot test on": "wrong",
+"medagentsim": "right"
+},
+"6": {
+"1,173": "right",
+"15": "wrong",
+"10k rows": "wrong",
+"100": "wrong"
+},
+"7": {
+"scifact": "wrong",
+"data.gov": "wrong",
+"the critic": "wrong",
+"sc-5": "wrong",
+"chicago food inspections: +4.1pp fc": "right",
+"task isolation full results": "wrong",
+"the dataset was the common table expression (cte) benchmark.": "wrong",
+"ragtruth": "wrong",
+"mmtu-di": "wrong",
+"chicago food inspections: +4.1pp fc, p=0.39. menus: -5.3pp fc, p=0.084. full an": "right",
+"vitaminc": "wrong",
+"chicago food inspections": "right",
+"10k rows": "wrong",
+"the critic made the proposed table fix 4.1 points more factually consistent on": "wrong",
+"alfworld/webshop": "wrong",
+"autodcworkflow": "wrong"
+},
+"8": {
+"c3 constructive: +27.2 pp": "right",
+"mmtu-specific prompts": "wrong",
+"the self-consistency (k=5 majority vote) prompt did not help much in finding wr": "wrong",
+"cic persists across all six critic variants on generation: on mmtu-di (n=200),": "wrong",
+"checking for existence of table value": "wrong",
+"the advocate": "wrong",
+"c3 constructive": "right",
+"the self-verification prompt did poorly when workflows had to be written.": "wrong",
+"sweep across 6 critic variants confirms that no text-only prompt eliminates cic": "wrong",
+"minimal": "wrong",
+"c1 (adversarial)": "wrong",
+"the critic prompt \"when helping hurts and how to fix it: multi-agent debate for": "wrong",
+"the skeptic": "wrong",
+"c4": "wrong"
+},
+"9": {
+"48.1% are grounded in actual data issues and 51.9% are hallucinated, approximat": "wrong",
+"23.5": "right",
+"the most aggressive critic raised an average of 1.5 objections per data-cleanin": "wrong",
+"8.0": "wrong",
+"20": "wrong",
+"1.0": "wrong",
+"three": "wrong"
+},
+"10": {
+"round-table discussions": "wrong",
+"handoff tax": "wrong",
+"debate": "wrong",
+"tournament brackets": "right",
+"qwen3 and deepseek": "wrong",
+"multi-agent deliberation under information asymmetry": "wrong",
+"matelda": "wrong",
+"multi-agent debate for data cleaning": "wrong"
+},
+"11": {
+"the passage does not provide a specific number of tables on which majority voti": "wrong",
+"62 of 100 tables": "right",
+"100": "wrong",
+"62": "right"
+},
+"12": {
+"the ledger": "wrong",
+"the earlier team of agents condensed github readmes into summaries, and did so": "wrong",
+"metagente": "right",
+"a steeper curve or faster context growth brings the crossover earlier, a costli": "wrong",
+"autogen, metagpt, or chatdev": "wrong",
+"the other team of agents condensed github readmes into summaries, and did so be": "wrong",
+"docagent": "wrong",
+"the team of agents working alone condensed github readmes into summaries, while": "wrong",
+"the panel": "wrong",
+"autogen": "wrong"
+},
+"13": {
+"librarian": "right",
+"librarian agent": "right",
+"the librarian agent filters the repository solely based on file names and direc": "right",
+"the librarian agent": "right"
+},
+"14": {
+"the agent handles formal parts such as the licence when a whole team writes a r": "wrong",
+"repo profile agent": "wrong",
+"the optional writer": "right",
+"multi-agent session alternation beyond single-agent limits": "wrong",
+"repoagent": "wrong",
+"docagent": "wrong",
+"optional writer": "right",
+"dev-plan": "wrong"
+},
+"15": {
+"2025-09-01": "wrong",
+"august": "right",
+"august 2025": "right",
+"september": "wrong"
+},
+"16": {
+"79,196": "right",
+"7,840 tokens per repository": "wrong",
+"2.0m": "wrong",
+"1000": "wrong",
+"2.0m prompt tokens per ledger": "wrong",
+"the pipeline burned an average of 10 tokens per repository when a developer wro": "wrong",
+"the pipeline burned an average of 1.5 tokens per repository when a developer wr": "wrong",
+"7,840": "wrong",
+"75": "wrong"
+},
+"17": {
+"the failure rate was 0%": "wrong",
+"17.50%": "right",
+"100%": "wrong",
+"17.50% failure rate. the original readme (golden) was also evaluated against th": "right",
+"17.50% failure rate": "right"
+},
+"18": {
+"12,100 settled polymarket questions": "right",
+"250": "wrong",
+"12,100": "right",
+"100,795": "wrong",
+"231": "wrong"
+},
+"19": {
+"no-leaning prior": "wrong",
+"the panel's averaged predictions are pulled toward a probability that is higher": "wrong",
+"{\"probability\": 0.5} {\"probability\": 0.5} {\"probability\": 0.5} {\"probability\":": "wrong",
+"55.6%": "wrong",
+"yes": "wrong",
+"-4.4 percentage points": "wrong",
+"0.99999999999999999999999999999999999999999999999999999999999999999999999999999": "wrong",
+"the median": "wrong",
+"the predictions are pulled toward the probability that the models say yes too c": "wrong",
+"p_0": "wrong",
+"above the prior base rate": "wrong",
+"higher": "wrong",
+"no": "wrong",
+"w_hi<w_lo": "wrong"
+},
+"20": {
+"calibrated aggregation": "wrong",
+"aiforecaster": "right",
+"none": "wrong",
+"aia forecaster": "right",
+"polymarket": "wrong",
+"diverse evidence, better forecasts": "wrong",
+"polygym": "wrong",
+"llm systems": "wrong",
+"infodelphi": "wrong",
+"multi-agent deliberation": "wrong",
+"futurex": "wrong",
+"multi-agent and system evolution": "wrong",
+"crowd ensemble": "wrong"
+},
+"21": {
+"none": "wrong",
+"0.7": "wrong",
+"the forecasting agents kept about 30% of their normal first-round disagreement.": "wrong",
+"0.4": "wrong",
+"72% of their usual round-one disagreement": "right",
+"0% of their normal first-round disagreement": "wrong",
+"r=2": "wrong",
+"72%": "right"
+},
+"22": {
+"infodelphi": "wrong",
+"the model wrote the five web search queries for each polymarket question using": "wrong",
+"gpt-5-mini, temperature 0.2) generated five neutral, non-overlapping queries co": "right",
+"polygym": "wrong",
+"gpt-5.4-mini": "wrong",
+"polymarket": "wrong",
+"llm (gpt-5, temperature 0.2)": "wrong",
+"gpt-5.4-mini forecasting backbone": "wrong",
+"gpt-5-mini": "right",
+"polymarket users": "wrong",
+"gpt-4 without augmentation does not significantly outperform a random baseline": "wrong"
+},
+"23": {
+"nervous": "right",
+"the word \"nervous\"": "right",
+"\"nervous\" in a recent interview": "right"
+},
+"24": {
+"the trade-offs between forcing agents to agree versus letting them vote indepen": "wrong",
+"11": "wrong",
+"open-ended debate typically helps in general tasks, it introduces unique challe": "wrong",
+"100 million": "wrong",
+"30b+ parameters": "right",
+"sqrt2h/(λ k)": "wrong",
+"8b parameters": "wrong",
+"l-mad provides a controlled environment to evaluate different core aggregation": "wrong"
+},
+"25": {
+"mallm frames multi-agent systems as a design space involving personas, response": "wrong",
+"simple response generator": "right",
+"l-mad: a systematic evaluation of multi-agent debate structures in legal reason": "wrong",
+"mallm": "wrong",
+"multi-agent debate for decision-making": "wrong",
+"l-mad": "wrong"
+},
+"26": {
+"nvidia geforce gtx 1080 ti": "wrong",
+"a6000 gpu": "right",
+"japanese graphics card": "wrong",
+"not specified": "wrong",
+"a6000 gpu with 49gb of memory. the self-consistency method is aggregated on thr": "right",
+"a6000": "right"
+},
+"27": {
+"approximately 70% accuracy": "wrong",
+"48% accuracy. the voting framework reveals that disagreement among agents serve": "right",
+"approximately 70%": "wrong",
+"48%": "right"
+},
+"28": {
+"the law questions could not be right for lack of outside knowledge.": "wrong",
+"the agent teams could never get right the questions that required outside knowl": "wrong",
+"mostly for lack of outside knowledge": "wrong",
+"the agent teams could never get right a large portion of the law questions.": "wrong",
+"17-24%": "right",
+"the agent teams could never get right the share of the law questions that could": "wrong",
+"confident wrong messages": "wrong"
+},
+"29": {
+"the first persona must show that the statute does support the claim.": "wrong",
+"a judge": "wrong",
+"plaintiff": "wrong",
+"the panel": "wrong",
+"the prosecution must show that the statute supports the claim.": "wrong",
+"the central claim": "wrong",
+"judge": "wrong",
+"attorney": "right",
+"the prosecutor must show that the statute supports the claim. the prosecutor mu": "wrong"
+},
+"30": {
+"polymarket dataset": "wrong",
+"wice dataset": "right",
+"lfm family": "wrong",
+"composed": "wrong",
+"symmetric agents": "wrong",
+"beyond symmetric agents: cognitive diversity and multi-agent debate in small la": "wrong",
+"wice": "right",
+"tavily search api": "wrong",
+"none of the dataset claims were bundled in fours, with one unsupported part eno": "wrong",
+"composed set": "wrong",
+"gpt-oss-20b/120b": "wrong",
+"the dataset is from the stylised model of when multi-agent llm systems help.": "wrong",
+"futurex benchmark": "wrong",
+"the dataset is not specified.": "wrong",
+"2025 to 2026 literature": "wrong",
+"matelda": "wrong",
+"the dataset of 302 rare disease cases curated by chen et al.": "wrong",
+"the ledger task": "wrong",
+"51": "wrong",
+"chen et al.": "wrong"
+},
+"31": {
+"homogeneous multi-agent groundness (hmg)": "wrong",
+"the model that acted as the lone judge set against the three debating evidence-": "wrong",
+"gpt-5 mini": "right",
+"the llm judges are increasingly organized as multi-agent panels under the assum": "wrong",
+"the model was not set against the three debating evidence-checkers.": "wrong",
+"the model acted as the lone judge set against the three debating evidence-check": "wrong",
+"gpt-5.5 chat": "wrong",
+"the homogeneous three-agent panel": "wrong",
+"gpt-5.5 chat agents": "wrong",
+"gpt-oss-120b": "wrong",
+"the single-agent reference": "wrong"
+},
+"32": {
+"78.8% of the time": "wrong",
+"once to two points": "wrong",
+"almost unchanged": "wrong",
+"the two openai judges are near-duplicates (per-cell persona effects correlate a": "wrong",
+"two datasets show reliable gains, one shows a reliable loss, and three are stat": "wrong",
+"10.7 points": "wrong",
+"near-perfect": "wrong",
+"two-to-one": "wrong",
+"one to two points": "wrong",
+"54.3% of the time": "right",
+"once": "wrong",
+"the panel was right on six out of six benchmarks.": "wrong",
+"54.3%": "right",
+"the debating panel was right 80% of the time when its verdict differed from the": "wrong"
+},
+"33": {
+"prof-s": "wrong",
+"gradient-boosted tree": "right",
+"multi-agent debate": "wrong",
+"binary classification task (error detection, entity matching) benefit from deba": "wrong",
+"multi-agent debate for data cleaning (prediction 3 (refined): evidence-gating i": "wrong",
+"qwen3 235b": "wrong",
+"autodcworkflow (generation)": "wrong",
+"a machine learning model": "wrong",
+"multi-agent deliberation under information asymmetry": "wrong",
+"recursive reward modeling": "wrong",
+"stylised model": "wrong",
+"multi-agent debate structures": "wrong",
+"a stylised model of when multi-agent llm systems help": "wrong",
+"multi-agent debate for data cleaning (cross-benchmark validation)": "wrong",
+"multi-agent debate for data cleaning (practitioner decision rule)": "wrong"
+},
+"34": {
+"the skeptic-advocate-expert panel got wrong 120 claims under every persona prom": "wrong",
+"10": "wrong",
+"0.288": "wrong",
+"120": "wrong",
+"49": "right",
+"40 are wrong under the base and every prompt alternative. of these persistent e": "wrong",
+"40": "wrong"
+},
+"35": {
+"three": "wrong",
+"1,950": "right",
+"the evidence set is fixed and the task is to decide whether a claim follows fro": "wrong",
+"six": "wrong",
+"1,950 examples": "right",
+"6": "wrong"
+},
+"36": {
+"32.2": "right",
+"two or three": "wrong",
+"n× the llm compute for free": "wrong",
+"2.5": "wrong",
+"18.0": "wrong",
+"1/n the rollouts the single agent used": "wrong",
+"two to three times the language-model calls": "wrong",
+"two to three times the language-model calls to complete the same task. the pape": "wrong",
+"120": "wrong"
+},
+"37": {
+"coordinate ascent": "wrong",
+"llm calls": "wrong",
+"1.8× the evaluation calls": "wrong",
+"reflection (mutation) calls are identical per arm": "right",
+"extra compute": "wrong",
+"1.8 times more evaluation calls": "wrong",
+"two to three times the language-model calls": "wrong",
+"reflection (mutation) calls": "right",
+"multiple model calls per environment step": "wrong",
+"evaluation calls": "wrong"
+},
+"38": {
+"prepended": "wrong",
+"the executor's prompt did not have any sub-goals or notes for the critic.": "wrong",
+"at the next planning step": "wrong",
+"the planner's and critic's outputs end up in the executor's preamble for the ne": "right",
+"the single environment action. the standard react action proposer: at each step": "wrong",
+"the executor's information flow genuinely depends on the planner's and critic's": "wrong",
+"the planner's sub-goals and the critic's notes ended up at the beginning of the": "right",
+"non-empty": "wrong"
+},
+"39": {
+"cooling": "wrong",
+"examine-in-light": "right",
+"stock 0.111": "wrong",
+"multi-agent structure": "wrong"
+},
+"40": {
+"420 characters long": "right",
+"420 characters": "right",
+"100 characters": "wrong",
+"100": "wrong",
+"420": "right"
+},
+"41": {
+"0.754": "wrong",
+"0.657": "wrong",
+"0.267": "right",
+"0.245": "wrong",
+"0.185": "wrong",
+"0.242": "wrong"
+},
+"42": {
+"gemma-3-b27": "wrong",
+"meta muse glimmer-30b": "right",
+"gemma-4-bit-37b-it": "wrong",
+"gemma-4": "wrong",
+"gemma-3-27b": "wrong"
+},
+"43": {
+"83": "right",
+"76% of 320 matchups": "wrong",
+"7.6% of agent–problem pairs": "wrong"
+},
+"44": {
+"three near-clone single-metric evaluators": "right",
+"near-clone single-metric evaluators": "right",
+"koans": "wrong"
+},
+"45": {
+"mmlu": "wrong",
+"the biggest one tested, the mmlu model, beat equal-budget sampling on mmlu when": "wrong",
+"weak-duplicated quads": "wrong",
+"none": "wrong",
+"csqa": "wrong",
+"cognitive diversity": "wrong",
+"llama-4-scout": "right",
+"the biggest one tested, the model with the fewest models, beat equal-budget sam": "wrong",
+"the sole configuration where debate significantly beats matched sampling is wea": "wrong",
+"none of the models beat equal-budget sampling on mmlu when their debaters took": "wrong",
+"llama-4-scout's maximally-diverse persona teams beat its matched sampling contr": "right",
+"no model beat equal-budget sampling on mmlu when its debaters took on maximally": "wrong",
+"the biggest one tested, the biggest one tested, the biggest one tested, the big": "wrong"
+},
+"46": {
+"gpt-oss-120b": "wrong",
+"lfm family": "right",
+"the lfm family": "right",
+"gpt-oss-20b and gpt-oss-120b": "wrong"
+},
+"47": {
+"1.26× over accuracy (table 1) while losing or tying on accuracy (table 1). per": "right",
+"1.6": "wrong",
+"1.26": "right",
+"1.8": "wrong",
+"1.26× wall-clock over plain debate. persona debate adds a further 1.26× wall-": "right",
+"1.26×": "right",
+"1.8 points": "wrong",
+"3.4": "wrong"
+},
+"48": {
+"21 transactions": "right",
+"330": "wrong",
+"21": "right",
+"22": "wrong",
+"twenty-second": "wrong",
+"202": "wrong",
+"up to any number of transactions": "wrong",
+"any length": "wrong"
+},
+"49": {
+"stylised model of when multi-agent llm systems help (regimes in the published r": "wrong",
+"gpt-5": "wrong",
+"gpt-4o": "right",
+"l-mad": "wrong",
+"protocols that force consensus": "wrong",
+"gpt-5 from 57.0 with self-consistency to 96.5, at a cost of 554.822 against 478": "wrong"
+},
+"50": {
+"5.5": "wrong",
+"10%": "wrong",
+"63%": "wrong",
+"59%": "wrong",
+"0.00000000000000000000000000000000000000000000000000000000000000000000000000000": "wrong",
+"0.5": "wrong",
+"1/3": "wrong",
+"63k tokens upstream at the top load": "wrong",
+"100%": "wrong"
+},
+"51": {
+"attention tax, handoff tax": "wrong",
+"closed forms in the linear regime": "wrong",
+"digit-free administrative memo lines": "right"
+},
+"52": {
+"27 minutes": "right",
+"20,700 seconds": "wrong",
+"106": "wrong",
+"the panel makes six llm calls per example, but wall-clock latency was not logge": "wrong",
+"106 minutes": "wrong",
+"1 hour and 15 minutes": "wrong",
+"exhaustively on a grid.": "wrong",
+"1 minute": "wrong",
+"10 minutes": "wrong"
+},
+"53": {
+"the model was verified for a flat curve was always favourable to the single age": "wrong",
+"two": "wrong",
+"2,358": "right",
+"n=75": "wrong",
+"1000": "wrong",
+"2": "wrong",
+"26": "wrong",
+"200": "wrong",
+"under a flat curve, corollary 1 says the single agent weakly dominates at every": "wrong",
+"exhaustively on a grid.": "wrong",
+"every chunk size under a flat curve": "wrong",
+"1": "wrong",
+"under equal information and equal budget, a single agent that uses its context": "wrong",
+"16k": "wrong",
+"91 of 100 draws with m*≥ 1.": "wrong"
+},
+"54": {
+"scienceflow and mlevolve": "wrong",
+"mlevolve": "wrong",
+"scienceflow": "right"
+},
+"55": {
+"49, 50, and 53 medals (65.3%, 66.7%, and 70.7%)": "wrong",
+"once": "wrong",
+"in single-agent limits": "wrong",
+"three times": "wrong",
+"five times": "wrong",
+"the agent improved on the kaggle solution it took over from another provider's": "wrong",
+"hour 5. 08": "wrong",
+"27 experiments": "wrong",
+"5 of 6 post-handoff sessions": "wrong",
+"0.245 vs. stock 0.242, paired-bootstrap p=0.96": "wrong",
+"18.8%": "right",
+"mle-bench evaluates autonomous agents on kaggle competitions.": "wrong",
+"we do not have enough information to answer this question.": "wrong",
+"18.8% of eligible post-handoff sessions": "right",
+"four-hour budget": "wrong"
+},
+"56": {
+"kimi k3 and gpt-5-sol": "wrong",
+"gpt-5-6 and gpt-5-terra": "wrong",
+"handoff tax and handoff tax": "wrong",
+"gpt-5.6-sol and claude opus 5 first": "wrong",
+"claude opus 5.5 and gpt-6-astra": "right",
+"claude opus 5 and gpt-5.6-sol": "wrong",
+"the model and the handoff tax took turns in the two-day run on the kernel-optim": "wrong",
+"claude opus 5.5 and gpt-6-astra alternated with a cap of three accepted submiss": "right"
+},
+"57": {
+"65.84%": "wrong",
+"6.9 points": "wrong",
+"97.62% of their full-session gains across the eight configurations.": "right",
+"46.5%": "wrong",
+"0.00000000000000000000000000000000000000000000000000000000000000000000000000000": "wrong",
+"70.7%": "wrong",
+"the ratio is defined for tasks with positive total gain. to answer the question": "wrong",
+"97.62%": "right",
+"3.3 points": "wrong"
+},
+"58": {
+"gpt": "wrong",
+"gpt-5.6-sol": "wrong",
+"exploration response (excluding final review)": "wrong",
+"terminal reviewer": "right",
+"gpt reused and pruned opus's retrieval features, opus added consistency constra": "wrong"
+},
+"59": {
+"direction-matched route": "wrong",
+"a signal outage": "wrong",
+"straight-line extrapolation": "right",
+"kimi swapped a route taken from the training data with a direction-matched rout": "wrong"
+}
+}

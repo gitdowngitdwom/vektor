@@ -25,3 +25,5 @@ Wed Dec 23 08:51, nothing answered yet: the grader now treats typographic dashes
 ca682fa4ca4690dc99f65129bb4eb8e0d377f9e9e0c2f84400b4f21bc8d532fc  library.py
 84cc7a47ef8f1b90ba0ec0c9a3eb772c83ac66dc85f67b597832e7289fa92a06  data/papers/exam.py
 1b16fff69e29e7e1c33d1b68ddf62bb036f492557267391bf5f72426c285047d  data/papers/questions.json
+
+Wed Dec 23 09:54, after both runs had started: library.py got new ways (search methods that hand 30 or 100 passages on) and scans that can be used again. The two runs above used the version before.

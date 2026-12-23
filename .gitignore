@@ -23,5 +23,12 @@ data/agents/*
 !data/agents/questions.json
 !data/agents/table.json
 !data/agents/page.json
+!data/papers/
+data/papers/*
+!data/papers/make.py
+!data/papers/exam.py
+!data/papers/questions.json
+!data/papers/by-meaning.json
+!data/papers/page.json
 .gpu.*
 .DS_Store

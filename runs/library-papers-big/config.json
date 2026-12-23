@@ -1,0 +1,14 @@
+{
+ "out": "runs/library-papers-big",
+ "memory": "S:R:runs/soup-big/maps-trained.pt",
+ "folder": "data/papers",
+ "chars": 800,
+ "sizes": "10",
+ "best": 3,
+ "letters": 10,
+ "ways": "memories,texts,keywords,BM25,found,quick,MiniLM,bge,Qwen3,given: memory,given: text",
+ "quick": 30,
+ "max_bytes": 80,
+ "half": true,
+ "first": 0
+}

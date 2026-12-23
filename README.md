@@ -30,9 +30,21 @@ no human questions or answers, only texts.
 What travels is what SmolLM2 understood.
 
 **And with a bigger reader?** Qwen2.5-1.5B, four times SmolLM2's size, answers 61% of the experts' questions from SmolLM2's memory
-(69% from the text), more than the small Qwen does with the text in view. So a tiny model can read for a bigger one. And the shelf holds:
-with the memories of sixty papers side by side it still finds the right paper for 94% of the questions, as often as by going through the texts,
-and more often than a modern search model (89%).
+(69% from the text), more than the small Qwen does with the text in view. So a tiny model can read for a bigger one.
+
+**Does it hold for whole papers?** SmolLM2 read ten papers in full and kept a memory of each of their 715 passages; two separate Claudes wrote 60
+questions about details ([the page](page/papers.html): pick a question, see which memories light up). Method and texts were public before the exam existed.
+
+| The bigger Qwen goes by | finds the right passage | answers right |
+| --- | --- | --- |
+| **SmolLM2's memories alone** | **70%** | **53%** |
+| all the texts | 72% | 63% |
+| three passages picked by word search | 50% | 48% |
+| three passages picked by a search model | 48% | 42% |
+| 30 passages picked by a search model, all gone through | 75% | 67% |
+
+So a memory is as good as the text for finding, ahead of a quick search for answering, and behind careful reading. What it saves is the big model's reading:
+277 ms per passage on our Mac, against 124 ms for SmolLM2 reading it and handing it over.
 
 **What does not work?** Several memories in one view: they mix up who has what, so each question has to go to one memory. Long texts: a memory
 fades faster than reading does, and on the ten papers of the review the bigger Qwen gets 78% from memory and 94% from the text (measured after
@@ -69,7 +81,7 @@ used the Mac's GPU, one job at a time through `gpu_lock.py`.
 ## What is where
 
 - `*.py`: one script per experiment, each described in its docstring. For real text: `real.py` (maps, training, tests), `asks.py` (the exam
-  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (sixty papers on a shelf, against search models), `point.py` (which sentence an answer came
+  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `point.py` (which sentence an answer came
   from), `page.py` (the review as a web page), `cloud.py` (rented GPUs). For the invented cards: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
   `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format
