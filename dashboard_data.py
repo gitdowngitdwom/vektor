@@ -16,6 +16,50 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
+    ("calm-big", "SmolLM2 to a Qwen three times as big (1.5B), on a rented GPU: 80% of the practice review from memory (98% from the texts), 56% of the experts' "
+                 "questions (67%)", "memory, trained: right"),
+    ("calm-lfm", "LFM2 to Qwen, long training on a rented GPU: 68% on Wikipedia, 43% of the experts' questions", "memory, trained: right"),
+    ("calm-book-1", "SmolLM2 to Qwen, long training on a rented GPU: Qwen's own exam on 9,500 study passages, and a dictionary between the two vocabularies. 74% on Wikipedia, "
+                    "51% of the experts' questions (from the texts: 78 and 57%). Averaged with two sister runs: 77 and 53%", "memory, trained: right"),
+    ("long-shallow", "The control: maps that only see SmolLM2's words, not what it understood. As long a training, but 26% on Wikipedia and 7% of the experts' questions",
+     "memory, trained: right"),
+    ("real-lq6", "LFM2 to Qwen, Qwen sets its own exam (as in real-sq6). LFM2 now also reads numbers digit by digit, as Qwen writes them",
+     "memory, trained: right"),
+    ("real-sq6", "SmolLM2 to Qwen, Qwen sets its own exam: it writes questions about 640 study abstracts, and behind the memory it has to "
+                 "answer as it does with the text in front of it. Nothing gained on Wikipedia, but people's questions about ten studies went from "
+                 "54 to 64% right (from the texts: 84%)", "memory, trained: right"),
+    ("real-sq5", "SmolLM2 to Qwen, practice on study abstracts with questions made by rules (how many took part, fill the gap). A dead end: "
+                 "94% on such questions, but people's questions about studies went no better", "memory, trained: right"),
+    ("real-lq3", "LFM2 to Qwen, wider maps, on Wikipedia paragraphs and study abstracts from the start", "memory, trained: right"),
+    ("real-sq3", "SmolLM2 to Qwen, wider maps: each one reads four of SmolLM2's layers at once instead of one, same training as the first "
+                 "round", "memory, trained: right"),
+    ("real-lq2", "LFM2 to Qwen, second round: real paragraphs, pairs of paragraphs as two memories side by side, and drills on who has "
+                 "what (made-up people and studies). 1,000 steps from real-lq's maps at half the learning rate",
+     "memory, trained: right"),
+    ("real-sq2", "SmolLM2 to Qwen, second round: real paragraphs, pairs of paragraphs as two memories side by side, and drills on who "
+                 "has what (made-up people and studies), because Qwen mixed people up when it answered from memories (58% right on "
+                 "one-step questions, 92% from the texts). 1,000 steps from real-sq's maps at half the learning rate",
+     "memory, trained: right"),
+    ("real-qq2", "The fair opponent for the second round: Qwen's OWN memories, same extra training. A first try at the full learning rate "
+                 "blew up after 50 steps; now a jump of the loss sends the maps back to their last good state",
+     "memory, trained: right"),
+    ("real-lq", "Real text: LFM2 reads Wikipedia paragraphs, Qwen answers people's questions about them from LFM2's memory alone: "
+                "52.5% right (another article's memory: 5.4%). Scored in real-lq-eval, on articles never used in training",
+     "memory, trained: right"),
+    ("real-ss", "Real text, the fair opponent for real-qs: SmolLM2 answers from its OWN memory of the paragraph, through maps "
+                "with the same training: 80.7%, 20 points more than from Qwen's memory",
+     "memory, trained: right"),
+    ("real-sq", "Real text: SmolLM2 reads Wikipedia paragraphs, Qwen (the stronger model) answers from SmolLM2's memory alone: 61.4%. "
+                "From SmolLM2's written note 51.2%, from the text 77.5%, SmolLM2 answering itself 38.1%. 800 more steps from the "
+                "maps of a first run that ran out of memory after 200",
+     "memory, trained: right"),
+    ("real-qs", "Real text: Qwen reads Wikipedia paragraphs, SmolLM2 answers people's questions about them from Qwen's memory "
+                "alone: 60.4% right. From the text itself (untrained): 38.1%; with nothing 5.7%; with another article's memory "
+                "4.7%. Scored on articles never used in training",
+     "memory, trained: right"),
+    ("real-qq", "Real text, the fair opponent for real-sq: Qwen answers from its OWN memory of the paragraph, through maps with "
+                "the same training: 83.7% (from the text, untrained: 78 to 79%)",
+     "memory, trained: right"),
     ("pivot-c", "pivot-b's writer, trained with a pull toward Qwen's real states (--state-weight 5) as well as Qwen's "
                 "answers; SmolLM2 reads through stitch-dn's noise-trained maps. State error 0.145 instead of 0.162, "
                 "Qwen 78.7%, SmolLM2 62.1% / 59.8%: no better than pivot-b's writer (62.1% / 59.0%)",
@@ -152,6 +196,15 @@ TRACKED = [
 ]
 # What a queued job is, by its first script (with its sub-command if it has one)
 ABOUT = {
+    "asks.py": "Qwen writes practice questions about study abstracts and answers them with the text in front of it",
+    "real.py": "Real text: one model answers questions about Wikipedia paragraphs from another model's memory of them",
+    "vote.py": "The rival: nobody hands anything over. Each model keeps its own source and they write the answer together, "
+               "letter by letter",
+    "review.py": "A practice review: Qwen answers 50 questions about ten real studies from the memories of the models that read them",
+    "teach.py": "Can Qwen think without its language layer? One small matrix between its last vector and its next input learns from made-up people",
+    "wordless.py": "The same model at both ends, and thinking without words",
+    "bend.py": "Would maps that bend explain more than straight ones?",
+    "two.py": "Questions that need two sources, each held by a different model: votes, notes, memories or one reader for both",
     "cram.py": "Capacity: how much of a card 1, 2 or 4 vectors can carry into Qwen, written by gradient descent "
                "through Qwen itself (no writer network): repeat the card, answer its questions, or both",
     "depth.py": "Messages injected deeper inside SmolLM2",
@@ -251,8 +304,10 @@ def main():
         train = [e for e in entries if "eval" not in e and "final" not in e]
         checks = [e for e in entries if "eval" in e or "check" in e]
         metrics = json.loads((d / "metrics.json").read_text()) if (d / "metrics.json").exists() else None
-        if metrics is None and (d / "results.json").exists():   # cram.py, zip.py: {set or config: {metric: value}}
-            res = json.loads((d / "results.json").read_text())
+        there = RUNS / f"squad-{run}" / "results.json"   # trained on a rented card, scored by a run of its own
+        if metrics is None and ((d / "results.json").exists() or there.exists()):   # cram.py, zip.py: {set or config: {metric: value}}
+            res = {"memory, trained": next(v for v in json.loads(there.read_text()).values() if isinstance(v, dict) and "right" in v)} if there.exists() else \
+                json.loads((d / "results.json").read_text())
             metrics = {f"{t}: {k}": v for t, r in res.items() if isinstance(r, dict) for k, v in r.items()}
             metrics.update({t: r for t, r in res.items() if not isinstance(r, dict)})
         # gpu_lock keeps the first 300 characters of a command, so a long one hides its --out: a log written

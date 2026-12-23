@@ -1,0 +1,17 @@
+{
+ "reader": "Q",
+ "out": "runs/review-practice-calm-book-0",
+ "folder": "data/practice",
+ "team": "S",
+ "score_only": false,
+ "memory": "S:Q:runs/calm-book-0/maps-trained.pt",
+ "level": "",
+ "both": false,
+ "prompt": "three",
+ "chars": 4000,
+ "note_tokens": 120,
+ "routes": "memories",
+ "batch": 2,
+ "max_bytes": 80,
+ "cpu": false
+}

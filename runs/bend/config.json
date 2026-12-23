@@ -1,0 +1,9 @@
+{
+ "out": "runs/bend",
+ "sender": "S",
+ "layers": "3,8,13,18,23",
+ "texts": 600,
+ "hidden": "1024,4096",
+ "epochs": 8,
+ "rel": 0.01
+}

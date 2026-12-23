@@ -1,0 +1,11 @@
+{
+ "train paragraphs": 15130,
+ "memory calm-plain-0": {
+  "right": 0.7128712871287128,
+  "f1": 0.7699412516439613,
+  "em": 0.6806930693069307,
+  "questions": 404,
+  "handoff ms, median": 51.662250500157825
+ },
+ "done": true
+}

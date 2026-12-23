@@ -1,0 +1,762 @@
+[
+ {
+  "q": "Which team structure was the most accurate at diagnosing rare diseases?",
+  "a": [
+   "Hierarchical",
+   "Hierarchical topology",
+   "hierarchy"
+  ],
+  "sources": [
+   1
+  ]
+ },
+ {
+  "q": "How accurate was the team with a devil's advocate at diagnosing rare diseases?",
+  "a": [
+   "27.3%",
+   "27.3 percent",
+   "27.3",
+   "0.273"
+  ],
+  "sources": [
+   1
+  ]
+ },
+ {
+  "q": "What did the devil's advocate introduce that made agents reject correct diagnoses?",
+  "a": [
+   "artificial doubt",
+   "doubt"
+  ],
+  "sources": [
+   1
+  ]
+ },
+ {
+  "q": "In which two disease categories did every agent team, even the adversarial one, beat the single agent?",
+  "a": [
+   "Bone and Thoracic",
+   "Thoracic and Bone",
+   "Bone, Thoracic",
+   "Bone & Thoracic",
+   "Bone/Thoracic",
+   "bone disease and thoracic",
+   "bone diseases and thoracic",
+   "thoracic disease and bone",
+   "thoracic diseases and bone"
+  ],
+  "sources": [
+   1
+  ]
+ },
+ {
+  "q": "How big was the adversarial team's gap between recalling the right disease and finally diagnosing it?",
+  "a": [
+   "16.7 points",
+   "16.7-point",
+   "16.7 percentage points",
+   "16.7%",
+   "16.7"
+  ],
+  "sources": [
+   1
+  ]
+ },
+ {
+  "q": "By how many points did debate between agents improve error detection in data cleaning?",
+  "a": [
+   "27.4pp",
+   "27.4 pp",
+   "27.4 percentage points",
+   "27.4 points",
+   "27.4"
+  ],
+  "sources": [
+   2
+  ]
+ },
+ {
+  "q": "What kind of confusion made debating agents worse at generating cleaned data?",
+  "a": [
+   "critique-induced confusion",
+   "critique induced confusion",
+   "critique-induced",
+   "critique induced",
+   "critic-induced",
+   "critic induced",
+   "CIC",
+   "hallucinated Critic feedback",
+   "hallucinated feedback",
+   "hallucinated",
+   "hallucination",
+   "hallucinations"
+  ],
+  "sources": [
+   2
+  ]
+ },
+ {
+  "q": "How much cheaper is a single agent at data cleaning when conditions are bad for debate?",
+  "a": [
+   "4–6 × cheaper",
+   "4–6",
+   "4-6",
+   "4 to 6",
+   "four to six",
+   "4x to 6x",
+   "4× to 6×",
+   "4x-6x",
+   "4x–6x",
+   "between 4 and 6",
+   "between four and six",
+   "4-6x",
+   "4–6x",
+   "4-6×",
+   "4 - 6",
+   "4 – 6",
+   "4-6 times",
+   "4–6 times"
+  ],
+  "sources": [
+   2
+  ]
+ },
+ {
+  "q": "What did the critic have to be grounded in before debate improved the generation of cleaned data?",
+  "a": [
+   "code execution",
+   "code-execution",
+   "code-execution grounding",
+   "executing code",
+   "execution of code",
+   "executed code",
+   "running code"
+  ],
+  "sources": [
+   2
+  ]
+ },
+ {
+  "q": "By how many points did debate with a grounded critic beat the single agent at generating cleaned data?",
+  "a": [
+   "5.3pp",
+   "5.3 pp",
+   "5.3 percentage points",
+   "5.3 points",
+   "5.3"
+  ],
+  "sources": [
+   2
+  ]
+ },
+ {
+  "q": "By how much did a single agent reduce token use in writing README files?",
+  "a": [
+   "86%",
+   "86 percent",
+   "86 per cent",
+   "eighty-six percent",
+   "86"
+  ],
+  "sources": [
+   3
+  ]
+ },
+ {
+  "q": "How fast did the single agent write README files compared with the multi-agent system?",
+  "a": [
+   "twice the speed",
+   "twice as fast",
+   "twice",
+   "double the speed",
+   "double",
+   "two times",
+   "2 times",
+   "2x",
+   "2× faster",
+   "2× as fast",
+   "2× the speed",
+   "2× speed",
+   "100% faster"
+  ],
+  "sources": [
+   3
+  ]
+ },
+ {
+  "q": "What structural consistency did the multi-agent system reach in its README files?",
+  "a": [
+   "98%",
+   "98 percent",
+   "98 per cent",
+   "ninety-eight percent",
+   "98",
+   "0.98"
+  ],
+  "sources": [
+   3
+  ]
+ },
+ {
+  "q": "In which kind of quality did a single agent match the multi-agent system on README files?",
+  "a": [
+   "lexical quality",
+   "lexical"
+  ],
+  "sources": [
+   3
+  ]
+ },
+ {
+  "q": "What had to be added to the agents to get the best README files of all?",
+  "a": [
+   "developer-guided plans",
+   "developer-guided",
+   "developer guided",
+   "DevPlan",
+   "Dev Plan",
+   "developer plan",
+   "developer planning",
+   "developers' plans",
+   "plans by developers",
+   "plans from developers",
+   "developer guidance",
+   "guidance from developers",
+   "human planning",
+   "human plan",
+   "human-guided",
+   "human guided",
+   "human guidance",
+   "developer's plan",
+   "guided by developer",
+   "guided by developers",
+   "written by developers",
+   "planning by developers",
+   "planning by humans",
+   "human-written plan",
+   "human-made plan",
+   "human plans",
+   "developer plans"
+  ],
+  "sources": [
+   3
+  ]
+ },
+ {
+  "q": "What can deliberation among forecasting agents collapse into, instead of genuine belief revision?",
+  "a": [
+   "herding",
+   "herd"
+  ],
+  "sources": [
+   4
+  ]
+ },
+ {
+  "q": "How many prediction-market questions were the forecasting agents tested on?",
+  "a": [
+   "250",
+   "250 questions",
+   "250 binary questions",
+   "two hundred and fifty",
+   "two hundred fifty"
+  ],
+  "sources": [
+   4
+  ]
+ },
+ {
+  "q": "By how much did the forecasting team beat the strongest baseline on FutureX?",
+  "a": [
+   "18%",
+   "18 percent",
+   "18 per cent",
+   "eighteen percent",
+   "18"
+  ],
+  "sources": [
+   4
+  ]
+ },
+ {
+  "q": "What had to be removed to wipe out most of the forecasting team's gains?",
+  "a": [
+   "information asymmetry",
+   "asymmetric information",
+   "informational asymmetry",
+   "asymmetry",
+   "input diversity",
+   "diversity of input",
+   "diversity of inputs",
+   "diversity in input",
+   "diverse input",
+   "diverse inputs",
+   "diverse evidence",
+   "evidence diversity",
+   "diversity of evidence",
+   "different evidence",
+   "diverse information",
+   "information diversity",
+   "diversity of information",
+   "different information",
+   "differing information",
+   "private evidence",
+   "private information",
+   "private subsets",
+   "private knowledge",
+   "exclusive knowledge",
+   "evidence partitioning",
+   "partitioning evidence",
+   "partitioning of evidence",
+   "partitioned evidence"
+  ],
+  "sources": [
+   4
+  ]
+ },
+ {
+  "q": "On which benchmark of prediction-market questions were the forecasting agents tested?",
+  "a": [
+   "PolyGym",
+   "Poly Gym",
+   "Poly-Gym"
+  ],
+  "sources": [
+   4
+  ]
+ },
+ {
+  "q": "On which legal task were debating agents compared with single agents?",
+  "a": [
+   "Legal Textual Entailment",
+   "textual entailment",
+   "legal entailment",
+   "entailment"
+  ],
+  "sources": [
+   5
+  ]
+ },
+ {
+  "q": "Which kind of models got little benefit from debating legal questions?",
+  "a": [
+   "state-of-the-art models",
+   "state-of-the-art",
+   "state of the art",
+   "SOTA",
+   "most capable models",
+   "strongest models",
+   "best models",
+   "top models",
+   "most advanced models",
+   "leading models",
+   "frontier models",
+   "cutting-edge models"
+  ],
+  "sources": [
+   5
+  ]
+ },
+ {
+  "q": "What is the harmful effect of extra discussion rounds in legal debates called?",
+  "a": [
+   "over-deliberation drift",
+   "over-deliberation",
+   "over deliberation",
+   "overdeliberation"
+  ],
+  "sources": [
+   5
+  ]
+ },
+ {
+  "q": "Besides raising accuracy, what does adding more agents to a legal debate reduce?",
+  "a": [
+   "inconsistency",
+   "inconsistencies",
+   "inconsistent answers",
+   "inconsistent"
+  ],
+  "sources": [
+   5
+  ]
+ },
+ {
+  "q": "What does debate act as in legal reasoning, strictly limited by the base model's capabilities?",
+  "a": [
+   "performance multiplier",
+   "multiplier"
+  ],
+  "sources": [
+   5
+  ]
+ },
+ {
+  "q": "What was the largest accuracy gain of a judge panel over a single judge at checking claims?",
+  "a": [
+   "8.5 percentage points",
+   "+8.5",
+   "8.5 points",
+   "8.5 pp",
+   "8.5%",
+   "8.5",
+   "8.5pp"
+  ],
+  "sources": [
+   6
+  ]
+ },
+ {
+  "q": "How many points of accuracy did the claim-checking judge panel lose on its worst benchmark?",
+  "a": [
+   "4.4 percentage points",
+   "-4.4",
+   "4.4 points",
+   "4.4 pp",
+   "4.4%",
+   "4.4",
+   "4.4pp"
+  ],
+  "sources": [
+   6
+  ]
+ },
+ {
+  "q": "What does discussion mainly do among claim-checking judges that share one model?",
+  "a": [
+   "recalibrates existing judgments",
+   "recalibrates existing judgements",
+   "recalibrates",
+   "recalibrate",
+   "recalibrated",
+   "recalibrating",
+   "recalibration",
+   "re-calibrates",
+   "re-calibrate",
+   "re-calibration",
+   "existing judgments",
+   "existing judgements"
+  ],
+  "sources": [
+   6
+  ]
+ },
+ {
+  "q": "Which judge persona got a promising rewrite when prompts for claim checking were optimized?",
+  "a": [
+   "skeptic",
+   "skeptical",
+   "sceptic",
+   "sceptical"
+  ],
+  "sources": [
+   6
+  ]
+ },
+ {
+  "q": "What must the judges' errors be for a claim-checking panel with shared evidence to improve?",
+  "a": [
+   "genuinely complementary",
+   "complementary",
+   "complementarity",
+   "complement each other",
+   "complement one another"
+  ],
+  "sources": [
+   6
+  ]
+ },
+ {
+  "q": "What mean score did the evolved single agent reach on ALFWorld?",
+  "a": [
+   "0.754",
+   ".754",
+   "75.4%",
+   "75.4"
+  ],
+  "sources": [
+   7
+  ]
+ },
+ {
+  "q": "How many times more evaluation calls did the evolved team use than the evolved single agent?",
+  "a": [
+   "1.8 times",
+   "1.8×",
+   "1.8x",
+   "1.8"
+  ],
+  "sources": [
+   7
+  ]
+ },
+ {
+  "q": "What did the planner's and critic's prompts turn into when the agent team was evolved?",
+  "a": [
+   "empty or low-impact prompts",
+   "empty or low-impact",
+   "empty prompts",
+   "empty",
+   "low-impact",
+   "low impact",
+   "blank",
+   "blank prompts"
+  ],
+  "sources": [
+   7
+  ]
+ },
+ {
+  "q": "What did the frozen model lack, so that splitting it into roles did not pay off?",
+  "a": [
+   "role-differentiation headroom",
+   "role differentiation headroom",
+   "role-differentiation",
+   "role differentiation",
+   "headroom for role differentiation",
+   "differentiation headroom",
+   "differentiation of roles",
+   "differentiation between roles",
+   "differentiate roles",
+   "differentiate between roles",
+   "differentiating roles",
+   "role specialization",
+   "role specialisation"
+  ],
+  "sources": [
+   7
+  ]
+ },
+ {
+  "q": "Which frozen language model powered both the evolved team and the evolved single agent?",
+  "a": [
+   "Qwen2.5-7B",
+   "Qwen 2.5 7B",
+   "Qwen2.5",
+   "Qwen 2.5",
+   "Qwen-2.5",
+   "Qwen"
+  ],
+  "sources": [
+   7
+  ]
+ },
+ {
+  "q": "By how many points did debate among small models beat a single agent where improvement was possible?",
+  "a": [
+   "3–7 points",
+   "3-7 points",
+   "3–7",
+   "3-7",
+   "3 to 7",
+   "three to seven",
+   "between 3 and 7",
+   "between three and seven",
+   "3 - 7",
+   "3 – 7",
+   "3-7pp",
+   "3–7pp",
+   "3-7 percentage points",
+   "3–7 percentage points"
+  ],
+  "sources": [
+   8
+  ]
+ },
+ {
+  "q": "How many times more tokens did debate among small models cost than voting over separate answers?",
+  "a": [
+   "3.4×",
+   "3.4x",
+   "3.4 times",
+   "3.4"
+  ],
+  "sources": [
+   8
+  ]
+ },
+ {
+  "q": "How many open-weight models were tested to see whether diversity drives the gains of debate?",
+  "a": [
+   "23",
+   "23 models",
+   "twenty-three",
+   "twenty three"
+  ],
+  "sources": [
+   8
+  ]
+ },
+ {
+  "q": "Which kind of personas hurt debates among small models the most?",
+  "a": [
+   "redundant personas",
+   "redundant",
+   "duplicate personas",
+   "duplicated personas",
+   "identical personas",
+   "repeated personas"
+  ],
+  "sources": [
+   8
+  ]
+ },
+ {
+  "q": "What kind of effect really explains the gains of debate among small models?",
+  "a": [
+   "ensemble-sampling effect",
+   "ensemble-sampling",
+   "ensemble sampling",
+   "ensemble effect",
+   "ensembling",
+   "sampling effect",
+   "ensemble"
+  ],
+  "sources": [
+   8
+  ]
+ },
+ {
+  "q": "On which task were the costs of long contexts and of handoffs between agents measured?",
+  "a": [
+   "ledger reconciliation",
+   "ledger-reconciliation",
+   "reconciling ledgers",
+   "reconciling a ledger",
+   "ledger task",
+   "ledger"
+  ],
+  "sources": [
+   9
+  ]
+ },
+ {
+  "q": "At which three task depths did dividing the work among agents win, as predicted?",
+  "a": [
+   "20, 50, and 100",
+   "20, 50 and 100",
+   "20, 50, 100",
+   "20 50 100",
+   "20/50/100",
+   "20, 50 & 100",
+   "twenty, fifty and one hundred",
+   "twenty, fifty and a hundred"
+  ],
+  "sources": [
+   9
+  ]
+ },
+ {
+  "q": "How close to the predicted success rate did the agents come when they divided a long task?",
+  "a": [
+   "within 9 percentage points",
+   "9 percentage points",
+   "nine percentage points",
+   "within 9",
+   "within nine",
+   "9 points",
+   "nine points",
+   "9 pp",
+   "9pp",
+   "9-point",
+   "9 percent",
+   "9 per cent",
+   "nine percent"
+  ],
+  "sources": [
+   9
+  ]
+ },
+ {
+  "q": "Why do some studies favour one agent while others find team gains growing with task depth?",
+  "a": [
+   "modelling different bottlenecks",
+   "modeling different bottlenecks",
+   "different bottlenecks",
+   "differing bottlenecks",
+   "different bottleneck"
+  ],
+  "sources": [
+   9
+  ]
+ },
+ {
+  "q": "What kind of verifiers lower the net cost of a handoff between agents?",
+  "a": [
+   "fresh-context verifiers",
+   "fresh-context",
+   "fresh context",
+   "fresh"
+  ],
+  "sources": [
+   9
+  ]
+ },
+ {
+  "q": "On what share of Kaggle tasks did the best pair of alternating agents win a medal?",
+  "a": [
+   "78.2%",
+   "78.2 percent",
+   "78.2 per cent",
+   "78.2"
+  ],
+  "sources": [
+   10
+  ]
+ },
+ {
+  "q": "By how many points did alternating agents beat the stronger partner on Kaggle tasks, on average?",
+  "a": [
+   "3.3 points",
+   "3.3 percentage points",
+   "3.3 pp",
+   "3.3",
+   "3.3pp"
+  ],
+  "sources": [
+   10
+  ]
+ },
+ {
+  "q": "Which model went first in the best pair of alternating agents on Kaggle tasks?",
+  "a": [
+   "Claude Opus 5",
+   "Opus 5",
+   "Claude Opus",
+   "Claude"
+  ],
+  "sources": [
+   10
+  ]
+ },
+ {
+  "q": "What fraction of the strongest open-source baseline's time budget did the alternating Kaggle agents need?",
+  "a": [
+   "a quarter",
+   "one quarter",
+   "quarter",
+   "25%",
+   "25 percent",
+   "25 per cent",
+   "one fourth",
+   "one-fourth",
+   "a fourth",
+   "1/4"
+  ],
+  "sources": [
+   10
+  ]
+ },
+ {
+  "q": "What loses its advantage for machine-learning agents as the underlying model improves?",
+  "a": [
+   "custom harnesses",
+   "custom harness",
+   "harnesses",
+   "harness"
+  ],
+  "sources": [
+   10
+  ]
+ }
+]

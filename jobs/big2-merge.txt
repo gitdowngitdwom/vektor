@@ -1,0 +1,1 @@
+merge.py --files runs/asks/big-c0.pt,runs/asks/big-c1.pt,runs/asks/big-c2.pt,runs/asks/big-c3.pt,runs/asks/big-c4.pt,runs/asks/big-c5.pt,runs/asks/big-c6.pt,runs/asks/big-c7.pt --out runs/asks/big-all.pt

@@ -1,0 +1,25 @@
+{
+ "train paragraphs": 15130,
+ "memory calm-book-1": {
+  "right": 0.7376237623762376,
+  "f1": 0.788063297365017,
+  "em": 0.7178217821782178,
+  "questions": 404,
+  "handoff ms, median": 195.03108353819698
+ },
+ "memory soup-book": {
+  "right": 0.7698019801980198,
+  "f1": 0.8132796926309173,
+  "em": 0.7301980198019802,
+  "questions": 404,
+  "handoff ms, median": 188.0098335677758
+ },
+ "memory soup-plain": {
+  "right": 0.7326732673267327,
+  "f1": 0.7879614465205919,
+  "em": 0.7054455445544554,
+  "questions": 404,
+  "handoff ms, median": 189.24864556174725
+ },
+ "done": true
+}

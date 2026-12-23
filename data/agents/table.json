@@ -1,0 +1,649 @@
+{
+ "about": "The review's table: every paper is asked the same questions, behind its own text or memory only. Accepted answers, written from the texts by a separate Claude that was not shown the method, before any model had filled a cell; null: the text does not say.",
+ "columns": [
+  {
+   "name": "Task",
+   "q": "On which task or benchmark were the agents tested?"
+  },
+  {
+   "name": "Teamwork",
+   "q": "How did the agents in the team work together?"
+  },
+  {
+   "name": "Versus single agent",
+   "q": "How did the team do against the single agent, in numbers?"
+  },
+  {
+   "name": "Cost or danger",
+   "q": "What was the main cost or danger of using a team?"
+  },
+  {
+   "name": "Success depends on",
+   "q": "What did the team's success depend on, according to this study?"
+  }
+ ],
+ "gold": [
+  [
+   [
+    "rare disease diagnosis",
+    "rare disease",
+    "rare diseases",
+    "diagnosis",
+    "diagnosing",
+    "diagnostic",
+    "diagnose",
+    "clinical reasoning",
+    "diagnoses"
+   ],
+   [
+    "Hierarchical, Adversarial, and Collaborative",
+    "hierarchical",
+    "hierarchy",
+    "adversarial",
+    "adversarially",
+    "devil's advocate",
+    "collaborative topology",
+    "collaborative approach",
+    "distinct diagnostic viewpoints",
+    "diagnostic viewpoints"
+   ],
+   [
+    "50.0%",
+    "50.0",
+    "50%",
+    "50 percent",
+    "48.5%",
+    "48.5",
+    "49.8%",
+    "49.8",
+    "27.3%",
+    "27.3",
+    "1.5 points",
+    "1.5 percentage points"
+   ],
+   [
+    "artificial doubt",
+    "doubt",
+    "Reasoning Gap",
+    "reject correct",
+    "rejects correct",
+    "rejected correct",
+    "rejecting correct",
+    "rejection of correct",
+    "reject valid",
+    "rejects valid",
+    "rejected valid",
+    "rejecting valid",
+    "rejection of valid",
+    "correct diagnoses were rejected",
+    "valid diagnoses were rejected",
+    "over-complicated",
+    "overcomplicated",
+    "over-complicating",
+    "overcomplicating",
+    "over-complicate",
+    "overcomplicate",
+    "27.3"
+   ],
+   [
+    "topology",
+    "topologies",
+    "disease category",
+    "disease categories",
+    "type of disease",
+    "disease type",
+    "kind of disease",
+    "hierarchical",
+    "multi-organ",
+    "architecture",
+    "architectural design",
+    "agent structure",
+    "team structure"
+   ]
+  ],
+  [
+   [
+    "data cleaning",
+    "data-cleaning",
+    "cleaning data",
+    "cleaning of data",
+    "error detection"
+   ],
+   [
+    "debate",
+    "debating",
+    "critic",
+    "critique",
+    "critiques",
+    "critiquing"
+   ],
+   [
+    "27.4",
+    "15.5",
+    "5.3"
+   ],
+   [
+    "critique-induced confusion",
+    "critique induced confusion",
+    "critique-induced",
+    "critic-induced",
+    "CIC",
+    "hallucinated",
+    "hallucination",
+    "hallucinations",
+    "4–6",
+    "4-6",
+    "4 to 6",
+    "four to six",
+    "15.5",
+    "degrades generation",
+    "degraded generation",
+    "degrading generation",
+    "worse generation",
+    "destroying a correct",
+    "destroying correct",
+    "destroys correct",
+    "destroy correct",
+    "damage",
+    "hurts generation",
+    "4 - 6",
+    "4 – 6",
+    "4-6x",
+    "4–6x"
+   ],
+   [
+    "per-item verifiability",
+    "verifiability",
+    "verifiable",
+    "independently checked",
+    "debate benefit condition",
+    "benefit condition",
+    "rescue",
+    "rescuing",
+    "task structure",
+    "code-execution",
+    "code execution",
+    "grounding",
+    "separate Critic",
+    "adversarial separation",
+    "evidence-gated",
+    "evidence gated"
+   ]
+  ],
+  [
+   [
+    "README generation",
+    "README",
+    "documentation generation",
+    "repository-level documentation",
+    "repository documentation"
+   ],
+   null,
+   [
+    "86%",
+    "86",
+    "98%",
+    "98",
+    "twice",
+    "half the speed",
+    "half as fast",
+    "comparable"
+   ],
+   [
+    "token consumption",
+    "token costs",
+    "token",
+    "tokens",
+    "86%",
+    "86",
+    "twice",
+    "half the speed",
+    "half as fast",
+    "slower",
+    "autonomous planning",
+    "planning",
+    "bottleneck"
+   ],
+   [
+    "developer-guided plans",
+    "developer-guided",
+    "developer guided",
+    "DevPlan",
+    "human planning",
+    "human plan",
+    "planning",
+    "plans"
+   ]
+  ],
+  [
+   [
+    "forecasting future events",
+    "forecasting",
+    "forecast",
+    "forecasts",
+    "PolyGym",
+    "FutureX",
+    "prediction markets",
+    "prediction market",
+    "prediction-market",
+    "future events"
+   ],
+   [
+    "deliberation",
+    "deliberate",
+    "deliberated",
+    "deliberating",
+    "rationale-based",
+    "exchanging rationales",
+    "exchange rationales",
+    "sharing rationales",
+    "share rationales",
+    "rationales",
+    "private evidence",
+    "private subsets",
+    "exclusive knowledge"
+   ],
+   [
+    "13% and 18%",
+    "13%",
+    "18%",
+    "13 percent",
+    "18 percent",
+    "13",
+    "18"
+   ],
+   [
+    "herding",
+    "herd",
+    "identical evidence",
+    "same evidence",
+    "redundant deliberation",
+    "error correlation",
+    "correlated errors"
+   ],
+   [
+    "information asymmetry",
+    "asymmetric information",
+    "input diversity",
+    "diversity of input",
+    "diversity of inputs",
+    "different information",
+    "different evidence",
+    "diverse evidence",
+    "evidence diversity",
+    "diversity of evidence",
+    "diverse information",
+    "information diversity",
+    "diversity of information",
+    "private evidence",
+    "private information",
+    "private subsets",
+    "exclusive knowledge",
+    "evidence partitioning",
+    "partitioning evidence",
+    "partitioning of evidence"
+   ]
+  ],
+  [
+   [
+    "Legal Textual Entailment",
+    "textual entailment",
+    "entailment",
+    "legal reasoning",
+    "legal"
+   ],
+   [
+    "debate",
+    "debating",
+    "discussion",
+    "discussions",
+    "discuss",
+    "discussing",
+    "voting",
+    "vote"
+   ],
+   [
+    "up to 8%",
+    "8%",
+    "8 percent",
+    "eight percent",
+    "8 points",
+    "8 percentage points"
+   ],
+   [
+    "over-deliberation drift",
+    "over-deliberation",
+    "over deliberation",
+    "overdeliberation",
+    "reinforce each other's mistakes",
+    "reinforce each other's errors",
+    "reinforcing each other's mistakes",
+    "reinforcing each other's errors",
+    "reinforce mistakes",
+    "reinforcing mistakes",
+    "reinforce errors",
+    "reinforcing errors",
+    "second-guess",
+    "second guess",
+    "second-guessing",
+    "second guessing",
+    "too long",
+    "harms accuracy",
+    "harm accuracy",
+    "reinforce one another's mistakes",
+    "reinforce one another's errors",
+    "reinforcing one another's mistakes",
+    "reinforcing one another's errors"
+   ],
+   [
+    "the base model's capabilities",
+    "base model",
+    "base models",
+    "model capabilities",
+    "model capability",
+    "model's capabilities",
+    "model's capability",
+    "capabilities of the model",
+    "capabilities of the models",
+    "capability of the model",
+    "capable models",
+    "number of diverse agents",
+    "number of agents",
+    "more agents",
+    "diverse agents",
+    "agent population",
+    "voting independently",
+    "independent voting",
+    "expert personas",
+    "structure of the debate",
+    "debate structure"
+   ]
+  ],
+  [
+   [
+    "groundedness verification",
+    "groundedness",
+    "fact-verification",
+    "fact verification",
+    "fact-checking",
+    "fact checking",
+    "hallucination-detection",
+    "hallucination detection",
+    "claim verification",
+    "claim checking",
+    "verifying claims",
+    "claim is supported",
+    "claims are supported"
+   ],
+   [
+    "debate",
+    "debating",
+    "panel",
+    "critiques",
+    "discussion",
+    "discussing"
+   ],
+   [
+    "+8.5 to -4.4",
+    "8.5",
+    "4.4",
+    "two datasets show reliable gains",
+    "two reliable gains",
+    "two gains",
+    "inconclusive"
+   ],
+   [
+    "correlated persona errors",
+    "correlated errors",
+    "correlated",
+    "4.4",
+    "reliable loss",
+    "accuracy loss",
+    "loss of accuracy",
+    "persistent errors",
+    "weak confidence calibration",
+    "not a uniformly reliable",
+    "not uniformly reliable",
+    "not reliable",
+    "unreliable",
+    "reduce accuracy",
+    "reduces accuracy",
+    "reduced accuracy",
+    "lower accuracy",
+    "lose accuracy",
+    "loses accuracy",
+    "losing accuracy"
+   ],
+   [
+    "genuinely complementary",
+    "complementary",
+    "complementarity",
+    "complement each other",
+    "independent evidence",
+    "model diversity",
+    "aggregator",
+    "aggregation",
+    "the task"
+   ]
+  ],
+  [
+   [
+    "ALFWorld",
+    "WebShop",
+    "ALF World",
+    "Web Shop"
+   ],
+   [
+    "Planner-Executor-Critic",
+    "planner",
+    "pipeline"
+   ],
+   [
+    "0.769 versus 0.754",
+    "0.769",
+    ".769",
+    "76.9",
+    "0.754",
+    ".754",
+    "75.4",
+    "0.015",
+    ".015",
+    "p = 0.80",
+    "0.80"
+   ],
+   [
+    "higher inference cost",
+    "inference cost",
+    "1.8",
+    "evaluation calls",
+    "model calls",
+    "more calls",
+    "extra calls",
+    "call overhead",
+    "adds cost",
+    "added cost",
+    "extra cost",
+    "higher cost",
+    "cost without",
+    "extra compute",
+    "more compute"
+   ],
+   [
+    "the executor",
+    "executor",
+    "role-differentiation",
+    "role differentiation"
+   ]
+  ],
+  [
+   null,
+   [
+    "debate",
+    "debating",
+    "exchange of answers",
+    "exchanging answers",
+    "exchange answers"
+   ],
+   [
+    "3–7 points",
+    "3–7",
+    "3-7",
+    "3 to 7",
+    "three to seven",
+    "between 3 and 7",
+    "3 - 7",
+    "3 – 7"
+   ],
+   [
+    "3.4× the token cost",
+    "3.4",
+    "1.6",
+    "token cost",
+    "more tokens",
+    "wall-clock",
+    "wall clock",
+    "persona tax",
+    "overflow",
+    "overflows",
+    "overflowing",
+    "expensive",
+    "token",
+    "tokens"
+   ],
+   [
+    "member capability",
+    "capability",
+    "capabilities",
+    "ensemble-sampling",
+    "ensemble sampling",
+    "sampling effect",
+    "first exchange",
+    "majority voting",
+    "majority vote",
+    "majority votes",
+    "voting",
+    "headroom"
+   ]
+  ],
+  [
+   [
+    "ledger reconciliation",
+    "ledger-reconciliation",
+    "ledger"
+   ],
+   [
+    "decomposition",
+    "decomposed",
+    "decompose",
+    "decomposing",
+    "handoff",
+    "handoffs",
+    "hand-off",
+    "hand off",
+    "handing off",
+    "delegated",
+    "delegation",
+    "splitting",
+    "dividing",
+    "parallel sampling",
+    "redundancy"
+   ],
+   [
+    "20, 50, and 100",
+    "20, 50 and 100",
+    "20, 50, 100",
+    "depths 20",
+    "depth 20"
+   ],
+   [
+    "handoff tax",
+    "hand-off tax",
+    "handoff cost",
+    "hand-off cost",
+    "handoff",
+    "hand-off",
+    "hand off",
+    "shared failure",
+    "shared failures",
+    "compressed or transferred"
+   ],
+   [
+    "one curve and one tax",
+    "attention cost",
+    "attention tax",
+    "attention",
+    "handoff",
+    "hand-off",
+    "hand off",
+    "context curve",
+    "context-degradation",
+    "context degradation",
+    "shared failure",
+    "failures are shared",
+    "task depth",
+    "depth"
+   ]
+  ],
+  [
+   [
+    "MLE-bench",
+    "MLE bench",
+    "MLEbench",
+    "Kaggle",
+    "machine learning engineering",
+    "machine-learning engineering",
+    "ML engineering"
+   ],
+   [
+    "alternating agent sessions",
+    "alternating",
+    "alternation",
+    "alternate",
+    "alternates",
+    "alternated",
+    "take turns",
+    "taking turns",
+    "took turns",
+    "in turns",
+    "shared workspace",
+    "build on one another's work",
+    "build on each other's work"
+   ],
+   [
+    "78.2%",
+    "78.2",
+    "6.9 points",
+    "6.9",
+    "3.3 points",
+    "3.3",
+    "8.0 points",
+    "8.0",
+    "8 points",
+    "6.9pp",
+    "3.3pp"
+   ],
+   null,
+   [
+    "resetting context",
+    "resets the context",
+    "reset the context",
+    "context reset",
+    "context resets",
+    "context-reset",
+    "reset",
+    "resets",
+    "resetting",
+    "alternation",
+    "alternating",
+    "alternate",
+    "alternates",
+    "shared task state",
+    "shared workspace",
+    "session caps",
+    "session cap",
+    "fresh context",
+    "build on one another's work"
+   ]
+  ]
+ ]
+}

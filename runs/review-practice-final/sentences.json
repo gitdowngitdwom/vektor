@@ -1,0 +1,3430 @@
+{
+ "score": {
+  "texts": {
+   "answers from the right study": 46,
+   "sentence holds an accepted answer": 0.9565217391304348,
+   "of the right answers": 1.0,
+   "chance": 0.1481051493637306
+  },
+  "memories": {
+   "answers from the right study": 43,
+   "sentence holds an accepted answer": 0.9302325581395349,
+   "of the right answers": 1.0,
+   "chance": 0.1535931055208901
+  },
+  "notes": {
+   "answers from the right study": 30,
+   "sentence holds an accepted answer": 0.9333333333333333,
+   "of the right answers": 1.0,
+   "chance": 0.15121205305415827
+  },
+  "keywords": {
+   "answers from the right study": 45,
+   "sentence holds an accepted answer": 0.9333333333333333,
+   "of the right answers": 1.0,
+   "chance": 0.14999561517105375
+  }
+ },
+ "answers": [
+  {
+   "i": 0,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "24 weeks",
+   "right": true,
+   "sentence": 2,
+   "of": 15,
+   "share": 0.363,
+   "at": [
+    0.1078,
+    0.153
+   ],
+   "holds an answer": true,
+   "chance": 0.26666666666666666
+  },
+  {
+   "i": 1,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "Geriatric Depression Scale",
+   "right": true,
+   "sentence": 5,
+   "of": 15,
+   "share": 0.49,
+   "at": [
+    0.3621,
+    0.472
+   ],
+   "holds an answer": true,
+   "chance": 0.13333333333333333
+  },
+  {
+   "i": 2,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "The older women's emotional state improved.",
+   "right": false,
+   "sentence": 13,
+   "of": 15,
+   "share": 0.216,
+   "at": [
+    0.9052,
+    0.9634
+   ],
+   "holds an answer": true,
+   "chance": 0.3333333333333333
+  },
+  {
+   "i": 3,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "14",
+   "right": true,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.517,
+   "at": [
+    0.153,
+    0.2608
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 4,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "dextrose",
+   "right": true,
+   "sentence": 4,
+   "of": 15,
+   "share": 0.474,
+   "at": [
+    0.2608,
+    0.3621
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 5,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "10",
+   "right": true,
+   "sentence": 2,
+   "of": 14,
+   "share": 0.468,
+   "at": [
+    0.1094,
+    0.1786
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 6,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "7-9 h",
+   "right": false,
+   "sentence": 3,
+   "of": 14,
+   "share": 0.555,
+   "at": [
+    0.1786,
+    0.2545
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 7,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "Passing",
+   "right": true,
+   "sentence": 1,
+   "of": 14,
+   "share": 0.468,
+   "at": [
+    0.0134,
+    0.1094
+   ],
+   "holds an answer": true,
+   "chance": 0.21428571428571427
+  },
+  {
+   "i": 8,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "Saliva",
+   "right": true,
+   "sentence": 5,
+   "of": 14,
+   "share": 0.417,
+   "at": [
+    0.3549,
+    0.3973
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 9,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "1.5 h before each trial",
+   "right": true,
+   "sentence": 4,
+   "of": 14,
+   "share": 0.346,
+   "at": [
+    0.2545,
+    0.3549
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 10,
+   "route": "texts",
+   "n": 3,
+   "part": 0,
+   "said": "0.35 g/kg",
+   "right": true,
+   "sentence": 4,
+   "of": 8,
+   "share": 0.518,
+   "at": [
+    0.3894,
+    0.5842
+   ],
+   "holds an answer": true,
+   "chance": 0.25
+  },
+  {
+   "i": 11,
+   "route": "texts",
+   "n": 3,
+   "part": 0,
+   "said": "A drop in pH level",
+   "right": true,
+   "sentence": 6,
+   "of": 8,
+   "share": 0.645,
+   "at": [
+    0.8053,
+    0.9274
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 12,
+   "route": "texts",
+   "n": 3,
+   "part": 0,
+   "said": "The limited exogenous uptake by the central nervous system (CNS)",
+   "right": true,
+   "sentence": 2,
+   "of": 8,
+   "share": 0.57,
+   "at": [
+    0.198,
+    0.3102
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 15,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "123",
+   "right": true,
+   "sentence": 9,
+   "of": 19,
+   "share": 0.538,
+   "at": [
+    0.435,
+    0.4776
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 16,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "5 g",
+   "right": true,
+   "sentence": 6,
+   "of": 19,
+   "share": 0.434,
+   "at": [
+    0.2758,
+    0.3543
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 17,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "Backward Digit Span",
+   "right": true,
+   "sentence": 7,
+   "of": 19,
+   "share": 0.554,
+   "at": [
+    0.3543,
+    0.4103
+   ],
+   "holds an answer": true,
+   "chance": 0.10526315789473684
+  },
+  {
+   "i": 18,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "half of our 123 participants were vegetarians and half were omnivores.",
+   "right": false,
+   "sentence": 9,
+   "of": 19,
+   "share": 0.549,
+   "at": [
+    0.435,
+    0.4776
+   ],
+   "holds an answer": false,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 19,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "Side effects",
+   "right": true,
+   "sentence": 13,
+   "of": 19,
+   "share": 0.493,
+   "at": [
+    0.6704,
+    0.7422
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 20,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "400 mg/day",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.672,
+   "at": [
+    0.2036,
+    0.3526
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 21,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "Stroop Word-Color Interference test",
+   "right": true,
+   "sentence": 5,
+   "of": 11,
+   "share": 0.517,
+   "at": [
+    0.5714,
+    0.7264
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 22,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "Twelve",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.523,
+   "at": [
+    0.2036,
+    0.3526
+   ],
+   "holds an answer": true,
+   "chance": 0.18181818181818182
+  },
+  {
+   "i": 23,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "7 days",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.452,
+   "at": [
+    0.2036,
+    0.3526
+   ],
+   "holds an answer": true,
+   "chance": 0.18181818181818182
+  },
+  {
+   "i": 24,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "forty-five minutes",
+   "right": true,
+   "sentence": 4,
+   "of": 11,
+   "share": 0.495,
+   "at": [
+    0.5289,
+    0.5714
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 25,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "PFC",
+   "right": true,
+   "sentence": 3,
+   "of": 9,
+   "share": 0.334,
+   "at": [
+    0.4441,
+    0.5431
+   ],
+   "holds an answer": true,
+   "chance": 0.5555555555555556
+  },
+  {
+   "i": 26,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "Thirty (M = 11, F = 19)",
+   "right": true,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.798,
+   "at": [
+    0.0543,
+    0.3578
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 27,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "CR20:20 g/day",
+   "right": false,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.698,
+   "at": [
+    0.0543,
+    0.3578
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 28,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "6 weeks",
+   "right": true,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.63,
+   "at": [
+    0.0543,
+    0.3578
+   ],
+   "holds an answer": true,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 30,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "20",
+   "right": true,
+   "sentence": 2,
+   "of": 10,
+   "share": 0.538,
+   "at": [
+    0.2083,
+    0.4271
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 31,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "Beta-Alanine Supplementation",
+   "right": true,
+   "sentence": 0,
+   "of": 10,
+   "share": 0.451,
+   "at": [
+    0.0,
+    0.0703
+   ],
+   "holds an answer": true,
+   "chance": 0.8
+  },
+  {
+   "i": 32,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "IGF-1",
+   "right": false,
+   "sentence": 5,
+   "of": 10,
+   "share": 0.537,
+   "at": [
+    0.6146,
+    0.7057
+   ],
+   "holds an answer": true,
+   "chance": 0.2
+  },
+  {
+   "i": 33,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "21.5",
+   "right": true,
+   "sentence": 2,
+   "of": 10,
+   "share": 0.743,
+   "at": [
+    0.2083,
+    0.4271
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 34,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "Mathematical processing",
+   "right": true,
+   "sentence": 7,
+   "of": 10,
+   "share": 0.366,
+   "at": [
+    0.7448,
+    0.849
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 35,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "20 g/day",
+   "right": true,
+   "sentence": 4,
+   "of": 18,
+   "share": 0.546,
+   "at": [
+    0.1579,
+    0.2237
+   ],
+   "holds an answer": true,
+   "chance": 0.05555555555555555
+  },
+  {
+   "i": 36,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "Wrist-worn actigraphy",
+   "right": true,
+   "sentence": 5,
+   "of": 18,
+   "share": 0.476,
+   "at": [
+    0.2237,
+    0.2404
+   ],
+   "holds an answer": true,
+   "chance": 0.05555555555555555
+  },
+  {
+   "i": 37,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "The Hooper questionnaire was used to monitor participants' well-being status.",
+   "right": false,
+   "sentence": 6,
+   "of": 18,
+   "share": 0.325,
+   "at": [
+    0.2404,
+    0.2919
+   ],
+   "holds an answer": false,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 38,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "14",
+   "right": true,
+   "sentence": 4,
+   "of": 18,
+   "share": 0.481,
+   "at": [
+    0.1579,
+    0.2237
+   ],
+   "holds an answer": true,
+   "chance": 0.05555555555555555
+  },
+  {
+   "i": 39,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "muscle soreness",
+   "right": true,
+   "sentence": 12,
+   "of": 18,
+   "share": 0.253,
+   "at": [
+    0.6208,
+    0.7572
+   ],
+   "holds an answer": true,
+   "chance": 0.16666666666666666
+  },
+  {
+   "i": 13,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "Brain metabolism",
+   "right": false,
+   "sentence": 2,
+   "of": 9,
+   "share": 0.573,
+   "at": [
+    0.16,
+    0.28
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 14,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "21 h",
+   "right": true,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.773,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 29,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "It reduced deterioration in cognitive performance",
+   "right": false,
+   "sentence": 5,
+   "of": 9,
+   "share": 0.258,
+   "at": [
+    0.5833,
+    0.72
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 40,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "Twenty-nine",
+   "right": true,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.719,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 41,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "0.2 g/kg",
+   "right": true,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.347,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": true,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 42,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "Females",
+   "right": true,
+   "sentence": 6,
+   "of": 9,
+   "share": 0.606,
+   "at": [
+    0.72,
+    0.79
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 43,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "12%",
+   "right": true,
+   "sentence": 8,
+   "of": 9,
+   "share": 0.619,
+   "at": [
+    0.8933,
+    1.0
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 44,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "Psychomotor Vigilance Test (PVT)",
+   "right": true,
+   "sentence": 5,
+   "of": 9,
+   "share": 0.581,
+   "at": [
+    0.5833,
+    0.72
+   ],
+   "holds an answer": true,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 45,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "The OURA\u00ae (Oulu, Finland) ring",
+   "right": true,
+   "sentence": 7,
+   "of": 13,
+   "share": 0.534,
+   "at": [
+    0.5056,
+    0.5556
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 46,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "Twenty-one",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.618,
+   "at": [
+    0.2194,
+    0.3472
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 47,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "Resistance training days",
+   "right": true,
+   "sentence": 0,
+   "of": 13,
+   "share": 0.316,
+   "at": [
+    0.0,
+    0.0694
+   ],
+   "holds an answer": true,
+   "chance": 0.23076923076923078
+  },
+  {
+   "i": 48,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "2x/week",
+   "right": true,
+   "sentence": 5,
+   "of": 13,
+   "share": 0.474,
+   "at": [
+    0.3472,
+    0.4361
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 49,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "5 g creatine + 5 g maltodextrin",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.659,
+   "at": [
+    0.2194,
+    0.3472
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 0,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "24",
+   "right": true,
+   "sentence": 2,
+   "of": 15,
+   "share": 0.373,
+   "at": [
+    0.1074,
+    0.16
+   ],
+   "holds an answer": true,
+   "chance": 0.26666666666666666
+  },
+  {
+   "i": 1,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "Geriatric Depression Scale",
+   "right": true,
+   "sentence": 5,
+   "of": 15,
+   "share": 0.551,
+   "at": [
+    0.3684,
+    0.4737
+   ],
+   "holds an answer": true,
+   "chance": 0.13333333333333333
+  },
+  {
+   "i": 2,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "Muscle strength performance",
+   "right": false,
+   "sentence": 13,
+   "of": 15,
+   "share": 0.278,
+   "at": [
+    0.9074,
+    0.9642
+   ],
+   "holds an answer": true,
+   "chance": 0.3333333333333333
+  },
+  {
+   "i": 3,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "14",
+   "right": true,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.575,
+   "at": [
+    0.16,
+    0.2653
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 4,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "Dextrose at the same dosage",
+   "right": true,
+   "sentence": 4,
+   "of": 15,
+   "share": 0.69,
+   "at": [
+    0.2653,
+    0.3684
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 5,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "Ten",
+   "right": true,
+   "sentence": 2,
+   "of": 14,
+   "share": 0.646,
+   "at": [
+    0.1121,
+    0.1816
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 6,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "7-9 h",
+   "right": false,
+   "sentence": 3,
+   "of": 14,
+   "share": 0.556,
+   "at": [
+    0.1816,
+    0.2601
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 7,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "Rugby passing skill",
+   "right": true,
+   "sentence": 2,
+   "of": 14,
+   "share": 0.384,
+   "at": [
+    0.1121,
+    0.1816
+   ],
+   "holds an answer": true,
+   "chance": 0.21428571428571427
+  },
+  {
+   "i": 8,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "Saliva",
+   "right": true,
+   "sentence": 5,
+   "of": 14,
+   "share": 0.39,
+   "at": [
+    0.3632,
+    0.4013
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 9,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "7-9 h before each trial",
+   "right": false,
+   "sentence": 3,
+   "of": 14,
+   "share": 0.443,
+   "at": [
+    0.1816,
+    0.2601
+   ],
+   "holds an answer": false,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 43,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "5 mg/kg",
+   "right": false,
+   "sentence": 10,
+   "of": 14,
+   "share": 0.248,
+   "at": [
+    0.7152,
+    0.7825
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 10,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "0.35 g/kg",
+   "right": true,
+   "sentence": 4,
+   "of": 8,
+   "share": 0.448,
+   "at": [
+    0.3816,
+    0.5658
+   ],
+   "holds an answer": true,
+   "chance": 0.25
+  },
+  {
+   "i": 11,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "pH level",
+   "right": true,
+   "sentence": 6,
+   "of": 8,
+   "share": 0.753,
+   "at": [
+    0.7993,
+    0.9243
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 12,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "limited exogenous uptake by the central nervous system (CNS)",
+   "right": true,
+   "sentence": 2,
+   "of": 8,
+   "share": 0.558,
+   "at": [
+    0.1974,
+    0.3092
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 14,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "21 h",
+   "right": true,
+   "sentence": 5,
+   "of": 8,
+   "share": 0.778,
+   "at": [
+    0.5658,
+    0.7993
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 40,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "2",
+   "right": false,
+   "sentence": 5,
+   "of": 8,
+   "share": 0.598,
+   "at": [
+    0.5658,
+    0.7993
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 15,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "123",
+   "right": true,
+   "sentence": 9,
+   "of": 19,
+   "share": 0.62,
+   "at": [
+    0.4302,
+    0.4685
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 16,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "5 g",
+   "right": true,
+   "sentence": 6,
+   "of": 19,
+   "share": 0.508,
+   "at": [
+    0.268,
+    0.3468
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 17,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "Backward Digit Span",
+   "right": true,
+   "sentence": 7,
+   "of": 19,
+   "share": 0.73,
+   "at": [
+    0.3468,
+    0.4077
+   ],
+   "holds an answer": true,
+   "chance": 0.10526315789473684
+  },
+  {
+   "i": 18,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "6 weeks",
+   "right": true,
+   "sentence": 6,
+   "of": 19,
+   "share": 0.442,
+   "at": [
+    0.268,
+    0.3468
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 19,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "Side effects",
+   "right": true,
+   "sentence": 13,
+   "of": 19,
+   "share": 0.489,
+   "at": [
+    0.6622,
+    0.7342
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 35,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "5 g",
+   "right": false,
+   "sentence": 6,
+   "of": 19,
+   "share": 0.587,
+   "at": [
+    0.268,
+    0.3468
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 20,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "400 mg/day",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.768,
+   "at": [
+    0.2006,
+    0.3533
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 21,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "Stroop Word-Color Interference Test",
+   "right": true,
+   "sentence": 5,
+   "of": 11,
+   "share": 0.578,
+   "at": [
+    0.5719,
+    0.7246
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 22,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "twelve",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.628,
+   "at": [
+    0.2006,
+    0.3533
+   ],
+   "holds an answer": true,
+   "chance": 0.18181818181818182
+  },
+  {
+   "i": 23,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "7",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.616,
+   "at": [
+    0.2006,
+    0.3533
+   ],
+   "holds an answer": true,
+   "chance": 0.18181818181818182
+  },
+  {
+   "i": 24,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "45 minutes",
+   "right": true,
+   "sentence": 4,
+   "of": 11,
+   "share": 0.387,
+   "at": [
+    0.5269,
+    0.5719
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 25,
+   "route": "memories",
+   "n": 6,
+   "part": 0,
+   "said": "Prefrontal cortex",
+   "right": true,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.382,
+   "at": [
+    0.0538,
+    0.3544
+   ],
+   "holds an answer": true,
+   "chance": 0.5555555555555556
+  },
+  {
+   "i": 26,
+   "route": "memories",
+   "n": 6,
+   "part": 0,
+   "said": "30",
+   "right": true,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.824,
+   "at": [
+    0.0538,
+    0.3544
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 27,
+   "route": "memories",
+   "n": 6,
+   "part": 0,
+   "said": "CR20:20 g/day",
+   "right": false,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.812,
+   "at": [
+    0.0538,
+    0.3544
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 28,
+   "route": "memories",
+   "n": 6,
+   "part": 0,
+   "said": "6 weeks",
+   "right": true,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.635,
+   "at": [
+    0.0538,
+    0.3544
+   ],
+   "holds an answer": true,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 29,
+   "route": "memories",
+   "n": 6,
+   "part": 0,
+   "said": "decreased relative PFC O2Hb",
+   "right": false,
+   "sentence": 7,
+   "of": 9,
+   "share": 0.409,
+   "at": [
+    0.7975,
+    0.9146
+   ],
+   "holds an answer": false,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 30,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "Twenty",
+   "right": true,
+   "sentence": 2,
+   "of": 10,
+   "share": 0.752,
+   "at": [
+    0.2168,
+    0.4362
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 31,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "Creatine",
+   "right": false,
+   "sentence": 1,
+   "of": 10,
+   "share": 0.447,
+   "at": [
+    0.0765,
+    0.2168
+   ],
+   "holds an answer": true,
+   "chance": 0.8
+  },
+  {
+   "i": 32,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "testosterone",
+   "right": true,
+   "sentence": 5,
+   "of": 10,
+   "share": 0.434,
+   "at": [
+    0.625,
+    0.7117
+   ],
+   "holds an answer": true,
+   "chance": 0.2
+  },
+  {
+   "i": 33,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "21.5 \u00b1 1.5 yrs",
+   "right": true,
+   "sentence": 2,
+   "of": 10,
+   "share": 0.843,
+   "at": [
+    0.2168,
+    0.4362
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 34,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "Mathematical performance",
+   "right": false,
+   "sentence": 7,
+   "of": 10,
+   "share": 0.232,
+   "at": [
+    0.75,
+    0.852
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 36,
+   "route": "memories",
+   "n": 8,
+   "part": 0,
+   "said": "wrist-worn actigraphy",
+   "right": true,
+   "sentence": 5,
+   "of": 18,
+   "share": 0.479,
+   "at": [
+    0.2247,
+    0.2426
+   ],
+   "holds an answer": true,
+   "chance": 0.05555555555555555
+  },
+  {
+   "i": 37,
+   "route": "memories",
+   "n": 8,
+   "part": 0,
+   "said": "The test measured cognitive function of the physically active men.",
+   "right": false,
+   "sentence": 8,
+   "of": 18,
+   "share": 0.131,
+   "at": [
+    0.3567,
+    0.3876
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 38,
+   "route": "memories",
+   "n": 8,
+   "part": 0,
+   "said": "14",
+   "right": true,
+   "sentence": 4,
+   "of": 18,
+   "share": 0.557,
+   "at": [
+    0.157,
+    0.2247
+   ],
+   "holds an answer": true,
+   "chance": 0.05555555555555555
+  },
+  {
+   "i": 13,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "cognitive performance outcomes",
+   "right": false,
+   "sentence": 3,
+   "of": 9,
+   "share": 0.299,
+   "at": [
+    0.2866,
+    0.3713
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 41,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "0.35 g/kg",
+   "right": false,
+   "sentence": 2,
+   "of": 9,
+   "share": 0.433,
+   "at": [
+    0.1661,
+    0.2866
+   ],
+   "holds an answer": false,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 42,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "Females",
+   "right": true,
+   "sentence": 6,
+   "of": 9,
+   "share": 0.745,
+   "at": [
+    0.7199,
+    0.7883
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 44,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "Psychomotor Vigilance Test (PVT)",
+   "right": true,
+   "sentence": 5,
+   "of": 9,
+   "share": 0.71,
+   "at": [
+    0.5831,
+    0.7199
+   ],
+   "holds an answer": true,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 39,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "No significant changes in TONAL\u00ae strength score over time",
+   "right": false,
+   "sentence": 10,
+   "of": 13,
+   "share": 0.353,
+   "at": [
+    0.6839,
+    0.7657
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 45,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "TONAL\u00ae ring",
+   "right": true,
+   "sentence": 7,
+   "of": 13,
+   "share": 0.291,
+   "at": [
+    0.5014,
+    0.5559
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 46,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "Twenty-one",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.749,
+   "at": [
+    0.2125,
+    0.3433
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 47,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "training days",
+   "right": true,
+   "sentence": 8,
+   "of": 13,
+   "share": 0.325,
+   "at": [
+    0.5559,
+    0.6349
+   ],
+   "holds an answer": true,
+   "chance": 0.23076923076923078
+  },
+  {
+   "i": 48,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "2x/week",
+   "right": true,
+   "sentence": 5,
+   "of": 13,
+   "share": 0.495,
+   "at": [
+    0.3433,
+    0.4305
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 49,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "5 g maltodextrin",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.669,
+   "at": [
+    0.2125,
+    0.3433
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 3,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "2",
+   "right": false,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.518,
+   "at": [
+    0.153,
+    0.2608
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 19,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "Creatine supplementation",
+   "right": false,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.186,
+   "at": [
+    0.153,
+    0.2608
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 37,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "Strength training",
+   "right": false,
+   "sentence": 5,
+   "of": 15,
+   "share": 0.494,
+   "at": [
+    0.3621,
+    0.472
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 38,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "14",
+   "right": true,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.428,
+   "at": [
+    0.153,
+    0.2608
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 5,
+   "route": "notes",
+   "n": 2,
+   "part": 0,
+   "said": "100",
+   "right": false,
+   "sentence": 2,
+   "of": 14,
+   "share": 0.504,
+   "at": [
+    0.1094,
+    0.1786
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 6,
+   "route": "notes",
+   "n": 2,
+   "part": 0,
+   "said": "12 hours",
+   "right": false,
+   "sentence": 3,
+   "of": 14,
+   "share": 0.48,
+   "at": [
+    0.1786,
+    0.2545
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 7,
+   "route": "notes",
+   "n": 2,
+   "part": 0,
+   "said": "Passing",
+   "right": true,
+   "sentence": 1,
+   "of": 14,
+   "share": 0.468,
+   "at": [
+    0.0134,
+    0.1094
+   ],
+   "holds an answer": true,
+   "chance": 0.21428571428571427
+  },
+  {
+   "i": 8,
+   "route": "notes",
+   "n": 2,
+   "part": 0,
+   "said": "Salivary free cortisol and testosterone",
+   "right": false,
+   "sentence": 5,
+   "of": 14,
+   "share": 0.454,
+   "at": [
+    0.3549,
+    0.3973
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 9,
+   "route": "notes",
+   "n": 2,
+   "part": 0,
+   "said": "1 hour",
+   "right": false,
+   "sentence": 3,
+   "of": 14,
+   "share": 0.314,
+   "at": [
+    0.1786,
+    0.2545
+   ],
+   "holds an answer": false,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 36,
+   "route": "notes",
+   "n": 2,
+   "part": 0,
+   "said": "With or without acute caffeine or creatine supplementation",
+   "right": false,
+   "sentence": 1,
+   "of": 14,
+   "share": 0.393,
+   "at": [
+    0.0134,
+    0.1094
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 44,
+   "route": "notes",
+   "n": 2,
+   "part": 0,
+   "said": "Repeated rugby passing skill",
+   "right": false,
+   "sentence": 1,
+   "of": 14,
+   "share": 0.437,
+   "at": [
+    0.0134,
+    0.1094
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 12,
+   "route": "notes",
+   "n": 3,
+   "part": 0,
+   "said": "Long-term diet of weeks",
+   "right": false,
+   "sentence": 2,
+   "of": 8,
+   "share": 0.527,
+   "at": [
+    0.198,
+    0.3102
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 13,
+   "route": "notes",
+   "n": 3,
+   "part": 0,
+   "said": "During sleep deprivation",
+   "right": false,
+   "sentence": 5,
+   "of": 8,
+   "share": 0.397,
+   "at": [
+    0.5842,
+    0.8053
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 1,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "Raven's Advanced Progressive Matrices (RAPM)",
+   "right": false,
+   "sentence": 7,
+   "of": 19,
+   "share": 0.601,
+   "at": [
+    0.3543,
+    0.4103
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 16,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "5 g",
+   "right": true,
+   "sentence": 6,
+   "of": 19,
+   "share": 0.434,
+   "at": [
+    0.2758,
+    0.3543
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 17,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "Backward Digit Span",
+   "right": true,
+   "sentence": 7,
+   "of": 19,
+   "share": 0.554,
+   "at": [
+    0.3543,
+    0.4103
+   ],
+   "holds an answer": true,
+   "chance": 0.10526315789473684
+  },
+  {
+   "i": 18,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "6 weeks",
+   "right": true,
+   "sentence": 6,
+   "of": 19,
+   "share": 0.38,
+   "at": [
+    0.2758,
+    0.3543
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 22,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "123",
+   "right": false,
+   "sentence": 9,
+   "of": 19,
+   "share": 0.542,
+   "at": [
+    0.435,
+    0.4776
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 21,
+   "route": "notes",
+   "n": 5,
+   "part": 0,
+   "said": "Exercise performance",
+   "right": false,
+   "sentence": 5,
+   "of": 11,
+   "share": 0.264,
+   "at": [
+    0.5714,
+    0.7264
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 24,
+   "route": "notes",
+   "n": 5,
+   "part": 0,
+   "said": "1 week",
+   "right": false,
+   "sentence": 4,
+   "of": 11,
+   "share": 0.335,
+   "at": [
+    0.5289,
+    0.5714
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 4,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "10 g/day",
+   "right": false,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.708,
+   "at": [
+    0.0543,
+    0.3578
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 25,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "PFC",
+   "right": true,
+   "sentence": 3,
+   "of": 9,
+   "share": 0.334,
+   "at": [
+    0.4441,
+    0.5431
+   ],
+   "holds an answer": true,
+   "chance": 0.5555555555555556
+  },
+  {
+   "i": 26,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "30",
+   "right": true,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.715,
+   "at": [
+    0.0543,
+    0.3578
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 0,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "4 weeks",
+   "right": false,
+   "sentence": 1,
+   "of": 10,
+   "share": 0.306,
+   "at": [
+    0.0703,
+    0.2083
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 20,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "6.4 g/day",
+   "right": false,
+   "sentence": 3,
+   "of": 10,
+   "share": 0.476,
+   "at": [
+    0.4271,
+    0.5052
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 23,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "7 days",
+   "right": true,
+   "sentence": 1,
+   "of": 10,
+   "share": 0.258,
+   "at": [
+    0.0703,
+    0.2083
+   ],
+   "holds an answer": null,
+   "chance": 0.1
+  },
+  {
+   "i": 27,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "0.3 g/kg/day",
+   "right": false,
+   "sentence": 4,
+   "of": 10,
+   "share": 0.477,
+   "at": [
+    0.5052,
+    0.6146
+   ],
+   "holds an answer": null,
+   "chance": 0.1
+  },
+  {
+   "i": 28,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "7 days",
+   "right": false,
+   "sentence": 1,
+   "of": 10,
+   "share": 0.258,
+   "at": [
+    0.0703,
+    0.2083
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 30,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "100",
+   "right": false,
+   "sentence": 2,
+   "of": 10,
+   "share": 0.45,
+   "at": [
+    0.2083,
+    0.4271
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 31,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "Beta-alanine",
+   "right": true,
+   "sentence": 0,
+   "of": 10,
+   "share": 0.45,
+   "at": [
+    0.0,
+    0.0703
+   ],
+   "holds an answer": true,
+   "chance": 0.8
+  },
+  {
+   "i": 32,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "Creatine",
+   "right": false,
+   "sentence": 5,
+   "of": 10,
+   "share": 0.357,
+   "at": [
+    0.6146,
+    0.7057
+   ],
+   "holds an answer": true,
+   "chance": 0.2
+  },
+  {
+   "i": 33,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "The average age of the military personnel was 25 years old.",
+   "right": false,
+   "sentence": 2,
+   "of": 10,
+   "share": 0.595,
+   "at": [
+    0.2083,
+    0.4271
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 34,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "Physical performance",
+   "right": false,
+   "sentence": 7,
+   "of": 10,
+   "share": 0.241,
+   "at": [
+    0.7448,
+    0.849
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 35,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "0.3 g/kg/day",
+   "right": false,
+   "sentence": 4,
+   "of": 10,
+   "share": 0.424,
+   "at": [
+    0.5052,
+    0.6146
+   ],
+   "holds an answer": null,
+   "chance": 0.1
+  },
+  {
+   "i": 2,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "CrM",
+   "right": false,
+   "sentence": 12,
+   "of": 18,
+   "share": 0.146,
+   "at": [
+    0.6208,
+    0.7572
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 10,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "0.2 g/kg",
+   "right": false,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.328,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": false,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 11,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "Sleep deprivation-induced deterioration in cognitive performance",
+   "right": false,
+   "sentence": 0,
+   "of": 9,
+   "share": 0.261,
+   "at": [
+    0.0,
+    0.07
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 14,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "12 hours",
+   "right": false,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.718,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 15,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "100",
+   "right": false,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.732,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 29,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "It reduced the deterioration in cognitive performance.",
+   "right": false,
+   "sentence": 5,
+   "of": 9,
+   "share": 0.243,
+   "at": [
+    0.5833,
+    0.72
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 40,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "10",
+   "right": false,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.715,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 41,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "0.2 g/kg",
+   "right": true,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.347,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": true,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 42,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "Males",
+   "right": false,
+   "sentence": 6,
+   "of": 9,
+   "share": 0.61,
+   "at": [
+    0.72,
+    0.79
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 43,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "0.2 g/kg",
+   "right": false,
+   "sentence": 8,
+   "of": 9,
+   "share": 0.309,
+   "at": [
+    0.8933,
+    1.0
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 39,
+   "route": "notes",
+   "n": 10,
+   "part": 0,
+   "said": "Total sleep duration",
+   "right": false,
+   "sentence": 11,
+   "of": 13,
+   "share": 0.257,
+   "at": [
+    0.7667,
+    0.9556
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 45,
+   "route": "notes",
+   "n": 10,
+   "part": 0,
+   "said": "Creatine",
+   "right": false,
+   "sentence": 7,
+   "of": 13,
+   "share": 0.258,
+   "at": [
+    0.5056,
+    0.5556
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 46,
+   "route": "notes",
+   "n": 10,
+   "part": 0,
+   "said": "1",
+   "right": false,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.606,
+   "at": [
+    0.2194,
+    0.3472
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 47,
+   "route": "notes",
+   "n": 10,
+   "part": 0,
+   "said": "Resistance training days",
+   "right": true,
+   "sentence": 0,
+   "of": 13,
+   "share": 0.316,
+   "at": [
+    0.0,
+    0.0694
+   ],
+   "holds an answer": true,
+   "chance": 0.23076923076923078
+  },
+  {
+   "i": 48,
+   "route": "notes",
+   "n": 10,
+   "part": 0,
+   "said": "On resistance training days",
+   "right": false,
+   "sentence": 5,
+   "of": 13,
+   "share": 0.329,
+   "at": [
+    0.3472,
+    0.4361
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 49,
+   "route": "notes",
+   "n": 10,
+   "part": 0,
+   "said": "Creatine",
+   "right": false,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.379,
+   "at": [
+    0.2194,
+    0.3472
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 0,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "24 weeks",
+   "right": true,
+   "sentence": 2,
+   "of": 15,
+   "share": 0.363,
+   "at": [
+    0.1078,
+    0.153
+   ],
+   "holds an answer": true,
+   "chance": 0.26666666666666666
+  },
+  {
+   "i": 1,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "Geriatric Depression Scale",
+   "right": true,
+   "sentence": 5,
+   "of": 15,
+   "share": 0.49,
+   "at": [
+    0.3621,
+    0.472
+   ],
+   "holds an answer": true,
+   "chance": 0.13333333333333333
+  },
+  {
+   "i": 2,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "The older women's emotional state improved.",
+   "right": false,
+   "sentence": 13,
+   "of": 15,
+   "share": 0.216,
+   "at": [
+    0.9052,
+    0.9634
+   ],
+   "holds an answer": true,
+   "chance": 0.3333333333333333
+  },
+  {
+   "i": 3,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "14",
+   "right": true,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.517,
+   "at": [
+    0.153,
+    0.2608
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 4,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "dextrose",
+   "right": true,
+   "sentence": 4,
+   "of": 15,
+   "share": 0.474,
+   "at": [
+    0.2608,
+    0.3621
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 5,
+   "route": "keywords",
+   "n": 2,
+   "part": 0,
+   "said": "10",
+   "right": true,
+   "sentence": 2,
+   "of": 14,
+   "share": 0.468,
+   "at": [
+    0.1094,
+    0.1786
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 6,
+   "route": "keywords",
+   "n": 2,
+   "part": 0,
+   "said": "7-9 h",
+   "right": false,
+   "sentence": 3,
+   "of": 14,
+   "share": 0.555,
+   "at": [
+    0.1786,
+    0.2545
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 7,
+   "route": "keywords",
+   "n": 2,
+   "part": 0,
+   "said": "Passing",
+   "right": true,
+   "sentence": 1,
+   "of": 14,
+   "share": 0.468,
+   "at": [
+    0.0134,
+    0.1094
+   ],
+   "holds an answer": true,
+   "chance": 0.21428571428571427
+  },
+  {
+   "i": 8,
+   "route": "keywords",
+   "n": 2,
+   "part": 0,
+   "said": "Saliva",
+   "right": true,
+   "sentence": 5,
+   "of": 14,
+   "share": 0.417,
+   "at": [
+    0.3549,
+    0.3973
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 9,
+   "route": "keywords",
+   "n": 2,
+   "part": 0,
+   "said": "1.5 h before each trial",
+   "right": true,
+   "sentence": 4,
+   "of": 14,
+   "share": 0.346,
+   "at": [
+    0.2545,
+    0.3549
+   ],
+   "holds an answer": true,
+   "chance": 0.07142857142857142
+  },
+  {
+   "i": 10,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "0.35 g/kg",
+   "right": true,
+   "sentence": 4,
+   "of": 8,
+   "share": 0.518,
+   "at": [
+    0.3894,
+    0.5842
+   ],
+   "holds an answer": true,
+   "chance": 0.25
+  },
+  {
+   "i": 11,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "A drop in pH level",
+   "right": true,
+   "sentence": 6,
+   "of": 8,
+   "share": 0.645,
+   "at": [
+    0.8053,
+    0.9274
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 12,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "The limited exogenous uptake by the central nervous system (CNS)",
+   "right": true,
+   "sentence": 2,
+   "of": 8,
+   "share": 0.57,
+   "at": [
+    0.198,
+    0.3102
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 14,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "21 hours",
+   "right": true,
+   "sentence": 5,
+   "of": 8,
+   "share": 0.706,
+   "at": [
+    0.5842,
+    0.8053
+   ],
+   "holds an answer": true,
+   "chance": 0.125
+  },
+  {
+   "i": 15,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "123",
+   "right": true,
+   "sentence": 9,
+   "of": 19,
+   "share": 0.538,
+   "at": [
+    0.435,
+    0.4776
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 16,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "5 g",
+   "right": true,
+   "sentence": 6,
+   "of": 19,
+   "share": 0.434,
+   "at": [
+    0.2758,
+    0.3543
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 17,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "Backward Digit Span",
+   "right": true,
+   "sentence": 7,
+   "of": 19,
+   "share": 0.554,
+   "at": [
+    0.3543,
+    0.4103
+   ],
+   "holds an answer": true,
+   "chance": 0.10526315789473684
+  },
+  {
+   "i": 18,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "half of our 123 participants were vegetarians and half were omnivores.",
+   "right": false,
+   "sentence": 9,
+   "of": 19,
+   "share": 0.549,
+   "at": [
+    0.435,
+    0.4776
+   ],
+   "holds an answer": false,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 19,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "Side effects",
+   "right": true,
+   "sentence": 13,
+   "of": 19,
+   "share": 0.493,
+   "at": [
+    0.6704,
+    0.7422
+   ],
+   "holds an answer": true,
+   "chance": 0.05263157894736842
+  },
+  {
+   "i": 48,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "Half of the participants were vegetarians and half were omnivores.",
+   "right": false,
+   "sentence": 9,
+   "of": 19,
+   "share": 0.548,
+   "at": [
+    0.435,
+    0.4776
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 20,
+   "route": "keywords",
+   "n": 5,
+   "part": 0,
+   "said": "400 mg/day",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.672,
+   "at": [
+    0.2036,
+    0.3526
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 21,
+   "route": "keywords",
+   "n": 5,
+   "part": 0,
+   "said": "Stroop Word-Color Interference test",
+   "right": true,
+   "sentence": 5,
+   "of": 11,
+   "share": 0.517,
+   "at": [
+    0.5714,
+    0.7264
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 22,
+   "route": "keywords",
+   "n": 5,
+   "part": 0,
+   "said": "Twelve",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.523,
+   "at": [
+    0.2036,
+    0.3526
+   ],
+   "holds an answer": true,
+   "chance": 0.18181818181818182
+  },
+  {
+   "i": 23,
+   "route": "keywords",
+   "n": 5,
+   "part": 0,
+   "said": "7 days",
+   "right": true,
+   "sentence": 2,
+   "of": 11,
+   "share": 0.452,
+   "at": [
+    0.2036,
+    0.3526
+   ],
+   "holds an answer": true,
+   "chance": 0.18181818181818182
+  },
+  {
+   "i": 24,
+   "route": "keywords",
+   "n": 5,
+   "part": 0,
+   "said": "forty-five minutes",
+   "right": true,
+   "sentence": 4,
+   "of": 11,
+   "share": 0.495,
+   "at": [
+    0.5289,
+    0.5714
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 25,
+   "route": "keywords",
+   "n": 6,
+   "part": 0,
+   "said": "PFC",
+   "right": true,
+   "sentence": 3,
+   "of": 9,
+   "share": 0.334,
+   "at": [
+    0.4441,
+    0.5431
+   ],
+   "holds an answer": true,
+   "chance": 0.5555555555555556
+  },
+  {
+   "i": 26,
+   "route": "keywords",
+   "n": 6,
+   "part": 0,
+   "said": "Thirty (M = 11, F = 19)",
+   "right": true,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.798,
+   "at": [
+    0.0543,
+    0.3578
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 27,
+   "route": "keywords",
+   "n": 6,
+   "part": 0,
+   "said": "CR20:20 g/day",
+   "right": false,
+   "sentence": 1,
+   "of": 9,
+   "share": 0.698,
+   "at": [
+    0.0543,
+    0.3578
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 29,
+   "route": "keywords",
+   "n": 6,
+   "part": 0,
+   "said": "There was a trend for decreased relative PFC O2Hb in the CR10 group versus the",
+   "right": false,
+   "sentence": 7,
+   "of": 9,
+   "share": 0.505,
+   "at": [
+    0.7955,
+    0.9137
+   ],
+   "holds an answer": false,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 30,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "20",
+   "right": true,
+   "sentence": 2,
+   "of": 10,
+   "share": 0.538,
+   "at": [
+    0.2083,
+    0.4271
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 31,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "Beta-Alanine Supplementation",
+   "right": true,
+   "sentence": 0,
+   "of": 10,
+   "share": 0.451,
+   "at": [
+    0.0,
+    0.0703
+   ],
+   "holds an answer": true,
+   "chance": 0.8
+  },
+  {
+   "i": 32,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "IGF-1",
+   "right": false,
+   "sentence": 5,
+   "of": 10,
+   "share": 0.537,
+   "at": [
+    0.6146,
+    0.7057
+   ],
+   "holds an answer": true,
+   "chance": 0.2
+  },
+  {
+   "i": 33,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "21.5",
+   "right": true,
+   "sentence": 2,
+   "of": 10,
+   "share": 0.743,
+   "at": [
+    0.2083,
+    0.4271
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 34,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "Mathematical processing",
+   "right": true,
+   "sentence": 7,
+   "of": 10,
+   "share": 0.366,
+   "at": [
+    0.7448,
+    0.849
+   ],
+   "holds an answer": true,
+   "chance": 0.1
+  },
+  {
+   "i": 28,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "7 days",
+   "right": false,
+   "sentence": 4,
+   "of": 18,
+   "share": 0.355,
+   "at": [
+    0.1579,
+    0.2237
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 35,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "20 g/day",
+   "right": true,
+   "sentence": 4,
+   "of": 18,
+   "share": 0.546,
+   "at": [
+    0.1579,
+    0.2237
+   ],
+   "holds an answer": true,
+   "chance": 0.05555555555555555
+  },
+  {
+   "i": 36,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "Wrist-worn actigraphy",
+   "right": true,
+   "sentence": 5,
+   "of": 18,
+   "share": 0.476,
+   "at": [
+    0.2237,
+    0.2404
+   ],
+   "holds an answer": true,
+   "chance": 0.05555555555555555
+  },
+  {
+   "i": 37,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "The Hooper questionnaire was used to monitor participants' well-being status.",
+   "right": false,
+   "sentence": 6,
+   "of": 18,
+   "share": 0.325,
+   "at": [
+    0.2404,
+    0.2919
+   ],
+   "holds an answer": false,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 38,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "14",
+   "right": true,
+   "sentence": 4,
+   "of": 18,
+   "share": 0.481,
+   "at": [
+    0.1579,
+    0.2237
+   ],
+   "holds an answer": true,
+   "chance": 0.05555555555555555
+  },
+  {
+   "i": 39,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "muscle soreness",
+   "right": true,
+   "sentence": 12,
+   "of": 18,
+   "share": 0.253,
+   "at": [
+    0.6208,
+    0.7572
+   ],
+   "holds an answer": true,
+   "chance": 0.16666666666666666
+  },
+  {
+   "i": 13,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "Brain metabolism",
+   "right": false,
+   "sentence": 2,
+   "of": 9,
+   "share": 0.573,
+   "at": [
+    0.16,
+    0.28
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 40,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "Twenty-nine",
+   "right": true,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.719,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 41,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "0.2 g/kg",
+   "right": true,
+   "sentence": 4,
+   "of": 9,
+   "share": 0.347,
+   "at": [
+    0.3667,
+    0.5833
+   ],
+   "holds an answer": true,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 42,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "Females",
+   "right": true,
+   "sentence": 6,
+   "of": 9,
+   "share": 0.606,
+   "at": [
+    0.72,
+    0.79
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 43,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "12%",
+   "right": true,
+   "sentence": 8,
+   "of": 9,
+   "share": 0.619,
+   "at": [
+    0.8933,
+    1.0
+   ],
+   "holds an answer": true,
+   "chance": 0.1111111111111111
+  },
+  {
+   "i": 44,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "Psychomotor Vigilance Test (PVT)",
+   "right": true,
+   "sentence": 5,
+   "of": 9,
+   "share": 0.581,
+   "at": [
+    0.5833,
+    0.72
+   ],
+   "holds an answer": true,
+   "chance": 0.2222222222222222
+  },
+  {
+   "i": 45,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "The OURA\u00ae (Oulu, Finland) ring",
+   "right": true,
+   "sentence": 7,
+   "of": 13,
+   "share": 0.534,
+   "at": [
+    0.5056,
+    0.5556
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 46,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "Twenty-one",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.618,
+   "at": [
+    0.2194,
+    0.3472
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 47,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "Resistance training days",
+   "right": true,
+   "sentence": 0,
+   "of": 13,
+   "share": 0.316,
+   "at": [
+    0.0,
+    0.0694
+   ],
+   "holds an answer": true,
+   "chance": 0.23076923076923078
+  },
+  {
+   "i": 49,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "5 g creatine + 5 g maltodextrin",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.659,
+   "at": [
+    0.2194,
+    0.3472
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  }
+ ]
+}

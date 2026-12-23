@@ -1,0 +1,402 @@
+[
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "Who took part",
+  "said": "older women",
+  "ll": -1.712,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "How many",
+  "said": "14",
+  "ll": -0.193,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "How much creatine",
+  "said": "4 g/d",
+  "ll": -1.652,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "For how long",
+  "said": "5 days",
+  "ll": -0.975,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "What it did",
+  "said": "no significant differences were observed",
+  "ll": -2.812,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "Who took part",
+  "said": "Ten elite rugby players",
+  "ll": -1.475,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "How many",
+  "said": "Ten elite rugby players",
+  "ll": -1.816,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "How much creatine",
+  "said": "5 mg/kg",
+  "ll": -0.613,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "For how long",
+  "said": "5 mg/kg",
+  "ll": -0.636,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "What it did",
+  "said": "elevated",
+  "ll": -1.728,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "Who took part",
+  "said": "Two subjects",
+  "ll": -3.127,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "How many",
+  "said": "21",
+  "ll": -2.798,
+  "right": null
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "How much creatine",
+  "said": "0.35 g/kg",
+  "ll": -0.112,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "For how long",
+  "said": "21 h",
+  "ll": -2.125,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "What it did",
+  "said": "improves cognitive performance",
+  "ll": -2.255,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "Who took part",
+  "said": "123 participants",
+  "ll": -2.394,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "How many",
+  "said": "123",
+  "ll": -0.187,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "How much creatine",
+  "said": "5 g",
+  "ll": -0.186,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "For how long",
+  "said": "6 weeks",
+  "ll": -0.107,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "What it did",
+  "said": "small beneficial effect",
+  "ll": -1.339,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "Who took part",
+  "said": "Twelve resistance-trained male athletes",
+  "ll": -1.203,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "How many",
+  "said": "Twelve",
+  "ll": -0.958,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "How much creatine",
+  "said": "5 g/day",
+  "ll": -0.487,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "For how long",
+  "said": "7 days",
+  "ll": -0.214,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "What it did",
+  "said": "enhanced cognitive function",
+  "ll": -2.414,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "Who took part",
+  "said": "Thirty (M = 11, F = 19) participants",
+  "ll": -2.408,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "How many",
+  "said": "30",
+  "ll": -1.11,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "How much creatine",
+  "said": "10 g/day",
+  "ll": -1.477,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "For how long",
+  "said": "6 weeks",
+  "ll": -0.128,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "What it did",
+  "said": "no significant effect",
+  "ll": -1.67,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "Who took part",
+  "said": "Twenty male military personnel",
+  "ll": -0.606,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "How many",
+  "said": "Twenty male military personnel",
+  "ll": -1.764,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "How much creatine",
+  "said": "6.4 g/day",
+  "ll": -0.211,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "For how long",
+  "said": "28 days",
+  "ll": -1.159,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "What it did",
+  "said": "There was a significant improvement in physical performance and mathematical pr",
+  "ll": -30.033,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "Who took part",
+  "said": "14 physically active men",
+  "ll": -1.078,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "How many",
+  "said": "14",
+  "ll": -0.109,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "How much creatine",
+  "said": "20 g/day",
+  "ll": -0.58,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "For how long",
+  "said": "7 days",
+  "ll": -0.207,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "What it did",
+  "said": "improved sleep quality",
+  "ll": -2.197,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "Who took part",
+  "said": "Twenty-nine healthy subjects",
+  "ll": -0.766,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "How many",
+  "said": "Twenty-nine",
+  "ll": -0.632,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "How much creatine",
+  "said": "0.35 g/kg",
+  "ll": -0.631,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "For how long",
+  "said": "21 h",
+  "ll": -1.137,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "What it did",
+  "said": "reduced deterioration in cognitive performance",
+  "ll": -2.516,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "Who took part",
+  "said": "Twenty-one participants",
+  "ll": -0.8,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "How many",
+  "said": "Twenty-one",
+  "ll": -1.066,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "How much creatine",
+  "said": "5 g maltodextrin",
+  "ll": -1.441,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "For how long",
+  "said": "6 weeks",
+  "ll": -0.102,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "What it did",
+  "said": "significant increases in TONAL® strength score over time",
+  "ll": -2.59,
+  "right": true
+ }
+]

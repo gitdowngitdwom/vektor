@@ -1,0 +1,22 @@
+{
+ "out": "runs/vote-level",
+ "team": "SLSLSLSLSL",
+ "all": "",
+ "memory": "S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt",
+ "only_memory": true,
+ "level": "",
+ "rules": "mean,product,evidence,effect,trust:1:0",
+ "prompt": "Q=three,S=three,L=three",
+ "split": "watch",
+ "watch": 48,
+ "rotations": 2,
+ "topic": "same",
+ "groups": 20,
+ "batch": 2,
+ "try_prompts": "",
+ "check": false,
+ "max_bytes": 80,
+ "cpu": false,
+ "bf16": false,
+ "seed": 0
+}

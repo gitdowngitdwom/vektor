@@ -1,0 +1,42 @@
+{"step": 0, "held-out answer loss": 7.390486717224121}
+{"step": 0, "held-out answer loss": 7.390486717224121}
+{"step": 25, "answer loss": 7.084662455320358, "s_per_step": 3.135123405456543, "gradient norm": 154.234375}
+{"step": 50, "answer loss": 3.539622341245413, "s_per_step": 3.1137936449050905, "gradient norm": 22207.185546875}
+{"step": 75, "answer loss": 4.263324267566204, "s_per_step": 3.104323787689209, "gradient norm": 528.67919921875}
+{"step": 100, "answer loss": 6.378636656999588, "s_per_step": 3.064924521446228, "gradient norm": 534.4081420898438, "held-out answer loss": 4.037139475345612}
+{"step": 125, "answer loss": 3.385580530166626, "s_per_step": 3.138674184799194, "gradient norm": 153.86819458007812}
+{"step": 150, "answer loss": 2.760049750506878, "s_per_step": 3.145508325894674, "gradient norm": 160.82144165039062}
+{"step": 175, "answer loss": 2.449970060875639, "s_per_step": 3.1634304564339772, "gradient norm": 94.68486785888672}
+{"step": 200, "answer loss": 2.20441128924489, "s_per_step": 3.1597449696063995, "gradient norm": 150.03756713867188, "held-out answer loss": 1.8424743016560872}
+{"step": 225, "answer loss": 2.2971431992948057, "s_per_step": 3.1952001561058894, "gradient norm": 16.803665161132812}
+{"step": 250, "answer loss": 2.07341934915632, "s_per_step": 3.1846281604766844, "gradient norm": 26.337739944458008}
+{"step": 275, "answer loss": 2.110943714398891, "s_per_step": 3.1777776579423382, "gradient norm": 20.149372100830078}
+{"step": 300, "answer loss": 2.1077914689667523, "s_per_step": 3.1745856364568072, "gradient norm": 18.20664405822754, "held-out answer loss": 1.7586886684099834}
+{"step": 325, "answer loss": 1.864603593237698, "s_per_step": 3.199330745110145, "gradient norm": 16.424972534179688}
+{"step": 350, "answer loss": 2.0094900191389025, "s_per_step": 3.194781334740775, "gradient norm": 50.77422332763672}
+{"step": 375, "answer loss": 1.8945060857385396, "s_per_step": 3.187168867111206, "gradient norm": 50.513370513916016}
+{"step": 400, "answer loss": 2.011059813722968, "s_per_step": 3.1795682173967363, "gradient norm": 12.195779800415039, "held-out answer loss": 1.7204374074935913}
+{"step": 425, "answer loss": 1.8879131481051445, "s_per_step": 3.190526438320384, "gradient norm": 17.225322723388672}
+{"step": 450, "answer loss": 1.8820875351130963, "s_per_step": 3.1914240487416587, "gradient norm": 21.309118270874023}
+{"step": 475, "answer loss": 1.8761732090264558, "s_per_step": 3.1873023454766525, "gradient norm": 10.514286994934082}
+{"step": 500, "answer loss": 1.9270071896910668, "s_per_step": 3.1869605622291566, "gradient norm": 27.091705322265625, "held-out answer loss": 1.6597017447153728}
+{"step": 525, "answer loss": 1.7011507275700568, "s_per_step": 3.1956686537606376, "gradient norm": 16.916749954223633}
+{"step": 550, "answer loss": 1.8769914278388022, "s_per_step": 3.191383992975408, "gradient norm": 21.305315017700195}
+{"step": 575, "answer loss": 1.7639829434454442, "s_per_step": 3.1928596015598463, "gradient norm": 12.571089744567871}
+{"step": 600, "answer loss": 1.763615968003869, "s_per_step": 3.1912587519486744, "gradient norm": 16.748291015625, "held-out answer loss": 1.6150240699450176}
+{"step": 625, "answer loss": 2.0142246145009994, "s_per_step": 3.193349956893921, "gradient norm": 13.68812084197998}
+{"step": 650, "answer loss": 1.6674258087202907, "s_per_step": 3.1935798322237456, "gradient norm": 16.367395401000977}
+{"step": 675, "answer loss": 1.674931777715683, "s_per_step": 3.190235903704608, "gradient norm": 20.839962005615234}
+{"step": 700, "answer loss": 1.6733768874406814, "s_per_step": 3.194794294493539, "gradient norm": 12.809576988220215, "held-out answer loss": 1.6032037039597828}
+{"step": 725, "answer loss": 1.7572365268319845, "s_per_step": 3.210548794516202, "gradient norm": 49.492916107177734}
+{"step": 750, "answer loss": 1.7014186328230425, "s_per_step": 3.2107679160435993, "gradient norm": 19.09762191772461}
+{"step": 775, "answer loss": 1.7073366909474135, "s_per_step": 3.206487635027978, "gradient norm": 26.70085906982422}
+{"step": 800, "answer loss": 1.7356664691120387, "s_per_step": 3.208576927781105, "gradient norm": 14.857034683227539, "held-out answer loss": 1.5683682064215343}
+{"step": 825, "answer loss": 1.7287797387316823, "s_per_step": 3.2186602679165928, "gradient norm": 19.464214324951172}
+{"step": 850, "answer loss": 1.7038910541683436, "s_per_step": 3.2218500201842364, "gradient norm": 10.412833213806152}
+{"step": 875, "answer loss": 1.6633675913512707, "s_per_step": 3.2223769463130405, "gradient norm": 11.559197425842285}
+{"step": 900, "answer loss": 1.6088815635070204, "s_per_step": 3.221611702442169, "gradient norm": 11.911837577819824, "held-out answer loss": 1.5481390257676442}
+{"step": 925, "answer loss": 1.620717889815569, "s_per_step": 3.2270889460073935, "gradient norm": 15.139360427856445}
+{"step": 950, "answer loss": 1.6055491933505983, "s_per_step": 3.2267730359027262, "gradient norm": 14.126321792602539}
+{"step": 975, "answer loss": 1.6153561376966536, "s_per_step": 3.2200686339842965, "gradient norm": 16.97290802001953}
+{"step": 1000, "answer loss": 1.6726155940443277, "s_per_step": 3.212491162061691, "gradient norm": 26.829654693603516, "held-out answer loss": 1.5488683482011159}

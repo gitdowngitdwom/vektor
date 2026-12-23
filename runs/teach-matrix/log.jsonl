@@ -1,0 +1,24 @@
+{"step": 25, "loss": 1.16, "gradient norm": 34.377, "s_per_step": 3.784}
+{"step": 50, "loss": 1.1307, "gradient norm": 20.933, "s_per_step": 2.584}
+{"step": 75, "loss": 1.0385, "gradient norm": 21.348, "s_per_step": 2.195}
+{"step": 100, "loss": 1.1929, "gradient norm": 10.484, "s_per_step": 2.019, "held-out loss": 1.0223, "held-out right": 0.3438}
+{"step": 125, "loss": 1.016, "gradient norm": 11.039, "s_per_step": 2.035}
+{"step": 150, "loss": 0.8386, "gradient norm": 6.221, "s_per_step": 1.943}
+{"step": 175, "loss": 0.865, "gradient norm": 10.104, "s_per_step": 1.862}
+{"step": 200, "loss": 0.8659, "gradient norm": 27.232, "s_per_step": 1.806, "held-out loss": 0.9037, "held-out right": 0.3438}
+{"step": 225, "loss": 0.684, "gradient norm": 6.803, "s_per_step": 1.857}
+{"step": 250, "loss": 0.6879, "gradient norm": 4.635, "s_per_step": 1.816}
+{"step": 275, "loss": 0.6553, "gradient norm": 4.753, "s_per_step": 1.776}
+{"step": 300, "loss": 0.7012, "gradient norm": 4.446, "s_per_step": 1.746, "held-out loss": 0.7147, "held-out right": 0.4219}
+{"step": 325, "loss": 0.6297, "gradient norm": 3.604, "s_per_step": 1.781}
+{"step": 350, "loss": 0.6411, "gradient norm": 5.587, "s_per_step": 1.755}
+{"step": 375, "loss": 0.6026, "gradient norm": 2.356, "s_per_step": 1.732}
+{"step": 400, "loss": 0.5819, "gradient norm": 2.512, "s_per_step": 1.707, "held-out loss": 0.6541, "held-out right": 0.4531}
+{"step": 425, "loss": 0.5543, "gradient norm": 3.901, "s_per_step": 1.743}
+{"step": 450, "loss": 0.5763, "gradient norm": 5.432, "s_per_step": 1.731}
+{"step": 475, "loss": 0.5126, "gradient norm": 3.35, "s_per_step": 1.717}
+{"step": 500, "loss": 0.5422, "gradient norm": 2.275, "s_per_step": 1.702, "held-out loss": 0.6296, "held-out right": 0.4375}
+{"step": 525, "loss": 0.6356, "gradient norm": 2.572, "s_per_step": 1.751}
+{"step": 550, "loss": 0.6189, "gradient norm": 5.979, "s_per_step": 1.739}
+{"step": 575, "loss": 0.5679, "gradient norm": 1.857, "s_per_step": 1.724}
+{"step": 600, "loss": 0.5066, "gradient norm": 4.248, "s_per_step": 1.711, "held-out loss": 0.6087, "held-out right": 0.4688}

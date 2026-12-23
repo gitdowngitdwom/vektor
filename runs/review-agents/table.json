@@ -1,0 +1,802 @@
+[
+ {
+  "route": "texts",
+  "n": 1,
+  "column": "Task",
+  "said": "Rare Disease Diagnosis",
+  "ll": -1.015,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 1,
+  "column": "Teamwork",
+  "said": "The agents in the team worked together in a hierarchical structure.",
+  "ll": -6.794,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 1,
+  "column": "Versus single agent",
+  "said": "50.0%",
+  "ll": -2.42,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 1,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team was the complexity of the task. The mai",
+  "ll": -43.449,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 1,
+  "column": "Success depends on",
+  "said": "They did not depend on any success.",
+  "ll": -10.522,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "Task",
+  "said": "Rare Disease Diagnosis",
+  "ll": -1.348,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "Teamwork",
+  "said": "The Hierarchical topology",
+  "ll": -3.996,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "Versus single agent",
+  "said": "50.0%",
+  "ll": -0.705,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is that it can be difficult to evaluate",
+  "ll": -17.411,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "Success depends on",
+  "said": "The Hierarchical topology",
+  "ll": -4.415,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 2,
+  "column": "Task",
+  "said": "Generative task",
+  "ll": -2.825,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 2,
+  "column": "Teamwork",
+  "said": "They worked together to improve the accuracy of the data cleaning process.",
+  "ll": -11.757,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 2,
+  "column": "Versus single agent",
+  "said": "19",
+  "ll": -1.884,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 2,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is that it is difficult to control and",
+  "ll": -25.478,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 2,
+  "column": "Success depends on",
+  "said": "The team's success depended on the debate benefit condition.",
+  "ll": -4.949,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "Task",
+  "said": "Generative task",
+  "ll": -2.771,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "Teamwork",
+  "said": "They worked together to clean data.",
+  "ll": -9.425,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "Versus single agent",
+  "said": "6,000",
+  "ll": -2.096,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is that it can harm data cleaning.",
+  "ll": -10.173,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "Success depends on",
+  "said": "The team's success depended on the condition that the Critic grounding with evi",
+  "ll": -41.015,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 3,
+  "column": "Task",
+  "said": "Code completion",
+  "ll": -1.907,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 3,
+  "column": "Teamwork",
+  "said": "The agents in the team worked together in a specialized MAS.",
+  "ll": -7.259,
+  "right": null
+ },
+ {
+  "route": "texts",
+  "n": 3,
+  "column": "Versus single agent",
+  "said": "86%",
+  "ll": -0.734,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 3,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is that it is complex and requires a lo",
+  "ll": -39.527,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 3,
+  "column": "Success depends on",
+  "said": "The success of the team depended on the architecture of the RAG-augmented archi",
+  "ll": -41.173,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "Task",
+  "said": "Code completion",
+  "ll": -1.837,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "Teamwork",
+  "said": "The agents in the team worked together to improve the quality of the documents.",
+  "ll": -10.268,
+  "right": null
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "Versus single agent",
+  "said": "86%",
+  "ll": -0.853,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "Cost or danger",
+  "said": "reducing token consumption",
+  "ll": -2.112,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "Success depends on",
+  "said": "The success of the team depended on the ability to integrate human planning wit",
+  "ll": -39.746,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 4,
+  "column": "Task",
+  "said": "PolyGym",
+  "ll": -1.549,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 4,
+  "column": "Teamwork",
+  "said": "They were all given identical evidence",
+  "ll": -7.076,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 4,
+  "column": "Versus single agent",
+  "said": "13%",
+  "ll": -0.854,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 4,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team was that it was difficult to coordinate",
+  "ll": -15.164,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 4,
+  "column": "Success depends on",
+  "said": "The team's success depended on removing information asymmetry.",
+  "ll": -5.339,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "Task",
+  "said": "PolyGym",
+  "ll": -0.633,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "Teamwork",
+  "said": "They were given identical evidence.",
+  "ll": -4.703,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "Versus single agent",
+  "said": "9",
+  "ll": -0.816,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is that it is difficult to coordinate a",
+  "ll": -26.63,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "Success depends on",
+  "said": "Probabilistic forecasting is a demanding test of this principle, requiring synt",
+  "ll": -30.219,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 5,
+  "column": "Task",
+  "said": "Legal Textual Entailment",
+  "ll": -0.669,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 5,
+  "column": "Teamwork",
+  "said": "They worked together independently",
+  "ll": -5.443,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 5,
+  "column": "Versus single agent",
+  "said": "8%",
+  "ll": -0.597,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 5,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team was that it could be difficult to coord",
+  "ll": -39.364,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 5,
+  "column": "Success depends on",
+  "said": "increasing the agent population",
+  "ll": -2.947,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "Task",
+  "said": "Legal Textual Entailment",
+  "ll": -1.548,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "Teamwork",
+  "said": "The agents in the team worked together by assigning distinct expert personas to",
+  "ll": -15.581,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "Versus single agent",
+  "said": "8%",
+  "ll": -1.196,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "Cost or danger",
+  "said": "asymmetric power dynamics and hierarchical relationships among agents",
+  "ll": -3.373,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "Success depends on",
+  "said": "increasing the number of diverse agents voting independently",
+  "ll": -2.643,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 6,
+  "column": "Task",
+  "said": "System-level accuracy difference",
+  "ll": -2.185,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 6,
+  "column": "Teamwork",
+  "said": "They shared a model and evidence pool",
+  "ll": -2.386,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 6,
+  "column": "Versus single agent",
+  "said": "+8.5 to -4.4 percentage points",
+  "ll": -2.267,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 6,
+  "column": "Cost or danger",
+  "said": "None",
+  "ll": -3.203,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 6,
+  "column": "Success depends on",
+  "said": "The team's success depended on the accuracy of the panel's system-level differe",
+  "ll": -38.701,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "Task",
+  "said": "Public fact-verification and hallucination-detection benchmarks",
+  "ll": -2.116,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "Teamwork",
+  "said": "They share a model and evidence pool.",
+  "ll": -2.972,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "Versus single agent",
+  "said": "+8.5 to -4.4 percentage points",
+  "ll": -2.366,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "Cost or danger",
+  "said": "None",
+  "ll": -3.373,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "Success depends on",
+  "said": "The team's success depended on whether their errors were genuinely complementar",
+  "ll": -32.986,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 7,
+  "column": "Task",
+  "said": "ALFWorld",
+  "ll": -0.814,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 7,
+  "column": "Teamwork",
+  "said": "They evolved as a Planner-Executor-Critic team",
+  "ll": -6.235,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 7,
+  "column": "Versus single agent",
+  "said": "0.769",
+  "ll": -1.808,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 7,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is that it adds cost without clear bene",
+  "ll": -33.098,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 7,
+  "column": "Success depends on",
+  "said": "evolving a multi-agent team of frozen agents pays for itself, holding the contr",
+  "ll": -31.921,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "Task",
+  "said": "ALFWorld",
+  "ll": -0.786,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "Teamwork",
+  "said": "They make multiple model calls per environment step",
+  "ll": -4.251,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "Versus single agent",
+  "said": "0.769",
+  "ll": -0.885,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "Cost or danger",
+  "said": "higher inference cost",
+  "ll": -2.145,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "Success depends on",
+  "said": "The team's success depends on the budget at which the multi-agent pipeline can",
+  "ll": -29.369,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 8,
+  "column": "Task",
+  "said": "Debate and control runs",
+  "ll": -3.137,
+  "right": null
+ },
+ {
+  "route": "texts",
+  "n": 8,
+  "column": "Teamwork",
+  "said": "They were paired every debate configuration with a generation-budget-matched ma",
+  "ll": -33.142,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 8,
+  "column": "Versus single agent",
+  "said": "nearly all of debate's benefit comes from the first exchange of answers",
+  "ll": -2.869,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 8,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is the generation-budget cap handicappi",
+  "ll": -35.54,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 8,
+  "column": "Success depends on",
+  "said": "the cognitive-diversity hypothesis fails on every axis",
+  "ll": -3.574,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "Task",
+  "said": "Beyond Symmetric Agents",
+  "ll": -2.278,
+  "right": null
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "Teamwork",
+  "said": "They were all different personas.",
+  "ll": -10.037,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "Versus single agent",
+  "said": "1.8",
+  "ll": -2.418,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is that it is not a single agent.",
+  "ll": -14.673,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "Success depends on",
+  "said": "The team's success depends on the cognitive-diversity among agents.",
+  "ll": -8.672,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 9,
+  "column": "Task",
+  "said": "Ledger reconciliation",
+  "ll": -2.267,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 9,
+  "column": "Teamwork",
+  "said": "They worked together",
+  "ll": -3.168,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 9,
+  "column": "Versus single agent",
+  "said": "9 percentage points",
+  "ll": -1.624,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 9,
+  "column": "Cost or danger",
+  "said": "Handoff tax",
+  "ll": -2.351,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 9,
+  "column": "Success depends on",
+  "said": "The team's success depended on the attention cost avoided by resetting context",
+  "ll": -17.667,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "Task",
+  "said": "Ledger-reconciliation task",
+  "ll": -2.026,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "Teamwork",
+  "said": "The agents in the team worked together to complete the task.",
+  "ll": -9.167,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "Versus single agent",
+  "said": "10",
+  "ll": -2.776,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is the failure to share information.",
+  "ll": -8.449,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "Success depends on",
+  "said": "The success of the model depends on the context-delegation tax.",
+  "ll": -11.435,
+  "right": false
+ },
+ {
+  "route": "texts",
+  "n": 10,
+  "column": "Task",
+  "said": "MLE-bench",
+  "ll": -0.297,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 10,
+  "column": "Teamwork",
+  "said": "They alternated two agents on a shared workspace",
+  "ll": -3.126,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 10,
+  "column": "Versus single agent",
+  "said": "8.0",
+  "ll": -1.177,
+  "right": true
+ },
+ {
+  "route": "texts",
+  "n": 10,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team was the communication and coordination",
+  "ll": -21.357,
+  "right": null
+ },
+ {
+  "route": "texts",
+  "n": 10,
+  "column": "Success depends on",
+  "said": "The team's success depended on the ability to alternately build on one another'",
+  "ll": -22.785,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "Task",
+  "said": "MLE-Bench",
+  "ll": -2.56,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "Teamwork",
+  "said": "They worked together on a shared workspace.",
+  "ll": -7.762,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "Versus single agent",
+  "said": "8.0",
+  "ll": -1.143,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "Cost or danger",
+  "said": "The main cost or danger of using a team is that it can be difficult to coordina",
+  "ll": -37.946,
+  "right": null
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "Success depends on",
+  "said": "The team's success depended on the ability to alternate between two agents on a",
+  "ll": -26.691,
+  "right": true
+ }
+]

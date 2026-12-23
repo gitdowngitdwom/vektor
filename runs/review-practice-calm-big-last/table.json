@@ -1,0 +1,402 @@
+[
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "Who took part",
+  "said": "Older women",
+  "ll": -1.583,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "How many",
+  "said": "28",
+  "ll": -1.03,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "How much creatine",
+  "said": "4 x 5 g/d for 5 days followed by 5 g/d for 5 days",
+  "ll": -3.0,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "For how long",
+  "said": "24 weeks",
+  "ll": -0.582,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 1,
+  "column": "What it did",
+  "said": "No significant changes were observed between the non-trained placebo and creati",
+  "ll": -31.51,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "Who took part",
+  "said": "elite rugby players",
+  "ll": -0.968,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "How many",
+  "said": "10",
+  "ll": -0.728,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "How much creatine",
+  "said": "100 mg/kg creatine",
+  "ll": -3.441,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "For how long",
+  "said": "10 trials",
+  "ll": -3.147,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 2,
+  "column": "What it did",
+  "said": "Salivary cortisol was elevated (p = 0.001) with the 10 mg/kg dose of creatine (",
+  "ll": -13.568,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "Who took part",
+  "said": "Subjects were orally administered a high dose of creatine monohydrate (0.35 g/k",
+  "ll": -32.054,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "How many",
+  "said": "10",
+  "ll": -3.885,
+  "right": null
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "How much creatine",
+  "said": "0.35 g/kg",
+  "ll": -0.439,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "For how long",
+  "said": "31 hours",
+  "ll": -1.587,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 3,
+  "column": "What it did",
+  "said": "Increases in PCr/Pi, ATP, tCr/tNAA, prevents a drop in pH level, and improves c",
+  "ll": -34.943,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "Who took part",
+  "said": "123 participants",
+  "ll": -1.783,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "How many",
+  "said": "123",
+  "ll": -0.687,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "How much creatine",
+  "said": "5 g",
+  "ll": -0.828,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "For how long",
+  "said": "6 weeks",
+  "ll": -0.382,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 4,
+  "column": "What it did",
+  "said": "small beneficial effect",
+  "ll": -2.109,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "Who took part",
+  "said": "twelve resistance-trained male athletes",
+  "ll": -1.873,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "How many",
+  "said": "12",
+  "ll": -1.081,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "How much creatine",
+  "said": "7 grams/day",
+  "ll": -2.188,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "For how long",
+  "said": "7 days",
+  "ll": -0.25,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 5,
+  "column": "What it did",
+  "said": "Enhanced cognitive function",
+  "ll": -3.402,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "Who took part",
+  "said": "Thirty participants were randomly assigned to receive supplementation with Cr (",
+  "ll": -21.68,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "How many",
+  "said": "30",
+  "ll": -0.774,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "How much creatine",
+  "said": "10, 20",
+  "ll": -2.294,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "For how long",
+  "said": "6 weeks",
+  "ll": -0.256,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 6,
+  "column": "What it did",
+  "said": "No significant effect on cognitive performance or change in PFC activation in y",
+  "ll": -32.607,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "Who took part",
+  "said": "20 male military personnel",
+  "ll": -1.58,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "How many",
+  "said": "20",
+  "ll": -0.465,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "How much creatine",
+  "said": "6.4 g/day",
+  "ll": -1.128,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "For how long",
+  "said": "28 days",
+  "ll": -0.666,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 7,
+  "column": "What it did",
+  "said": "No change in the BA + PL group. These results indicate that Cr loading during t",
+  "ll": -31.737,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "Who took part",
+  "said": "14 physically active men",
+  "ll": -1.125,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "How many",
+  "said": "14",
+  "ll": -0.387,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "How much creatine",
+  "said": "20 g/day",
+  "ll": -0.75,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "For how long",
+  "said": "7 days",
+  "ll": -0.217,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 8,
+  "column": "What it did",
+  "said": "Improved sleep quality during the supplementation phase, enhanced cognitive per",
+  "ll": -33.744,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "Who took part",
+  "said": "29 healthy subjects",
+  "ll": -1.432,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "How many",
+  "said": "29",
+  "ll": -0.384,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "How much creatine",
+  "said": "0.35 g/kg",
+  "ll": -0.943,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "For how long",
+  "said": "21 hours",
+  "ll": -0.918,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 9,
+  "column": "What it did",
+  "said": "Mitigating effect on sleep deprivation-induced deterioration in logical and num",
+  "ll": -31.14,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "Who took part",
+  "said": "21 participants",
+  "ll": -1.734,
+  "right": false
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "How many",
+  "said": "21",
+  "ll": -0.617,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "How much creatine",
+  "said": "5 g",
+  "ll": -1.032,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "For how long",
+  "said": "6 weeks",
+  "ll": -0.704,
+  "right": true
+ },
+ {
+  "route": "memories",
+  "n": 10,
+  "column": "What it did",
+  "said": "Increased sleep duration on resistance training days in naturally menstruating",
+  "ll": -19.349,
+  "right": true
+ }
+]

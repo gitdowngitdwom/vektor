@@ -1,0 +1,11 @@
+{
+ "train paragraphs": 15130,
+ "memory long-shallow": {
+  "right": 0.2599009900990099,
+  "f1": 0.37752466867565876,
+  "em": 0.23267326732673269,
+  "questions": 404,
+  "handoff ms, median": 50.26583550034047
+ },
+ "done": true
+}

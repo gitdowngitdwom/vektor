@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Silent research team</title>
+<meta name="claude:search" content="An interactive review of ten studies by three tiny language models. Two of them read the studies, the third answers questions from their memories without seeing the text, and names its source. Pick a question to see which study's memory lit up, read the findings table with its mistakes marked, and compare the scores with full text and written notes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131217);--ink:light-dark(#17151c,#f4f1f7);--soft:light-dark(#625d6d,#aba5b8);--line:light-dark(#dcd8e2,#37333f);--S:light-dark(#e8431b,#ff7a52);--L:light-dark(#2643e0,#8195ff);--field:light-dark(#f3f0f6,#1d1b23);--ok:light-dark(#0d7a4f,#5fd3a0);--bad:light-dark(#b3123f,#ff8aa6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.02;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,36px);line-height:1.08;letter-spacing:-.012em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}
+.deck{font-size:clamp(17px,2vw,20px);line-height:1.45;max-width:58ch}
+.verdict{font-size:clamp(21px,2.9vw,30px);line-height:1.25;font-weight:700;letter-spacing:-.01em;max-width:36ch;text-wrap:pretty}
+#verdict{border-bottom:1.5px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+.more{margin:0 0 12px;padding-inline-start:20px;max-width:62ch;font-size:17px;line-height:1.45}.more li{margin-bottom:7px}
+.small{font-size:14px;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+.S{--c:var(--S)}.L{--c:var(--L)}.Q{--c:var(--ink)}
+.name{color:var(--c);font-weight:700}
+/* ask and answer */
+.ask{display:grid;gap:12px;margin:22px 0 18px}
+.ask label{font-weight:700}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:8px}
+select,button{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;min-height:48px;padding:8px 12px}
+select{width:100%;font-size:16px}
+button{cursor:pointer;font-weight:700}
+button:hover{background:var(--field)}
+:focus-visible{outline:3px solid var(--L);outline-offset:2px}
+.answer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 28px;border-top:1.5px solid var(--ink);padding-top:14px;min-height:112px}
+.asked{grid-column:1/-1;font-size:17px;font-weight:700;margin:0}
+.said{font-size:clamp(26px,4.2vw,44px);line-height:1.06;font-weight:800;letter-spacing:-.015em;overflow-wrap:anywhere}
+.mark{font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}
+/* the memories */
+.shelf{display:grid;gap:9px;margin-top:20px}
+.mem{display:grid;gap:3px;border:0;background:none;padding:0;min-height:0;text-align:start;border-radius:0;font-weight:400;width:100%}
+.mem:hover{background:none}
+.mem span{font-size:14px;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem b{color:var(--c)}
+.strip{position:relative;height:26px;transition:height .2s}
+.strip canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.mem.dim .strip{opacity:.42}
+.mem.hit .strip{height:58px}
+.mem.hit span{white-space:normal;font-weight:700}
+.here{position:absolute;inset-block:-5px;border:2.5px solid var(--ink);border-radius:3px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.strip{transition:none}}
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th{text-align:start;font-weight:700;padding:8px 14px 8px 0;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td s{color:var(--bad);text-decoration-thickness:2px}
+td i{font-style:normal;display:block;font-size:14px;color:var(--soft)}td i.ok{color:var(--ok)}td i.bad{color:var(--bad)}.facts td i{margin-top:3px}
+.no{color:var(--soft)}
+td:first-child .name{white-space:nowrap}
+/* bars */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:34px 56px}
+.bars{display:grid;gap:12px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;align-items:baseline}
+.bar b{font-size:22px;font-weight:800}
+.bar i{grid-column:1/-1;display:block;height:16px;background:var(--line)}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--ink))}
+.fieldb{background:var(--field)}
+/* list */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filter button{min-height:44px;padding:6px 16px;border-radius:999px}
+.filter [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ol.qs{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
+.qs li{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line)}
+.qs b{display:block;font-weight:700}
+.cites{padding-inline-start:22px;margin:12px 0 0;font-size:14px;line-height:1.45}.cites li{margin-bottom:8px;max-width:110ch}
+@media(max-width:760px){.answer{grid-template-columns:minmax(0,1fr)}ol.qs{columns:1}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--soft)}.stack td:first-child{padding-inline-start:0;font-weight:700}.stack td:first-child::before{content:none}.stack td i{display:inline;margin-inline-start:.4em}.facts td i{display:block;margin-inline-start:0}}
+</style></head><body>
+<header class="band"><div class="in">
+<h1 id="topic"></h1>
+<div id="verdict"><p class="verdict" id="answer"></p><ul class="more" id="more"></ul><p class="small" id="by"></p></div>
+<p class="deck" id="deck"></p>
+<div class="ask">
+<label for="q">Ask Qwen</label>
+<div class="pick"><select id="q"></select><button id="prev" aria-label="Previous question">←</button><button id="next" aria-label="Next question">→</button></div>
+<div class="answer" aria-live="polite"><p class="asked" id="asked"></p><div><div class="small">Qwen, from memory</div><div class="said" id="said"></div></div><div id="check"></div></div>
+</div>
+<p class="small" id="legend"></p>
+<div class="shelf" id="shelf"></div>
+</div></header>
+
+<section class="band fieldb"><div class="in">
+<h2 id="tabh"></h2>
+<p id="tabp"></p>
+<div class="scroll"><table class="stack" id="table"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2 id="scoreh"></h2><p id="scorep"></p><div class="bars" id="scores"></div></div>
+<div><h2>What it saves</h2><p id="timep"></p><div class="bars" id="times"></div></div>
+</div></section>
+
+<section class="band fieldb"><div class="in">
+<h2>All <span id="count"></span> questions</h2>
+<div class="filter" id="filter"></div>
+<ol class="qs" id="list"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>How it works</h2>
+<div class="two">
+<div><p>While a language model reads, every piece of the text leaves numbers behind: its working memory. A small trained translator turns one model’s numbers into another’s. Qwen then answers as if it had read the <span data-thing></span> itself.</p>
+<p>For each question Qwen tries every memory and keeps the one under which the question and its answer are most likely. That <span data-thing></span> is the source it names. The frame on the strip shows the sentence its attention went to.</p></div>
+<div><p id="fair"></p><p id="care"></p></div>
+</div>
+<h2 style="margin-top:34px">The <span data-things></span></h2>
+<ol class="cites" id="cites"></ol>
+</div></section>
+<script>
+{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const src=n=>D.sources.find(s=>s.n===n),R=D.readers,short=s=>s.short;
+for(const e of document.querySelectorAll("[data-thing]"))e.textContent=D.thing;for(const e of document.querySelectorAll("[data-things]"))e.textContent=D.things;
+$("answer").textContent=D.answer;[].concat(D.more).forEach(x=>x&&$("more").append(el("li","",x)));$("by").textContent=D.by;$("verdict").hidden=!D.answer;
+$("topic").textContent=D.topic;$("deck").textContent=D.deck;$("tabh").textContent=D.table.title;$("tabp").textContent=D.table.text;
+$("scoreh").textContent=D.score_title;$("scorep").textContent=D.score_text;$("timep").textContent=D.time_text;$("fair").textContent=D.fair;$("care").textContent=D.care;$("count").textContent=D.questions.length;
+{const p=$("legend");p.append("Each strip is one "+D.thing+" as Qwen gets it: ");Object.entries(R).forEach(([k,r],i)=>{if(i)p.append(", ");const b=el("span","name "+k,"read by "+r);p.append(b)});p.append(". Not a word of text, only numbers.")}
+const mems=D.sources.map(s=>{const b=el("button","mem "+s.who);b.type="button";b.dataset.n=s.n;const t=el("span");t.append(el("b","",short(s)+" "),s.title);const st=el("div","strip"),c=el("canvas");st.append(c);b.append(t,st);b.title=s.title;b.onclick=()=>{const i=D.questions.findIndex((q,i)=>q.memory.n===s.n&&i>cur);show(i<0?D.questions.findIndex(q=>q.memory.n===s.n):i)};$("shelf").append(b);return{b,c,s,st}});
+const paint=()=>{const probe=el("i");document.body.append(probe);const rgb=v=>{probe.style.color=v;return getComputedStyle(probe).color.match(/[\d.]+/g).slice(0,3).map(Number)};const bg=rgb("var(--bg)");for(const{c,s}of mems){const hue=rgb("var(--"+s.who+")"),w=s.strip[0].length,h=s.strip.length;c.width=w;c.height=h;const x=c.getContext("2d"),im=x.createImageData(w,h);for(let i=0;i<h;i++)for(let j=0;j<w;j++){const a=.08+.92*(+s.strip[i][j])/9,k=4*(i*w+j);for(let m=0;m<3;m++)im.data[k+m]=bg[m]+(hue[m]-bg[m])*a;im.data[k+3]=255}x.putImageData(im,0,0)}probe.remove()};
+paint();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",paint);const seen=new MutationObserver(paint);seen.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+let cur=0;
+D.questions.forEach((q,i)=>{const o=el("option","",q.q);o.value=i;$("q").append(o)});
+const show=i=>{cur=(i+D.questions.length)%D.questions.length;const q=D.questions[cur],m=q.memory;$("q").value=cur;$("asked").textContent=q.q;$("said").textContent=m.said||"(no answer)";
+const k=$("check");k.replaceChildren();const l=el("div");l.append(el("span","mark "+(m.right?"ok":"bad"),m.right?"✓ Right. ":"✗ Wrong. "));l.append(m.right&&m.said.toLowerCase()===q.a.toLowerCase()?"":"The "+D.thing+" says: "+q.a+". ");k.append(l);
+const s=src(m.n),z=el("div");z.append("Source it names: ");z.append(el("span","name "+s.who,short(s)));z.append(q.sources.includes(m.n)?" ✓":" ✗, it should be "+short(src(q.sources[0])));k.append(z);
+if(m.at&&q.sources.includes(m.n))k.append(el("div","small","It points to sentence "+(m.sentence+1)+" of "+m.of+" (the frame on the strip)."));
+k.append(el("div","small","With the text in front of it Qwen says: "+q.text.said+(q.text.right?" ✓":" ✗")));
+for(const x of mems){x.b.classList.toggle("hit",x.s.n===m.n);x.b.classList.toggle("dim",x.s.n!==m.n);x.st.querySelector(".here")?.remove();if(x.s.n===m.n&&m.at){const h=el("div","here");h.style.left=100*m.at[0]+"%";h.style.width=Math.max(2,100*(m.at[1]-m.at[0]))+"%";x.st.append(h)}}};
+$("q").onchange=e=>show(+e.target.value);$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);show(D.start||0);
+{const h=$("table").tHead.insertRow();[D.thing[0].toUpperCase()+D.thing.slice(1),...D.table.columns].forEach(c=>h.append(el("th","",c)));const b=$("table").tBodies[0];D.sources.forEach((s,i)=>{const r=b.insertRow(),a=el("td"),n=el("span","name "+s.who,short(s));a.append(n);r.append(a);D.table.rows[i].forEach((c,j)=>{const t=el("td");if(D.table.facts){t.append(D.table.facts[i][j],el("i","",c.right===null?"Qwen: "+c.said:(c.right?"✓ ":"✗ ")+"Qwen: "+c.said));t.lastChild.className=c.right?"ok":c.right===null?"":"bad"}else if(c.right===false){t.append(el("s","",c.said),el("i","",c.truth))}else if(c.right===null){t.append(el("s","",c.said),el("i","","the "+D.thing+" doesn’t say"))}else t.append(c.said);r.append(t)})});
+$("table").classList.toggle("facts",!!D.table.facts);
+const lab=[...$("table").rows[0].cells].map(c=>c.textContent);for(const r of b.rows)[...r.cells].forEach((c,i)=>c.dataset.l=lab[i])}
+const bars=(id,rows,max,unit)=>rows.forEach(r=>{const b=el("div","bar "+(r.who||""));b.append(el("span","",r.name),el("b","",r.show||r.v+unit));const i=el("i");i.style.setProperty("--w",Math.max(.4,100*r.v/max)+"%");b.append(i);$(id).append(b)});
+bars("scores",D.scores,100,"%");bars("times",D.times,Math.max(...D.times.map(t=>t.v)),"");
+const kinds=[["All",()=>1],["Right",q=>q.memory.right],["Wrong",q=>!q.memory.right],["Wrong source",q=>!q.sources.includes(q.memory.n)]];
+const list=k=>{$("list").replaceChildren(...D.questions.filter(kinds[k][1]).map(q=>{const l=el("li"),m=q.memory;l.append(el("b","",q.q));const a=el("span");a.append(el("span","mark "+(m.right?"ok":"bad"),m.right?"✓ ":"✗ "),m.said||"(no answer)");if(!m.right)a.append(el("span","small"," correct: "+q.a));l.append(a);const s=src(m.n);l.append(" ",el("span","small name "+s.who,short(s)));if(!q.sources.includes(m.n))l.append(el("span","small bad"," wrong source"));return l}));[...$("filter").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k))};
+kinds.forEach(([n,f],i)=>{const b=el("button","",n+" "+D.questions.filter(f).length);b.type="button";b.onclick=()=>list(i);$("filter").append(b)});list(0);
+D.sources.forEach(s=>{const l=el("li");if(D.labels)l.append(el("b","",s.short+": "));l.append(s.authors+" ("+s.year+"). ");const a=el("a","",s.title);a.href="https://doi.org/"+s.doi;l.append(a,". "+s.journal+". "+s.license+".");$("cites").append(l)});
+}
+</script></body></html>

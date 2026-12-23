@@ -1,0 +1,22 @@
+{
+ "about": "The review's table: every study is asked the same questions, behind its own text or memory only. Accepted answers, written from the abstracts by Claude before any model had filled a cell; null: the abstract does not say.",
+ "columns": [
+  {"name": "Who took part", "q": "Who took part in this study?"},
+  {"name": "How many", "q": "How many people took part in this study?"},
+  {"name": "How much creatine", "q": "How much creatine was given?"},
+  {"name": "For how long", "q": "How long was creatine given?"},
+  {"name": "What it did", "q": "What was the effect of creatine?"}
+ ],
+ "gold": [
+  [["older women", "older woman", "older individuals", "healthy older individuals"], ["56", "14 each", "14"], ["4 x 5 g/d", "5 g/d", "5 g"], ["24 weeks", "24-week", "24"], ["did not promote any significant change", "no significant change", "no effect", "no additive effects", "no significant effect", "not"]],
+  [["rugby players", "elite rugby players", "players", "athletes", "elite athletes"], ["10"], ["50 or 100 mg/kg", "50", "100 mg/kg"], ["single dose", "1.5 h", "acute", "once"], ["ameliorated", "alleviate", "improved", "alleviate decrements", "better", "helped", "reduced", "less"]],
+  [["subjects"], null, ["0.35 g/kg", "0.35"], ["single dose", "single", "once", "21 h"], ["improves", "improved", "improves cognitive performance", "improved cognitive performance", "reverse", "partially reverse", "prevents", "improve", "increased"]],
+  [["vegetarians", "omnivores", "participants"], ["123"], ["5 g", "5 g daily"], ["6 weeks", "6"], ["small beneficial effect", "beneficial", "small", "small beneficial"]],
+  [["resistance-trained athletes", "resistance-trained male athletes", "male athletes", "athletes"], ["12"], ["5 g/day", "5 g"], ["7 days", "7", "seven days"], ["enhanced", "improved", "enhance", "improve", "enhanced cognitive function", "improved cognitive function", "enhances"]],
+  [["young adults", "healthy young adults", "participants"], ["30"], ["10 g/day", "20 g/day", "10", "20", "10 g", "20 g"], ["6 weeks", "6"], ["no significant effect", "no effect", "does not improve", "no", "not", "did not improve"]],
+  [["military personnel", "male military personnel"], ["20"], ["0.3 g/kg/day", "0.3 g/kg", "0.3"], ["7 days", "one week", "7", "1 week", "7-day"], ["improvement", "improved", "enhanced", "superior", "higher", "significant improvement"]],
+  [["physically active men", "active men", "men"], ["14"], ["20 g/day", "20 g", "20"], ["7 days", "7", "7-day"], ["improved", "enhanced", "improved sleep quality", "reduced", "reduced muscle soreness", "lower muscle soreness", "increased"]],
+  [["healthy subjects", "subjects"], ["29"], ["0.2 g/kg", "0.2"], ["single dose", "single", "once", "21 h"], ["reduced deterioration", "mitigating", "mitigating effect", "reduces", "reduced", "improvement", "improved", "positive"]],
+  [["menstruating females", "naturally menstruating females", "females", "women"], ["21"], ["5 g", "5 g daily"], ["6 weeks", "6"], ["increases sleep duration", "increased sleep duration", "increases", "increased", "improves", "improved", "increase", "increases in total sleep"]]
+ ]
+}

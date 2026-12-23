@@ -1,0 +1,25 @@
+{
+ "before": [
+  55.0,
+  50.2,
+  59.8
+ ],
+ "after": [
+  56.2,
+  51.5,
+  61.0
+ ],
+ "after minus before": [
+  1.2,
+  -1.8,
+  4.2
+ ],
+ "held out": {
+  "held-out loss": 0.8212,
+  "held-out right": 0.3438
+ },
+ "by kind": {
+  "job to city": 0.57,
+  "city to job": 0.555
+ }
+}

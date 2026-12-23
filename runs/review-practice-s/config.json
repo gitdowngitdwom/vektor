@@ -1,0 +1,14 @@
+{
+ "out": "runs/review-practice-s",
+ "folder": "data/practice",
+ "team": "S",
+ "memory": "S:Q:runs/real-sq2/maps-trained.pt",
+ "level": "",
+ "prompt": "three",
+ "chars": 800,
+ "note_tokens": 120,
+ "routes": "memories",
+ "batch": 2,
+ "max_bytes": 80,
+ "cpu": false
+}

@@ -1,9 +1,10 @@
 #!/bin/sh
-# Downloads into data/ the word lists the cards are drawn from (open_hub.py reads them) and SQuAD 2.0 (real.py).
+# Downloads into data/ the word lists the cards are drawn from (open_hub.py reads them), and the real texts of the paper's section 8:
+# SQuAD 2.0, HotpotQA, COVID-QA, openly licensed abstracts to practise on (takes a while) and the practice review's ten studies.
 # GeoNames updates its file daily; the published runs used the copy of 17 December 2026.
 set -e
 cd "$(dirname "$0")"
-mkdir -p data/geonames data/words data/xkcd data/squad
+mkdir -p data/geonames data/words data/xkcd data/squad data/hotpot data/covid
 curl -fL -o data/geonames/cities15000.zip https://download.geonames.org/export/dump/cities15000.zip
 unzip -o data/geonames/cities15000.zip -d data/geonames
 curl -fL -o data/words/google-10000-english-no-swears.txt \
@@ -13,4 +14,17 @@ curl -fL -o data/xkcd/rgb.txt https://xkcd.com/color/rgb.txt
 for f in train-v2.0.json dev-v2.0.json; do
   curl -fL -o "data/squad/$f" "https://rajpurkar.github.io/SQuAD-explorer/dataset/$f"
 done
+# questions that need two paragraphs: HotpotQA, CC BY-SA 4.0 (needs pyarrow: pip install pyarrow)
+curl -fL -o data/hotpot/validation.parquet \
+  https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/main/distractor/validation-00000-of-00001.parquet
+python3 -I data/hotpot/make.py
+# experts' questions about research papers: COVID-QA, Apache 2.0
+curl -fL -o data/covid/COVID-QA.json \
+  https://raw.githubusercontent.com/deepset-ai/COVID-QA/master/data/question-answering/COVID-QA.json
+python3 -I data/covid/make.py
+# abstracts under CC BY from Europe PMC
+python3 -I data/practice/make.py
+python3 -I data/agents/make.py   # the real review's ten papers, from arXiv (needs lxml and pdftotext)
+for kind in trial behaviour biology; do python3 -I data/abstracts/fetch.py $kind & done
+wait
 echo "data/ is ready"

@@ -1,0 +1,302 @@
+{
+ "Q both": {
+  "right": 0.47,
+  "right 95%": [
+   0.405,
+   0.54
+  ],
+  "f1": 0.47,
+  "em": 0.47,
+  "answers": 200
+ },
+ "Q none": {
+  "right": 0.0,
+  "right 95%": [
+   0.0,
+   0.0
+  ],
+  "f1": 0.0,
+  "em": 0.0,
+  "answers": 200
+ },
+ "Q one": {
+  "right": 0.0925,
+  "right 95%": [
+   0.065,
+   0.12
+  ],
+  "f1": 0.0925,
+  "em": 0.0925,
+  "answers": 400
+ },
+ "Q from Q's memories": {
+  "right": 0.29,
+  "right 95%": [
+   0.23,
+   0.35
+  ],
+  "f1": 0.29,
+  "em": 0.29,
+  "answers": 200,
+  "minus Q both": [
+   -18.0,
+   -24.5,
+   -11.5
+  ],
+  "minus surest": [
+   15.5,
+   8.0,
+   22.5
+  ],
+  "minus notes, Q answers": [
+   -15.5,
+   -22.0,
+   -9.0
+  ]
+ },
+ "Q from S's memories": {
+  "right": 0.3,
+  "right 95%": [
+   0.235,
+   0.365
+  ],
+  "f1": 0.3,
+  "em": 0.3,
+  "answers": 200,
+  "minus Q both": [
+   -17.0,
+   -24.0,
+   -10.0
+  ],
+  "minus surest": [
+   16.5,
+   8.5,
+   24.5
+  ],
+  "minus notes, Q answers": [
+   -14.5,
+   -22.0,
+   -7.0
+  ]
+ },
+ "vote mean": {
+  "right": 0.09,
+  "right 95%": [
+   0.05,
+   0.13
+  ],
+  "f1": 0.087,
+  "em": 0.085,
+  "answers": 200,
+  "minus Q both": [
+   -38.0,
+   -45.0,
+   -31.0
+  ],
+  "minus surest": [
+   -4.5,
+   -7.5,
+   -2.0
+  ],
+  "minus notes, Q answers": [
+   -35.5,
+   -42.5,
+   -28.5
+  ]
+ },
+ "vote trust:0:0": {
+  "right": 0.085,
+  "right 95%": [
+   0.05,
+   0.125
+  ],
+  "f1": 0.085,
+  "em": 0.085,
+  "answers": 200,
+  "minus Q both": [
+   -38.5,
+   -45.5,
+   -31.5
+  ],
+  "minus surest": [
+   -5.0,
+   -8.0,
+   -2.0
+  ],
+  "minus notes, Q answers": [
+   -36.0,
+   -43.0,
+   -29.0
+  ]
+ },
+ "vote evidence": {
+  "right": 0.06,
+  "right 95%": [
+   0.03,
+   0.095
+  ],
+  "f1": 0.06,
+  "em": 0.06,
+  "answers": 200,
+  "minus Q both": [
+   -41.0,
+   -48.0,
+   -34.0
+  ],
+  "minus surest": [
+   -7.5,
+   -12.0,
+   -3.5
+  ],
+  "minus notes, Q answers": [
+   -38.5,
+   -45.5,
+   -31.5
+  ]
+ },
+ "vote effect": {
+  "right": 0.115,
+  "right 95%": [
+   0.07,
+   0.16
+  ],
+  "f1": 0.11199999999999999,
+  "em": 0.11,
+  "answers": 200,
+  "minus Q both": [
+   -35.5,
+   -43.0,
+   -28.5
+  ],
+  "minus surest": [
+   -2.0,
+   -5.0,
+   1.0
+  ],
+  "minus notes, Q answers": [
+   -33.0,
+   -40.5,
+   -26.0
+  ]
+ },
+ "Q both, facts": {
+  "right": 0.445,
+  "right 95%": [
+   0.375,
+   0.515
+  ],
+  "f1": 0.4425,
+  "em": 0.44,
+  "answers": 200
+ },
+ "Q from Q's memories, facts": {
+  "right": 0.33,
+  "right 95%": [
+   0.265,
+   0.395
+  ],
+  "f1": 0.33,
+  "em": 0.33,
+  "answers": 200,
+  "minus Q both": [
+   -14.0,
+   -21.0,
+   -7.0
+  ],
+  "minus surest": [
+   19.5,
+   12.5,
+   26.5
+  ],
+  "minus notes, Q answers": [
+   -11.5,
+   -18.0,
+   -5.0
+  ]
+ },
+ "Q from S's memories, facts": {
+  "right": 0.265,
+  "right 95%": [
+   0.205,
+   0.325
+  ],
+  "f1": 0.265,
+  "em": 0.265,
+  "answers": 200,
+  "minus Q both": [
+   -20.5,
+   -28.0,
+   -13.0
+  ],
+  "minus surest": [
+   13.0,
+   6.0,
+   20.0
+  ],
+  "minus notes, Q answers": [
+   -18.0,
+   -25.5,
+   -10.5
+  ]
+ },
+ "vote mean, facts": {
+  "right": 0.365,
+  "right 95%": [
+   0.3,
+   0.43
+  ],
+  "f1": 0.355,
+  "em": 0.345,
+  "answers": 200,
+  "minus Q both": [
+   -10.5,
+   -18.5,
+   -2.5
+  ],
+  "minus surest": [
+   23.0,
+   16.0,
+   30.0
+  ],
+  "minus notes, Q answers": [
+   -8.0,
+   -16.5,
+   0.5
+  ]
+ },
+ "notes, Q answers": {
+  "right": 0.445,
+  "right 95%": [
+   0.375,
+   0.51
+  ],
+  "f1": 0.445,
+  "em": 0.445,
+  "answers": 200
+ },
+ "surest": {
+  "right": 0.135,
+  "right 95%": [
+   0.09,
+   0.185
+  ],
+  "f1": 0.135,
+  "em": 0.135,
+  "answers": 200
+ },
+ "either (oracle)": {
+  "right": 0.185,
+  "right 95%": [
+   0.13,
+   0.24
+  ],
+  "f1": 0.185,
+  "em": 0.185,
+  "answers": 200
+ },
+ "seconds": {
+  "first": 334.14444160461426,
+  "second": 130.6758885383606
+ },
+ "done": true
+}

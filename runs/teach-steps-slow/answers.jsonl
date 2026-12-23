@@ -1,0 +1,400 @@
+{"q": "What is the job of the person who lives in Brussels?", "gold": "baker", "said": "lawyer", "thought": [" Address", "N", " ...", " Boris", " -"], "right": false}
+{"q": "In which city does the singer live?", "gold": "Zurich", "said": "Zurich", "thought": [" Victor", "Brun", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Hamburg", "said": "Denver", "thought": [" Bruno", "H", " ...", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Tokyo?", "gold": "pilot", "said": "florist", "thought": [" Victor", "Vict", " ...", " Tan", " ..."], "right": false}
+{"q": "In which city does the judge live?", "gold": "Madrid", "said": "Madrid", "thought": [" Address", "Cl", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Dublin?", "gold": "farmer", "said": "plumber", "thought": [" N", "N", " ...", " Elena", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Hamburg?", "gold": "singer", "said": "teacher", "thought": [" Address", "H", " ...", " Anna", " ..."], "right": false}
+{"q": "In which city does the painter live?", "gold": "Lisbon", "said": "Naples", "thought": [" Jonas", " Jonas", " Jonas", " Jonas", " ..."], "right": false}
+{"q": "In which city does the baker live?", "gold": "Vienna", "said": "Vienna", "thought": [" Staff", "Leon", " ...", " Leon", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Berlin?", "gold": "judge", "said": "baker", "thought": [" Address", "Z", " ...", " Irene", " -"], "right": false}
+{"q": "In which city does the tailor live?", "gold": "Naples", "said": "Naples", "thought": [" Address", "Mart", " Jonas", " Jonas", " ..."], "right": true}
+{"q": "In which city does the chef live?", "gold": "Vienna", "said": "Cairo", "thought": [" Address", "Mart", " Mart", " ", " ..."], "right": false}
+{"q": "In which city does the driver live?", "gold": "Oslo", "said": "Cairo", "thought": [" Clara", "Leon", " ...", " Clara", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Denver?", "gold": "chef", "said": "chef", "thought": [" Address", " Peter", " ...", " N", " -"], "right": true}
+{"q": "In which city does the butcher live?", "gold": "Geneva", "said": "Tokyo", "thought": [" Staff", "Vict", " ...", " Ol", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Havana?", "gold": "tailor", "said": "tailor", "thought": [" Address", "Z", " Zoe", " W", " -"], "right": true}
+{"q": "In which city does the teacher live?", "gold": "Brussels", "said": "Brussels", "thought": [" Staff", "Cl", " ...", " David", " ..."], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Munich", "said": "Tokyo", "thought": [" Address", "W", " W", " Bruno", " ..."], "right": false}
+{"q": "In which city does the tailor live?", "gold": "Boston", "said": "Boston", "thought": [" Address", " Jonas", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Oslo?", "gold": "painter", "said": "nurse", "thought": [" Anna", "Anna", " ...", " Anna", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "baker", "said": "barber", "thought": [" The", "Ol", " ...", " Ol", " ..."], "right": false}
+{"q": "In which city does the barber live?", "gold": "Naples", "said": "Berlin", "thought": [" Clara", "G", " ...", " G", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Naples?", "gold": "tailor", "said": "chef", "thought": [" Address", "Cl", " ...", " Anna", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lima?", "gold": "butcher", "said": "butcher", "thought": [" Address", "The", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the judge live?", "gold": "Tokyo", "said": "Chicago", "thought": [" Address", "Leon", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "lawyer", "said": "chef", "thought": [" Bruno", " Jonas", " ...", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Madrid?", "gold": "judge", "said": "judge", "thought": [" The", " Jonas", " ...", " Jonas", " ..."], "right": true}
+{"q": "In which city does the dentist live?", "gold": "Lisbon", "said": "Lisbon", "thought": [" W", "W", " W", " W", " ..."], "right": true}
+{"q": "In which city does the butcher live?", "gold": "Havana", "said": "Havana", "thought": [" Staff", "Brun", " ...", " Elena", " ..."], "right": true}
+{"q": "In which city does the lawyer live?", "gold": "Boston", "said": "Boston", "thought": [" Address", "Z", " Zoe", " ", " -"], "right": true}
+{"q": "In which city does the singer live?", "gold": "Dublin", "said": "Dublin", "thought": [" Mart", "Mart", " Mart", " Mart", " ..."], "right": true}
+{"q": "In which city does the butcher live?", "gold": "Milan", "said": "Milan", "thought": [" Victor", "Vict", " Victor", " W", " ..."], "right": true}
+{"q": "In which city does the dentist live?", "gold": "Prague", "said": "Prague", "thought": [" Staff", "Mart", " ...", " Anna", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Prague?", "gold": "painter", "said": "painter", "thought": [" The", "Z", " ...", " Peter", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "lawyer", "said": "lawyer", "thought": [" Address", "The", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Milan?", "gold": "farmer", "said": "tailor", "thought": [" The", "N", " ...", " Jonas", " -"], "right": false}
+{"q": "What is the job of the person who lives in Dublin?", "gold": "lawyer", "said": "lawyer", "thought": [" Address", " is", " Simon", " ", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Naples", "said": "Naples", "thought": [" Address", "G", " ...", " G", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Naples?", "gold": "judge", "said": "nurse", "thought": [" Address", "N", " ...", " N", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Dublin?", "gold": "farmer", "said": "farmer", "thought": [" Address", "R", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Prague?", "gold": "florist", "said": "judge", "thought": [" Tan", "G", " ...", " G", " ..."], "right": false}
+{"q": "In which city does the pilot live?", "gold": "Lima", "said": "Lima", "thought": [" Address", "Mart", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Munich?", "gold": "painter", "said": "painter", "thought": [" Victor", "Brun", " ...", " G", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Munich?", "gold": "singer", "said": "writer", "thought": [" Ol", "Ol", " ...", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Naples?", "gold": "farmer", "said": "farmer", "thought": [" Staff", "N", " ...", " N", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Oslo?", "gold": "chef", "said": "chef", "thought": [" Rosa", "R", " ...", " Rosa", " -"], "right": true}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "butcher", "said": "butcher", "thought": [" Staff", "Peter", " ...", " Hugo", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Lima?", "gold": "nurse", "said": "nurse", "thought": [" Address", "The", " ...", " ", " -"], "right": true}
+{"q": "In which city does the judge live?", "gold": "Dublin", "said": "Tokyo", "thought": [" The", " Tan", " Tan", " Frank", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Berlin?", "gold": "painter", "said": "singer", "thought": [" Yus", "G", " ...", " G", " -"], "right": false}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "teacher", "said": "teacher", "thought": [" Address", " is", " ...", " Jonas", "..."], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Boston", "said": "Boston", "thought": [" Clara", "Cl", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the dentist live?", "gold": "Lima", "said": "Seoul", "thought": [" Frank", "Frank", " Frank", " Frank", " ..."], "right": false}
+{"q": "In which city does the pilot live?", "gold": "Denver", "said": "Denver", "thought": [" Simon", "Mart", " Simon", " Mart", " ..."], "right": true}
+{"q": "In which city does the chef live?", "gold": "Madrid", "said": "Madrid", "thought": [" Staff", "Leon", " Leon", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "writer", "said": "butcher", "thought": [" Mart", "Mart", " ...", " ", " ..."], "right": false}
+{"q": "In which city does the driver live?", "gold": "Cairo", "said": "Cairo", "thought": [" Address", "Mart", " Frank", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Lima?", "gold": "writer", "said": "writer", "thought": [" Bruno", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Havana?", "gold": "singer", "said": "judge", "thought": [" Staff", "Brun", " ...", " Bruno", " -"], "right": false}
+{"q": "In which city does the florist live?", "gold": "Seoul", "said": "Naples", "thought": [" Address", "Vict", " ...", " Jonas", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Oslo?", "gold": "florist", "said": "baker", "thought": [" Address", "Mart", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Zurich?", "gold": "plumber", "said": "singer", "thought": [" Clara", "Mart", " ...", " ", " ..."], "right": false}
+{"q": "In which city does the teacher live?", "gold": "Brussels", "said": "Brussels", "thought": [" Address", "Ol", " ...", "<|im_end|>", " ..."], "right": true}
+{"q": "In which city does the baker live?", "gold": "Zurich", "said": "Zurich", "thought": [" Victor", "Leon", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Denver?", "gold": "teacher", "said": "teacher", "thought": [" Victor", "Denver", " ...", " Victor", " ..."], "right": true}
+{"q": "In which city does the singer live?", "gold": "Lisbon", "said": "Berlin", "thought": [" Yus", "W", " W", " W", " ..."], "right": false}
+{"q": "In which city does the painter live?", "gold": "Dublin", "said": "Dublin", "thought": [" Address", "Leon", " Simon", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Prague?", "gold": "baker", "said": "baker", "thought": [" Clara", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the singer live?", "gold": "Berlin", "said": "Berlin", "thought": [" Staff", "The", " ...", " Irene", " ..."], "right": true}
+{"q": "In which city does the writer live?", "gold": "Zurich", "said": "Zurich", "thought": [" The", "Leon", " ...", " G", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Vienna?", "gold": "judge", "said": "plumber", "thought": [" Clara", "Leon", " ...", " Bruno", " ..."], "right": false}
+{"q": "In which city does the farmer live?", "gold": "Boston", "said": "Boston", "thought": [" Address", "G", " ...", " G", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Prague?", "gold": "painter", "said": "painter", "thought": [" Staff", " Simon", " ...", " Boris", " ..."], "right": true}
+{"q": "In which city does the painter live?", "gold": "Hamburg", "said": "Hamburg", "thought": [" Simon", "Simon", " Simon", " Zoe", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "painter", "said": "florist", "thought": [" Address", "N", " ...", " N", " -"], "right": false}
+{"q": "In which city does the florist live?", "gold": "Vienna", "said": "Vienna", "thought": [" Address", "Tan", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the florist live?", "gold": "Munich", "said": "Munich", "thought": [" The", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Geneva", "said": "Denver", "thought": [" Rosa", "Leon", " ...", " Rosa", " ..."], "right": false}
+{"q": "In which city does the writer live?", "gold": "Berlin", "said": "Madrid", "thought": [" Staff", "Vict", " ...", " Yus", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Naples?", "gold": "plumber", "said": "writer", "thought": [" Clara", " is", " ...", " ", " -"], "right": false}
+{"q": "What is the job of the person who lives in Chicago?", "gold": "singer", "said": "singer", "thought": [" Address", "G", " ...", " Jonas", " -"], "right": true}
+{"q": "What is the job of the person who lives in Denver?", "gold": "baker", "said": "baker", "thought": [" The", " Jonas", " ...", " Jonas", " -"], "right": true}
+{"q": "What is the job of the person who lives in Naples?", "gold": "nurse", "said": "singer", "thought": [" Clara", "N", " N", " N", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Dublin?", "gold": "dentist", "said": "dentist", "thought": [" Address", "R", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Denver?", "gold": "painter", "said": "teacher", "thought": [" The", "H", " ...", " ", " -"], "right": false}
+{"q": "In which city does the lawyer live?", "gold": "Oslo", "said": "Berlin", "thought": [" Address", " Simon", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "tailor", "said": "tailor", "thought": [" Staff", "Anna", " ...", " Frank", " -"], "right": true}
+{"q": "In which city does the nurse live?", "gold": "Berlin", "said": "Berlin", "thought": [" Staff", " Jonas", " Jonas", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Naples?", "gold": "tailor", "said": "plumber", "thought": [" The", "G", " ...", " N", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Vienna?", "gold": "driver", "said": "chef", "thought": [" Rosa", "Leon", " ...", " G", " ..."], "right": false}
+{"q": "In which city does the nurse live?", "gold": "Munich", "said": "Milan", "thought": [" Clara", "Cl", " ...", " Clara", " ..."], "right": false}
+{"q": "In which city does the dentist live?", "gold": "Zurich", "said": "Havana", "thought": [" Clara", "Cl", " Jonas", " Jonas", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "plumber", "said": "plumber", "thought": [" The", "Leon", " ...", " Peter", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "pilot", "said": "writer", "thought": [" Staff", "N", " ...", " N", " -"], "right": false}
+{"q": "In which city does the writer live?", "gold": "Milan", "said": "Milan", "thought": [" Staff", "R", " ...", " David", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Berlin?", "gold": "writer", "said": "writer", "thought": [" Address", " Clara", " ...", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Dublin?", "gold": "florist", "said": "plumber", "thought": [" The", " Frank", " ...", " Hugo", " ..."], "right": false}
+{"q": "In which city does the plumber live?", "gold": "Chicago", "said": "Munich", "thought": [" Address", "Anna", " Peter", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "plumber", "said": "florist", "thought": [" Staff", " David", " ...", " W", " -"], "right": false}
+{"q": "In which city does the driver live?", "gold": "Boston", "said": "Boston", "thought": [" Staff", "G", " ...", " G", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "butcher", "said": "butcher", "thought": [" The", " Leon", " ...", " G", " -"], "right": true}
+{"q": "What is the job of the person who lives in Milan?", "gold": "teacher", "said": "writer", "thought": [" Address", " Jonas", " ...", " Jonas", " -"], "right": false}
+{"q": "What is the job of the person who lives in Denver?", "gold": "writer", "said": "writer", "thought": [" Staff", "Leon", " ...", " Irene", " ..."], "right": true}
+{"q": "In which city does the dentist live?", "gold": "Oslo", "said": "Naples", "thought": [" Frank", "G", " G", " G", " G"], "right": false}
+{"q": "What is the job of the person who lives in Dublin?", "gold": "teacher", "said": "lawyer", "thought": [" Address", "Mart", " ...", " ", " ..."], "right": false}
+{"q": "In which city does the florist live?", "gold": "Lisbon", "said": "Athens", "thought": [" Address", "N", " ...", " N", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Hamburg?", "gold": "pilot", "said": "singer", "thought": [" Staff", "The", " ...", " ", " -"], "right": false}
+{"q": "In which city does the baker live?", "gold": "Boston", "said": "Milan", "thought": [" Address", "Vict", " ...", " W", " ..."], "right": false}
+{"q": "In which city does the farmer live?", "gold": "Berlin", "said": "Berlin", "thought": [" Boris", "G", " ...", " Boris", " ..."], "right": true}
+{"q": "In which city does the florist live?", "gold": "Prague", "said": "Prague", "thought": [" Bruno", "Brun", " W", " W", " ..."], "right": true}
+{"q": "In which city does the florist live?", "gold": "Brussels", "said": "Brussels", "thought": [" Clara", "Ol", " Ol", " ", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Oslo", "said": "Munich", "thought": [" Address", "H", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Hamburg?", "gold": "barber", "said": "barber", "thought": [" Frank", "Z", " Zoe", " Frank", " -"], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Denver", "said": "Denver", "thought": [" Frank", "Leon", " Frank", " Leon", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Tokyo?", "gold": "writer", "said": "writer", "thought": [" Address", "N", " ...", " N", " -"], "right": true}
+{"q": "What is the job of the person who lives in Denver?", "gold": "tailor", "said": "tailor", "thought": [" Victor", "Vict", " ...", " Victor", " -"], "right": true}
+{"q": "In which city does the barber live?", "gold": "Boston", "said": "Boston", "thought": [" Staff", "Z", " Zoe", " ", " ..."], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Vienna", "said": "Vienna", "thought": [" The", "N", " N", " N", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Madrid?", "gold": "baker", "said": "baker", "thought": [" Staff", "The", " ...", " Irene", " ..."], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Hamburg", "said": "Berlin", "thought": [" Address", "N", " N", " N", " ..."], "right": false}
+{"q": "In which city does the driver live?", "gold": "Seoul", "said": "Seoul", "thought": [" Address", "Z", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Denver?", "gold": "painter", "said": "tailor", "thought": [" Clara", " Clara", " ...", " W", " -"], "right": false}
+{"q": "In which city does the lawyer live?", "gold": "Seoul", "said": "Seoul", "thought": [" Bruno", "Leon", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Vienna", "said": "Boston", "thought": [" Address", "H", " Peter", " ", " ..."], "right": false}
+{"q": "In which city does the pilot live?", "gold": "Berlin", "said": "Geneva", "thought": [" Clara", "Tan", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Naples?", "gold": "pilot", "said": "chef", "thought": [" Staff", "The", " ...", " W", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Athens?", "gold": "tailor", "said": "tailor", "thought": [" Elena", "The", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the chef live?", "gold": "Chicago", "said": "Chicago", "thought": [" The", "Z", " Zoe", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Athens?", "gold": "writer", "said": "writer", "thought": [" Bruno", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "judge", "said": "judge", "thought": [" Address", "Frank", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Havana?", "gold": "writer", "said": "writer", "thought": [" Frank", "H", " ...", " Frank", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Havana?", "gold": "lawyer", "said": "lawyer", "thought": [" Frank", "Vict", " ...", " Frank", " Frank"], "right": true}
+{"q": "What is the job of the person who lives in Milan?", "gold": "plumber", "said": "plumber", "thought": [" The", "Vict", " ...", " Rosa", " -"], "right": true}
+{"q": "In which city does the lawyer live?", "gold": "Zurich", "said": "Lisbon", "thought": [" Address", "N", " ...", " N", " ..."], "right": false}
+{"q": "In which city does the dentist live?", "gold": "Milan", "said": "Milan", "thought": [" The", "Vict", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the lawyer live?", "gold": "Lisbon", "said": "Lisbon", "thought": [" Jonas", "Leon", " ...", " Jonas", " ..."], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Cairo", "said": "Brussels", "thought": [" Address", "Ol", " ...", " G", " ..."], "right": false}
+{"q": "In which city does the pilot live?", "gold": "Athens", "said": "Chicago", "thought": [" Address", "N", " ...", " N", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Boston?", "gold": "butcher", "said": "plumber", "thought": [" Bruno", "Brun", " ...", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Prague?", "gold": "driver", "said": "butcher", "thought": [" Mart", "Mart", " ...", " Mart", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Berlin?", "gold": "dentist", "said": "judge", "thought": [" Anna", "The", " ...", " Anna", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "singer", "said": "singer", "thought": [" Bruno", " Bruno", " ...", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Denver?", "gold": "pilot", "said": "baker", "thought": [" Address", "W", " ...", " W", " ..."], "right": false}
+{"q": "In which city does the chef live?", "gold": "Chicago", "said": "Chicago", "thought": [" Address", "Cl", " N", " N", " ..."], "right": true}
+{"q": "In which city does the teacher live?", "gold": "Dublin", "said": "Naples", "thought": [" Kar", "Kar", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Berlin?", "gold": "baker", "said": "baker", "thought": [" Boris", "Leon", " ...", " Boris", " ..."], "right": true}
+{"q": "In which city does the driver live?", "gold": "Prague", "said": "Prague", "thought": [" Address", "Brun", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the lawyer live?", "gold": "Warsaw", "said": "Tokyo", "thought": [" Staff", "Leon", " Leon", " Leon", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "dentist", "said": "dentist", "thought": [" Staff", "The", " ...", " W", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Lima?", "gold": "judge", "said": "judge", "thought": [" Clara", "Anna", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the writer live?", "gold": "Chicago", "said": "Chicago", "thought": [" Leon", "Leon", " ...", " Leon", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Munich?", "gold": "baker", "said": "baker", "thought": [" Frank", "Frank", " ...", " Frank", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Havana?", "gold": "driver", "said": "lawyer", "thought": [" Anna", "Leon", " ...", " Bruno", " ..."], "right": false}
+{"q": "In which city does the tailor live?", "gold": "Madrid", "said": "Madrid", "thought": [" Address", "E", " ...", " Elena", " ..."], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Lima", "said": "Vienna", "thought": [" The", "Anna", " Peter", " Boris", " ..."], "right": false}
+{"q": "In which city does the driver live?", "gold": "Lisbon", "said": "Lisbon", "thought": [" Address", "G", " ...", " G", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Milan?", "gold": "judge", "said": "pilot", "thought": [" Simon", "The", " ...", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Vienna?", "gold": "painter", "said": "farmer", "thought": [" Clara", "E", " ...", " Clara", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "singer", "said": "chef", "thought": [" Staff", " Jonas", " ...", " Jonas", " ..."], "right": false}
+{"q": "In which city does the lawyer live?", "gold": "Warsaw", "said": "Hamburg", "thought": [" Victor", "Vict", " ...", " Victor", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Berlin?", "gold": "teacher", "said": "baker", "thought": [" Bruno", "Brun", " ...", " Bruno", " ..."], "right": false}
+{"q": "In which city does the teacher live?", "gold": "Seoul", "said": "Seoul", "thought": [" The", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "painter", "said": "butcher", "thought": [" Staff", "W", " W", " W", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "painter", "said": "painter", "thought": [" Staff", "H", " ...", " Jonas", " ..."], "right": true}
+{"q": "In which city does the driver live?", "gold": "Madrid", "said": "Brussels", "thought": [" Address", "E", " ...", " ", " ..."], "right": false}
+{"q": "In which city does the judge live?", "gold": "Berlin", "said": "Denver", "thought": [" Mart", "Mart", " Mart", " Elena", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "florist", "said": "florist", "thought": [" Address", " Jonas", " ...", " Boris", "..."], "right": true}
+{"q": "What is the job of the person who lives in Naples?", "gold": "plumber", "said": "plumber", "thought": [" Rosa", "Mart", " ...", " ", " -"], "right": true}
+{"q": "What is the job of the person who lives in Munich?", "gold": "chef", "said": "chef", "thought": [" Address", "R", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the singer live?", "gold": "Lima", "said": "Hamburg", "thought": [" The", "Vict", " Jonas", " Jonas", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "butcher", "said": "singer", "thought": [" Address", "E", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "dentist", "said": "lawyer", "thought": [" Peter", "W", " ...", " W", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Tokyo?", "gold": "butcher", "said": "butcher", "thought": [" The", " Simon", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the singer live?", "gold": "Naples", "said": "Naples", "thought": [" The", "Ol", " ...", " Ol", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Madrid?", "gold": "driver", "said": "dentist", "thought": [" Staff", "The", " ...", " Kar", " ..."], "right": false}
+{"q": "In which city does the singer live?", "gold": "Chicago", "said": "Tokyo", "thought": [" Staff", " Jonas", " Jonas", " N", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Naples?", "gold": "painter", "said": "chef", "thought": [" Rosa", "The", " ...", " Rosa", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Zurich?", "gold": "barber", "said": "barber", "thought": [" Victor", "Vict", " ...", " Hugo", " -"], "right": true}
+{"q": "In which city does the chef live?", "gold": "Warsaw", "said": "Seoul", "thought": [" Clara", "N", " N", " G", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Athens?", "gold": "plumber", "said": "plumber", "thought": [" The", "Leon", " ...", " Leon", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Munich?", "gold": "driver", "said": "barber", "thought": [" Address", "Kar", " ...", " Hugo", " ..."], "right": false}
+{"q": "In which city does the butcher live?", "gold": "Zurich", "said": "Hamburg", "thought": [" The", "Mart", " ...", " ", " ..."], "right": false}
+{"q": "In which city does the dentist live?", "gold": "Denver", "said": "Denver", "thought": [" Ol", "Ol", " ...", " Ol", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "chef", "said": "chef", "thought": [" The", " Jonas", " ...", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "pilot", "said": "tailor", "thought": [" Staff", "N", " ...", " W", " -"], "right": false}
+{"q": "In which city does the painter live?", "gold": "Athens", "said": "Athens", "thought": [" Clara", "Frank", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Prague?", "gold": "painter", "said": "painter", "thought": [" The", "N", " ...", " N", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Lima?", "gold": "barber", "said": "barber", "thought": [" Address", " Leon", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Chicago?", "gold": "writer", "said": "driver", "thought": [" Bruno", "Leon", " ...", " Bruno", " ..."], "right": false}
+{"q": "In which city does the lawyer live?", "gold": "Boston", "said": "Cairo", "thought": [" Irene", "N", " N", " N", " ..."], "right": false}
+{"q": "In which city does the farmer live?", "gold": "Oslo", "said": "Oslo", "thought": [" Yus", "Brun", " ...", " G", " ..."], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Prague", "said": "Lisbon", "thought": [" Address", "G", " ...", " G", " ..."], "right": false}
+{"q": "In which city does the baker live?", "gold": "Vienna", "said": "Seoul", "thought": [" Address", "The", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Zurich?", "gold": "baker", "said": "baker", "thought": [" Clara", "Ol", " ...", " ", " -"], "right": true}
+{"q": "What is the job of the person who lives in Naples?", "gold": "barber", "said": "plumber", "thought": [" The", "G", " ...", " G", " -"], "right": false}
+{"q": "What is the job of the person who lives in Munich?", "gold": "painter", "said": "driver", "thought": [" Address", "David", " ...", " Boris", " ..."], "right": false}
+{"q": "In which city does the judge live?", "gold": "Tokyo", "said": "Tokyo", "thought": [" Address", "G", " ...", " Boris", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Brussels?", "gold": "lawyer", "said": "lawyer", "thought": [" Frank", " Simon", " ...", " Frank", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Boston?", "gold": "plumber", "said": "plumber", "thought": [" Address", "The", " ...", " ", " -"], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Munich", "said": "Prague", "thought": [" Address", "N", " N", " N", " ..."], "right": false}
+{"q": "In which city does the pilot live?", "gold": "Warsaw", "said": "Brussels", "thought": [" Address", "G", " ...", " N", " ..."], "right": false}
+{"q": "In which city does the painter live?", "gold": "Denver", "said": "Warsaw", "thought": [" Anna", "Brun", " Bruno", " Anna", " ..."], "right": false}
+{"q": "In which city does the pilot live?", "gold": "Dublin", "said": "Dublin", "thought": [" Address", " Jonas", " Jonas", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Naples?", "gold": "butcher", "said": "butcher", "thought": [" Staff", "Leon", " ...", " Leon", " ..."], "right": true}
+{"q": "In which city does the farmer live?", "gold": "Berlin", "said": "Berlin", "thought": [" Staff", " Jonas", " W", " W", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "tailor", "said": "tailor", "thought": [" Frank", "Leon", " ...", " Frank", " ..."], "right": true}
+{"q": "In which city does the chef live?", "gold": "Tokyo", "said": "Tokyo", "thought": [" The", " and", " Zoe", " Zoe", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Zurich?", "gold": "tailor", "said": "driver", "thought": [" Mart", "The", " ...", " Mart", " ..."], "right": false}
+{"q": "In which city does the farmer live?", "gold": "Boston", "said": "Boston", "thought": [" Address", "The", " ...", " Elena", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "teacher", "said": "pilot", "thought": [" Clara", " Clara", " ...", " Clara", " -"], "right": false}
+{"q": "In which city does the pilot live?", "gold": "Denver", "said": "Denver", "thought": [" W", "W", " W", " W", " ..."], "right": true}
+{"q": "In which city does the teacher live?", "gold": "Geneva", "said": "Geneva", "thought": [" Clara", "Ol", " Clara", " Clara", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Vienna?", "gold": "butcher", "said": "butcher", "thought": [" Address", "N", " ...", " G", " ..."], "right": true}
+{"q": "In which city does the chef live?", "gold": "Madrid", "said": "Madrid", "thought": [" Staff", "The", " ...", " Irene", " ..."], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Seoul", "said": "Seoul", "thought": [" Staff", "Ol", " ...", " Zoe", " ..."], "right": true}
+{"q": "In which city does the baker live?", "gold": "Boston", "said": "Geneva", "thought": [" Staff", "W", " W", " W", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "nurse", "said": "lawyer", "thought": [" Address", "The", " ...", " Ol", " -"], "right": false}
+{"q": "In which city does the tailor live?", "gold": "Madrid", "said": "Madrid", "thought": [" Ol", "David", " ...", " Ol", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Vienna?", "gold": "plumber", "said": "plumber", "thought": [" Address", " Vienna", " ...", " ", " -"], "right": true}
+{"q": "In which city does the baker live?", "gold": "Lisbon", "said": "Havana", "thought": [" Address", "N", " N", " Mart", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "judge", "said": "judge", "thought": [" Staff", "The", " ...", " Kar", " ..."], "right": true}
+{"q": "In which city does the florist live?", "gold": "Geneva", "said": "Geneva", "thought": [" Staff", "Ol", " ...", " Victor", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "farmer", "said": "farmer", "thought": [" Address", "Brun", " ...", " Ol", " -"], "right": true}
+{"q": "What is the job of the person who lives in Athens?", "gold": "plumber", "said": "plumber", "thought": [" Hugo", "Brun", " ...", " Hugo", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Madrid?", "gold": "farmer", "said": "baker", "thought": [" Tan", "Tan", " ...", " Bruno", " ..."], "right": false}
+{"q": "In which city does the barber live?", "gold": "Munich", "said": "Munich", "thought": [" Rosa", "Kar", " ...", " Rosa", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Athens?", "gold": "driver", "said": "driver", "thought": [" Staff", "The", " ...", " Boris", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Athens?", "gold": "dentist", "said": "dentist", "thought": [" Address", "The", " ...", " ", " -"], "right": true}
+{"q": "What is the job of the person who lives in Havana?", "gold": "barber", "said": "chef", "thought": [" Staff", "N", " ...", " Boris", " -"], "right": false}
+{"q": "What is the job of the person who lives in Berlin?", "gold": "chef", "said": "dentist", "thought": [" Address", "Brun", " ...", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "florist", "said": "florist", "thought": [" Address", "G", " ...", " Boris", " ..."], "right": true}
+{"q": "In which city does the dentist live?", "gold": "Dublin", "said": "Lima", "thought": [" Address", "Brun", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Denver?", "gold": "pilot", "said": "dentist", "thought": [" Mart", "Mart", " ...", " Mart", " ..."], "right": false}
+{"q": "In which city does the dentist live?", "gold": "Milan", "said": "Geneva", "thought": [" Frank", "Frank", " Frank", " ", " ..."], "right": false}
+{"q": "In which city does the farmer live?", "gold": "Berlin", "said": "Berlin", "thought": [" David", "Leon", " ...", " W", " ..."], "right": true}
+{"q": "In which city does the writer live?", "gold": "Zurich", "said": "Zurich", "thought": [" N", "N", " ...", " N", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Oslo?", "gold": "butcher", "said": "butcher", "thought": [" Clara", "Cl", " ...", " Clara", " -"], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Boston", "said": "Boston", "thought": [" Address", " Jonas", " ...", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Prague?", "gold": "farmer", "said": "plumber", "thought": [" Bruno", "The", " ...", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Denver?", "gold": "barber", "said": "barber", "thought": [" Bruno", "W", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the lawyer live?", "gold": "Athens", "said": "Athens", "thought": [" Address", "Vict", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the judge live?", "gold": "Dublin", "said": "Dublin", "thought": [" Address", "Simon", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Zurich?", "gold": "tailor", "said": "tailor", "thought": [" Address", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "judge", "said": "judge", "thought": [" Staff", "Mart", " ...", " W", " ..."], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Dublin", "said": "Lima", "thought": [" Address", "Vict", " ...", " Peter", " ..."], "right": false}
+{"q": "In which city does the plumber live?", "gold": "Seoul", "said": "Hamburg", "thought": [" Staff", "Leon", " Leon", " Hugo", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Naples?", "gold": "baker", "said": "baker", "thought": [" Address", "H", " ...", " W", " ..."], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Vienna", "said": "Vienna", "thought": [" Elena", "Leon", " ...", " Elena", " ..."], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Oslo", "said": "Warsaw", "thought": [" Mart", "Mart", " ...", " Mart", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Milan?", "gold": "tailor", "said": "tailor", "thought": [" Address", " is", " ...", " Boris", " -"], "right": true}
+{"q": "What is the job of the person who lives in Boston?", "gold": "judge", "said": "judge", "thought": [" Staff", " Jonas", " Jonas", " Jonas", "..."], "right": true}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "painter", "said": "painter", "thought": [" Leon", "Leon", " ...", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Milan?", "gold": "florist", "said": "florist", "thought": [" The", " Frank", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Brussels?", "gold": "baker", "said": "baker", "thought": [" Staff", "Anna", " ...", " W", " -"], "right": true}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "pilot", "said": "pilot", "thought": [" Clara", " is", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the painter live?", "gold": "Lisbon", "said": "Milan", "thought": [" Address", "Brun", " ...", " Boris", " ..."], "right": false}
+{"q": "In which city does the butcher live?", "gold": "Berlin", "said": "Berlin", "thought": [" The", "N", " N", " N", " ..."], "right": true}
+{"q": "In which city does the painter live?", "gold": "Denver", "said": "Denver", "thought": [" Yus", "The", " ...", " Yus", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Hamburg?", "gold": "nurse", "said": "nurse", "thought": [" Frank", "N", " N", " Frank", " -"], "right": true}
+{"q": "In which city does the judge live?", "gold": "Athens", "said": "Denver", "thought": [" Address", "N", " ...", " N", " ..."], "right": false}
+{"q": "In which city does the barber live?", "gold": "Prague", "said": "Milan", "thought": [" Address", " Irene", " ...", " W", " ..."], "right": false}
+{"q": "In which city does the plumber live?", "gold": "Lisbon", "said": "Tokyo", "thought": [" Address", "The", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Milan?", "gold": "pilot", "said": "pilot", "thought": [" The", "Mart", " ...", " Ol", " -"], "right": true}
+{"q": "In which city does the driver live?", "gold": "Lisbon", "said": "Lisbon", "thought": [" Staff", "The", " ...", " Boris", " ..."], "right": true}
+{"q": "In which city does the dentist live?", "gold": "Madrid", "said": "Denver", "thought": [" Tan", "Brun", " ...", " Bruno", " ..."], "right": false}
+{"q": "In which city does the writer live?", "gold": "Tokyo", "said": "Tokyo", "thought": [" Tan", "Leon", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Naples?", "gold": "baker", "said": "tailor", "thought": [" Staff", "Vict", " ...", " Anna", " ..."], "right": false}
+{"q": "In which city does the singer live?", "gold": "Tokyo", "said": "Tokyo", "thought": [" Staff", "Kar", " Kar", " Kar", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "painter", "said": "painter", "thought": [" Address", " Simon", " Simon", " ", " ..."], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Tokyo", "said": "Cairo", "thought": [" Address", "The", " ...", " Boris", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Boston?", "gold": "baker", "said": "baker", "thought": [" Address", "The", " ...", " Bruno", " -"], "right": true}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "barber", "said": "barber", "thought": [" Address", "The", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Berlin", "said": "Cairo", "thought": [" Victor", "Tan", " ...", " Victor", " ..."], "right": false}
+{"q": "In which city does the barber live?", "gold": "Denver", "said": "Denver", "thought": [" Staff", "N", " ...", " N", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "chef", "said": "chef", "thought": [" Address", " Simon", " ...", " N", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Denver?", "gold": "nurse", "said": "nurse", "thought": [" Bruno", "Leon", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the chef live?", "gold": "Zurich", "said": "Geneva", "thought": [" Address", "The", " ...", " N", " ..."], "right": false}
+{"q": "In which city does the tailor live?", "gold": "Zurich", "said": "Zurich", "thought": [" Kar", "R", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the driver live?", "gold": "Vienna", "said": "Geneva", "thought": [" Address", "Anna", " ...", " Jonas", " ..."], "right": false}
+{"q": "In which city does the butcher live?", "gold": "Madrid", "said": "Havana", "thought": [" Mart", "Mart", " ...", " W", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Prague?", "gold": "writer", "said": "writer", "thought": [" The", " Peter", " ...", " Boris", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Zurich?", "gold": "butcher", "said": "judge", "thought": [" Kar", "Frank", " ...", " Bruno", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Munich?", "gold": "chef", "said": "chef", "thought": [" Leon", "Leon", " ...", " W", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "baker", "said": "baker", "thought": [" Address", "N", " ...", " N", " -"], "right": true}
+{"q": "In which city does the butcher live?", "gold": "Lisbon", "said": "Vienna", "thought": [" Elena", "Mart", " ...", " Anna", " ..."], "right": false}
+{"q": "In which city does the dentist live?", "gold": "Athens", "said": "Athens", "thought": [" The", "Brun", " ...", " Irene", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Zurich?", "gold": "butcher", "said": "farmer", "thought": [" Staff", "Leon", " ...", " Leon", " ..."], "right": false}
+{"q": "In which city does the judge live?", "gold": "Dublin", "said": "Hamburg", "thought": [" Clara", "G", " G", " G", " ..."], "right": false}
+{"q": "In which city does the judge live?", "gold": "Naples", "said": "Naples", "thought": [" Address", "E", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Tokyo?", "gold": "tailor", "said": "tailor", "thought": [" Mart", " Simon", " ...", " Mart", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Vienna?", "gold": "chef", "said": "chef", "thought": [" Address", "Z", " ...", " ", " -"], "right": true}
+{"q": "In which city does the writer live?", "gold": "Seoul", "said": "Seoul", "thought": [" Bruno", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the pilot live?", "gold": "Boston", "said": "Boston", "thought": [" The", "Ol", " ...", " Peter", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Munich?", "gold": "pilot", "said": "butcher", "thought": [" Clara", "Anna", " ...", " Clara", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lisbon?", "gold": "dentist", "said": "dentist", "thought": [" Staff", "Leon", " ...", " G", " ..."], "right": true}
+{"q": "In which city does the driver live?", "gold": "Geneva", "said": "Geneva", "thought": [" Clara", " Clara", " ...", " G", " ..."], "right": true}
+{"q": "In which city does the teacher live?", "gold": "Naples", "said": "Lisbon", "thought": [" Address", "Vict", " ...", " N", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Boston?", "gold": "florist", "said": "florist", "thought": [" Address", " is", " ...", " Boris", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Milan?", "gold": "driver", "said": "driver", "thought": [" Bruno", " Bruno", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the baker live?", "gold": "Chicago", "said": "Chicago", "thought": [" The", "G", " N", " G", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Oslo?", "gold": "painter", "said": "painter", "thought": [" Victor", "Vict", " ...", " Jonas", " -"], "right": true}
+{"q": "In which city does the barber live?", "gold": "Geneva", "said": "Geneva", "thought": [" The", "N", " ...", " N", " ..."], "right": true}
+{"q": "In which city does the baker live?", "gold": "Oslo", "said": "Oslo", "thought": [" Address", "H", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "plumber", "said": "plumber", "thought": [" Yus", "N", " ...", " Yus", " -"], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Milan", "said": "Milan", "thought": [" Address", "Z", " Zoe", " ", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Cairo", "said": "Cairo", "thought": [" Anna", " Simon", " Simon", " Anna", " ..."], "right": true}
+{"q": "In which city does the painter live?", "gold": "Tokyo", "said": "Tokyo", "thought": [" Address", "The", " ...", " Boris", " ..."], "right": true}
+{"q": "In which city does the singer live?", "gold": "Havana", "said": "Chicago", "thought": [" Rosa", "Leon", " ...", " Leon", " ..."], "right": false}
+{"q": "In which city does the nurse live?", "gold": "Naples", "said": "Naples", "thought": [" Address", "Cl", " Jonas", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Milan?", "gold": "lawyer", "said": "lawyer", "thought": [" Address", "G", " ...", " Mart", " -"], "right": true}
+{"q": "What is the job of the person who lives in Tokyo?", "gold": "tailor", "said": "florist", "thought": [" Zoe", " is", " ...", " W", " ..."], "right": false}
+{"q": "In which city does the plumber live?", "gold": "Hamburg", "said": "Brussels", "thought": [" The", "G", " Peter", " Bruno", " ..."], "right": false}
+{"q": "In which city does the plumber live?", "gold": "Brussels", "said": "Brussels", "thought": [" Address", "Brun", " ...", " Ol", " ..."], "right": true}
+{"q": "In which city does the butcher live?", "gold": "Munich", "said": "Munich", "thought": [" Staff", "Vict", " W", " W", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Cairo", "said": "Cairo", "thought": [" Mart", "Mart", " ...", " Mart", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "farmer", "said": "tailor", "thought": [" Leon", "Leon", " ...", " Jonas", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "writer", "said": "lawyer", "thought": [" Victor", "N", " ...", " N", " -"], "right": false}
+{"q": "What is the job of the person who lives in Vienna?", "gold": "plumber", "said": "plumber", "thought": [" Staff", "N", " ...", " Boris", " -"], "right": true}
+{"q": "In which city does the nurse live?", "gold": "Havana", "said": "Madrid", "thought": [" The", "H", " ...", " W", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lima?", "gold": "teacher", "said": "teacher", "thought": [" Clara", " Jonas", " ...", " Clara", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Zurich?", "gold": "farmer", "said": "farmer", "thought": [" Rosa", "G", " ...", " Rosa", " -"], "right": true}
+{"q": "In which city does the singer live?", "gold": "Chicago", "said": "Tokyo", "thought": [" Address", " is", " ...", " ", " ..."], "right": false}
+{"q": "In which city does the baker live?", "gold": "Denver", "said": "Denver", "thought": [" Address", "Frank", " ...", " Frank", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Cairo", "said": "Tokyo", "thought": [" Address", "Brun", " ...", " G", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Boston?", "gold": "chef", "said": "chef", "thought": [" Address", "Vict", " ...", " Elena", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Seoul", "said": "Seoul", "thought": [" Anna", "Anna", " Clara", " Anna", " ..."], "right": true}
+{"q": "In which city does the singer live?", "gold": "Warsaw", "said": "Warsaw", "thought": [" Staff", "N", " ...", " N", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Havana?", "gold": "nurse", "said": "chef", "thought": [" Rosa", "The", " ...", " Rosa", " -"], "right": false}
+{"q": "In which city does the lawyer live?", "gold": "Naples", "said": "Naples", "thought": [" The", "Leon", " Zoe", " W", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Tokyo?", "gold": "tailor", "said": "tailor", "thought": [" Bruno", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Brussels?", "gold": "farmer", "said": "pilot", "thought": [" The", " Jonas", " ...", " Jonas", " ..."], "right": false}
+{"q": "In which city does the writer live?", "gold": "Zurich", "said": "Brussels", "thought": [" Staff", "N", " N", " N", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Hamburg?", "gold": "singer", "said": "judge", "thought": [" Staff", " Jonas", " Jonas", " Boris", " ..."], "right": false}
+{"q": "In which city does the baker live?", "gold": "Lima", "said": "Dublin", "thought": [" The", " Peter", " Peter", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Milan?", "gold": "painter", "said": "painter", "thought": [" Staff", " Frank", " ...", " Yus", " -"], "right": true}
+{"q": "What is the job of the person who lives in Geneva?", "gold": "writer", "said": "florist", "thought": [" Tan", " Peter", " ...", " W", " -"], "right": false}
+{"q": "What is the job of the person who lives in Vienna?", "gold": "driver", "said": "baker", "thought": [" Staff", "Simon", " ...", " Irene", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Dublin?", "gold": "singer", "said": "singer", "thought": [" Clara", "W", " ...", " W", " ..."], "right": true}
+{"q": "In which city does the baker live?", "gold": "Geneva", "said": "Geneva", "thought": [" Address", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Munich", "said": "Munich", "thought": [" Bruno", "Brun", " Bruno", " Irene", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Lisbon", "said": "Lisbon", "thought": [" Staff", "G", " ...", " G", " ..."], "right": true}
+{"q": "In which city does the teacher live?", "gold": "Vienna", "said": "Geneva", "thought": [" Victor", "Vict", " Victor", " Boris", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Athens?", "gold": "dentist", "said": "dentist", "thought": [" W", "E", " ...", " W", " -"], "right": true}
+{"q": "In which city does the florist live?", "gold": "Milan", "said": "Milan", "thought": [" Staff", "David", " ...", " N", " ..."], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Athens", "said": "Athens", "thought": [" Frank", "G", " Frank", " Irene", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Madrid", "said": "Madrid", "thought": [" Anna", " Jonas", " Jonas", " Anna", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "judge", "said": "writer", "thought": [" Simon", "Leon", " Simon", " Leon", " ..."], "right": false}
+{"q": "In which city does the baker live?", "gold": "Cairo", "said": "Cairo", "thought": [" Address", "David", " ...", " Rosa", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Oslo?", "gold": "writer", "said": "writer", "thought": [" Staff", "Brun", " ...", " Simon", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Seoul", "said": "Lima", "thought": [" Address", "G", " ...", " G", " ..."], "right": false}
+{"q": "In which city does the writer live?", "gold": "Chicago", "said": "Chicago", "thought": [" Bruno", "Vict", " Victor", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Oslo?", "gold": "barber", "said": "butcher", "thought": [" Victor", "Vict", " ...", " W", " -"], "right": false}
+{"q": "What is the job of the person who lives in Hamburg?", "gold": "chef", "said": "chef", "thought": [" Address", " Jonas", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the baker live?", "gold": "Warsaw", "said": "Zurich", "thought": [" Address", "Leon", " Jonas", " Jonas", " ..."], "right": false}
+{"q": "In which city does the dentist live?", "gold": "Dublin", "said": "Lisbon", "thought": [" Staff", " Jonas", " Jonas", " Jonas", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Lima?", "gold": "nurse", "said": "nurse", "thought": [" Staff", "Cl", " ...", " Yus", " -"], "right": true}
+{"q": "In which city does the florist live?", "gold": "Naples", "said": "Naples", "thought": [" N", " Clara", " N", " N", " ..."], "right": true}
+{"q": "In which city does the singer live?", "gold": "Zurich", "said": "Athens", "thought": [" Address", "G", " ...", " G", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Milan?", "gold": "driver", "said": "driver", "thought": [" The", "The", " ...", " Zoe", " -"], "right": true}
+{"q": "What is the job of the person who lives in Brussels?", "gold": "singer", "said": "singer", "thought": [" Clara", " Clara", " ...", " Clara", " -"], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Prague", "said": "Prague", "thought": [" Bruno", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Chicago?", "gold": "plumber", "said": "plumber", "thought": [" Address", "Mart", " ...", " N", " -"], "right": true}
+{"q": "What is the job of the person who lives in Brussels?", "gold": "dentist", "said": "dentist", "thought": [" Address", " Jonas", " ...", " Jonas", " -"], "right": true}
+{"q": "What is the job of the person who lives in Warsaw?", "gold": "plumber", "said": "plumber", "thought": [" Bruno", "Mart", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the farmer live?", "gold": "Cairo", "said": "Zurich", "thought": [" Clara", " and", " W", " W", " ..."], "right": false}
+{"q": "In which city does the plumber live?", "gold": "Hamburg", "said": "Hamburg", "thought": [" The", " Leon", " Leon", " ", " ..."], "right": true}
+{"q": "In which city does the judge live?", "gold": "Oslo", "said": "Oslo", "thought": [" The", "Brun", " ...", " Bruno", " ..."], "right": true}
+{"q": "In which city does the singer live?", "gold": "Vienna", "said": "Brussels", "thought": [" Anna", "The", " Zoe", " Anna", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Munich?", "gold": "chef", "said": "chef", "thought": [" Address", "Leon", " ...", " Ol", " ..."], "right": true}
+{"q": "In which city does the painter live?", "gold": "Oslo", "said": "Oslo", "thought": [" The", "Mart", " W", " W", " ..."], "right": true}
+{"q": "In which city does the barber live?", "gold": "Oslo", "said": "Hamburg", "thought": [" Staff", "H", " ...", " Anna", " ..."], "right": false}
+{"q": "In which city does the florist live?", "gold": "Chicago", "said": "Chicago", "thought": [" Peter", " Peter", " Peter", " Kar", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Athens?", "gold": "plumber", "said": "judge", "thought": [" Address", "N", " ...", " ", " -"], "right": false}
+{"q": "In which city does the butcher live?", "gold": "Vienna", "said": "Vienna", "thought": [" Staff", " Jonas", " Jonas", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "painter", "said": "painter", "thought": [" Mart", " is", " ...", " Mart", " ..."], "right": true}
+{"q": "In which city does the butcher live?", "gold": "Tokyo", "said": "Cairo", "thought": [" Address", "W", " W", " W", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Denver?", "gold": "writer", "said": "judge", "thought": [" Staff", "G", " ...", " G", " -"], "right": false}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "pilot", "said": "florist", "thought": [" Clara", " Clara", " ...", " Rosa", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Hamburg?", "gold": "plumber", "said": "plumber", "thought": [" Staff", " Irene", " ...", " Irene", " -"], "right": true}
+{"q": "What is the job of the person who lives in Tokyo?", "gold": "farmer", "said": "farmer", "thought": [" Staff", " Zoe", " ...", " Irene", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Prague?", "gold": "nurse", "said": "nurse", "thought": [" Address", "The", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the nurse live?", "gold": "Cairo", "said": "Cairo", "thought": [" Staff", " Yus", " ...", " Irene", " ..."], "right": true}
+{"q": "In which city does the judge live?", "gold": "Oslo", "said": "Prague", "thought": [" Address", "R", " ...", " G", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Oslo?", "gold": "tailor", "said": "barber", "thought": [" Rosa", "R", " ...", " ", " -"], "right": false}
+{"q": "In which city does the writer live?", "gold": "Havana", "said": "Havana", "thought": [" Address", "Vict", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the butcher live?", "gold": "Boston", "said": "Boston", "thought": [" Peter", " Simon", " Simon", " N", " ..."], "right": true}
+{"q": "In which city does the baker live?", "gold": "Seoul", "said": "Seoul", "thought": [" Rosa", "Vict", " ...", " Rosa", " ..."], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Athens", "said": "Athens", "thought": [" Staff", "Mart", " ...", " ", " ..."], "right": true}
+{"q": "In which city does the baker live?", "gold": "Havana", "said": "Denver", "thought": [" The", "Z", " ...", " ", " ..."], "right": false}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "singer", "said": "singer", "thought": [" Address", "The", " ...", " ", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Munich?", "gold": "chef", "said": "chef", "thought": [" Clara", "N", " ...", " N", " -"], "right": true}
+{"q": "What is the job of the person who lives in Seoul?", "gold": "pilot", "said": "pilot", "thought": [" Staff", "Anna", " ...", " W", " -"], "right": true}
+{"q": "What is the job of the person who lives in Berlin?", "gold": "lawyer", "said": "lawyer", "thought": [" Yus", "G", " ...", " Yus", " -"], "right": true}
+{"q": "What is the job of the person who lives in Lima?", "gold": "lawyer", "said": "lawyer", "thought": [" David", "The", " ...", " ", " -"], "right": true}
+{"q": "In which city does the plumber live?", "gold": "Boston", "said": "Boston", "thought": [" Address", "Ol", " ...", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Brussels?", "gold": "pilot", "said": "pilot", "thought": [" Victor", "Mart", " ...", " ", " -"], "right": true}
+{"q": "In which city does the tailor live?", "gold": "Tokyo", "said": "Tokyo", "thought": [" Staff", "N", " N", " W", " ..."], "right": true}
+{"q": "In which city does the dentist live?", "gold": "Seoul", "said": "Seoul", "thought": [" Yus", "Mart", " ...", " Jonas", " ..."], "right": true}
+{"q": "What is the job of the person who lives in Cairo?", "gold": "florist", "said": "florist", "thought": [" Victor", "Mart", " ...", " N", " -"], "right": true}
+{"q": "What is the job of the person who lives in Tokyo?", "gold": "barber", "said": "barber", "thought": [" Zoe", "Z", " ...", " Zoe", " -"], "right": true}

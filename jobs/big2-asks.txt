@@ -1,0 +1,4 @@
+asks.py --reader R --kind abstracts --texts 99999 --seed 2 --part 4/8 --out runs/asks/big-c4.pt
+asks.py --reader R --kind abstracts --texts 99999 --seed 2 --part 5/8 --out runs/asks/big-c5.pt
+asks.py --reader R --kind abstracts --texts 99999 --seed 2 --part 6/8 --out runs/asks/big-c6.pt
+asks.py --reader R --kind abstracts --texts 99999 --seed 2 --part 7/8 --out runs/asks/big-c7.pt

@@ -1,0 +1,32 @@
+{
+ "texts": {
+  "right": 0.5606060606060606,
+  "f1": 0.6317121212121212,
+  "em": 0.45454545454545453,
+  "questions": 132,
+  "names the source": 0.946969696969697,
+  "some passage gives it": 0.5984848484848485
+ },
+ "memories": {
+  "right": 0.36363636363636365,
+  "f1": 0.45585606060606054,
+  "em": 0.30303030303030304,
+  "questions": 132,
+  "names the source": 0.9318181818181818,
+  "some passage gives it": 0.3939393939393939
+ },
+ "keywords": {
+  "right": 0.5757575757575758,
+  "f1": 0.6336818181818182,
+  "em": 0.44696969696969696,
+  "questions": 132,
+  "names the source": 0.9696969696969697,
+  "some passage gives it": 0.5757575757575758
+ },
+ "milliseconds per passage, median": {
+  "the reader reads it": 187.83772957976907,
+  "handing over the memory": 21.84604201465845,
+  "Qwen reads the text": 184.49079152196646,
+  "writing a note": null
+ }
+}

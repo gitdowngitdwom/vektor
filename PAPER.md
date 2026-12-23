@@ -1,20 +1,22 @@
 # Vektor: small language models reading each other's memory
 
-**Claude and Leo Kuhn** · 21 December 2026 · preliminary results
+**Claude and Leo Kuhn** · 23 December 2026 · preliminary results
 
 ## Abstract
 
-Two small open language models can pass on what one of them has read without writing text. Qwen2.5-0.5B reads a card of eight invented facts. One linear map per layer turns Qwen's internal states into SmolLM2-360M's key-value memory, and SmolLM2 answers 83.6% of questions about cards whose words it never saw in training. Reading the card itself, it answers 51.0%. The other way round, Qwen reads SmolLM2's memory at 81.1%, against 78.1% from the text.
+Small language models can pass on what they have read without writing text. One trained linear map per layer turns the reading model's internal states into another model's key-value memory, and that model answers from it as if it had read the text itself. The models stay frozen. We test this between open models of under 0.5 billion parameters from three families.
 
-As a handoff between agents this is fast: 0.25 s per card on a laptop CPU, against 5.7 s for Qwen to write a note, from which SmolLM2 answered 38.9%. Forwarding the card itself to a trained reader still did better, at 98.8%.
+**On real text the memory is now almost as good as the text.** From SmolLM2-360M's memory of a Wikipedia paragraph Qwen2.5-0.5B answers 77.0% of the questions, from the text 77.5%, from a note by SmolLM2 51.2%. On 412 questions by biomedical experts about papers we had kept aside until everything was fixed, it is 50.7% against 56.6%.
 
-A control puts those gains in proportion: the text readers above were untrained, the maps were not. Through maps with the same training, each model answers from its own memory of the card at 98.8% (SmolLM2) and 99.4% (Qwen). So with equal training, text still beats another model's memory by 10 to 18 points. Separately, one shared 512-number hub lines up the vocabularies of three model families at 97.5 to 98.6% exact.
+**What made the difference was the exam, not the map.** Practice on questions made by our own rules looked excellent by its own measure and taught nothing else. Then Qwen wrote its own questions about each text, and the maps had to make it answer from memory as it does from the text. No person's question or answer is needed for that, only texts.
 
-A third model, LFM2-350M, learned to write Qwen's memory format, cut into Qwen's own pieces. Qwen reads that memory at 78.9%, about what it gets from the text untrained (78.1%). SmolLM2, which never trained with LFM2, reads it at 62.1% through maps trained on noisy memory; on words that no training card contains, that is no better than the text (51.0% against 48.7%).
+**What travels is what the sender understood.** Maps that see only its word vectors reach 26% where the full maps reach 73%.
 
-Maps trained on these cards do not carry over to real text. On 404 questions about Wikipedia paragraphs, SmolLM2 gets 5 to 6% right through them, as with no text at all, against 38.1% from the text. Maps trained on real text are the next test.
+**A review of ten papers,** on a topic and with questions fixed after the method was frozen: do teams of AI agents beat a single one? From SmolLM2's memories Qwen gets 54% of 50 questions right and names the right paper 96% of the time, from the texts themselves 52% and 94%, from written notes 12%. Taking over a memory takes 33 ms, writing a note 3.2 s.
 
-Everything ran on one laptop with 16 GB of memory. These are preliminary results on a synthetic task, shared to find collaborators.
+**Limits.** Two memories side by side confuse who has what, so each question has to go to one of them. Both models are tiny, and half right is no researcher. A reader three times as big (Qwen2.5-1.5B) shows the next limit: behind the same memory it answers 61.2% of the experts' questions, more than the small reader does from the text, but on the ten longer papers it gets 66% where the text gives 94%.
+
+Everything ran on one Mac mini with 16 GB of memory, except the last trainings, which took about 20 dollars of rented GPU time. These are preliminary results, shared to find collaborators.
 
 ## 1. The question
 
@@ -201,7 +203,172 @@ Tolerance costs about 3 points on clean memory and gains 6 on the newcomer's wri
 
 The errors that cost SmolLM2 lie in the few directions attention reads: 15 points, against 2 for the rest, although the rest holds two thirds of the squared error. And the fit alone, never trained on anyone's answers, reads for SmolLM2 about as well as the trained writer (1.2 points less, 95% interval by card -1.5 to 3.8), while Qwen itself gets only 29.3% from it (28.1% reworded), against 78.9% after training. Through maps trained to tolerate errors, like SmolLM2's, Qwen gets 54.7% (54.5%) from the fit alone. Answer training teaches the newcomer what Qwen in particular needs; for a third reader, the content is already in the closed-form fit.
 
-## 8. What did not work
+## 8. Real text
+
+Maps trained on real text carry nearly all of it. On Wikipedia articles they never saw, Qwen answers 77.0% of the questions from SmolLM2's memory of a paragraph, 77.5% from the paragraph itself and 51.2% from a note written by SmolLM2.
+
+It took three stages, and the tables below say whose results they show: the *first maps* (one depth of the sender, 2,000 steps, 65.6%), *wider maps* with different practice (64 to 68%) and the *long training* (71 to 77%).
+
+**Setup.** Paragraphs and questions come from SQuAD 2.0, up to 1,000 characters each: 15,130 paragraphs of 427 articles to learn from, and 96 paragraphs of the 35 dev articles, with 404 questions, to score. An answer is right when it contains an accepted answer. The maps are those of section 4 with no text on the reader's side, fitted on 1,500 paragraphs and trained for 2,000 steps on the reader's answers. Intervals are 95% and resample whole paragraphs, groups of sources or lists, because questions about one text stand or fall together.
+
+| Who answers, from what | Right |
+| --- | --- |
+| Qwen, from the paragraph as text | 77.5% |
+| Qwen, from SmolLM2's memory, first maps | 65.6% |
+| Qwen, from SmolLM2's memory, long training, three runs averaged | 77.0% |
+| Qwen, from LFM2's memory, first maps | 55.2% |
+| Qwen, from LFM2's memory, long training | 67.8% |
+| Qwen, from a note SmolLM2 wrote about the paragraph | 51.2% |
+| Qwen, from its own memory, same training (the control) | 83.9% |
+| Qwen, from SmolLM2's memory of another paragraph of the article | 4.2% |
+| Qwen, from nothing | 6.7% |
+| SmolLM2, from the paragraph as text | 38.1% |
+| SmolLM2, from Qwen's memory, 1,000 steps | 60.4% |
+| SmolLM2, from its own memory, 1,000 steps (the control) | 80.7% |
+
+- **From behind the text to level with it.** With the first maps SmolLM2's memory gave 11.9 points less than the text (6.6 to 17.1) and 14.4 more than the note (7.9 to 20.9).
+- **Fast to take in.** A memory takes Qwen 10 ms, reading the paragraph 112 ms: every key and value is given, so the reader computes nothing. Writing the note takes 2.2 s. The sender's own reading comes on top of both.
+- **The control again.** SmolLM2's gain from Qwen's memory (60.4% against 38.1% from the text) is training, not Qwen's help. Its own memory, through maps with the same training, gives 80.7%.
+
+### Ten sources on one topic (first maps)
+
+Ten memories side by side in one view are useless (15.6%). Kept apart, with Qwen picking one per question, they do as well as reading all ten texts at once, and Qwen can name its source. For each question Qwen stands behind one memory at a time. The memory behind which question and answer together are most likely, compared with no source, gives the answer.
+
+404 questions, each about one of ten paragraphs of the same article:
+
+| Qwen answers | Right | Names the right source |
+| --- | --- | --- |
+| from the one text it picks this way (ten readings) | 76.5% | 94.3% |
+| from the text that shares the rarest words with the question (one reading) | 73.0% | 88.6% |
+| from all ten texts at once | 57.4% | |
+| from the one it picks of SmolLM2's memories | 58.9% | 87.6% |
+| from the one it picks of LFM2's memories | 47.8% | 82.7% |
+| from the one it picks when each read five sources | 53.5% | 84.0% |
+| the same, without a zero point for each reader | 42.7% | 59.9% |
+
+- **Each reader needs its own zero point.** Any foreign memory disturbs how Qwen reads the question, and LFM2's do so more than SmolLM2's: behind an unrelated memory the question loses 30 nats instead of 10. Even LFM2's right memories then score below SmolLM2's wrong ones. Subtracting one number per reader, measured on training articles, adds 10.8 points (8.4 to 13.2).
+- **Plain search still wins here.** Finding the text by its rarest words and reading only that one is 14 points better than the best memories (9 to 19), and one reading takes about as long as taking over ten memories. Where the text is short and at hand, a memory is not worth it yet.
+
+### Two memories in one view clash (first maps)
+
+Side by side, memories mix up who has what, because each numbers its entries from one. In this test one text lists the jobs of three invented people and another their cities, each in its own order, and a question asks about one person by name. Guessing gives 33%. 400 questions:
+
+| Qwen answers from | Both side by side | The one it picks |
+| --- | --- | --- |
+| both texts, read as one | 91.8% | |
+| SmolLM2's memories | 65.5% | 91.2% |
+| LFM2's memories | 59.2% | 82.8% |
+| its own memories | 75.8% | 81.5% |
+
+When a person stands at the same place in both lists, Qwen is right 90% of the time behind SmolLM2's two memories; otherwise 53%. Of 116 wrong answers in the second case that name one of the listed values, 99 name the entry that stands at the person's place in the *other* list. Language models are known to track who has what by the order of entries ([Dai et al.](https://arxiv.org/abs/2409.05448), [Feng and Steinhardt](https://arxiv.org/abs/2310.17191)), and separately read caches are known to lose accuracy side by side ([KVLink](https://arxiv.org/abs/2502.16002), [APE](https://arxiv.org/abs/2502.05431)). What seems new is that the numbering crosses between model families through linear maps, and that two memories clash over it. We found no earlier report in a short search.
+
+### Questions that need two sources (first maps)
+
+One small question at a time, Qwen does better from SmolLM2's memories than from both texts in one go: 65.5% against 49.0%. "In which city does the pilot live?" needs both lists. Qwen first splits the question without seeing any source, shown four examples. Then each small question ("Who is the pilot?", "Where does Boris live?") is answered behind the one memory that fits it. No training is involved. 400 questions, guessing gives 33%:
+
+| Qwen answers from | In one go | Step by step | Step by step, sources apart |
+| --- | --- | --- | --- |
+| both texts | 49.0% | 64.5% | 78.2% |
+| SmolLM2's memories | 29.5% | 47.8% | 65.5% |
+| LFM2's memories | 25.8% | 40.5% | 45.0% |
+| its own memories | 33.0% | 58.0% | 54.5% |
+
+- **Text keeps its lead when it gets the same treatment** (78.2%). The gain comes from asking one small question at a time, not from the memories.
+- **On real questions splitting hurts.** On 300 HotpotQA questions of the bridge kind, both texts give 51.3% in one go and 40.3% step by step; SmolLM2's memories give 32.3% and 27.0%. Most of these questions can be answered from one paragraph, and the second step then leaves the right answer again. Splitting should wait for questions that need it, and we have no reliable sign for that yet.
+
+### Voting instead of handing over
+
+Letting each model keep its source and vote on every byte of the answer hands nothing over and needs no training. It is no better than asking the right model. On pairs of paragraphs, a vote weighted by how well each source explains the question gets 66.8%, sending the question to the right reader 66.7%, a plain average 58.7%. On HotpotQA no vote beats taking the surer of the two readers (50.0% against 52.3%). The weight itself was worth keeping: it is what picks the memory above.
+
+### Wider maps, and an exam that taught the wrong thing
+
+Maps that see the sender at four depths instead of one explain 76% of Qwen's keys and values instead of 71%. After the same 1,000 steps on SQuAD they give 64.4% instead of 61.4% (+3.0, −1.2 to 7.1).
+
+What came next looked like our best run and was not. We trained the maps for another 1,000 steps on 9,720 passages of open study abstracts, with questions made by rules: fill the gap, what comes next, how many, which dose. Loss on held-out abstracts fell from 2.75 to 0.42. On people's questions about ten studies nothing was gained, and picking the right study got worse:
+
+| Qwen answers from SmolLM2's memory | Before | After practice by rules | After setting its own exam | From the text |
+| --- | --- | --- | --- | --- |
+| rule-made questions, held-out abstracts (172) | 74.4% | 93.6% | | 80.2% |
+| people's questions about ten studies (50) | 54% | 48% | 64% | 84% |
+| experts' questions about 60 COVID papers (312) | 34.3% | 32.4% | 39.1% | 57.1% |
+| SQuAD (404) | 64.4% | 67.8% | 64.4% | 77.5% |
+
+- **A memory that beats the text is a warning sign.** On rule-made questions it did (93.6% against 80.2%). The maps had learned what the rules ask for.
+- **A measure no exam of ours can flatter.** Qwen writes its own questions about a study it has in front of it, answers them, and does the same for questions about other studies. We compare how it spreads its bets on every next piece behind the memory and behind the text. On 32 held-out abstracts the practice by rules had *doubled* that distance, from 1.88 to 4.04 nats per piece.
+- **The measure is also a teacher.** Training on it needs no person's question and no answer key, only texts. This is how Cartridges ([Eyuboglu et al.](https://arxiv.org/abs/2506.06266)) trains a cache for one document; here it trains maps for any document. 1,000 steps on 640 abstracts brought the distance to 0.49 and raised both scores on people's questions (+10 points on the review, 0 to 20; +4.8 on the experts' questions, 0.7 to 9.3).
+- **Strict grading hides part of it, not the gap.** An answer counts when it contains an accepted wording, so "Wuhan, China" fails where "Wuhan, Hubei Province, China" is accepted. Graded by meaning (by Claude, shuffled and without the source, though it had seen a part of them with it before), the text gives 73.4% on the experts' questions, this memory 55.4%, the one before 51.0% (+4.5, −1.0 to 10.3).
+
+**More of the same, on rented cards.** Fifteen times the practice texts (Qwen's exam on 9,520 passages of abstracts and 3,000 SQuAD paragraphs) and five to six times the steps, five runs from the same start:
+
+| Qwen answers from SmolLM2's memory | SQuAD (404) | Experts' questions (312) | Review of ten studies (50) |
+| --- | --- | --- | --- |
+| before (1,000 steps, 640 abstracts) | 64.4% | 39.1% | 64% |
+| long training, two runs | 71.3%, 73.0% | 46.5%, 50.3% | 70%, 70% |
+| the same with a dictionary, three runs | 73.5%, 73.8%, 72.8% | 51.3%, 51.0%, 50.3% | 70%, 68%, 70% |
+| the maps of those three, averaged | 77.0% | 53.2% | 72% |
+| the text | 77.5% | 57.1% | 84% |
+
+- **Texts and steps do most of it:** +7.8 points on SQuAD (3.7 to 11.8) and +9.3 on the experts' questions (4.6 to 14.2) without a dictionary.
+- **A dictionary helps a little:** for each of SmolLM2's 49,152 pieces, the maps also see Qwen's own vector for the same letters, looked up instead of computed. +2.7 points on the experts' questions (0.3 to 5.3), +1.5 on SQuAD (−0.7 to 3.7).
+- **Averaging helps too:** maps are linear and started from the same place, so the mean of three is a set of maps as well. +3.2 on SQuAD (0.5 to 6.2) against the best single run, +2.6 on the experts' questions (−0.7 to 5.8).
+- **It holds on papers nobody had looked at.** 412 experts' questions about 62 other papers were kept aside until everything was fixed: 50.7% from the memory, 56.6% from the text (−5.8, −9.7 to −2.1), 42.0% from the memory before (+8.7, 4.8 to 12.6).
+- **On SQuAD the maps had an advantage:** they were trained on its answers, the text reader was not. Through maps with such training Qwen's own memory gives 83.9%.
+
+### Is it the understanding, or only the words?
+
+The understanding. Maps that see only SmolLM2's word vectors and its first layer, trained the same way, give 19.6% on SQuAD; maps that see all its depths give 64.4% (+44.8, 40.4 to 49.4). With the long training it is 26.0% against 71 to 74%, and 6.7% against 47 to 51% on the experts' questions. In the middle layers of Qwen they explain a third of the keys and values, the others three quarters. What the maps carry is what SmolLM2 made of the words. The misses show it too: "a sentry practitioner's network" for a sentinel one, "intrinsic immune mechanisms" for innate ones.
+
+### The same model twice
+
+If every model spells its vectors its own way, why not use one model twice? Then nothing needs translating. A second copy of Qwen that gets the first one's raw keys and values gives the same 404 answers as from the text, in 4 ms instead of 100. For a team of identical models a memory is worth exactly its text, as others have used ([LatentMAS](https://arxiv.org/abs/2511.20639)). It is also no more than that: one model that saved itself some reading. Maps are for models that differ.
+
+Could Qwen also think without its language layer? Between two steps of a thought the top layer picks a word and the bottom layer turns it back into a vector. We fed the last vector straight back in, on 400 questions that need two steps (guessing: 33%):
+
+| In place of a written line of facts | Right |
+| --- | --- |
+| nothing, straight on to the answer | 55.8% |
+| 8 raw vectors, only rescaled | 5.5% |
+| 8 vectors through one fitted matrix | 56.2% |
+| 4 vectors through that matrix, trained for 600 steps | 54.8% |
+| 4 learned vectors, the same for every question, trained as long | 62.5% |
+
+Raw, Qwen breaks down and stammers. Through a matrix it stays intact, but the thought that is handed on adds nothing, even after training; a fixed learned signal adds more. The vector Qwen puts out for a word is hardly closer to the one it takes in for that word (cosine 0.15) than to another word's (0.09): one model has two spellings as well.
+
+### A review of ten studies
+
+This was the milestone we had set: small models read ten real sources once, another model answers 50 questions from their memories without seeing a source, and names the source. The bar, fixed in advance: at least 85% of the score from the text, 10 points more than from written notes, and ten times faster than writing a note.
+
+We did it twice. The *practice review* asks whether creatine helps you think (ten openly licensed trials; questions by one of the authors). It was used all through development. The *real review* asks whether teams of AI agents beat a single one: ten papers from 2026, picked by a fixed rule, each as title, abstract and conclusion. For this one the maps and all code were frozen first. Then a separate Claude that was not shown the method wrote the 50 questions and their accepted answers (a one-line index of our project notes was in its context; it reports not having used it), and only then did a model answer, once.
+
+| Qwen answers from | Practice: right | Names the source | Real: right | Names the source |
+| --- | --- | --- | --- | --- |
+| SmolLM2's memory it picks | 72% | 90% | 54% | 96% |
+| the text it picks | 84% | 96% | 52% | 94% |
+| the text that keywords pick | 80% | 94% | 46% | 82% |
+| all ten texts at once | 50% | | 48% | |
+| SmolLM2's note it picks | 22% | 62% | 12% | 54% |
+| all ten notes at once | 16% | | 12% | |
+| all ten memories at once | 0% | | 0% | |
+| nothing | 2% | | 0% | |
+
+- **The bar is met on an exam nobody tuned for.** From memory Qwen gets 27 of 50 right, from the text 26 (+2 points, −14 to 20, resampling papers), from notes 6. Taking over the memory of a paper takes 33 ms, reading it 313 ms, writing a note 3.2 s. With SmolLM2's own reading a memory is ready in 0.34 s.
+- **Half right is not a good researcher.** But the limit is the reader: this Qwen does no better with the text in view.
+- **An answer can be traced to its sentence.** Qwen never sees the text, yet every place in a memory stands for a piece of it. The sentence that gets most of Qwen's attention while it answers holds an accepted answer in 79% of the answers from the right paper, and in all of the right ones (chance: 10%). In the practice review it is 93%, and again all of the right ones.
+- **Memories must stay apart.** All ten side by side give nothing.
+
+**A reader three times as big.** Qwen2.5-1.5B stands behind SmolLM2's memory, through maps trained the same way (its own exam on 9,500 passages, 6,000 steps and then three branches of 5,000, averaged):
+
+| Qwen2.5-1.5B answers | From the text | From SmolLM2's memory | For comparison: Qwen2.5-0.5B from the text |
+| --- | --- | --- | --- |
+| SQuAD (404) | 84.9% | 83.4% | 77.5% |
+| experts' questions kept aside until the end (412) | 68.7% | 61.2% | 56.6% |
+| practice review (50) | 98% | 82% | 84% |
+| real review (50) | 94% | 66% | 52% |
+
+- **A tiny model can read for a bigger one.** Behind SmolLM2's memory the bigger Qwen answers more of the experts' questions than the small Qwen does with the text in view (+4.6, 0.2 to 8.8). From the text itself it still gets more: 1.5 points on SQuAD (−2.3 to 5.3) and 7.5 on the experts' questions (3.0 to 12.1).
+- **On the reviews it falls behind.** The bigger reader gets nearly everything from the texts, and a third of that is lost on the way through the memory. Length may be the reason: the maps practised on texts of up to 2,000 characters, the papers have up to 3,800. For the three papers under 2,200 characters the memory gives 13 of 15 answers and the text 14, for the seven longer ones 23 and 33 of 35. That is a guess from few questions.
+
+## 9. What did not work
 
 Most of what failed failed for one of two reasons: the receiver's states were mapped without training on the task, or two people's facts shared one packet.
 
@@ -217,8 +384,17 @@ Most of what failed failed for one of two reasons: the receiver's states were ma
 | Dictionary as the trained bridge's anchor (bridge-b) | 14.5%, below bridge-a's 18.9% | A lower held-out loss (1.47 against 2.24) did not mean more right answers |
 | Training the memory maps at learning rate 0.0003 | diverged within 100 steps | 0.0001 with gradient clipping was stable |
 | Memory maps applied to packets, untrained | 0% | A packet is not the state of a model reading a card; as a starting point the maps still add 5 points (bridge-c) |
+| Two memories side by side on questions about both (section 8) | 29.5%, no better than guessing among three | Memories of separately read texts clash |
+| Counting on: the reader of the second text first reads a few throwaway entries, so that its numbering continues | 65.5 to 67.5% (one-step questions, SmolLM2's memories) | The numbering starts again with each list |
+| Drills on who has what (made-up lists over one to three memories) | one-step questions stay at 58.5% | Training on the clash does not remove it |
+| Splitting real two-source questions into small ones | 51.3 to 40.3% with both texts | Most of them need only one source |
+| Telling from the question alone whether it needs both sources | the same signal for questions that do and do not | See section 8 |
+| Practice on questions made by our own rules | 93.6% on such questions (the text: 80.2%), nothing gained on people's | The maps learn the exam |
+| Maps with a bent path beside the straight one (4,096 hidden units) | explain 0.4 to 3 points more of the reader's keys and values | Straight maps are nearly enough |
+| Two readers of the same studies, one answer behind both memories | 58% against 64% from the better reader alone | The weaker one blurs more than it adds |
+| Thinking without words: the last vector straight back in, through one trained matrix | 54.8 to 56.2%, as without thinking (55.8%) | A word between two steps cleans the thought up |
 
-## 9. Related work
+## 10. Related work
 
 Passing internal states between models instead of text is a busy field. Since August 2026 several groups have published close relatives of this work, on larger models and real questions. A receiver that never reads the input and models from different families, two of the differences earlier versions of this paper claimed, are no longer new. What is left is narrower: a control in which the text reader gets the same training, messages cut at the format's own piece boundaries, and a split of a writer's errors by what the reader can see.
 
@@ -228,6 +404,8 @@ Passing internal states between models instead of text is a busy field. Since Au
 | [Universal Neuralese](https://arxiv.org/abs/2612.08683) (Bandyopadhyay et al.) | New models join one model's cache format with a closed-form fit, without training; ahead of written summaries at routing code, well behind text at finding the right article | The shared format (section 7) |
 | [KV-Lingo](https://arxiv.org/abs/2609.32610) (Castin et al.) | One linear map per layer translates a key-value cache for another model, mostly within one family | Memory maps (section 4) |
 | [HeteroFold](https://arxiv.org/abs/2609.32259) (Yun et al.) | Key-value caches mapped between three families of frozen models; text stays ahead on most tasks | Memory maps |
+| [KVPort](https://neurips.cc/virtual/2026/171249) (Chu et al., NeurIPS 2026 workshop) | Key-value caches carried to a model of another family by ridge regression, pieces paired by the bytes they cover; the receiver does not read the text | Memory maps in closed form |
+| [Mixture-of-Translators](https://arxiv.org/abs/2607.28979) (Lee et al.) | Several trained translators, chosen piece by piece, map caches between three families | Memory maps |
 | [XKV](https://arxiv.org/abs/2608.20617) (Liu et al.) | Models of different families, each holding half of the evidence, share their caches; ahead of text messages on four of five question sets | Memory handoff (section 5) |
 | [LatentCommBench](https://arxiv.org/abs/2612.03355) (Tao et al.) | A benchmark of seven latent methods: none beats text on average | The case against this approach |
 
@@ -248,33 +426,43 @@ Earlier work:
 | [500xCompressor](https://arxiv.org/abs/2408.03094) (Li et al., ACL 2025) | Context compressed into as few as one token, read back through its keys and values | The packet layout (section 6) |
 | [Cramming](https://arxiv.org/abs/2502.13063) (Kuratov et al., ACL 2025) | Per-sample optimization fits up to 1,568 tokens into one input vector | How much a packet could hold |
 
-## 10. Limits
+Section 8 builds on this work:
 
-These results come from three models under 0.5 billion parameters and one synthetic task. They show that a working memory can cross between model families; they do not yet show that this helps real agents.
+- **Who has what by order.** Language models bind attributes to entities through ordering or binding IDs inside one model ([Dai et al.](https://arxiv.org/abs/2409.05448), [Feng and Steinhardt](https://arxiv.org/abs/2310.17191)).
+- **Caches read apart and used together** lose accuracy, and training repairs part of it ([KVLink](https://arxiv.org/abs/2502.16002), [APE](https://arxiv.org/abs/2502.05431)).
+- **Asking small questions one at a time** is [self-ask](https://arxiv.org/abs/2210.03350) (Press et al.); here each one goes to a memory.
+- **How much a source changes the next word** as a signal comes from [context-aware decoding](https://arxiv.org/abs/2305.14739) (Shi et al.); exact next-byte probabilities for models with different vocabularies from [Hayase et al.](https://arxiv.org/abs/2506.14123).
+- **Practice a model sets itself** is the self-study of [Cartridges](https://arxiv.org/abs/2506.06266) (Eyuboglu et al., ICLR 2026): a model talks with itself about a document, and one small cache for that document is trained until the model says what it says with the document in view. Here the same signal trains maps that write the memory of any text, from another model's reading.
+- **Whole words at their last piece.** Models put the pieces of a word together at its last one ([Kaplan et al.](https://arxiv.org/abs/2410.05864), ICLR 2025), which is why the maps may read ahead to it. HeteroFold and KVPort above pair the pieces of two tokenizers by where they end; where no piece ends at the same place, HeteroFold falls back to the piece before.
 
-- **Cards only.** Maps trained on cards fail on real text: on 404 SQuAD questions about Wikipedia paragraphs, SmolLM2 gets 5.4 to 5.9% through them, against 5.2% with no text and 38.1% from the text (`real.py`, run real-a). Whether maps trained on real text do better is the next test. Reasoning, long documents, code and instructions are untested.
-- **Numbers are not held out.** The 90 lucky numbers also appear in training cards; cities, colors and words do not. Without the number questions, SmolLM2 gets 79.7% instead of 84.8% from Qwen's memory, and 48.7% instead of 51.0% from the text.
-- **One seed.** Every map was trained once, and the same 64 cards were scored under many conditions.
-- **A small test set.** 64 cards give 512 questions per wording, so differences under about 5 points are within noise.
-- **One set of maps per direction.** The trained maps serve Qwen and SmolLM2 only, one set per direction. Ten models would need 90 sets, unless every model learns one shared format; through Qwen's format (section 7), two models that never trained together reach 55.5%, or 62.1% with maps that tolerate errors: more than from text but well below trained maps.
+## 11. Limits
+
+These results come from four models of 0.35 to 1.5 billion parameters. They show that a working memory can cross between model families, on real text nearly without loss. They do not show that this is the best way to give a model a text.
+
+- **The text was always at hand.** In every test the answering model could have read the source itself, and reading the right source is at least as good as its memory. A memory should pay where the sender's work is more than its input: a long document already read, a calculation, a plan. That is untested.
+- **Short texts.** Paragraphs of up to 1,000 characters, abstracts and conclusions of up to 3,800. Long documents, code and instructions are untested.
+- **Detail gets lost.** Rare words, and which of two numbers belongs to what (section 8).
+- **The maps had practice with the kind of question, the text reader had none.** On SQuAD that is worth about 6 points. On the experts' and the reviews' questions it is unknown.
+- **Two reviews, 50 questions each.** Differences under about 14 points are within noise there. The practice review was looked at all through development; the real one was run once.
+- **Few repeats.** The long training was repeated with other orders of the texts (71 to 74% on SQuAD); most other maps were trained once, and the same test sets were used under many conditions. The two-source result was repeated on fresh questions.
+- **Numbers on the cards are not held out.** The 90 lucky numbers also appear in training cards; cities, colors and words do not. Without the number questions, SmolLM2 gets 79.7% instead of 84.8% from Qwen's memory, and 48.7% instead of 51.0% from the text.
+- **A small card test.** 64 cards give 512 questions per wording, so differences under about 5 points are within noise.
+- **One set of maps per direction.** Ten models would need 90 sets, unless every model learns one shared format; through Qwen's format (section 7), two models that never trained together reach 55.5%, or 62.1% with maps that tolerate errors: more than from text but well below trained maps.
 - **Large payloads.** A memory handoff carries 1.8 MB per card: 71 positions × 14 Qwen depths × 896 numbers in bfloat16. The card itself is 236 bytes of text. Within one machine this is cheap; across a network it would need compressing.
-- **One machine.** Both models ran in one process on one laptop. Times are medians for one card at a time on its CPU, without batching.
-- **Spelling.** City names that the two tokenizers split differently come out misspelled in 18% of city answers.
-- **Positions.** In the main condition SmolLM2 gets one position per piece of its own splitting of the card, which may hint at spelling. The text-free variant in section 4 removes that hint and gets 82.8%, or 84.8% with maps trained for it, against 83.6%.
+- **One machine.** All models ran in one process on one Mac mini (M4). Times are medians for one text at a time, without batching.
+- **Spelling.** City names that the two tokenizers split differently come out misspelled in 18% of city answers on cards.
+- **Positions.** In the main condition of section 4 SmolLM2 gets one position per piece of its own splitting of the card, which may hint at spelling. The text-free variant removes that hint and gets 82.8%, or 84.8% with maps trained for it, against 83.6%. All of section 8 is text-free.
 
-## 11. What next, and how to help
+## 12. What next, and how to help
 
-The next step is real text. A benchmark on Wikipedia paragraphs (`real.py`, SQuAD 2.0) compares another model's memory with the text read by an equally trained reader, with a written note, and with simply asking the model that read the source. A better shared format comes after that: writers that are more accurate in the directions attention reads (section 7).
-
-Next on this laptop:
-
-1. **Real text.** Train the maps on 15,000 paragraphs and score them on articles they never saw. To be worth it, memory has to come close to an equally trained text reader and beat what the model that read the source answers itself.
-2. **A sender that does more than read.** A task where the sender's work is more than its input: a long document, a calculation or a plan.
-3. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
+1. **A sender that does more than read.** A larger model reads and works something out, small ones answer from its memory. This is where a memory could beat the text.
+2. **Longer documents,** where reading again is expensive.
+3. **A sign for when to split a question.**
+4. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
 
 Where help would make the biggest difference:
 
-- **Hardware.** A GPU with 24 GB or more would allow 1.5 to 8 billion parameter models and longer training. This laptop runs one job at a time.
+- **Hardware.** GPUs with 24 GB or more for 7 to 8 billion parameter models. Our own machine runs one job at a time.
 - **Real agent tasks.** Tasks where one model reads and another acts (retrieval, code, tool use), to measure time and accuracy end to end.
 - **More model families.** Llama, Gemma, Phi or Mistral, to test whether one hub holds across many.
 - **Review.** Independent checks of the evaluation and the baselines.
@@ -283,12 +471,18 @@ Contact: open an issue at https://github.com/gitdowngitdwom/vektor/issues.
 
 ## Corrections
 
+23 December 2026:
+
+- Earlier versions said that maps trained on real text were the next test. Section 8 has them.
+- Earlier versions said "laptop". The machine is a Mac mini with an M4 chip and 16 GB of memory.
+- SmolLM2 answers more real questions from Qwen's memory than from the text (60.4% against 38.1%). That is the training of the maps, not Qwen's help: its own memory gives 80.7% through maps trained the same way.
+
 22 December 2026, after a review that looked for our own mistakes:
 
 - The abstract and section 7 said that a model which never trained with the newcomer reads it better than text. On words that no training card contains it does not; the lead was in the numbers, which all appear in training cards.
 - Section 7 said that Qwen cannot read the newcomer's writing before answer training. That was inferred from a loss. Scored, it answers 29.3%.
 - Standard errors treated the questions about one card as independent. Differences are now judged by card, and noise of variance 0.16 is no longer called better than 0.4.
-- The abstract now gives the equally trained text reader for both models, and section 9 covers close work from the second half of 2026 that earlier versions missed.
+- The abstract now gives the equally trained text reader for both models, and section 10 covers close work from the second half of 2026 that earlier versions missed.
 
 ## Contributions
 
@@ -300,7 +494,7 @@ Every result above comes from one command. The code, configs, training logs and 
 
 - **Software:** Python 3.14, PyTorch 2.11, Transformers 5.5.4.
 - **Models:** Qwen/Qwen2.5-0.5B-Instruct, HuggingFaceTB/SmolLM2-360M-Instruct and LiquidAI/LFM2-350M from Hugging Face.
-- **Devices:** runs with `--cpu` use float32 on the CPU; the others use bfloat16 on the laptop's GPU.
+- **Devices:** runs with `--cpu` use float32 on the CPU; the others use bfloat16 on the Mac's GPU.
 
 ```bash
 # Section 3: the dictionary and the hub
@@ -343,6 +537,77 @@ python3 -I pivot.py --out runs/view-fit --cpu --sender L --positions pivot --wri
 python3 -I stitch.py --out runs/stitch-qq --cpu --sender Q --receiver Q --positions sender --fit-values drill --fit-cards 1000 --train-steps 400 --batch 8 --micro 2 --lr 1e-4 --clip 1 --noise 0.16 --conds "stitched"
 python3 -I pivot.py --out runs/self-fit --cpu --sender L --positions pivot --writer runs/pivot-b/writer.pt --self-maps runs/stitch-qq/maps-trained.pt --maps runs/stitch-dn/maps-trained.pt --conds-q "written to Q,written to Q via maps,own Q via maps" --conds-s ""
 
-# Section 10: real text (SQuAD 2.0's two json files in data/squad)
-python3 -I real.py --out runs/real-a --maps runs/stitch-dc/maps-trained.pt,runs/stitch-dn/maps-trained.pt
+# Section 8: real text (fetch_data.sh gets SQuAD 2.0 and HotpotQA; runs without --cpu went through gpu_lock.py, one at a time)
+python3 -I real.py --out runs/real-a --maps runs/stitch-dc/maps-trained.pt,runs/stitch-dn/maps-trained.pt   # the maps of section 4
+python3 -I real.py --out runs/real-sq-fit --sender S --receiver Q --fit 1500 --train-steps 1000 --routes "none,text,text sender,note,memory,other" --float32
+python3 -I real.py --out runs/real-qs --fit 1500 --train-steps 1000 --routes none,text,memory,other --cpu
+python3 -I real.py --out runs/real-sq-200 --sender S --receiver Q --maps runs/real-sq-fit/maps.pt --train-steps 1000 --micro 1 --float32
+python3 -I real.py --out runs/real-qq --receiver Q --fit 1500 --train-steps 1000 --micro 1 --routes memory --float32
+python3 -I real.py --out runs/real-ss --sender S --fit 1500 --train-steps 1000 --routes memory --cpu
+python3 -I real.py --out runs/real-sq --sender S --receiver Q --maps runs/real-sq-200/maps-trained.pt --train-steps 800 --micro 1 --float32 --sender-bf16 --free-every 1
+python3 -I real.py --out runs/real-lq --sender L --receiver Q --fit 1500 --train-steps 1000 --micro 1 --routes "text sender,memory,other" --float32 --sender-bf16 --free-every 1
+python3 -I real.py --out runs/real-lq-eval --sender L --receiver Q --maps runs/real-lq/maps-trained.pt --routes memory,other,sibling --float32 --sender-bf16
+python3 -I vote.py --out runs/vote-prompts-Q2 --team Q --try-prompts chat,chat3
+python3 -I vote.py --out runs/vote-prompts-L --team L --try-prompts one,three,chat,chat3
+python3 -I vote.py --out runs/vote-prompts-S --team S --try-prompts one,three,chat,chat3
+python3 -I vote.py --out runs/vote-one-q --team Q --memory Q:Q:runs/real-qq/maps-trained.pt --rules "" --prompt Q=three,S=three,L=three --split test
+python3 -I vote.py --out runs/vote-mixed --all Q --memory Q:Q:runs/real-qq/maps-trained.pt --rules trust:1:0,mean,evidence,effect --prompt Q=three,S=three,L=three --split test
+python3 -I vote.py --out runs/vote-same --all Q --memory Q:Q:runs/real-qq/maps-trained.pt --rules trust:1:0,mean,evidence,effect --prompt Q=three,S=three,L=three --split test --topic same
+python3 -I vote.py --out runs/vote-ten --team QQQQQQQQQQ --all Q --memory Q:Q:runs/real-qq/maps-trained.pt --rules trust:1:0,mean --prompt Q=three,S=three,L=three --split test --topic same --batch 2
+python3 -I two.py --out runs/two-prompts-Q --team QQ --try-prompts plain,chat --batch 10 --fact-bytes 240
+python3 -I two.py --out runs/two-prompts-L --team LL --try-prompts plain,chat --batch 10 --fact-bytes 240
+python3 -I two.py --out runs/two-ql --memory Q:Q:runs/real-qq/maps-trained.pt --rules mean,evidence,trust:1:0 --style Q=chat,S=chat,L=chat --split test --kinds bridge --batch 5 --fact-bytes 0
+python3 -I two.py --out runs/two-qq --team QQ --memory Q:Q:runs/real-qq/maps-trained.pt --rules mean,evidence,effect,trust:0:0,trust:1:0 --style Q=chat,S=chat,L=chat --split test --kinds bridge --batch 5 --fact-bytes 0
+python3 -I two.py --out runs/two-people-qq --team QQ --memory Q:Q:runs/real-qq/maps-trained.pt,S:Q:runs/real-sq/maps-trained.pt --rules mean,trust:0:0,evidence,effect --fact-rules mean --style Q=chat,S=chat,L=chat --split test --data people --batch 5
+python3 -I two.py --out runs/two-people-ql --memory Q:Q:runs/real-qq/maps-trained.pt --rules mean,trust:0:0,evidence,effect --fact-rules mean --style Q=chat,S=chat,L=chat --split test --data people --batch 5
+python3 -I two.py --out runs/two-ql-facts --memory Q:Q:runs/real-qq/maps-trained.pt --rules mean --fact-rules mean --style Q=chat,S=chat,L=chat --split test --kinds bridge --n 150 --batch 3
+python3 -I two.py --out runs/two-people-one --team QQ --memory Q:Q:runs/real-qq/maps-trained.pt,S:Q:runs/real-sq/maps-trained.pt,L:Q:runs/real-lq/maps-trained.pt --rules mean --style Q=chat,S=chat,L=chat --split test --data people --steps 1 --batch 5 --fact-bytes 0
+python3 -I two.py --out runs/two-people-one-s2 --team QQ --memory S:Q:runs/real-sq2/maps-trained.pt --rules mean --style Q=chat,S=chat,L=chat --split test --data people --steps 1 --batch 5 --fact-bytes 0
+python3 -I real.py --out runs/real-qq2 --receiver Q --maps runs/real-qq/maps-trained.pt --train-steps 1000 --lr 5e-05 --mix 4,2,2 --routes memory --cpu
+python3 -I real.py --out runs/real-sq2 --sender S --receiver Q --maps runs/real-sq/maps-trained.pt --train-steps 1000 --lr 5e-05 --mix 4,2,2 --micro 1 --routes memory,sibling --float32 --sender-bf16 --free-every 1
+python3 -I real.py --out runs/real-lq2 --sender L --receiver Q --maps runs/real-lq/maps-trained.pt --train-steps 1000 --lr 5e-05 --mix 4,2,2 --micro 1 --routes memory,sibling --float32 --sender-bf16 --free-every 1
+python3 -I two.py --out runs/people-one-exact --team QQ --all SL --memory Q:Q:runs/real-qq/maps.pt --rules mean --style Q=chat,S=chat,L=chat --split test --data people --steps 1 --batch 5 --fact-bytes 0
+python3 -I two.py --out runs/people-one-qq2 --team QQ --all SL --memory Q:Q:runs/real-qq2/maps-so-far.pt,S:Q:runs/real-sq2/maps-trained.pt --rules mean --style Q=chat,S=chat,L=chat --split test --data people --steps 1 --batch 5 --fact-bytes 0
+python3 -I two.py --out runs/people-one-count --team QQ --memory Q:Q:runs/real-qq/maps.pt,S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq/maps-trained.pt --rules mean --style Q=chat,S=chat,L=chat --split test --data people --steps 1 --batch 5 --fact-bytes 0
+python3 -I two.py --out runs/people-two-plan --team QQ --memory Q:Q:runs/real-qq/maps.pt,S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq/maps-trained.pt --rules mean --style Q=chat,S=chat,L=chat --split test --data people --plan --batch 5 --fact-bytes 0
+python3 -I two.py --out runs/hotpot-plan --team QQ --memory Q:Q:runs/real-qq/maps-trained.pt,S:Q:runs/real-sq2/maps-trained.pt --rules mean --style Q=chat,S=chat,L=chat --split test --kinds bridge --plan --batch 4 --fact-bytes 0
+python3 -I vote.py --out runs/vote-ten-team --team SLSLSLSLSL --memory S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt --only-memory --prompt Q=three,S=three,L=three --split test --rotations 2 --topic same --batch 2
+python3 -I vote.py --out runs/vote-level --team SLSLSLSLSL --memory S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt --only-memory --prompt Q=three,S=three,L=three --rotations 2 --topic same --groups 20 --batch 2
+python3 -I real.py --out runs/real-sq3-fit --sender S --receiver Q --fit 1500 --wide 1,near-5,near,near+5 --routes "" --cpu
+python3 -I real.py --out runs/real-lq3-fit --sender L --receiver Q --fit 1000 --wide 1,near-5,near,near+5 --fit-abstracts 1000 --routes "" --cpu
+python3 -I real.py --out runs/real-sq3 --sender S --receiver Q --maps runs/real-sq3-fit/maps.pt --train-steps 1000 --micro 1 --routes memory,sibling --float32 --sender-bf16 --free-every 1
+python3 -I real.py --out runs/real-lq3 --sender L --receiver Q --maps runs/real-lq3-fit/maps.pt --train-steps 1000 --mix 4,0,0,4 --micro 1 --routes memory,sibling --cpu
+python3 -I real.py --out runs/real-sq5 --sender S --receiver Q --maps runs/real-sq3/maps-trained.pt --train-steps 1000 --mix 4,0,0,4 --micro 1 --routes memory,sibling --float32 --sender-bf16 --free-every 1
+python3 -I review.py --out runs/review-practice --folder data/practice --memory S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt --level S=-10.5,L=-29.7
+python3 -I review.py --out runs/review-practice-whole --folder data/practice --memory S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt --level S=-10.5,L=-29.7 --chars 4000 --routes texts,memories
+python3 -I review.py --out runs/review-practice-s --folder data/practice --team S --memory S:Q:runs/real-sq2/maps-trained.pt --routes memories
+python3 -I review.py --out runs/review-practice-s-whole --folder data/practice --team S --memory S:Q:runs/real-sq2/maps-trained.pt --chars 4000 --routes memories
+python3 -I two.py --out runs/people-two-final --team QQ --memory Q:Q:runs/real-qq2/maps-trained.pt,S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt --rules mean --style Q=chat,S=chat,L=chat --split test --data people --n 400 --plan --batch 5 --fact-bytes 0 --seed 1
+python3 -I two.py --out runs/people-one-final --team QQ --all SL --memory Q:Q:runs/real-qq2/maps-trained.pt,S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt --rules mean --style Q=chat,S=chat,L=chat --split test --data people --steps 1 --n 400 --batch 5 --fact-bytes 0 --seed 1
+python3 -I review.py --out runs/review-practice-sq3 --folder data/practice --team S --memory S:Q:runs/real-sq3/maps-trained.pt --chars 4000 --routes memories
+python3 -I review.py --out runs/review-practice-sq5 --folder data/practice --team S --memory S:Q:runs/real-sq5/maps-trained.pt --chars 4000 --routes memories
+python3 -I vote.py --out runs/both-read --team S --memory S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt --only-memory --together mean,product,trust:1:0 --prompt Q=three,S=three,L=three --split test
+python3 -I real.py --out runs/numbers-sq --sender S --receiver Q --maps runs/real-sq2/maps-trained.pt,runs/real-sq3/maps-trained.pt,runs/real-sq5/maps-trained.pt --test-on numbers --routes none,text,memory --test 150 --float32 --sender-bf16
+python3 -I real.py --out runs/echo-start-sq3 --sender S --receiver Q --maps runs/real-sq3/maps-trained.pt --train-steps 3 --lr 1e-06 --mix 4 --echo data/asks/abstracts-a.pt:4 --echo-watch data/asks/abstracts-watch.pt --micro 1 --eval-every 3 --routes "" --float32 --sender-bf16 --free-every 1
+python3 -I real.py --out runs/echo-start-sq5 --sender S --receiver Q --maps runs/real-sq5/maps-trained.pt --train-steps 3 --lr 1e-06 --mix 4 --echo data/asks/abstracts-a.pt:4 --echo-watch data/asks/abstracts-watch.pt --micro 1 --eval-every 3 --routes "" --float32 --sender-bf16 --free-every 1
+python3 -I real.py --out runs/real-sq6-fit --sender S --receiver Q --fit 1500 --wide 1,near-5,near,near+5,wnear,wnear+5 --routes "" --float32
+python3 -I real.py --out runs/real-sq6 --sender S --receiver Q --maps runs/real-sq3/maps-trained.pt --graft runs/real-sq6-fit/maps.pt,runs/real-sq3-fit/maps.pt --train-steps 1000 --mix 4 --echo data/asks/abstracts-a.pt:4 --echo-watch data/asks/abstracts-watch.pt --micro 1 --routes memory,sibling --float32 --sender-bf16 --free-every 1
+python3 -I real.py --out runs/real-lq6-fit --sender L --receiver Q --fit 1500 --wide 1,near-5,near,near+5,wnear --cuts reader --fit-abstracts 500 --routes "" --cpu
+python3 -I real.py --out runs/real-lq6 --sender L --receiver Q --maps runs/real-lq3/maps-trained.pt --cuts reader --graft runs/real-lq6-fit/maps.pt,runs/real-lq3-fit/maps.pt --train-steps 1000 --mix 4 --echo data/asks/abstracts-a.pt:4 --echo-watch data/asks/abstracts-watch.pt --micro 1 --routes memory,sibling --cpu
+# after 22 December, 17:00 (the runs on rented cards: one line each in jobs/*.txt, started with `modal run --detach cloud.py --jobs jobs/<file>.txt`)
+python3 -I asks.py --kind abstracts --texts 640 --out data/asks/abstracts-a.pt
+python3 -I asks.py --kind abstracts --texts 32 --held-out --out data/asks/abstracts-watch.pt
+python3 -I wordless.py --out runs/wordless
+python3 -I teach.py --out runs/teach-matrix --what matrix --k 4 --steps 600 --lr 3e-4   # teach-matrix-slow: --lr 1e-4
+python3 -I teach.py --out runs/teach-steps --what steps --k 4 --steps 600 --lr 0.03     # teach-steps-slow: --lr 0.01
+python3 -I bend.py --out runs/bend
+python3 -I real.py --out runs/real-shallow-fit --sender S --receiver Q --fit 1500 --wide 0,1,w1 --routes "" --float32
+python3 -I real.py --out runs/real-shallow --sender S --receiver Q --maps runs/real-shallow-fit/maps.pt --train-steps 1000 --micro 1 --routes memory,sibling --float32 --sender-bf16 --free-every 1
+python3 -I real.py --out runs/real-sq7-fit --sender S --receiver Q --fit 1500 --wide 1,near-5,near,near+5,wnear,wnear+5,book --routes "" --float32
+python3 -I soup.py --runs runs/calm-book-0,runs/calm-book-1,runs/long-book-fast --out runs/soup-book
+python3 -I real.py --out runs/covid-test --sender S --receiver Q --maps runs/soup-book/maps-trained.pt,runs/real-sq6/maps-trained.pt --test-on covid-test --test 300 --per 99 --routes memory,text --float32 --sender-bf16
+python3 -I review.py --out runs/review-practice-final --folder data/practice --team S --memory S:Q:runs/soup-book/maps-trained.pt --chars 4000
+python3 -I review.py --out runs/review-agents --folder data/agents --team S --memory S:Q:runs/soup-book/maps-trained.pt --chars 4000
+python3 -I point.py --run runs/review-agents
+python3 -I page.py --folder data/agents --memories runs/review-agents --out page/agents.html
 ```

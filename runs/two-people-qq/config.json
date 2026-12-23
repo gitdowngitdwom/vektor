@@ -1,0 +1,20 @@
+{
+ "out": "runs/two-people-qq",
+ "team": "QQ",
+ "all": "",
+ "memory": "Q:Q:runs/real-qq/maps-trained.pt,S:Q:runs/real-sq/maps-trained.pt",
+ "rules": "mean,trust:0:0,evidence,effect",
+ "fact_rules": "mean",
+ "style": "Q=chat,S=chat,L=chat",
+ "split": "test",
+ "data": "people",
+ "kinds": "comparison,bridge",
+ "n": 0,
+ "try_prompts": "",
+ "batch": 5,
+ "max_bytes": 80,
+ "fact_bytes": 160,
+ "drop": 0.01,
+ "cpu": false,
+ "seed": 0
+}

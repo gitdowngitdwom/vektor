@@ -1,0 +1,10 @@
+{
+ "out": "runs/wordless",
+ "model": "Q",
+ "parts": "hand,think",
+ "test": 96,
+ "n": 400,
+ "fit": 400,
+ "batch": 40,
+ "seed": 1
+}

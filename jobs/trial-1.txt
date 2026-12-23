@@ -1,0 +1,1 @@
+real.py --out runs/trial-solo --float32 --sender-bf16 --sender S --receiver Q --maps runs/real-sq6/maps-trained.pt --mix 4 --echo data/asks/abstracts-a.pt:4 --echo-watch data/asks/abstracts-watch.pt --train-steps 30 --eval-every 15 --lr 5e-5 --micro 1 --routes ""

@@ -1,0 +1,20 @@
+{
+ "out": "runs/vote-ten",
+ "team": "QQQQQQQQQQ",
+ "all": "Q",
+ "memory": "Q:Q:runs/real-qq/maps-trained.pt",
+ "rules": "trust:1:0,mean",
+ "prompt": "Q=three,S=three,L=three",
+ "split": "test",
+ "watch": 48,
+ "rotations": 0,
+ "topic": "same",
+ "groups": 0,
+ "batch": 2,
+ "try_prompts": "",
+ "check": false,
+ "max_bytes": 80,
+ "cpu": false,
+ "bf16": false,
+ "seed": 0
+}

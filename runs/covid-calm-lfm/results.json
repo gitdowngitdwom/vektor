@@ -1,0 +1,11 @@
+{
+ "train paragraphs": 15130,
+ "memory calm-lfm": {
+  "right": 0.42628205128205127,
+  "f1": 0.5040081906739147,
+  "em": 0.2980769230769231,
+  "questions": 312,
+  "handoff ms, median": 50.40487799988114
+ },
+ "done": true
+}

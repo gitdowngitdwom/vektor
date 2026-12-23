@@ -1,0 +1,104 @@
+{
+ "topic": "Do teams of AI agents beat a single one?",
+ "thing": "paper",
+ "things": "papers",
+ "table title": "What the ten papers found",
+ "answer": "Only under the right conditions. More agents alone rarely win.",
+ "answer more": [
+  "Teams won when their members knew different things (forecasting), when the work was too long for one agent (long ledgers, Kaggle), or when each result could be checked on its own (finding errors in data).",
+  "With the same budget the lead was small or gone (household tasks, small models). One agent wrote about equally good README files with 86% fewer tokens.",
+  "A team member told to disagree made diagnoses much worse."
+ ],
+ "care": "This is a test of a method. Models this small make mistakes, and the page marks every one of them. The papers come from arXiv under open licences; SmolLM2 read their titles, abstracts and conclusions, not the full papers.",
+ "exam": "The 50 questions and their correct answers were written by a separate Claude that was not shown the method, before any model had answered. Everything else had been fixed before that.",
+ "labels": [
+  "Rare diseases",
+  "Data cleaning",
+  "README files",
+  "Forecasting",
+  "Law",
+  "Fact checking",
+  "Household tasks",
+  "Small models",
+  "Long ledgers",
+  "Kaggle"
+ ],
+ "table text": "Each cell shows the finding, written by Claude from the paper, and below it what Qwen said from memory alone.",
+ "score title": "As good as reading",
+ "score text": "The same 50 questions, answered by the same Qwen. Only what it had to go by was different.",
+ "fair": "With the text in front of it, the same Qwen gets 52% right. So the limit here is this tiny Qwen, not the memory it was handed. A Qwen three times as big gets 66% right from SmolLM2’s memory of the papers, but 94% from the text: for a stronger reader the memory still loses too much, above all from the longer papers. With 50 questions, differences of a few points mean nothing.",
+ "search": "A one-page review of ten 2026 papers on whether teams of AI agents beat a single agent. A tiny language model read the papers, another one answered 50 questions from its memory without seeing the text. Shows the short answer, a table of findings with the model's mistakes marked, every question with its source, and scores against full text and notes.",
+ "answer by": "This answer is Claude’s, from the same ten texts. The rest of the page shows what two small models made of them.",
+ "facts": [
+  [
+   "Diagnosing 302 rare-disease cases",
+   "Three set-ups: with a leader, as equals, or with an opponent",
+   "With a leader 50.0%, as equals 49.8%, with an opponent 27.3%; single agent 48.5%",
+   "A built-in opponent sows artificial doubt and rejects correct diagnoses",
+   "The team’s structure and the kind of disease"
+  ],
+  [
+   "Cleaning data: finding errors, writing corrections",
+   "A generator and a critic debate",
+   "Finding errors: 27.4 points better. Writing corrections: 1.6 to 15.5 points worse",
+   "The critic makes up objections and the generator believes them; one agent is 4 to 6 times cheaper",
+   "Whether each result can be checked on its own"
+  ],
+  [
+   "Writing README files for GitHub repositories",
+   "Specialized agents; in one variant they follow a developer’s plan",
+   "Similar wording quality; 98% structural consistency",
+   "One agent needs 86% fewer tokens and is twice as fast",
+   "The plan: human plans gave the best files"
+  ],
+  [
+   "Forecasting events, such as 250 prediction-market questions",
+   "Every agent gets evidence of its own, then they deliberate",
+   "13% and 18% better than the strongest rival on two benchmarks",
+   "With the same evidence for all, they follow the herd",
+   "Members who know different things"
+  ],
+  [
+   "Legal textual entailment",
+   "Agents in different expert roles debate and vote",
+   "Up to 8% better",
+   "Too many rounds: they reinforce each other’s mistakes",
+   "How capable the underlying model is"
+  ],
+  [
+   "Checking whether evidence supports a claim, on six benchmarks",
+   "Three judges built on one model debate",
+   "Between 8.5 points better and 4.4 worse: two gains, one loss, three unclear",
+   "The judges share their errors, and talking adds little that is new",
+   "Judges whose errors differ"
+  ],
+  [
+   "Household tasks (ALFWorld) and online shopping (WebShop)",
+   "A planner, an executor and a critic",
+   "0.769 against 0.754, no significant difference",
+   "1.8 times as many evaluation calls",
+   "The executor alone; the other two roles added nothing"
+  ],
+  [
+   "Five tasks, tried with 23 small open models",
+   "Debate among different personas, temperatures or models",
+   "3 to 7 points better, but no better than a vote with the same budget",
+   "3.4 times the tokens and 1.6 times the time",
+   "Taking several samples, not on how different the members are"
+  ],
+  [
+   "Reconciling ledgers",
+   "The work is divided and handed on",
+   "Dividing the work won at depths 20, 50 and 100",
+   "The handoff tax: information gets lost at every handoff",
+   "Whether fresh attention is worth more than what the handoff costs"
+  ],
+  [
+   "75 machine-learning tasks from Kaggle",
+   "Two agents take turns in a shared workspace",
+   "A medal on 78.2% of the tasks; on average 3.3 points above the stronger partner alone",
+   "Not stated",
+   "A fresh context in every session"
+  ]
+ ]
+}

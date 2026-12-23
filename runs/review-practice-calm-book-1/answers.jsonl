@@ -1,0 +1,500 @@
+{"i": 0, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "24", "right": true, "f1": 1.0, "em": true, "asked": 15.508, "ll": -0.924, "wrote": 5.835}
+{"i": 0, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 5.113, "ll": -2.994, "wrote": 2.149}
+{"i": 0, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 7.977, "ll": -2.201, "wrote": 4.378}
+{"i": 0, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 3.832, "ll": -0.584, "wrote": 3.945}
+{"i": 0, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "7", "right": false, "f1": 0.0, "em": false, "asked": 4.163, "ll": -1.541, "wrote": 3.039}
+{"i": 0, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 9.535, "ll": -0.754, "wrote": 3.775}
+{"i": 0, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "28", "right": false, "f1": 0.0, "em": false, "asked": 8.526, "ll": -1.468, "wrote": 5.366}
+{"i": 0, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "7", "right": false, "f1": 0.0, "em": false, "asked": 0.18, "ll": -0.702, "wrote": 3.878}
+{"i": 0, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 5.07, "ll": -1.483, "wrote": 5.096}
+{"i": 0, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 10.612, "ll": -0.417, "wrote": 4.112}
+{"i": 1, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Geriatric Depression Scale", "right": true, "f1": 1.0, "em": true, "asked": 16.501, "ll": -0.375, "wrote": 12.16}
+{"i": 1, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Saliva free cortisol", "right": false, "f1": 0.0, "em": false, "asked": 3.211, "ll": -2.893, "wrote": 27.035}
+{"i": 1, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "The scale used to measure depression in the older women was the Beck Depression", "right": false, "f1": 0.286, "em": false, "asked": 6.323, "ll": -16.237, "wrote": 1.685}
+{"i": 1, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Raven's Advanced Progressive Matrices (RAPM)", "right": false, "f1": 0.0, "em": false, "asked": 5.587, "ll": -1.463, "wrote": 34.928}
+{"i": 1, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "The scale used to measure depression in the older women was the Beck Depression", "right": false, "f1": 0.286, "em": false, "asked": 0.614, "ll": -15.718, "wrote": 2.204}
+{"i": 1, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Beck Depression Inventory", "right": false, "f1": 0.333, "em": false, "asked": 10.351, "ll": -2.787, "wrote": 10.623}
+{"i": 1, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "The scale used to measure depression in the older women was the Beck Depression", "right": false, "f1": 0.286, "em": false, "asked": 5.47, "ll": -16.905, "wrote": 1.018}
+{"i": 1, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The depression scale was the Hamilton Depression Rating Scale (HDRS).", "right": false, "f1": 0.364, "em": false, "asked": 5.077, "ll": -9.239, "wrote": 13.211}
+{"i": 1, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Psychomotor Vigilance Test (PVT)", "right": false, "f1": 0.0, "em": false, "asked": 5.942, "ll": -3.302, "wrote": 27.606}
+{"i": 1, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "TOURAL® (Oulu, Finland, USA)", "right": false, "f1": 0.0, "em": false, "asked": 7.771, "ll": -2.692, "wrote": 54.656}
+{"i": 2, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Muscle strength", "right": false, "f1": 0.5, "em": false, "asked": 12.946, "ll": -1.946, "wrote": 17.672}
+{"i": 2, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": -7.449, "ll": -1.91, "wrote": 11.458}
+{"i": 2, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": -2.591, "ll": -1.91, "wrote": 11.458}
+{"i": 2, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "The study did not show any improvement in the emotional state of the older wome", "right": false, "f1": 0.0, "em": false, "asked": -3.835, "ll": -37.689, "wrote": 15.648}
+{"i": 2, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Creatine nitrate", "right": false, "f1": 0.0, "em": false, "asked": -7.217, "ll": -2.874, "wrote": 16.806}
+{"i": 2, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Cr supplementation", "right": false, "f1": 0.0, "em": false, "asked": -2.093, "ll": -3.301, "wrote": 21.249}
+{"i": 2, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Cr loading", "right": false, "f1": 0.0, "em": false, "asked": -5.117, "ll": -3.376, "wrote": 28.415}
+{"i": 2, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Cognitive function", "right": false, "f1": 0.0, "em": false, "asked": -5.738, "ll": -3.311, "wrote": 12.181}
+{"i": 2, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "The emotional state of the older women was improved.", "right": false, "f1": 0.0, "em": false, "asked": -3.652, "ll": -5.096, "wrote": 9.912}
+{"i": 2, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": -1.029, "ll": -0.433, "wrote": 12.935}
+{"i": 3, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": true, "f1": 1.0, "em": true, "asked": 21.708, "ll": -0.276, "wrote": 5.648}
+{"i": 3, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 6.32, "ll": -1.836, "wrote": 2.878}
+{"i": 3, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 5.088, "ll": -3.557, "wrote": 1.157}
+{"i": 3, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": false, "f1": 0.0, "em": false, "asked": 9.102, "ll": -1.507, "wrote": 7.612}
+{"i": 3, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 6.29, "ll": -1.884, "wrote": 3.408}
+{"i": 3, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "15", "right": false, "f1": 0.0, "em": false, "asked": 14.513, "ll": -1.925, "wrote": 3.544}
+{"i": 3, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 8.467, "ll": -0.429, "wrote": 4.285}
+{"i": 3, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 0.982, "ll": -3.098, "wrote": 1.617}
+{"i": 3, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 4.487, "ll": -2.614, "wrote": 2.678}
+{"i": 3, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 12.503, "ll": -1.223, "wrote": 6.033}
+{"i": 4, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Dextrose at the same dosage", "right": true, "f1": 0.4, "em": false, "asked": 18.922, "ll": -2.464, "wrote": 36.522}
+{"i": 4, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "50 mg/kg creatine", "right": false, "f1": 0.0, "em": false, "asked": 9.091, "ll": -2.223, "wrote": 26.353}
+{"i": 4, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "placebo", "right": false, "f1": 0.0, "em": false, "asked": 6.964, "ll": -1.307, "wrote": 2.935}
+{"i": 4, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "None", "right": false, "f1": 0.0, "em": false, "asked": 6.605, "ll": -2.743, "wrote": 2.442}
+{"i": 4, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Creatine nitrate", "right": false, "f1": 0.0, "em": false, "asked": 6.41, "ll": -1.389, "wrote": 15.1}
+{"i": 4, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "PLA:10 g/day or CR20:20 g/day", "right": false, "f1": 0.0, "em": false, "asked": 12.514, "ll": -3.643, "wrote": 65.955}
+{"i": 4, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Cr", "right": false, "f1": 0.0, "em": false, "asked": 8.964, "ll": -1.265, "wrote": 16.092}
+{"i": 4, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Placebo", "right": false, "f1": 0.0, "em": false, "asked": 4.482, "ll": -1.758, "wrote": 0.82}
+{"i": 4, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "0.2 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 7.324, "ll": -2.648, "wrote": 18.364}
+{"i": 4, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "5 g maltodextrin", "right": false, "f1": 0.0, "em": false, "asked": 10.604, "ll": -1.39, "wrote": 23.589}
+{"i": 5, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": -1.81, "ll": -1.721, "wrote": 3.235}
+{"i": 5, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "10", "right": true, "f1": 1.0, "em": true, "asked": 15.643, "ll": -0.646, "wrote": 3.682}
+{"i": 5, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "2", "right": false, "f1": 0.0, "em": false, "asked": 0.266, "ll": -1.737, "wrote": 3.091}
+{"i": 5, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": false, "f1": 0.0, "em": false, "asked": 1.41, "ll": -0.55, "wrote": 7.28}
+{"i": 5, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "twelve", "right": false, "f1": 0.0, "em": false, "asked": 3.65, "ll": -0.997, "wrote": 9.101}
+{"i": 5, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "33", "right": false, "f1": 0.0, "em": false, "asked": 3.49, "ll": -1.455, "wrote": 4.889}
+{"i": 5, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "20", "right": false, "f1": 0.0, "em": false, "asked": 4.507, "ll": -1.075, "wrote": 3.801}
+{"i": 5, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": -3.79, "ll": -0.717, "wrote": 4.24}
+{"i": 5, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "29", "right": false, "f1": 0.0, "em": false, "asked": -2.396, "ll": -0.716, "wrote": 6.251}
+{"i": 5, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 2.733, "ll": -0.776, "wrote": 5.116}
+{"i": 6, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 1.108, "ll": -3.421, "wrote": 0.396}
+{"i": 6, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "7-9 h", "right": false, "f1": 0.5, "em": false, "asked": 15.757, "ll": -2.062, "wrote": 16.168}
+{"i": 6, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "21 h", "right": false, "f1": 0.5, "em": false, "asked": 9.079, "ll": -0.755, "wrote": 13.315}
+{"i": 6, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 3.357, "ll": -3.624, "wrote": 0.152}
+{"i": 6, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 4.521, "ll": -3.415, "wrote": 0.361}
+{"i": 6, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 4.599, "ll": -3.711, "wrote": 0.065}
+{"i": 6, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 8.447, "ll": -3.593, "wrote": 0.224}
+{"i": 6, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "24", "right": false, "f1": 0.0, "em": false, "asked": 4.041, "ll": -2.467, "wrote": 1.49}
+{"i": 6, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 5.494, "ll": -0.509, "wrote": 6.085}
+{"i": 6, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 8.902, "ll": -3.615, "wrote": 0.202}
+{"i": 7, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Rugby skills", "right": false, "f1": 0.4, "em": false, "asked": 4.871, "ll": -4.685, "wrote": 1.948}
+{"i": 7, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Rugby passing skill", "right": true, "f1": 1.0, "em": true, "asked": 16.828, "ll": -1.763, "wrote": 11.923}
+{"i": 7, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Rugby", "right": false, "f1": 0.5, "em": false, "asked": 6.24, "ll": -2.252, "wrote": 1.608}
+{"i": 7, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Backward Digit Span", "right": false, "f1": 0.0, "em": false, "asked": 6.6, "ll": -1.074, "wrote": 29.653}
+{"i": 7, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Wingate anaerobic power test", "right": false, "f1": 0.0, "em": false, "asked": 5.052, "ll": -2.288, "wrote": 36.748}
+{"i": 7, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Processing speed", "right": false, "f1": 0.0, "em": false, "asked": 9.635, "ll": -1.507, "wrote": 16.473}
+{"i": 7, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Vertical jump performance", "right": false, "f1": 0.0, "em": false, "asked": 9.406, "ll": -1.229, "wrote": 22.239}
+{"i": 7, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The rugby skill tested was the scrum.", "right": false, "f1": 0.5, "em": false, "asked": 4.347, "ll": -6.759, "wrote": 3.964}
+{"i": 7, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Punt", "right": false, "f1": 0.0, "em": false, "asked": 2.834, "ll": -3.74, "wrote": 4.343}
+{"i": 7, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Rugby skills", "right": false, "f1": 0.4, "em": false, "asked": 8.055, "ll": -5.455, "wrote": 1.177}
+{"i": 8, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "None", "right": false, "f1": 0.0, "em": false, "asked": 4.446, "ll": -2.201, "wrote": 1.734}
+{"i": 8, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Saliva", "right": true, "f1": 1.0, "em": true, "asked": 26.389, "ll": -0.451, "wrote": 12.84}
+{"i": 8, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "The rugby players were collected before each trial.", "right": false, "f1": 0.0, "em": false, "asked": 6.911, "ll": -7.096, "wrote": 0.999}
+{"i": 8, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "None", "right": false, "f1": 0.0, "em": false, "asked": 5.447, "ll": -1.767, "wrote": 2.169}
+{"i": 8, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "The study collected blood samples for comprehensive safety analysis, including", "right": false, "f1": 0.0, "em": false, "asked": 8.224, "ll": -20.268, "wrote": 39.85}
+{"i": 8, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "None", "right": false, "f1": 0.0, "em": false, "asked": 6.29, "ll": -2.082, "wrote": 1.853}
+{"i": 8, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Physical and cognitive performance", "right": false, "f1": 0.0, "em": false, "asked": 12.181, "ll": -3.246, "wrote": 19.865}
+{"i": 8, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Subjective recovery status", "right": false, "f1": 0.0, "em": false, "asked": 4.247, "ll": -4.879, "wrote": 26.18}
+{"i": 8, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "None", "right": false, "f1": 0.0, "em": false, "asked": -0.882, "ll": -2.064, "wrote": 1.871}
+{"i": 8, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "The pre-trial collected data on the participants' body composition, dietary int", "right": false, "f1": 0.0, "em": false, "asked": 5.228, "ll": -30.496, "wrote": 28.751}
+{"i": 9, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "12 days", "right": false, "f1": 0.0, "em": false, "asked": 6.503, "ll": -2.52, "wrote": 4.849}
+{"i": 9, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "1.5 h", "right": true, "f1": 1.0, "em": true, "asked": 30.456, "ll": -1.523, "wrote": 12.013}
+{"i": 9, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "21 h", "right": false, "f1": 0.5, "em": false, "asked": 9.661, "ll": -1.536, "wrote": 13.166}
+{"i": 9, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "6 weeks", "right": false, "f1": 0.0, "em": false, "asked": 9.187, "ll": -0.554, "wrote": 6.315}
+{"i": 9, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.0, "em": false, "asked": 13.218, "ll": -1.151, "wrote": 4.765}
+{"i": 9, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "6 weeks", "right": false, "f1": 0.0, "em": false, "asked": 12.454, "ll": -0.899, "wrote": 5.971}
+{"i": 9, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "28 days", "right": false, "f1": 0.0, "em": false, "asked": 16.523, "ll": -1.239, "wrote": 7.257}
+{"i": 9, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.0, "em": false, "asked": 7.083, "ll": -1.022, "wrote": 4.894}
+{"i": 9, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21 h", "right": false, "f1": 0.5, "em": false, "asked": 7.075, "ll": -1.516, "wrote": 13.185}
+{"i": 9, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "6 weeks", "right": false, "f1": 0.0, "em": false, "asked": 11.937, "ll": -0.549, "wrote": 6.32}
+{"i": 10, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "4 g/d", "right": false, "f1": 0.0, "em": false, "asked": 18.021, "ll": -2.568, "wrote": 11.884}
+{"i": 10, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 mg/kg", "right": false, "f1": 0.0, "em": false, "asked": 29.676, "ll": -0.442, "wrote": 10.223}
+{"i": 10, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "0.35 g/kg", "right": true, "f1": 1.0, "em": true, "asked": 40.888, "ll": -0.154, "wrote": 14.139}
+{"i": 10, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.0, "em": false, "asked": 15.647, "ll": -0.697, "wrote": 8.274}
+{"i": 10, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "5 g/day", "right": false, "f1": 0.0, "em": false, "asked": 17.996, "ll": -1.126, "wrote": 12.731}
+{"i": 10, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "CR10:10 g/day", "right": false, "f1": 0.0, "em": false, "asked": 22.107, "ll": -2.579, "wrote": 36.597}
+{"i": 10, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "6.4 g/day", "right": false, "f1": 0.0, "em": false, "asked": 18.759, "ll": -1.387, "wrote": 16.966}
+{"i": 10, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "20 g/day", "right": false, "f1": 0.0, "em": false, "asked": 10.734, "ll": -1.055, "wrote": 14.786}
+{"i": 10, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "0.35 g/kg", "right": true, "f1": 1.0, "em": true, "asked": 33.14, "ll": -0.21, "wrote": 14.083}
+{"i": 10, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "5 g maltodextrin", "right": false, "f1": 0.0, "em": false, "asked": 21.811, "ll": -1.131, "wrote": 20.932}
+{"i": 11, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "muscle strength", "right": false, "f1": 0.0, "em": false, "asked": 11.493, "ll": -2.414, "wrote": 6.911}
+{"i": 11, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Salivary cortisol", "right": false, "f1": 0.0, "em": false, "asked": 16.696, "ll": -4.211, "wrote": 16.497}
+{"i": 11, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "pH level", "right": true, "f1": 1.0, "em": true, "asked": 32.765, "ll": -0.278, "wrote": 15.512}
+{"i": 11, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "The study was prospectively registered (drks.de identifier: drksk00017205, http", "right": false, "f1": 0.0, "em": false, "asked": 10.754, "ll": -27.696, "wrote": 85.54}
+{"i": 11, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Cognitive function", "right": false, "f1": 0.0, "em": false, "asked": 13.36, "ll": -2.362, "wrote": 9.557}
+{"i": 11, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "PFC activation", "right": false, "f1": 0.0, "em": false, "asked": 15.957, "ll": -2.324, "wrote": 28.281}
+{"i": 11, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "resting hormonal concentrations", "right": false, "f1": 0.0, "em": false, "asked": 13.676, "ll": -3.293, "wrote": 33.436}
+{"i": 11, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "fatigue", "right": false, "f1": 0.0, "em": false, "asked": 3.866, "ll": -1.832, "wrote": 4.037}
+{"i": 11, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Deterioration in sleep deprivation-induced cognitive performance", "right": false, "f1": 0.0, "em": false, "asked": 14.755, "ll": -5.74, "wrote": 39.021}
+{"i": 11, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Total sleep duration", "right": false, "f1": 0.0, "em": false, "asked": 12.58, "ll": -2.889, "wrote": 17.417}
+{"i": 12, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "The creatine is absorbed in the small intestine and is not absorbed in the larg", "right": false, "f1": 0.0, "em": false, "asked": 9.471, "ll": -47.583, "wrote": 7.374}
+{"i": 12, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Creatine at 5 mg/kg dose", "right": false, "f1": 0.0, "em": false, "asked": 10.898, "ll": -6.003, "wrote": 25.322}
+{"i": 12, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "limited exogenous uptake by the central nervous system (CNS)", "right": true, "f1": 0.545, "em": false, "asked": 23.18, "ll": -2.637, "wrote": 32.905}
+{"i": 12, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "The creatine effect bordered significance for BDS (p = 0.002, η2P = 0.008).", "right": false, "f1": 0.0, "em": false, "asked": 10.726, "ll": -6.131, "wrote": 114.04}
+{"i": 12, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Creatine is not absorbed by the central nervous system.", "right": false, "f1": 0.0, "em": false, "asked": 7.844, "ll": -8.8, "wrote": 6.386}
+{"i": 12, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "moderate or high dose", "right": false, "f1": 0.0, "em": false, "asked": 13.884, "ll": -1.008, "wrote": 19.598}
+{"i": 12, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "6.4 g/day", "right": false, "f1": 0.0, "em": false, "asked": 10.264, "ll": -2.786, "wrote": 19.308}
+{"i": 12, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The creatine concentration in the blood is limited to about 10 mg/dL.", "right": false, "f1": 0.167, "em": false, "asked": 4.272, "ll": -19.844, "wrote": 4.787}
+{"i": 12, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "The creatine dose is 0.25 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 12.094, "ll": -8.092, "wrote": 22.298}
+{"i": 12, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "The creatine intake is limited to 5 g per day.", "right": false, "f1": 0.182, "em": false, "asked": 11.948, "ll": -11.57, "wrote": 12.841}
+{"i": 13, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Not significantly", "right": false, "f1": 0.0, "em": false, "asked": 22.08, "ll": -5.513, "wrote": 8.226}
+{"i": 13, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "no fall in skill performance was seen with sleep deprivation, but the performan", "right": false, "f1": 0.0, "em": false, "asked": 21.474, "ll": -33.117, "wrote": 63.829}
+{"i": 13, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Two consecutive 31P-MRS scans, 1H-MRS, and cognitive tests were performed each", "right": true, "f1": 0.533, "em": false, "asked": 31.288, "ll": -13.815, "wrote": 71.517}
+{"i": 13, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "The creatine effect bordered significance for BDS (p = 0.002, η2P = 0.008) but", "right": false, "f1": 0.0, "em": false, "asked": 14.366, "ll": -16.547, "wrote": 101.171}
+{"i": 13, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "No significant changes were observed.", "right": false, "f1": 0.0, "em": false, "asked": 14.751, "ll": -4.369, "wrote": 13.59}
+{"i": 13, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Functional near-infrared spectroscopy (fNIRS) was used to measure", "right": false, "f1": 0.0, "em": false, "asked": 24.473, "ll": -2.812, "wrote": 29.012}
+{"i": 13, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "There was a significant improvement in physical performance and mathematical pr", "right": false, "f1": 0.0, "em": false, "asked": 12.542, "ll": -30.476, "wrote": 30.349}
+{"i": 13, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Not measured", "right": false, "f1": 0.0, "em": false, "asked": 11.186, "ll": -3.726, "wrote": 3.828}
+{"i": 13, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "changes in brain metabolism during sleep deprivation", "right": false, "f1": 0.0, "em": false, "asked": 25.959, "ll": -3.049, "wrote": 31.921}
+{"i": 13, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "The brain changes after a single dose of creatine were measured by the TOURAL®", "right": false, "f1": 0.0, "em": false, "asked": 19.363, "ll": -15.324, "wrote": 35.228}
+{"i": 14, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 15.536, "ll": -1.954, "wrote": 1.233}
+{"i": 14, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5", "right": false, "f1": 0.0, "em": false, "asked": 23.691, "ll": -1.487, "wrote": 3.072}
+{"i": 14, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "21 h", "right": true, "f1": 1.0, "em": true, "asked": 30.308, "ll": -0.368, "wrote": 12.496}
+{"i": 14, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 16.259, "ll": -1.582, "wrote": 2.261}
+{"i": 14, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 16.735, "ll": -3.166, "wrote": 0.022}
+{"i": 14, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 17.915, "ll": -1.399, "wrote": 2.444}
+{"i": 14, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "28", "right": false, "f1": 0.0, "em": false, "asked": 17.292, "ll": -1.959, "wrote": 4.15}
+{"i": 14, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "24", "right": false, "f1": 0.0, "em": false, "asked": 9.07, "ll": -1.815, "wrote": 1.118}
+{"i": 14, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21", "right": true, "f1": 1.0, "em": true, "asked": 25.523, "ll": -0.551, "wrote": 4.877}
+{"i": 14, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 20.324, "ll": -2.076, "wrote": 1.767}
+{"i": 15, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 22.748, "ll": -0.278, "wrote": 5.704}
+{"i": 15, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 16.953, "ll": -0.762, "wrote": 4.6}
+{"i": 15, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "20", "right": false, "f1": 0.0, "em": false, "asked": 26.471, "ll": -3.155, "wrote": 2.252}
+{"i": 15, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": true, "f1": 1.0, "em": true, "asked": 30.698, "ll": -0.187, "wrote": 6.885}
+{"i": 15, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "twelve", "right": false, "f1": 0.0, "em": false, "asked": 17.916, "ll": -1.072, "wrote": 6.92}
+{"i": 15, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "30", "right": false, "f1": 0.0, "em": false, "asked": 29.738, "ll": -1.049, "wrote": 4.592}
+{"i": 15, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "20", "right": false, "f1": 0.0, "em": false, "asked": 17.823, "ll": -1.173, "wrote": 4.235}
+{"i": 15, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 12.051, "ll": -0.165, "wrote": 5.816}
+{"i": 15, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Twenty-nine", "right": false, "f1": 0.0, "em": false, "asked": 23.999, "ll": -0.845, "wrote": 9.444}
+{"i": 15, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 21.293, "ll": -0.715, "wrote": 5.629}
+{"i": 16, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "4 g/d", "right": false, "f1": 0.0, "em": false, "asked": 23.313, "ll": -1.949, "wrote": 12.737}
+{"i": 16, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 mg/kg", "right": false, "f1": 0.5, "em": false, "asked": 19.124, "ll": -2.027, "wrote": 14.159}
+{"i": 16, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "0.35 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 23.246, "ll": -1.155, "wrote": 15.18}
+{"i": 16, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "5 g", "right": true, "f1": 1.0, "em": true, "asked": 34.061, "ll": -0.259, "wrote": 8.64}
+{"i": 16, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "5 g/day", "right": false, "f1": 0.5, "em": false, "asked": 21.119, "ll": -0.791, "wrote": 9.229}
+{"i": 16, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "10 g/day", "right": false, "f1": 0.0, "em": false, "asked": 23.711, "ll": -1.739, "wrote": 8.234}
+{"i": 16, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "6.4 g/day", "right": false, "f1": 0.0, "em": false, "asked": 25.708, "ll": -0.38, "wrote": 13.573}
+{"i": 16, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "20 g/day", "right": false, "f1": 0.0, "em": false, "asked": 13.303, "ll": -1.315, "wrote": 9.094}
+{"i": 16, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "0.25 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 20.794, "ll": -1.6, "wrote": 13.85}
+{"i": 16, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "5 g", "right": true, "f1": 1.0, "em": true, "asked": 25.899, "ll": -0.477, "wrote": 8.421}
+{"i": 17, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Muscle strength", "right": false, "f1": 0.0, "em": false, "asked": 2.083, "ll": -2.45, "wrote": 13.862}
+{"i": 17, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Rugby passing skill test", "right": false, "f1": 0.0, "em": false, "asked": -2.179, "ll": -2.841, "wrote": 27.063}
+{"i": 17, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Cognitive performances", "right": false, "f1": 0.0, "em": false, "asked": 0.293, "ll": -1.644, "wrote": 20.23}
+{"i": 17, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Backward Digit Span", "right": true, "f1": 1.0, "em": true, "asked": 16.825, "ll": -0.581, "wrote": 32.703}
+{"i": 17, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Stroop Word-Color Interference Test", "right": false, "f1": 0.0, "em": false, "asked": -2.996, "ll": -2.65, "wrote": 35.301}
+{"i": 17, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Processing speed", "right": false, "f1": 0.0, "em": false, "asked": 4.439, "ll": -1.701, "wrote": 19.335}
+{"i": 17, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Physical and cognitive performance", "right": false, "f1": 0.0, "em": false, "asked": 2.834, "ll": -2.412, "wrote": 20.892}
+{"i": 17, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The PRS", "right": false, "f1": 0.0, "em": false, "asked": 2.044, "ll": -4.123, "wrote": 22.518}
+{"i": 17, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "The vegetarians took the logical and numerical tasks, while the omnivores took", "right": false, "f1": 0.0, "em": false, "asked": -1.322, "ll": -23.678, "wrote": 27.049}
+{"i": 17, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "TOURAL® (Oulu, Finland, USA)", "right": false, "f1": 0.0, "em": false, "asked": 3.566, "ll": -4.391, "wrote": 65.268}
+{"i": 18, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "24 weeks", "right": false, "f1": 0.5, "em": false, "asked": 14.889, "ll": -0.924, "wrote": 8.185}
+{"i": 18, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 or 5", "right": false, "f1": 0.0, "em": false, "asked": 12.624, "ll": -1.832, "wrote": 16.687}
+{"i": 18, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "weeks", "right": false, "f1": 0.667, "em": false, "asked": 14.226, "ll": -1.58, "wrote": 9.81}
+{"i": 18, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "6 weeks", "right": true, "f1": 1.0, "em": true, "asked": 30.114, "ll": -0.55, "wrote": 6.857}
+{"i": 18, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "twelve days", "right": false, "f1": 0.0, "em": false, "asked": 8.541, "ll": -1.528, "wrote": 10.206}
+{"i": 18, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "6 weeks", "right": true, "f1": 1.0, "em": true, "asked": 20.902, "ll": -0.576, "wrote": 6.832}
+{"i": 18, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.0, "em": false, "asked": 21.741, "ll": -1.176, "wrote": 5.219}
+{"i": 18, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.0, "em": false, "asked": 4.51, "ll": -0.889, "wrote": 5.506}
+{"i": 18, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21 h", "right": false, "f1": 0.0, "em": false, "asked": 11.28, "ll": -0.836, "wrote": 14.446}
+{"i": 18, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "6 weeks", "right": true, "f1": 1.0, "em": true, "asked": 17.461, "ll": -0.314, "wrote": 7.093}
+{"i": 19, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 31.743, "ll": -0.5, "wrote": 1.11}
+{"i": 19, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 26.818, "ll": -0.525, "wrote": 1.084}
+{"i": 19, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "creatine", "right": false, "f1": 0.0, "em": false, "asked": 31.918, "ll": -0.901, "wrote": 0.316}
+{"i": 19, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "There was no indication that creatine improved the performance of our explorato", "right": false, "f1": 0.0, "em": false, "asked": 47.136, "ll": -30.374, "wrote": 47.576}
+{"i": 19, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 20.317, "ll": -1.195, "wrote": 0.414}
+{"i": 19, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Cr10:10 g/day or CR20:20 g/day", "right": false, "f1": 0.0, "em": false, "asked": 33.923, "ll": -3.188, "wrote": 70.767}
+{"i": 19, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 21.373, "ll": -1.532, "wrote": 0.077}
+{"i": 19, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 12.552, "ll": -0.577, "wrote": 1.032}
+{"i": 19, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "males", "right": false, "f1": 0.0, "em": false, "asked": 23.336, "ll": -1.126, "wrote": 10.638}
+{"i": 19, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "creatine", "right": false, "f1": 0.0, "em": false, "asked": 35.417, "ll": -0.852, "wrote": 0.364}
+{"i": 20, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "None", "right": false, "f1": 0.0, "em": false, "asked": 10.354, "ll": -2.433, "wrote": 1.313}
+{"i": 20, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 mg/kg", "right": false, "f1": 0.0, "em": false, "asked": 16.967, "ll": -1.173, "wrote": 11.805}
+{"i": 20, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "0.5 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 11.673, "ll": -5.743, "wrote": 6.115}
+{"i": 20, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.0, "em": false, "asked": 12.909, "ll": -1.3, "wrote": 7.835}
+{"i": 20, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "5 g/day", "right": false, "f1": 0.0, "em": false, "asked": 30.265, "ll": -0.732, "wrote": 10.902}
+{"i": 20, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "1000 mg", "right": false, "f1": 0.5, "em": false, "asked": 15.667, "ll": -3.662, "wrote": 2.531}
+{"i": 20, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "6.4 g/day", "right": false, "f1": 0.0, "em": false, "asked": 17.582, "ll": -2.834, "wrote": 12.423}
+{"i": 20, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "200 mg", "right": false, "f1": 0.5, "em": false, "asked": 8.118, "ll": -4.602, "wrote": 2.062}
+{"i": 20, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "0.35 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 8.701, "ll": -1.458, "wrote": 13.651}
+{"i": 20, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.0, "em": false, "asked": 18.257, "ll": -0.558, "wrote": 8.577}
+{"i": 21, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Muscle strength", "right": false, "f1": 0.0, "em": false, "asked": 18.175, "ll": -1.221, "wrote": 4.884}
+{"i": 21, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Rugby passing skill accuracy", "right": false, "f1": 0.0, "em": false, "asked": 17.016, "ll": -2.797, "wrote": 31.439}
+{"i": 21, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Cognitive performances", "right": false, "f1": 0.0, "em": false, "asked": 18.625, "ll": -1.466, "wrote": 16.601}
+{"i": 21, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Backward Digit Span", "right": false, "f1": 0.0, "em": false, "asked": 14.915, "ll": -0.713, "wrote": 27.652}
+{"i": 21, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Stroop Word-Color Interference Test", "right": true, "f1": 1.0, "em": true, "asked": 38.919, "ll": -1.734, "wrote": 70.429}
+{"i": 21, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Processing speed", "right": false, "f1": 0.0, "em": false, "asked": 11.886, "ll": -0.953, "wrote": 18.937}
+{"i": 21, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Vertical jump performance", "right": false, "f1": 0.0, "em": false, "asked": 14.711, "ll": -0.688, "wrote": 17.912}
+{"i": 21, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The PRS", "right": false, "f1": 0.0, "em": false, "asked": 7.592, "ll": -4.374, "wrote": 14.576}
+{"i": 21, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "The Psychomotor Vigilance Test (PVT)", "right": false, "f1": 0.25, "em": false, "asked": 12.062, "ll": -3.508, "wrote": 29.333}
+{"i": 21, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "TOQI", "right": false, "f1": 0.0, "em": false, "asked": 16.224, "ll": -2.027, "wrote": 22.459}
+{"i": 22, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 2.081, "ll": -1.016, "wrote": 4.391}
+{"i": 22, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 7.18, "ll": -0.82, "wrote": 3.7}
+{"i": 22, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "2", "right": false, "f1": 0.0, "em": false, "asked": 2.874, "ll": -1.765, "wrote": 2.539}
+{"i": 22, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": false, "f1": 0.0, "em": false, "asked": 4.714, "ll": -0.395, "wrote": 7.569}
+{"i": 22, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "twelve", "right": true, "f1": 1.0, "em": true, "asked": 23.649, "ll": -0.702, "wrote": 10.201}
+{"i": 22, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "30", "right": false, "f1": 0.0, "em": false, "asked": 7.616, "ll": -1.406, "wrote": 4.087}
+{"i": 22, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Twenty male military personnel", "right": false, "f1": 0.0, "em": false, "asked": 6.024, "ll": -2.138, "wrote": 23.407}
+{"i": 22, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 1.37, "ll": -0.229, "wrote": 5.178}
+{"i": 22, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "29", "right": false, "f1": 0.0, "em": false, "asked": -1.796, "ll": -0.694, "wrote": 6.143}
+{"i": 22, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Twenty-one", "right": false, "f1": 0.0, "em": false, "asked": 8.162, "ll": -0.921, "wrote": 10.077}
+{"i": 23, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "5", "right": false, "f1": 0.0, "em": false, "asked": 7.094, "ll": -0.379, "wrote": 2.85}
+{"i": 23, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5", "right": false, "f1": 0.0, "em": false, "asked": 3.379, "ll": -0.784, "wrote": 2.444}
+{"i": 23, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 7.269, "ll": -1.619, "wrote": 3.473}
+{"i": 23, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 9.293, "ll": -0.36, "wrote": 4.808}
+{"i": 23, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "7", "right": true, "f1": 1.0, "em": true, "asked": 22.826, "ll": -0.231, "wrote": 2.157}
+{"i": 23, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 8.338, "ll": -0.258, "wrote": 4.91}
+{"i": 23, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "28", "right": false, "f1": 0.0, "em": false, "asked": 15.351, "ll": -0.4, "wrote": 4.713}
+{"i": 23, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "7", "right": true, "f1": 1.0, "em": true, "asked": 3.003, "ll": -0.185, "wrote": 2.202}
+{"i": 23, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 1.616, "ll": -0.33, "wrote": 4.762}
+{"i": 23, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "6", "right": false, "f1": 0.0, "em": false, "asked": 13.352, "ll": -0.353, "wrote": 4.815}
+{"i": 24, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "24 weeks", "right": false, "f1": 0.0, "em": false, "asked": 14.944, "ll": -0.952, "wrote": 6.646}
+{"i": 24, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "1.5 h before each trial", "right": false, "f1": 0.0, "em": false, "asked": 11.293, "ll": -1.596, "wrote": 30.425}
+{"i": 24, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "31 h", "right": false, "f1": 0.0, "em": false, "asked": 11.899, "ll": -2.062, "wrote": 14.146}
+{"i": 24, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "6 weeks", "right": false, "f1": 0.0, "em": false, "asked": 9.62, "ll": -0.278, "wrote": 5.363}
+{"i": 24, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "45 minutes", "right": true, "f1": 1.0, "em": true, "asked": 31.252, "ll": -1.677, "wrote": 6.986}
+{"i": 24, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "6 weeks", "right": false, "f1": 0.0, "em": false, "asked": 12.3, "ll": -0.564, "wrote": 5.076}
+{"i": 24, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.0, "em": false, "asked": 14.995, "ll": -0.91, "wrote": 4.585}
+{"i": 24, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "72 h", "right": false, "f1": 0.0, "em": false, "asked": 10.038, "ll": -1.131, "wrote": 12.238}
+{"i": 24, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21 h", "right": false, "f1": 0.0, "em": false, "asked": 7.689, "ll": -1.165, "wrote": 13.93}
+{"i": 24, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "6 weeks", "right": false, "f1": 0.0, "em": false, "asked": 10.963, "ll": -0.252, "wrote": 5.388}
+{"i": 25, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Muscles", "right": false, "f1": 0.0, "em": false, "asked": 5.091, "ll": -1.79, "wrote": 5.879}
+{"i": 25, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "The part of the brain that was measured with near-infrared spectroscopy was the", "right": false, "f1": 0.0, "em": false, "asked": 5.354, "ll": -13.939, "wrote": 2.658}
+{"i": 25, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "The part of the brain that was measured with near-infrared spectroscopy was the", "right": false, "f1": 0.0, "em": false, "asked": 11.811, "ll": -12.911, "wrote": 3.686}
+{"i": 25, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Backward Digit Span", "right": false, "f1": 0.0, "em": false, "asked": 5.856, "ll": -1.672, "wrote": 35.416}
+{"i": 25, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "The part of the brain that was measured with near-infrared spectroscopy was the", "right": false, "f1": 0.0, "em": false, "asked": 2.766, "ll": -14.093, "wrote": 2.504}
+{"i": 25, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Prefrontal cortex", "right": true, "f1": 1.0, "em": true, "asked": 19.821, "ll": -0.931, "wrote": 5.164}
+{"i": 25, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "The near-infrared spectroscopy was measured in the brain.", "right": false, "f1": 0.0, "em": false, "asked": 8.406, "ll": -6.269, "wrote": 9.656}
+{"i": 25, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The near-infrared spectroscopy was measured in the brain.", "right": false, "f1": 0.0, "em": false, "asked": 1.351, "ll": -6.76, "wrote": 9.165}
+{"i": 25, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "The brain", "right": false, "f1": 0.0, "em": false, "asked": 3.788, "ll": -2.555, "wrote": 3.402}
+{"i": 25, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "The hippocampus", "right": false, "f1": 0.0, "em": false, "asked": 8.067, "ll": -3.406, "wrote": 1.519}
+{"i": 26, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 10.178, "ll": -0.346, "wrote": 5.381}
+{"i": 26, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 9.257, "ll": -0.701, "wrote": 4.355}
+{"i": 26, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 7.069, "ll": -2.758, "wrote": 3.311}
+{"i": 26, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": false, "f1": 0.0, "em": false, "asked": 9.731, "ll": -0.314, "wrote": 6.507}
+{"i": 26, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "twelve", "right": false, "f1": 0.0, "em": false, "asked": 6.989, "ll": -1.106, "wrote": 7.748}
+{"i": 26, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "30", "right": true, "f1": 1.0, "em": true, "asked": 21.418, "ll": -1.057, "wrote": 3.948}
+{"i": 26, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "20", "right": false, "f1": 0.0, "em": false, "asked": 7.719, "ll": -0.929, "wrote": 4.134}
+{"i": 26, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 7.097, "ll": -0.458, "wrote": 5.269}
+{"i": 26, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "29", "right": false, "f1": 0.0, "em": false, "asked": 5.998, "ll": -0.782, "wrote": 5.462}
+{"i": 26, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 8.182, "ll": -0.672, "wrote": 5.397}
+{"i": 27, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "5 g/d", "right": false, "f1": 0.0, "em": false, "asked": 22.366, "ll": -1.352, "wrote": 11.07}
+{"i": 27, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 mg/kg", "right": false, "f1": 0.0, "em": false, "asked": 21.131, "ll": -0.694, "wrote": 7.896}
+{"i": 27, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "0.35 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 24.813, "ll": -0.169, "wrote": 13.624}
+{"i": 27, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.5, "em": false, "asked": 21.012, "ll": -0.182, "wrote": 7.305}
+{"i": 27, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "5 g/day", "right": false, "f1": 0.5, "em": false, "asked": 21.297, "ll": -0.553, "wrote": 9.777}
+{"i": 27, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "CR20:20 g/day", "right": false, "f1": 0.5, "em": false, "asked": 32.328, "ll": -2.095, "wrote": 36.382}
+{"i": 27, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "6.4 g/day", "right": false, "f1": 0.5, "em": false, "asked": 18.509, "ll": -0.611, "wrote": 14.852}
+{"i": 27, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "20 g/day", "right": true, "f1": 1.0, "em": true, "asked": 11.568, "ll": -0.716, "wrote": 11.281}
+{"i": 27, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "0.35 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 20.612, "ll": -0.698, "wrote": 13.094}
+{"i": 27, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "5 g maltodextrin", "right": false, "f1": 0.4, "em": false, "asked": 24.033, "ll": -1.56, "wrote": 19.716}
+{"i": 28, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "5 days", "right": false, "f1": 0.0, "em": false, "asked": 26.915, "ll": -0.358, "wrote": 6.49}
+{"i": 28, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 or 5", "right": false, "f1": 0.0, "em": false, "asked": 28.109, "ll": -1.942, "wrote": 13.168}
+{"i": 28, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "21 h", "right": false, "f1": 0.0, "em": false, "asked": 31.133, "ll": -1.587, "wrote": 12.501}
+{"i": 28, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "6 weeks", "right": true, "f1": 1.0, "em": true, "asked": 27.789, "ll": -0.423, "wrote": 7.326}
+{"i": 28, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.0, "em": false, "asked": 24.039, "ll": -0.615, "wrote": 6.8}
+{"i": 28, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "6 weeks", "right": true, "f1": 1.0, "em": true, "asked": 44.554, "ll": -0.326, "wrote": 7.423}
+{"i": 28, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "28 days", "right": false, "f1": 0.0, "em": false, "asked": 26.928, "ll": -0.795, "wrote": 6.698}
+{"i": 28, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.0, "em": false, "asked": 18.696, "ll": -0.673, "wrote": 6.742}
+{"i": 28, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21 h", "right": false, "f1": 0.0, "em": false, "asked": 27.643, "ll": -0.879, "wrote": 13.208}
+{"i": 28, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "6 weeks", "right": true, "f1": 1.0, "em": true, "asked": 31.981, "ll": -0.139, "wrote": 7.61}
+{"i": 29, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "No significant differences were observed between the non-trained placebo and cr", "right": false, "f1": 0.308, "em": false, "asked": 11.861, "ll": -30.727, "wrote": 28.697}
+{"i": 29, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "No fall in skill performance was seen with caffeine administration at 1 or 5 mg", "right": false, "f1": 0.111, "em": false, "asked": 8.632, "ll": -12.497, "wrote": 63.358}
+{"i": 29, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Improves cognitive performance", "right": false, "f1": 0.0, "em": false, "asked": 18.855, "ll": -3.59, "wrote": 5.022}
+{"i": 29, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "The creatine effect bordered significance for BAPS (p = 0.002, η2P = 0.008) bu", "right": false, "f1": 0.143, "em": false, "asked": 12.966, "ll": -34.224, "wrote": 103.602}
+{"i": 29, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "No significant enhancements in exercise performance were observed.", "right": false, "f1": 0.364, "em": false, "asked": 6.6, "ll": -3.566, "wrote": 33.175}
+{"i": 29, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "decreased relative PFC O2Hb", "right": false, "f1": 0.0, "em": false, "asked": 26.729, "ll": -2.461, "wrote": 52.295}
+{"i": 29, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "There was a significant improvement in physical performance and mathematical pr", "right": false, "f1": 0.154, "em": false, "asked": 2.426, "ll": -29.954, "wrote": 27.432}
+{"i": 29, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The cognitive performance of healthy young adults was not affected by creatine", "right": false, "f1": 0.143, "em": false, "asked": -5.243, "ll": -19.237, "wrote": 1.934}
+{"i": 29, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "cognitive performance", "right": false, "f1": 0.0, "em": false, "asked": 15.643, "ll": -2.451, "wrote": 3.683}
+{"i": 29, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "There was no significant change in TONAL® strength score over time.", "right": false, "f1": 0.286, "em": false, "asked": 11.378, "ll": -4.602, "wrote": 62.938}
+{"i": 30, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": -1.979, "ll": -2.16, "wrote": 6.732}
+{"i": 30, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "100", "right": false, "f1": 0.0, "em": false, "asked": -0.252, "ll": -2.608, "wrote": 4.691}
+{"i": 30, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "200", "right": false, "f1": 0.0, "em": false, "asked": -3.657, "ll": -4.421, "wrote": 3.08}
+{"i": 30, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": false, "f1": 0.0, "em": false, "asked": 0.895, "ll": -0.672, "wrote": 9.313}
+{"i": 30, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "twelve", "right": false, "f1": 0.0, "em": false, "asked": -1.684, "ll": -1.096, "wrote": 9.828}
+{"i": 30, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "30", "right": false, "f1": 0.0, "em": false, "asked": 1.057, "ll": -1.904, "wrote": 5.864}
+{"i": 30, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Twenty", "right": true, "f1": 1.0, "em": true, "asked": 10.786, "ll": -0.828, "wrote": 10.194}
+{"i": 30, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": -4.679, "ll": -2.462, "wrote": 6.43}
+{"i": 30, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "29", "right": false, "f1": 0.0, "em": false, "asked": -5.654, "ll": -1.095, "wrote": 8.196}
+{"i": 30, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": -1.068, "ll": -1.119, "wrote": 8.28}
+{"i": 31, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "None", "right": false, "f1": 0.0, "em": false, "asked": -1.292, "ll": -2.644, "wrote": 2.285}
+{"i": 31, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 0.11, "ll": -2.073, "wrote": 15.814}
+{"i": 31, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "The military personnel took creatine for four weeks.", "right": false, "f1": 0.0, "em": false, "asked": -0.362, "ll": -4.642, "wrote": 20.109}
+{"i": 31, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "RAPM", "right": false, "f1": 0.0, "em": false, "asked": -1.059, "ll": -2.834, "wrote": 22.529}
+{"i": 31, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Creatine Nitrate", "right": false, "f1": 0.0, "em": false, "asked": -0.651, "ll": -2.48, "wrote": 21.685}
+{"i": 31, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 2.43, "ll": -2.597, "wrote": 15.29}
+{"i": 31, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 18.936, "ll": -2.043, "wrote": 15.844}
+{"i": 31, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "CrM", "right": false, "f1": 0.0, "em": false, "asked": -5.523, "ll": -2.62, "wrote": 22.271}
+{"i": 31, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "None", "right": false, "f1": 0.0, "em": false, "asked": -4.651, "ll": -2.819, "wrote": 2.109}
+{"i": 31, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "The military personnel took creatine for four weeks.", "right": false, "f1": 0.0, "em": false, "asked": 0.518, "ll": -5.098, "wrote": 19.653}
+{"i": 32, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 27.326, "ll": -1.225, "wrote": 0.405}
+{"i": 32, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Salivary cortisol", "right": false, "f1": 0.0, "em": false, "asked": 35.878, "ll": -1.863, "wrote": 10.835}
+{"i": 32, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "tCr/tNAA", "right": false, "f1": 0.0, "em": false, "asked": 30.238, "ll": -2.676, "wrote": 46.085}
+{"i": 32, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 28.763, "ll": -1.097, "wrote": 0.533}
+{"i": 32, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 27.507, "ll": -0.888, "wrote": 0.742}
+{"i": 32, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Oxyhemoglobin", "right": false, "f1": 0.0, "em": false, "asked": 28.31, "ll": -2.784, "wrote": 15.357}
+{"i": 32, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "testosterone", "right": true, "f1": 1.0, "em": true, "asked": 42.065, "ll": -0.853, "wrote": 3.311}
+{"i": 32, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Testosterone", "right": true, "f1": 1.0, "em": true, "asked": 22.722, "ll": -2.742, "wrote": 1.11}
+{"i": 32, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "testosterone", "right": true, "f1": 1.0, "em": true, "asked": 25.047, "ll": -1.008, "wrote": 3.156}
+{"i": 32, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Protein", "right": false, "f1": 0.0, "em": false, "asked": 29.94, "ll": -1.832, "wrote": 4.055}
+{"i": 33, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "65", "right": false, "f1": 0.0, "em": false, "asked": -6.21, "ll": -3.926, "wrote": 2.35}
+{"i": 33, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "20", "right": false, "f1": 0.0, "em": false, "asked": -5.485, "ll": -3.419, "wrote": 1.352}
+{"i": 33, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "20", "right": false, "f1": 0.0, "em": false, "asked": -8.138, "ll": -4.141, "wrote": 0.63}
+{"i": 33, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Not specified", "right": false, "f1": 0.0, "em": false, "asked": -3.345, "ll": -3.299, "wrote": 2.116}
+{"i": 33, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "The average age of the military personnel was 25.", "right": false, "f1": 0.0, "em": false, "asked": -6.388, "ll": -8.113, "wrote": 1.009}
+{"i": 33, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "11", "right": false, "f1": 0.0, "em": false, "asked": -2.078, "ll": -2.047, "wrote": 5.372}
+{"i": 33, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "21.5 ± 1.5 years", "right": true, "f1": 0.667, "em": false, "asked": 7.81, "ll": -1.56, "wrote": 19.339}
+{"i": 33, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Not specified", "right": false, "f1": 0.0, "em": false, "asked": -10.642, "ll": -3.114, "wrote": 2.301}
+{"i": 33, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": -9.67, "ll": -3.372, "wrote": 1.705}
+{"i": 33, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "20", "right": false, "f1": 0.0, "em": false, "asked": -7.348, "ll": -3.594, "wrote": 1.177}
+{"i": 34, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Cognitive function", "right": false, "f1": 0.0, "em": false, "asked": 4.335, "ll": -2.248, "wrote": 9.873}
+{"i": 34, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Skill execution", "right": false, "f1": 0.0, "em": false, "asked": 5.221, "ll": -3.178, "wrote": 15.708}
+{"i": 34, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Cognitive performance", "right": false, "f1": 0.0, "em": false, "asked": 6.264, "ll": -1.38, "wrote": 12.988}
+{"i": 34, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Backward Digit Span", "right": false, "f1": 0.0, "em": false, "asked": 5.883, "ll": -1.098, "wrote": 28.576}
+{"i": 34, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Cognitive function", "right": false, "f1": 0.0, "em": false, "asked": 3.899, "ll": -1.048, "wrote": 11.073}
+{"i": 34, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Processing speed", "right": false, "f1": 0.5, "em": false, "asked": 7.748, "ll": -1.704, "wrote": 9.521}
+{"i": 34, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Mathematical performance", "right": false, "f1": 0.5, "em": false, "asked": 16.64, "ll": -1.59, "wrote": 16.984}
+{"i": 34, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Cognitive function", "right": false, "f1": 0.0, "em": false, "asked": 1.056, "ll": -2.169, "wrote": 9.952}
+{"i": 34, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Language-related speed", "right": false, "f1": 0.0, "em": false, "asked": 2.836, "ll": -2.871, "wrote": 29.608}
+{"i": 34, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Creatine", "right": false, "f1": 0.0, "em": false, "asked": 3.484, "ll": -2.453, "wrote": 37.558}
+{"i": 35, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "4 g/d", "right": false, "f1": 0.0, "em": false, "asked": 18.846, "ll": -1.739, "wrote": 11.357}
+{"i": 35, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 mg/kg", "right": false, "f1": 0.0, "em": false, "asked": 17.859, "ll": -1.397, "wrote": 12.655}
+{"i": 35, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "0.35 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 21.714, "ll": -0.486, "wrote": 14.983}
+{"i": 35, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.5, "em": false, "asked": 20.625, "ll": -0.281, "wrote": 8.191}
+{"i": 35, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "5 g/day", "right": false, "f1": 0.5, "em": false, "asked": 19.512, "ll": -0.683, "wrote": 9.031}
+{"i": 35, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "10 g/day", "right": false, "f1": 0.5, "em": false, "asked": 21.674, "ll": -1.47, "wrote": 8.683}
+{"i": 35, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "6.4 g/day", "right": false, "f1": 0.5, "em": false, "asked": 24.012, "ll": -0.228, "wrote": 13.597}
+{"i": 35, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "20 g/day", "right": true, "f1": 1.0, "em": true, "asked": 18.583, "ll": -0.597, "wrote": 10.033}
+{"i": 35, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "0.2 g/kg", "right": false, "f1": 0.0, "em": false, "asked": 19.21, "ll": -1.078, "wrote": 12.142}
+{"i": 35, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.5, "em": false, "asked": 25.14, "ll": -0.289, "wrote": 8.184}
+{"i": 36, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "No changes were observed in sleep patterns.", "right": false, "f1": 0.0, "em": false, "asked": 6.498, "ll": -10.603, "wrote": 17.905}
+{"i": 36, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "The players had between 7-9 h sleep on 5 of these trials and between 3-5 h slee", "right": false, "f1": 0.0, "em": false, "asked": 7.513, "ll": -33.565, "wrote": 82.267}
+{"i": 36, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Sub-total 21 h sleep deprivation (SD)", "right": false, "f1": 0.0, "em": false, "asked": 1.537, "ll": -2.032, "wrote": 54.048}
+{"i": 36, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "The participants were monitored using a sleep diary.", "right": false, "f1": 0.0, "em": false, "asked": 4.566, "ll": -10.864, "wrote": 9.487}
+{"i": 36, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Twelve resistance-trained male athletes were supplemented with 7 days of creati", "right": false, "f1": 0.0, "em": false, "asked": 7.359, "ll": -30.846, "wrote": 60.339}
+{"i": 36, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Functional near-infrared spectroscopy (fNIRS) was used to measure PFC O2Hb duri", "right": false, "f1": 0.0, "em": false, "asked": 11.578, "ll": -32.658, "wrote": 66.581}
+{"i": 36, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "The physical performance and mathematical performance were measured by a batter", "right": false, "f1": 0.0, "em": false, "asked": 10.918, "ll": -39.149, "wrote": 18.007}
+{"i": 36, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "wrist-worn actigraphy", "right": true, "f1": 1.0, "em": true, "asked": 16.863, "ll": -1.324, "wrote": 18.295}
+{"i": 36, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "The physical activity of the men was monitored during the sleep deprivation per", "right": false, "f1": 0.0, "em": false, "asked": 1.018, "ll": -38.49, "wrote": 12.878}
+{"i": 36, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "The participants completed resistance training 2x/week using the TONAL® (Tonal", "right": false, "f1": 0.0, "em": false, "asked": 15.153, "ll": -20.039, "wrote": 77.469}
+{"i": 37, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Geriatric Depression Scale", "right": false, "f1": 0.0, "em": false, "asked": 13.327, "ll": -1.702, "wrote": 11.922}
+{"i": 37, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Rugby passing skill test", "right": false, "f1": 0.286, "em": false, "asked": 8.508, "ll": -1.815, "wrote": 27.704}
+{"i": 37, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Cognitive tests", "right": false, "f1": 0.0, "em": false, "asked": 12.306, "ll": -1.681, "wrote": 5.128}
+{"i": 37, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Backward Digit Span (BDS)", "right": false, "f1": 0.286, "em": false, "asked": 13.526, "ll": -1.26, "wrote": 26.09}
+{"i": 37, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Stroop Word-Color Interference Test", "right": false, "f1": 0.286, "em": false, "asked": 15.945, "ll": -1.605, "wrote": 28.042}
+{"i": 37, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Processing speed", "right": false, "f1": 0.0, "em": false, "asked": 19.602, "ll": -1.25, "wrote": 12.753}
+{"i": 37, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Mathematical performance", "right": false, "f1": 0.0, "em": false, "asked": 12.809, "ll": -1.295, "wrote": 16.194}
+{"i": 37, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The test measured cognitive function of the physically active men.", "right": false, "f1": 0.182, "em": false, "asked": 22.853, "ll": -5.253, "wrote": 3.727}
+{"i": 37, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Psychomotor Vigilance Test", "right": false, "f1": 0.333, "em": false, "asked": 9.836, "ll": -3.219, "wrote": 12.131}
+{"i": 37, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "TOURAL® (Oulu, Finland, USA)", "right": false, "f1": 0.0, "em": false, "asked": 17.478, "ll": -3.333, "wrote": 62.851}
+{"i": 38, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": true, "f1": 1.0, "em": true, "asked": 5.778, "ll": -0.837, "wrote": 5.294}
+{"i": 38, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Ten", "right": false, "f1": 0.0, "em": false, "asked": 5.254, "ll": -1.174, "wrote": 7.744}
+{"i": 38, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "2", "right": false, "f1": 0.0, "em": false, "asked": 5.287, "ll": -2.392, "wrote": 2.48}
+{"i": 38, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": false, "f1": 0.0, "em": false, "asked": 7.059, "ll": -0.559, "wrote": 7.201}
+{"i": 38, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "twelve", "right": false, "f1": 0.0, "em": false, "asked": 5.091, "ll": -0.979, "wrote": 9.506}
+{"i": 38, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "30", "right": false, "f1": 0.0, "em": false, "asked": 10.147, "ll": -1.658, "wrote": 3.91}
+{"i": 38, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Twenty", "right": false, "f1": 0.0, "em": false, "asked": 11.615, "ll": -1.362, "wrote": 8.194}
+{"i": 38, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "14", "right": true, "f1": 1.0, "em": true, "asked": 10.12, "ll": -0.052, "wrote": 6.079}
+{"i": 38, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "29", "right": false, "f1": 0.0, "em": false, "asked": 3.249, "ll": -0.735, "wrote": 6.109}
+{"i": 38, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Twenty-one", "right": false, "f1": 0.0, "em": false, "asked": 10.491, "ll": -1.078, "wrote": 9.23}
+{"i": 39, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "No significant differences were observed between the non-trained placebo and cr", "right": false, "f1": 0.0, "em": false, "asked": 13.502, "ll": -31.842, "wrote": 29.958}
+{"i": 39, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Salivary cortisol", "right": false, "f1": 0.0, "em": false, "asked": 12.14, "ll": -3.914, "wrote": 17.306}
+{"i": 39, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Fatigue", "right": false, "f1": 0.0, "em": false, "asked": 12.689, "ll": -3.499, "wrote": 3.223}
+{"i": 39, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "The creatine effect bordered significance for BDS (p = 0.002, η2P = 0.008).", "right": false, "f1": 0.0, "em": false, "asked": 11.954, "ll": -5.578, "wrote": 114.426}
+{"i": 39, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Creatine reduced creatine.", "right": false, "f1": 0.0, "em": false, "asked": 10.859, "ll": -4.104, "wrote": 7.755}
+{"i": 39, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "There was a trend for decreased relative PFC O2Hb in the processing speed test", "right": false, "f1": 0.0, "em": false, "asked": 14.184, "ll": -13.073, "wrote": 95.508}
+{"i": 39, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Resting testosterone", "right": false, "f1": 0.0, "em": false, "asked": 15.06, "ll": -3.612, "wrote": 15.996}
+{"i": 39, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "muscle soreness", "right": true, "f1": 1.0, "em": true, "asked": 7.771, "ll": -1.657, "wrote": 6.386}
+{"i": 39, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "There is no information about what creatine reduces in the physically active me", "right": false, "f1": 0.0, "em": false, "asked": 11.183, "ll": -38.022, "wrote": 2.312}
+{"i": 39, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "No significant changes in TONAL® strength score over time", "right": false, "f1": 0.0, "em": false, "asked": 18.204, "ll": -4.28, "wrote": 73.609}
+{"i": 40, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 31.071, "ll": -0.468, "wrote": 5.503}
+{"i": 40, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5", "right": false, "f1": 0.0, "em": false, "asked": 31.931, "ll": -1.224, "wrote": 3.182}
+{"i": 40, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "2", "right": false, "f1": 0.0, "em": false, "asked": 39.647, "ll": -0.64, "wrote": 3.533}
+{"i": 40, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": false, "f1": 0.0, "em": false, "asked": 32.52, "ll": -0.474, "wrote": 7.703}
+{"i": 40, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "12", "right": false, "f1": 0.0, "em": false, "asked": 29.525, "ll": -0.974, "wrote": 4.518}
+{"i": 40, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "3", "right": false, "f1": 0.0, "em": false, "asked": 31.693, "ll": -1.188, "wrote": 2.921}
+{"i": 40, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "10", "right": false, "f1": 0.0, "em": false, "asked": 30.778, "ll": -0.57, "wrote": 4.257}
+{"i": 40, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 22.341, "ll": -0.507, "wrote": 5.465}
+{"i": 40, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Twenty-nine", "right": true, "f1": 1.0, "em": true, "asked": 34.977, "ll": -0.666, "wrote": 11.03}
+{"i": 40, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "21", "right": false, "f1": 0.0, "em": false, "asked": 31.369, "ll": -0.553, "wrote": 6.218}
+{"i": 41, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "4 g/d", "right": false, "f1": 0.0, "em": false, "asked": 20.386, "ll": -1.709, "wrote": 13.747}
+{"i": 41, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 mg/kg", "right": false, "f1": 0.0, "em": false, "asked": 25.053, "ll": -0.323, "wrote": 11.979}
+{"i": 41, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "0.35 g/kg", "right": false, "f1": 0.5, "em": false, "asked": 26.558, "ll": -0.084, "wrote": 14.296}
+{"i": 41, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.0, "em": false, "asked": 20.082, "ll": -0.176, "wrote": 8.81}
+{"i": 41, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "5 g/day", "right": false, "f1": 0.0, "em": false, "asked": 19.356, "ll": -0.477, "wrote": 14.938}
+{"i": 41, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "10 g/day", "right": false, "f1": 0.0, "em": false, "asked": 22.929, "ll": -0.845, "wrote": 15.434}
+{"i": 41, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "0.3 g/day", "right": false, "f1": 0.0, "em": false, "asked": 21.253, "ll": -0.892, "wrote": 14.579}
+{"i": 41, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "20 g/day", "right": false, "f1": 0.0, "em": false, "asked": 9.86, "ll": -0.908, "wrote": 16.211}
+{"i": 41, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "0.35 g/kg", "right": false, "f1": 0.5, "em": false, "asked": 24.44, "ll": -0.492, "wrote": 13.889}
+{"i": 41, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.0, "em": false, "asked": 21.435, "ll": -0.488, "wrote": 8.499}
+{"i": 42, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "The creatine supplementation did not promote any significant change in cognitiv", "right": false, "f1": 0.0, "em": false, "asked": 21.473, "ll": -35.994, "wrote": 24.811}
+{"i": 42, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Acute creatine use", "right": false, "f1": 0.0, "em": false, "asked": 36.581, "ll": -3.518, "wrote": 19.149}
+{"i": 42, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Subjects", "right": false, "f1": 0.0, "em": false, "asked": 40.661, "ll": -1.354, "wrote": 9.4}
+{"i": 42, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Vegetarians", "right": false, "f1": 0.0, "em": false, "asked": 26.045, "ll": -0.39, "wrote": 10.629}
+{"i": 42, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "The study did not provide any information on who benefits more from a single do", "right": false, "f1": 0.0, "em": false, "asked": 20.041, "ll": -38.531, "wrote": 8.047}
+{"i": 42, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Participants", "right": false, "f1": 0.0, "em": false, "asked": 21.007, "ll": -2.35, "wrote": 6.893}
+{"i": 42, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "The creatine supplementation group", "right": false, "f1": 0.0, "em": false, "asked": 18.379, "ll": -5.26, "wrote": 9.038}
+{"i": 42, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Physical performance", "right": false, "f1": 0.0, "em": false, "asked": 16.762, "ll": -2.679, "wrote": 8.821}
+{"i": 42, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Females", "right": true, "f1": 1.0, "em": true, "asked": 44.343, "ll": -0.78, "wrote": 9.14}
+{"i": 42, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Natural menstruating females", "right": true, "f1": 0.5, "em": false, "asked": 22.084, "ll": -2.87, "wrote": 25.448}
+{"i": 43, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "50%", "right": false, "f1": 0.0, "em": false, "asked": 14.848, "ll": -3.46, "wrote": 1.74}
+{"i": 43, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 mg/kg", "right": false, "f1": 0.0, "em": false, "asked": 25.535, "ll": -1.328, "wrote": 10.712}
+{"i": 43, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "31%", "right": false, "f1": 0.0, "em": false, "asked": 25.605, "ll": -3.765, "wrote": 5.78}
+{"i": 43, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "5 g", "right": false, "f1": 0.0, "em": false, "asked": 14.558, "ll": -1.449, "wrote": 11.16}
+{"i": 43, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "0.163", "right": false, "f1": 0.0, "em": false, "asked": 13.953, "ll": -1.628, "wrote": 11.062}
+{"i": 43, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "0.6", "right": false, "f1": 0.0, "em": false, "asked": 22.658, "ll": -2.021, "wrote": 6.167}
+{"i": 43, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "6.4 g/day", "right": false, "f1": 0.0, "em": false, "asked": 17.366, "ll": -2.197, "wrote": 20.194}
+{"i": 43, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "0.79", "right": false, "f1": 0.0, "em": false, "asked": 14.662, "ll": -2.618, "wrote": 8.212}
+{"i": 43, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "12%", "right": true, "f1": 1.0, "em": true, "asked": 22.979, "ll": -0.92, "wrote": 6.316}
+{"i": 43, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "10 minutes", "right": false, "f1": 0.0, "em": false, "asked": 13.487, "ll": -5.484, "wrote": 2.347}
+{"i": 44, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "The sleep-deprived subjects took the Geriatric Depression Scale.", "right": false, "f1": 0.0, "em": false, "asked": 19.423, "ll": -5.798, "wrote": 15.312}
+{"i": 44, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Rugby passing skill test", "right": false, "f1": 0.286, "em": false, "asked": 23.727, "ll": -1.95, "wrote": 25.497}
+{"i": 44, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Cognitive tests", "right": false, "f1": 0.0, "em": false, "asked": 25.571, "ll": -1.333, "wrote": 7.474}
+{"i": 44, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Backward Digit Span", "right": false, "f1": 0.0, "em": false, "asked": 19.596, "ll": -0.605, "wrote": 22.802}
+{"i": 44, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Wingate anaerobic power test", "right": false, "f1": 0.286, "em": false, "asked": 18.999, "ll": -0.697, "wrote": 30.415}
+{"i": 44, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Processing speed", "right": false, "f1": 0.0, "em": false, "asked": 22.802, "ll": -1.332, "wrote": 16.724}
+{"i": 44, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Vertical jump performance", "right": false, "f1": 0.0, "em": false, "asked": 20.355, "ll": -0.647, "wrote": 21.653}
+{"i": 44, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "The sleep-deprived subjects took the 5 m shuttle run test.", "right": false, "f1": 0.182, "em": false, "asked": 13.063, "ll": -5.047, "wrote": 21.39}
+{"i": 44, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Psychomotor Vigilance Test", "right": true, "f1": 1.0, "em": true, "asked": 27.521, "ll": -0.874, "wrote": 13.459}
+{"i": 44, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "TONAL® ring", "right": false, "f1": 0.0, "em": false, "asked": 19.017, "ll": -2.155, "wrote": 38.198}
+{"i": 45, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Muscle strength", "right": false, "f1": 0.0, "em": false, "asked": -2.368, "ll": -2.434, "wrote": 13.504}
+{"i": 45, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Saliva", "right": false, "f1": 0.0, "em": false, "asked": -3.542, "ll": -2.573, "wrote": 9.454}
+{"i": 45, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "Sub-total 21 h sleep deprivation (SD)", "right": false, "f1": 0.0, "em": false, "asked": -2.276, "ll": -3.133, "wrote": 57.534}
+{"i": 45, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "Backward Digit Span", "right": false, "f1": 0.0, "em": false, "asked": -2.249, "ll": -1.23, "wrote": 41.469}
+{"i": 45, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Stroop Word-Color Interference Test", "right": false, "f1": 0.0, "em": false, "asked": -4.319, "ll": -3.252, "wrote": 39.307}
+{"i": 45, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Episodic memory", "right": false, "f1": 0.0, "em": false, "asked": -0.508, "ll": -2.646, "wrote": 18.572}
+{"i": 45, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Resting hormonal concentrations", "right": false, "f1": 0.0, "em": false, "asked": -3.901, "ll": -2.067, "wrote": 30.689}
+{"i": 45, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Sleep quality", "right": false, "f1": 0.0, "em": false, "asked": -2.603, "ll": -3.028, "wrote": 10.906}
+{"i": 45, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Processing speed", "right": false, "f1": 0.0, "em": false, "asked": -6.24, "ll": -1.952, "wrote": 17.839}
+{"i": 45, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "TONAL® ring", "right": true, "f1": 0.667, "em": false, "asked": 14.505, "ll": -1.41, "wrote": 38.552}
+{"i": 46, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": 0.143, "ll": -0.468, "wrote": 6.14}
+{"i": 46, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Ten", "right": false, "f1": 0.0, "em": false, "asked": -0.832, "ll": -1.3, "wrote": 7.279}
+{"i": 46, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "2", "right": false, "f1": 0.0, "em": false, "asked": -1.976, "ll": -2.008, "wrote": 2.347}
+{"i": 46, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "123", "right": false, "f1": 0.0, "em": false, "asked": 3.413, "ll": -0.461, "wrote": 7.945}
+{"i": 46, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Twelve", "right": false, "f1": 0.0, "em": false, "asked": -0.722, "ll": -1.218, "wrote": 7.799}
+{"i": 46, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "30", "right": false, "f1": 0.0, "em": false, "asked": 5.305, "ll": -1.271, "wrote": 5.286}
+{"i": 46, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "20", "right": false, "f1": 0.0, "em": false, "asked": 2.657, "ll": -1.082, "wrote": 5.379}
+{"i": 46, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "14", "right": false, "f1": 0.0, "em": false, "asked": -0.237, "ll": -0.657, "wrote": 5.95}
+{"i": 46, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "29", "right": false, "f1": 0.0, "em": false, "asked": 0.525, "ll": -1.26, "wrote": 6.368}
+{"i": 46, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "Twenty-one", "right": true, "f1": 1.0, "em": true, "asked": 19.034, "ll": -0.608, "wrote": 10.476}
+{"i": 47, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "12 and 24", "right": false, "f1": 0.0, "em": false, "asked": 22.025, "ll": -2.759, "wrote": 10.347}
+{"i": 47, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "5 or 10 mg/kg creatine", "right": false, "f1": 0.0, "em": false, "asked": 22.945, "ll": -4.509, "wrote": 32.502}
+{"i": 47, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "31 h", "right": false, "f1": 0.0, "em": false, "asked": 25.397, "ll": -2.725, "wrote": 18.994}
+{"i": 47, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "The study was prospectively registered (drks.de identifier: drksk00017205, http", "right": false, "f1": 0.0, "em": false, "asked": 18.201, "ll": -28.999, "wrote": 83.216}
+{"i": 47, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.5, "em": false, "asked": 23.889, "ll": -1.204, "wrote": 6.955}
+{"i": 47, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "The answer is not provided in the given information.", "right": false, "f1": 0.0, "em": false, "asked": 20.726, "ll": -6.773, "wrote": 3.107}
+{"i": 47, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "7 days", "right": false, "f1": 0.5, "em": false, "asked": 24.872, "ll": -2.109, "wrote": 6.049}
+{"i": 47, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "5 days", "right": false, "f1": 0.5, "em": false, "asked": 14.884, "ll": -2.764, "wrote": 6.071}
+{"i": 47, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "7.5 h", "right": false, "f1": 0.0, "em": false, "asked": 16.358, "ll": -3.299, "wrote": 15.731}
+{"i": 47, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "training days", "right": true, "f1": 1.0, "em": true, "asked": 41.337, "ll": -1.477, "wrote": 16.233}
+{"i": 48, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "5 days", "right": false, "f1": 0.0, "em": false, "asked": 11.779, "ll": -2.223, "wrote": 6.554}
+{"i": 48, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "Twice a week", "right": true, "f1": 1.0, "em": true, "asked": 1.308, "ll": -4.079, "wrote": 0.518}
+{"i": 48, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "once a week", "right": false, "f1": 0.5, "em": false, "asked": 3.876, "ll": -3.331, "wrote": 0.621}
+{"i": 48, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "half", "right": false, "f1": 0.0, "em": false, "asked": 7.196, "ll": -3.049, "wrote": 8.62}
+{"i": 48, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "twelve days", "right": false, "f1": 0.0, "em": false, "asked": 12.047, "ll": -1.238, "wrote": 11.745}
+{"i": 48, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "Twice a week", "right": true, "f1": 1.0, "em": true, "asked": 8.003, "ll": -3.352, "wrote": 1.244}
+{"i": 48, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Twice a week", "right": true, "f1": 1.0, "em": true, "asked": 9.539, "ll": -3.166, "wrote": 1.431}
+{"i": 48, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "Once a week", "right": false, "f1": 0.5, "em": false, "asked": 5.622, "ll": -2.532, "wrote": 1.614}
+{"i": 48, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "Females benefit more in logic, PVT and processing speed in language and logic t", "right": false, "f1": 0.0, "em": false, "asked": -1.926, "ll": -31.439, "wrote": 97.819}
+{"i": 48, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "2x/week", "right": true, "f1": 1.0, "em": true, "asked": 19.826, "ll": -0.498, "wrote": 13.099}
+{"i": 49, "route": "memories", "n": 1, "part": 0, "who": "S", "said": "Dextrose", "right": false, "f1": 0.0, "em": false, "asked": 10.057, "ll": -2.765, "wrote": 14.651}
+{"i": 49, "route": "memories", "n": 2, "part": 0, "who": "S", "said": "50 mg/kg creatine", "right": false, "f1": 0.0, "em": false, "asked": 8.048, "ll": -2.092, "wrote": 27.65}
+{"i": 49, "route": "memories", "n": 3, "part": 0, "who": "S", "said": "placebo", "right": false, "f1": 0.0, "em": false, "asked": 6.244, "ll": -1.302, "wrote": 2.654}
+{"i": 49, "route": "memories", "n": 4, "part": 0, "who": "S", "said": "RAPM", "right": false, "f1": 0.0, "em": false, "asked": 7.358, "ll": -2.273, "wrote": 23.376}
+{"i": 49, "route": "memories", "n": 5, "part": 0, "who": "S", "said": "Creatine nitrate", "right": false, "f1": 0.0, "em": false, "asked": 5.864, "ll": -1.276, "wrote": 16.14}
+{"i": 49, "route": "memories", "n": 6, "part": 0, "who": "S", "said": "PLA:10 g/day or CR20:20 g/day", "right": false, "f1": 0.0, "em": false, "asked": 11.33, "ll": -3.42, "wrote": 70.154}
+{"i": 49, "route": "memories", "n": 7, "part": 0, "who": "S", "said": "Cr", "right": false, "f1": 0.0, "em": false, "asked": 8.217, "ll": -1.274, "wrote": 14.712}
+{"i": 49, "route": "memories", "n": 8, "part": 0, "who": "S", "said": "CrM", "right": false, "f1": 0.0, "em": false, "asked": 6.162, "ll": -2.205, "wrote": 23.717}
+{"i": 49, "route": "memories", "n": 9, "part": 0, "who": "S", "said": "The placebo in the study of menstruating females was a placebo.", "right": false, "f1": 0.0, "em": false, "asked": 5.994, "ll": -6.57, "wrote": 3.689}
+{"i": 49, "route": "memories", "n": 10, "part": 0, "who": "S", "said": "5 g maltodextrin", "right": true, "f1": 0.667, "em": false, "asked": 17.239, "ll": -1.461, "wrote": 24.825}

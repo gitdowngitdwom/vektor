@@ -1,0 +1,17 @@
+{
+ "reader": "R",
+ "out": "runs/review-practice-soup-big",
+ "folder": "data/practice",
+ "team": "S",
+ "score_only": false,
+ "memory": "S:R:runs/soup-big/maps-trained.pt",
+ "level": "",
+ "both": false,
+ "prompt": "three",
+ "chars": 4000,
+ "note_tokens": 120,
+ "routes": "memories",
+ "batch": 2,
+ "max_bytes": 80,
+ "cpu": false
+}

@@ -1,0 +1,64 @@
+{
+ "texts": {
+  "right": 0.52,
+  "f1": 0.50428,
+  "em": 0.44,
+  "questions": 50,
+  "names the source": 0.94,
+  "some passage gives it": 0.56
+ },
+ "memories": {
+  "right": 0.54,
+  "f1": 0.50668,
+  "em": 0.4,
+  "questions": 50,
+  "names the source": 0.96,
+  "some passage gives it": 0.58
+ },
+ "notes": {
+  "right": 0.12,
+  "f1": 0.16405999999999998,
+  "em": 0.12,
+  "questions": 50,
+  "names the source": 0.54,
+  "some passage gives it": 0.12
+ },
+ "texts at once": {
+  "right": 0.48,
+  "f1": 0.43504000000000004,
+  "em": 0.32,
+  "questions": 50
+ },
+ "memories at once": {
+  "right": 0.0,
+  "f1": 0.0,
+  "em": 0.0,
+  "questions": 50
+ },
+ "notes at once": {
+  "right": 0.12,
+  "f1": 0.15834,
+  "em": 0.12,
+  "questions": 50
+ },
+ "nothing": {
+  "right": 0.0,
+  "f1": 0.04938,
+  "em": 0.0,
+  "questions": 50
+ },
+ "keywords": {
+  "right": 0.46,
+  "f1": 0.44462,
+  "em": 0.38,
+  "questions": 50,
+  "names the source": 0.82,
+  "some passage gives it": 0.46
+ },
+ "milliseconds per passage, median": {
+  "the reader reads it": 303.72650001663715,
+  "handing over the memory": 33.28264597803354,
+  "Qwen reads the text": 312.8885830519721,
+  "writing a note": 3243.3362504234537
+ }
+}

@@ -42,7 +42,8 @@ from translator import source_norm
 
 HUB = 512
 MODELS = {"Q": "Qwen/Qwen2.5-0.5B-Instruct", "S": "HuggingFaceTB/SmolLM2-360M-Instruct",
-          "L": "LiquidAI/LFM2-350M"}   # L: a third family (convolution + attention hybrid), the newcomer
+          "L": "LiquidAI/LFM2-350M",   # a third family (convolution + attention hybrid), the newcomer
+          "R": "Qwen/Qwen2.5-1.5B-Instruct"}   # Qwen's bigger sister: only as the reader, on a rented card (real.py, asks.py, review.py)
 NEEDS_BOS = {"L"}   # LFM2 is trained to see its start token first; Qwen and SmolLM2 have none
 device = pick_device()
 

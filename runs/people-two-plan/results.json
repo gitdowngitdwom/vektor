@@ -1,0 +1,518 @@
+{
+ "Q both": {
+  "right": 0.47,
+  "right 95%": [
+   0.405,
+   0.54
+  ],
+  "f1": 0.47,
+  "em": 0.47,
+  "answers": 200
+ },
+ "Q none": {
+  "right": 0.0,
+  "right 95%": [
+   0.0,
+   0.0
+  ],
+  "f1": 0.0,
+  "em": 0.0,
+  "answers": 200
+ },
+ "Q one": {
+  "right": 0.0925,
+  "right 95%": [
+   0.065,
+   0.12
+  ],
+  "f1": 0.0925,
+  "em": 0.0925,
+  "answers": 400
+ },
+ "Q from Q's memories": {
+  "right": 0.245,
+  "right 95%": [
+   0.185,
+   0.305
+  ],
+  "f1": 0.245,
+  "em": 0.245,
+  "answers": 200,
+  "minus Q both": [
+   -22.5,
+   -28.5,
+   -16.5
+  ],
+  "minus surest": [
+   11.0,
+   4.5,
+   17.5
+  ]
+ },
+ "Q from Q's memories, alone": {
+  "right": 0.0925,
+  "right 95%": [
+   0.065,
+   0.12
+  ],
+  "f1": 0.09125,
+  "em": 0.09,
+  "answers": 400,
+  "minus Q both": [
+   -37.7,
+   -44.5,
+   -31.0
+  ],
+  "minus surest": [
+   -4.3,
+   -7.7,
+   -1.0
+  ]
+ },
+ "Q from Q's memories, counted on": {
+  "right": 0.23,
+  "right 95%": [
+   0.175,
+   0.29
+  ],
+  "f1": 0.23,
+  "em": 0.23,
+  "answers": 200,
+  "minus Q both": [
+   -24.0,
+   -30.5,
+   -18.0
+  ],
+  "minus surest": [
+   9.5,
+   2.5,
+   16.5
+  ]
+ },
+ "Q picks from Q's memories": {
+  "right": 0.0,
+  "right 95%": [
+   0.0,
+   0.0
+  ],
+  "f1": 0.0,
+  "em": 0.0,
+  "answers": 200,
+  "minus Q both": [
+   -47.0,
+   -54.0,
+   -40.5
+  ],
+  "minus surest": [
+   -13.5,
+   -18.5,
+   -9.0
+  ]
+ },
+ "Q from S's memories": {
+  "right": 0.285,
+  "right 95%": [
+   0.225,
+   0.345
+  ],
+  "f1": 0.285,
+  "em": 0.285,
+  "answers": 200,
+  "minus Q both": [
+   -18.5,
+   -25.0,
+   -12.0
+  ],
+  "minus surest": [
+   15.0,
+   7.5,
+   22.5
+  ]
+ },
+ "Q from S's memories, alone": {
+  "right": 0.14,
+  "right 95%": [
+   0.107,
+   0.17
+  ],
+  "f1": 0.14,
+  "em": 0.14,
+  "answers": 400,
+  "minus Q both": [
+   -33.0,
+   -40.0,
+   -26.0
+  ],
+  "minus surest": [
+   0.5,
+   -4.7,
+   5.3
+  ]
+ },
+ "Q from S's memories, counted on": {
+  "right": 0.29,
+  "right 95%": [
+   0.23,
+   0.35
+  ],
+  "f1": 0.29,
+  "em": 0.29,
+  "answers": 200,
+  "minus Q both": [
+   -18.0,
+   -25.0,
+   -11.0
+  ],
+  "minus surest": [
+   15.5,
+   8.0,
+   23.0
+  ]
+ },
+ "Q picks from S's memories": {
+  "right": 0.05,
+  "right 95%": [
+   0.02,
+   0.08
+  ],
+  "f1": 0.05,
+  "em": 0.05,
+  "answers": 200,
+  "minus Q both": [
+   -42.0,
+   -49.0,
+   -35.0
+  ],
+  "minus surest": [
+   -8.5,
+   -13.0,
+   -4.0
+  ]
+ },
+ "Q from L's memories": {
+  "right": 0.235,
+  "right 95%": [
+   0.18,
+   0.295
+  ],
+  "f1": 0.235,
+  "em": 0.235,
+  "answers": 200,
+  "minus Q both": [
+   -23.5,
+   -30.5,
+   -16.0
+  ],
+  "minus surest": [
+   10.0,
+   2.5,
+   17.5
+  ]
+ },
+ "Q from L's memories, alone": {
+  "right": 0.1275,
+  "right 95%": [
+   0.098,
+   0.158
+  ],
+  "f1": 0.1275,
+  "em": 0.1275,
+  "answers": 400,
+  "minus Q both": [
+   -34.2,
+   -41.0,
+   -27.5
+  ],
+  "minus surest": [
+   -0.8,
+   -6.5,
+   4.7
+  ]
+ },
+ "Q from L's memories, counted on": {
+  "right": 0.24,
+  "right 95%": [
+   0.185,
+   0.295
+  ],
+  "f1": 0.24,
+  "em": 0.24,
+  "answers": 200,
+  "minus Q both": [
+   -23.0,
+   -30.5,
+   -15.0
+  ],
+  "minus surest": [
+   10.5,
+   3.0,
+   18.5
+  ]
+ },
+ "Q picks from L's memories": {
+  "right": 0.04,
+  "right 95%": [
+   0.015,
+   0.07
+  ],
+  "f1": 0.04,
+  "em": 0.04,
+  "answers": 200,
+  "minus Q both": [
+   -43.0,
+   -50.0,
+   -36.0
+  ],
+  "minus surest": [
+   -9.5,
+   -15.0,
+   -4.5
+  ]
+ },
+ "vote mean": {
+  "right": 0.09,
+  "right 95%": [
+   0.05,
+   0.13
+  ],
+  "f1": 0.087,
+  "em": 0.085,
+  "answers": 200,
+  "minus Q both": [
+   -38.0,
+   -45.0,
+   -31.0
+  ],
+  "minus surest": [
+   -4.5,
+   -7.5,
+   -2.0
+  ]
+ },
+ "Q both, step by step": {
+  "right": 0.605,
+  "right 95%": [
+   0.535,
+   0.675
+  ],
+  "f1": 0.605,
+  "em": 0.605,
+  "answers": 200
+ },
+ "Q, texts apart, step by step": {
+  "right": 0.735,
+  "right 95%": [
+   0.675,
+   0.795
+  ],
+  "f1": 0.735,
+  "em": 0.735,
+  "answers": 200
+ },
+ "Q from Q's memories, step by step": {
+  "right": 0.45,
+  "right 95%": [
+   0.38,
+   0.52
+  ],
+  "f1": 0.4475,
+  "em": 0.445,
+  "answers": 200,
+  "minus Q both": [
+   -2.0,
+   -10.5,
+   6.5
+  ],
+  "minus surest": [
+   31.5,
+   23.0,
+   40.0
+  ]
+ },
+ "Q from Q's memories, apart, step by step": {
+  "right": 0.685,
+  "right 95%": [
+   0.62,
+   0.75
+  ],
+  "f1": 0.6825,
+  "em": 0.68,
+  "answers": 200,
+  "minus Q both": [
+   21.5,
+   11.5,
+   31.5
+  ],
+  "minus surest": [
+   55.0,
+   45.5,
+   64.0
+  ]
+ },
+ "Q from S's memories, step by step": {
+  "right": 0.365,
+  "right 95%": [
+   0.3,
+   0.435
+  ],
+  "f1": 0.365,
+  "em": 0.365,
+  "answers": 200,
+  "minus Q both": [
+   -10.5,
+   -18.5,
+   -2.5
+  ],
+  "minus surest": [
+   23.0,
+   15.0,
+   30.5
+  ]
+ },
+ "Q from S's memories, apart, step by step": {
+  "right": 0.6,
+  "right 95%": [
+   0.53,
+   0.67
+  ],
+  "f1": 0.6,
+  "em": 0.6,
+  "answers": 200,
+  "minus Q both": [
+   13.0,
+   3.0,
+   23.0
+  ],
+  "minus surest": [
+   46.5,
+   38.0,
+   55.0
+  ]
+ },
+ "Q from L's memories, step by step": {
+  "right": 0.36,
+  "right 95%": [
+   0.295,
+   0.425
+  ],
+  "f1": 0.36,
+  "em": 0.36,
+  "answers": 200,
+  "minus Q both": [
+   -11.0,
+   -20.5,
+   -1.5
+  ],
+  "minus surest": [
+   22.5,
+   13.5,
+   31.0
+  ]
+ },
+ "Q from L's memories, apart, step by step": {
+  "right": 0.415,
+  "right 95%": [
+   0.345,
+   0.485
+  ],
+  "f1": 0.4125,
+  "em": 0.41,
+  "answers": 200,
+  "minus Q both": [
+   -5.5,
+   -15.5,
+   5.0
+  ],
+  "minus surest": [
+   28.0,
+   19.5,
+   36.5
+  ]
+ },
+ "Q from Q's memories, either": {
+  "right": 0.185,
+  "right 95%": [
+   0.13,
+   0.24
+  ],
+  "f1": 0.1825,
+  "em": 0.18,
+  "answers": 200,
+  "minus Q both": [
+   -28.5,
+   -36.5,
+   -20.5
+  ],
+  "minus surest": [
+   5.0,
+   1.5,
+   9.0
+  ]
+ },
+ "Q from S's memories, either": {
+  "right": 0.275,
+  "right 95%": [
+   0.21,
+   0.335
+  ],
+  "f1": 0.275,
+  "em": 0.275,
+  "answers": 200,
+  "minus Q both": [
+   -19.5,
+   -28.0,
+   -11.0
+  ],
+  "minus surest": [
+   14.0,
+   7.5,
+   21.0
+  ]
+ },
+ "Q from L's memories, either": {
+  "right": 0.255,
+  "right 95%": [
+   0.195,
+   0.315
+  ],
+  "f1": 0.255,
+  "em": 0.255,
+  "answers": 200,
+  "minus Q both": [
+   -21.5,
+   -29.5,
+   -13.5
+  ],
+  "minus surest": [
+   12.0,
+   4.5,
+   19.5
+  ]
+ },
+ "surest": {
+  "right": 0.135,
+  "right 95%": [
+   0.09,
+   0.185
+  ],
+  "f1": 0.135,
+  "em": 0.135,
+  "answers": 200
+ },
+ "either (oracle)": {
+  "right": 0.185,
+  "right 95%": [
+   0.13,
+   0.24
+  ],
+  "f1": 0.185,
+  "em": 0.185,
+  "answers": 200
+ },
+ "seconds": {
+  "first": 232.73807859420776,
+  "second": 0.0372316837310791,
+  "steps": 425.7501826286316
+ },
+ "done": true
+}

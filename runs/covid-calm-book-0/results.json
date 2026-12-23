@@ -1,0 +1,11 @@
+{
+ "train paragraphs": 15130,
+ "memory calm-book-0": {
+  "right": 0.5128205128205128,
+  "f1": 0.594479105296413,
+  "em": 0.38461538461538464,
+  "questions": 312,
+  "handoff ms, median": 55.21265900006256
+ },
+ "done": true
+}

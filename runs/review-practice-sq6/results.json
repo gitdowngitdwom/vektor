@@ -1,0 +1,16 @@
+{
+ "memories": {
+  "right": 0.64,
+  "f1": 0.69098,
+  "em": 0.6,
+  "questions": 50,
+  "names the source": 0.86,
+  "some passage gives it": 0.7
+ },
+ "milliseconds per passage, median": {
+  "the reader reads it": 228.83081249892712,
+  "handing over the memory": 24.75068741478026,
+  "Qwen reads the text": 189.26397908944637,
+  "writing a note": null
+ }
+}

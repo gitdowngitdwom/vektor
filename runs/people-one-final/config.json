@@ -1,0 +1,22 @@
+{
+ "out": "runs/people-one-final",
+ "team": "QQ",
+ "all": "SL",
+ "memory": "Q:Q:runs/real-qq2/maps-trained.pt,S:Q:runs/real-sq2/maps-trained.pt,L:Q:runs/real-lq2/maps-trained.pt",
+ "rules": "mean",
+ "fact_rules": "effect,trust:0:0.02",
+ "style": "Q=chat,S=chat,L=chat",
+ "split": "test",
+ "data": "people",
+ "steps": 1,
+ "kinds": "comparison,bridge",
+ "n": 400,
+ "plan": false,
+ "try_prompts": "",
+ "batch": 5,
+ "max_bytes": 80,
+ "fact_bytes": 0,
+ "drop": 0.01,
+ "cpu": false,
+ "seed": 1
+}

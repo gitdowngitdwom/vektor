@@ -1,0 +1,581 @@
+{
+ "rule": "An answer counts as right in meaning if someone who knows the accepted answer would take it for the same answer. A missing unit or article, another spelling, an abbreviation or a synonym is fine; a missing 'at least' or 'less than', a missing part of a list, a less specific answer, another number or a garbled name is not. Graded once per question and wording, shuffled, without the route.",
+ "right in meaning": [
+  [
+   "covid 576",
+   "65",
+   "65"
+  ],
+  [
+   "covid 4458",
+   "arenaviridae and bunyaviridae",
+   "Arenaviridae and Bunyaviridae"
+  ],
+  [
+   "covid 933",
+   "mosquitoes",
+   "mosquitoes"
+  ],
+  [
+   "covid 1626",
+   "170 million",
+   "170 million"
+  ],
+  [
+   "covid 5252",
+   "200",
+   "200"
+  ],
+  [
+   "covid 5143",
+   "cytoplasm",
+   "cytoplasm"
+  ],
+  [
+   "covid 1250",
+   "coronaviridae",
+   "Coronaviridae"
+  ],
+  [
+   "covid 4221",
+   "wuhan china",
+   "Wuhan, China"
+  ],
+  [
+   "covid 4435",
+   "rtlamp",
+   "RT-LAMP"
+  ],
+  [
+   "covid 5165",
+   "3000",
+   "3,000"
+  ],
+  [
+   "covid 5151",
+   "lasv",
+   "LASV"
+  ],
+  [
+   "covid 5139",
+   "r6k6",
+   "R6K6"
+  ],
+  [
+   "covid 528",
+   "30100 billion",
+   "$30-$100 billion"
+  ],
+  [
+   "covid 5151",
+   "lassa virus",
+   "Lassa virus"
+  ],
+  [
+   "covid 232",
+   "merscov sarscov and now this new virus",
+   "MERS-CoV, SARS-CoV, and now this new virus ("
+  ],
+  [
+   "covid 3801",
+   "uk",
+   "UK"
+  ],
+  [
+   "covid 3689",
+   "proteinprotein interaction data",
+   "protein-protein interaction data"
+  ],
+  [
+   "covid 5193",
+   "to isolate respiratory viruses",
+   "to isolate respiratory viruses"
+  ],
+  [
+   "covid 3823",
+   "7",
+   "7"
+  ],
+  [
+   "covid 2775",
+   "decrease r 0",
+   "Decrease R 0"
+  ],
+  [
+   "covid 430",
+   "nine",
+   "nine"
+  ],
+  [
+   "covid 3823",
+   "seven",
+   "seven"
+  ],
+  [
+   "covid 236",
+   "85 years and older",
+   "85 years and older"
+  ],
+  [
+   "covid 4511",
+   "because of their relatively long incubation period of 23 weeks and",
+   "Because of their relatively long incubation period of 2-3 weeks and the"
+  ],
+  [
+   "covid 5311",
+   "neat1",
+   "NEAT1"
+  ],
+  [
+   "covid 5197",
+   "denaturation",
+   "denaturation"
+  ],
+  [
+   "covid 5156",
+   "atp k transporting subunit alpha",
+   "ATP/ K+ transporting subunit Alpha"
+  ],
+  [
+   "covid 1912",
+   "humanitarian crises",
+   "humanitarian crises"
+  ],
+  [
+   "covid 5311",
+   "host lncrnas",
+   "host lncRNAs"
+  ],
+  [
+   "covid 3801",
+   "united kingdom",
+   "United Kingdom"
+  ],
+  [
+   "covid 3687",
+   "lncrnas",
+   "lncRNAs"
+  ],
+  [
+   "covid 2252",
+   "pbd",
+   "PBD"
+  ],
+  [
+   "covid 4511",
+   "relatively long period of 23 weeks and observed association between immunological",
+   "relatively long period of 2-3 weeks and the observed association between immunological"
+  ],
+  [
+   "covid 574",
+   "bril",
+   "BRIL"
+  ],
+  [
+   "covid 4559",
+   "direct viral toxicity",
+   "direct viral toxicity"
+  ],
+  [
+   "covid 4558",
+   "intrinsic immune mechanisms",
+   "Intrinsic immune mechanisms"
+  ],
+  [
+   "covid 3689",
+   "proteinprotein interactions",
+   "Protein-protein interactions"
+  ],
+  [
+   "covid 887",
+   "tnfalpha",
+   "TNF-alpha"
+  ],
+  [
+   "covid 5215",
+   "high plasma levels",
+   "high plasma levels"
+  ],
+  [
+   "covid 890",
+   "m tuberculosis",
+   "M. tuberculosis"
+  ],
+  [
+   "covid 3592",
+   "80",
+   "80%"
+  ],
+  [
+   "covid 4511",
+   "their relatively long incubation period",
+   "their relatively long incubation period"
+  ],
+  [
+   "covid 4469",
+   "uukuniemi phlebotomavirus",
+   "the Uukuniemi phlebotomavirus"
+  ],
+  [
+   "covid 3264",
+   "expensive and timeconsuming",
+   "expensive and time-consuming"
+  ],
+  [
+   "covid 3010",
+   "02 to 00125 mgml",
+   "0.2 to 0.0125 mg/ml"
+  ],
+  [
+   "covid 3821",
+   "9",
+   "9"
+  ],
+  [
+   "covid 4448",
+   "30 and 40",
+   "30% and 40"
+  ],
+  [
+   "covid 5311",
+   "long noncoding rna neat1",
+   "Long Noncoding RNA NEAT1"
+  ],
+  [
+   "covid 5160",
+   "ibv",
+   "IBV"
+  ],
+  [
+   "covid 430",
+   "9",
+   "9"
+  ],
+  [
+   "covid 3671",
+   "germany",
+   "Germany"
+  ],
+  [
+   "covid 1610",
+   "respiratory tract infections",
+   "Respiratory tract infections"
+  ],
+  [
+   "covid 232",
+   "merscov sarscov and sarscov",
+   "MERS-CoV, SARS-CoV, and SARS-CoV-"
+  ],
+  [
+   "covid 3258",
+   "nrs",
+   "NRs"
+  ],
+  [
+   "covid 3025",
+   "loevensteinjensen medium",
+   "Loevenstein-Jensen medium"
+  ],
+  [
+   "covid 4094",
+   "sentry network",
+   "sentry network"
+  ],
+  [
+   "covid 943",
+   "transcript factor",
+   "Transcript factor"
+  ],
+  [
+   "covid 2755",
+   "rp",
+   "RP"
+  ],
+  [
+   "covid 5138",
+   "r0k0",
+   "R0K0"
+  ],
+  [
+   "covid 5220",
+   "drug resistance and frequent antigenic mutation",
+   "drug resistance and frequent antigenic mutation"
+  ],
+  [
+   "covid 4503",
+   "n tracks along microtubules but not with actin filaments",
+   "N tracks along microtubules but not with actin filaments"
+  ],
+  [
+   "covid 933",
+   "through mosquitoes",
+   "through mosquitoes"
+  ],
+  [
+   "covid 5215",
+   "high plasma levels of ip10 have previously been reported in patients with se",
+   "high plasma levels of IP-10 have previously been reported in patients with se"
+  ],
+  [
+   "covid 1718",
+   "14 to 45",
+   "14% to 45"
+  ],
+  [
+   "covid 2261",
+   "noncompartmental model",
+   "Non-compartmental model"
+  ],
+  [
+   "covid 434",
+   "qualitative realtime pcr qrtpcr is molecular biology technique",
+   "The qualitative real-time PCR (qRT-PCR) is a molecular biology technique"
+  ],
+  [
+   "covid 5128",
+   "viral replication",
+   "viral replication"
+  ],
+  [
+   "covid 2260",
+   "2 h",
+   "2 h"
+  ],
+  [
+   "covid 1251",
+   "coronaviridae",
+   "Coronaviridae"
+  ],
+  [
+   "covid 431",
+   "doublestranded",
+   "double-stranded"
+  ],
+  [
+   "covid 3030",
+   "nearly half",
+   "nearly half"
+  ],
+  [
+   "covid 5146",
+   "jurkat tcell stably expressing tat fused to nterminal tag",
+   "Jurkat T-cell stably expressing Tat fused to N-terminal tag"
+  ],
+  [
+   "covid 4466",
+   "hantavirus",
+   "Hantavirus"
+  ],
+  [
+   "covid 4565",
+   "11 to 14d postinoculation",
+   "11 to 14-d post-inoculation"
+  ],
+  [
+   "covid 919",
+   "30847",
+   "30,847"
+  ],
+  [
+   "covid 1627",
+   "significant risk of progression to cirrhosis and hepatocarcinoma",
+   "a significant risk of progression to cirrhosis and hepatocarcinoma"
+  ],
+  [
+   "covid 5146",
+   "jurkat tcell",
+   "Jurkat T-cell"
+  ],
+  [
+   "covid 2996",
+   "cell surface and intracellular factors",
+   "cell surface and intracellular factors"
+  ],
+  [
+   "covid 4444",
+   "nearly half",
+   "nearly half"
+  ],
+  [
+   "covid 1184",
+   "circular singlestranded rna",
+   "circular single-stranded RNA"
+  ],
+  [
+   "covid 573",
+   "spalmitoylation",
+   "S-palmitoylation"
+  ],
+  [
+   "covid 2770",
+   "287 million",
+   "2.87 million"
+  ],
+  [
+   "covid 2766",
+   "3 to 7 days",
+   "3 to 7 days"
+  ],
+  [
+   "covid 3272",
+   "≤14 years",
+   "≤14 years"
+  ],
+  [
+   "covid 4448",
+   "30 to 40",
+   "30% to 40"
+  ],
+  [
+   "covid 577",
+   "85",
+   "85%"
+  ],
+  [
+   "covid 3042",
+   "32uc 37uc 42u",
+   "32uC, 37uC, 42u"
+  ],
+  [
+   "covid 5160",
+   "infectious bronchitis virus",
+   "Infectious bronchitis virus"
+  ],
+  [
+   "covid 3038",
+   "1 month",
+   "1 month"
+  ],
+  [
+   "covid 3602",
+   "six coding genetic mutations associated with mouse adaptation",
+   "six coding genetic mutations associated with mouse adaptation"
+  ],
+  [
+   "covid 3018",
+   "according to who recommendations",
+   "According to WHO recommendations"
+  ],
+  [
+   "covid 3602",
+   "mouseadapted virus",
+   "mouse-adapted virus"
+  ],
+  [
+   "covid 5219",
+   "zanamivir relenza and oseltamivir",
+   "zanamivir (Relenza) and oseltamivir ("
+  ],
+  [
+   "covid 3014",
+   "108",
+   "108"
+  ],
+  [
+   "covid 238",
+   "rrtpcr",
+   "RRT-PCR"
+  ],
+  [
+   "covid 4464",
+   "hantaan virus htnv",
+   "Hantaan virus (HTNV"
+  ],
+  [
+   "covid 570",
+   "2bp",
+   "2BP"
+  ],
+  [
+   "covid 5215",
+   "high serum ip10 levels were identified among patients with both several pathogen",
+   "high serum IP-10 levels were identified among patients with both several pathogen"
+  ],
+  [
+   "covid 4444",
+   "40 and 50 of them",
+   "40% and 50% of them"
+  ],
+  [
+   "covid 3273",
+   "182",
+   "1.82"
+  ],
+  [
+   "covid 3592",
+   "∼80",
+   "∼80"
+  ],
+  [
+   "covid 3044",
+   "1substituted pyridylimidazo15a",
+   "1-substituted pyridylimidazo[1,5-a]"
+  ],
+  [
+   "covid 3001",
+   "not",
+   "not"
+  ],
+  [
+   "covid 3632",
+   "rtpcr",
+   "RT-PCR"
+  ],
+  [
+   "covid 3817",
+   "31",
+   "31"
+  ],
+  [
+   "covid 921",
+   "5",
+   "5"
+  ],
+  [
+   "covid 3010",
+   "0200125 mgml",
+   "0.2-0.0125 mg/ml"
+  ],
+  [
+   "covid 1610",
+   "acute rtis",
+   "Acute RTIs"
+  ],
+  [
+   "covid 3027",
+   "46",
+   "46"
+  ],
+  [
+   "covid 2996",
+   "intracellular and cellsurface factors",
+   "Intracellular and cell-surface factors"
+  ],
+  [
+   "covid 3793",
+   "20200127",
+   "2020-01-27"
+  ],
+  [
+   "covid 3031",
+   "544",
+   "54.4"
+  ],
+  [
+   "covid 4094",
+   "sentry practitioners network",
+   "a sentry practitioner's network"
+  ],
+  [
+   "covid 1258",
+   "animal populations",
+   "animal populations"
+  ],
+  [
+   "covid 2769",
+   "03 million",
+   "0.3 million"
+  ]
+ ],
+ "graded": 430
+}

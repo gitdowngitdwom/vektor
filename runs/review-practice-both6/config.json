@@ -1,0 +1,17 @@
+{
+ "reader": "Q",
+ "out": "runs/review-practice-both6",
+ "folder": "data/practice",
+ "team": "S",
+ "score_only": false,
+ "memory": "S:Q:runs/real-sq6/maps-trained.pt,L:Q:runs/real-lq6/maps-trained.pt",
+ "level": "",
+ "both": true,
+ "prompt": "three",
+ "chars": 4000,
+ "note_tokens": 120,
+ "routes": "memories",
+ "batch": 2,
+ "max_bytes": 80,
+ "cpu": false
+}

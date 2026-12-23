@@ -1,0 +1,171 @@
+{
+ "usual level": {
+  "S": -10.517013333333335,
+  "L": -29.67368740740741
+ },
+ "Q from S's memories": {
+  "right": 0.26666666666666666,
+  "right 95%": [
+   0.169,
+   0.366
+  ],
+  "f1": 0.32316,
+  "em": 0.22666666666666666,
+  "answers": 75,
+  "minus Q from L's memories": [
+   9.3,
+   -1.4,
+   19.0
+  ],
+  "minus Q from the team's memories": [
+   12.7,
+   4.7,
+   20.4
+  ]
+ },
+ "Q from S's memories, alone": {
+  "right": 0.07333333333333333,
+  "right 95%": [
+   0.052,
+   0.099
+  ],
+  "f1": 0.11836666666666668,
+  "em": 0.072,
+  "answers": 750,
+  "names the source": 0.1
+ },
+ "Q from L's memories": {
+  "right": 0.17333333333333334,
+  "right 95%": [
+   0.096,
+   0.268
+  ],
+  "f1": 0.2681866666666667,
+  "em": 0.16,
+  "answers": 75,
+  "minus Q from S's memories": [
+   -9.3,
+   -19.0,
+   1.4
+  ],
+  "minus Q from the team's memories": [
+   3.3,
+   -3.0,
+   10.6
+  ]
+ },
+ "Q from L's memories, alone": {
+  "right": 0.076,
+  "right 95%": [
+   0.052,
+   0.107
+  ],
+  "f1": 0.115784,
+  "em": 0.06666666666666667,
+  "answers": 750,
+  "names the source": 0.1
+ },
+ "Q from the team's memories": {
+  "right": 0.14,
+  "right 95%": [
+   0.086,
+   0.201
+  ],
+  "f1": 0.23577333333333333,
+  "em": 0.12666666666666668,
+  "answers": 150,
+  "minus Q from S's memories": [
+   -12.7,
+   -20.4,
+   -4.7
+  ],
+  "minus Q from L's memories": [
+   -3.3,
+   -10.6,
+   3.0
+  ]
+ },
+ "Q picks from S's memories": {
+  "right": 0.4666666666666667,
+  "right 95%": [
+   0.369,
+   0.557
+  ],
+  "f1": 0.60084,
+  "em": 0.4666666666666667,
+  "answers": 75,
+  "names the source": 0.9333333333333333,
+  "minus Q from S's memories": [
+   20.0,
+   7.7,
+   32.5
+  ],
+  "minus Q from L's memories": [
+   29.3,
+   18.7,
+   39.0
+  ],
+  "minus Q from the team's memories": [
+   32.7,
+   22.7,
+   41.2
+  ]
+ },
+ "Q picks from L's memories": {
+  "right": 0.44,
+  "right 95%": [
+   0.342,
+   0.544
+  ],
+  "f1": 0.5234000000000001,
+  "em": 0.38666666666666666,
+  "answers": 75,
+  "names the source": 0.8666666666666667,
+  "minus Q from S's memories": [
+   17.3,
+   2.8,
+   31.6
+  ],
+  "minus Q from L's memories": [
+   26.7,
+   16.9,
+   37.3
+  ],
+  "minus Q from the team's memories": [
+   30.0,
+   19.0,
+   40.7
+  ]
+ },
+ "Q picks from the team's memories": {
+  "right": 0.35333333333333333,
+  "right 95%": [
+   0.279,
+   0.422
+  ],
+  "f1": 0.4622933333333333,
+  "em": 0.34,
+  "answers": 150,
+  "names the source": 0.6733333333333333,
+  "minus Q from S's memories": [
+   8.7,
+   -1.9,
+   19.7
+  ],
+  "minus Q from L's memories": [
+   18.0,
+   9.4,
+   25.6
+  ],
+  "minus Q from the team's memories": [
+   21.3,
+   13.8,
+   28.1
+  ]
+ },
+ "seconds": {
+  "read": 42.22439193725586,
+  "write": 233.4058918952942
+ },
+ "done": true
+}

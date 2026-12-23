@@ -1,0 +1,26 @@
+{
+ "train paragraphs": 15130,
+ "kept step": 1000,
+ "memory real-sq3-fit": {
+  "right": 0.2747524752475248,
+  "f1": 0.3704565699305557,
+  "em": 0.25,
+  "questions": 404,
+  "handoff ms, median": 188.28189605847
+ },
+ "memory, trained": {
+  "right": 0.6435643564356436,
+  "f1": 0.715939708955756,
+  "em": 0.6262376237623762,
+  "questions": 404,
+  "handoff ms, median": 173.78535447642207
+ },
+ "sibling, trained": {
+  "right": 0.05198019801980198,
+  "f1": 0.09106131947781244,
+  "em": 0.04207920792079208,
+  "questions": 404,
+  "handoff ms, median": 178.841020911932
+ },
+ "done": true
+}

@@ -1,0 +1,3430 @@
+{
+ "score": {
+  "texts": {
+   "answers from the right study": 47,
+   "sentence holds an accepted answer": 0.851063829787234,
+   "of the right answers": 1.0,
+   "chance": 0.09495269019674524
+  },
+  "memories": {
+   "answers from the right study": 48,
+   "sentence holds an accepted answer": 0.7916666666666666,
+   "of the right answers": 1.0,
+   "chance": 0.09740512755218637
+  },
+  "notes": {
+   "answers from the right study": 27,
+   "sentence holds an accepted answer": 0.8148148148148148,
+   "of the right answers": 1.0,
+   "chance": 0.10266275119216296
+  },
+  "keywords": {
+   "answers from the right study": 41,
+   "sentence holds an accepted answer": 0.8536585365853658,
+   "of the right answers": 1.0,
+   "chance": 0.08705173353666898
+  }
+ },
+ "answers": [
+  {
+   "i": 0,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "Collaborative",
+   "right": false,
+   "sentence": 2,
+   "of": 22,
+   "share": 0.231,
+   "at": [
+    0.0535,
+    0.11
+   ],
+   "holds an answer": true,
+   "chance": 0.22727272727272727
+  },
+  {
+   "i": 1,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "16.7-point Reasoning Gap",
+   "right": false,
+   "sentence": 13,
+   "of": 22,
+   "share": 0.363,
+   "at": [
+    0.575,
+    0.6137
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 2,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "The devil's advocate role introduced artificial doubt, causing the system to re",
+   "right": true,
+   "sentence": 14,
+   "of": 22,
+   "share": 0.381,
+   "at": [
+    0.6137,
+    0.6686
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 3,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "Respiratory and Toxic Effects",
+   "right": false,
+   "sentence": 6,
+   "of": 22,
+   "share": 0.313,
+   "at": [
+    0.2467,
+    0.2868
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 4,
+   "route": "texts",
+   "n": 1,
+   "part": 0,
+   "said": "27.3%",
+   "right": false,
+   "sentence": 5,
+   "of": 22,
+   "share": 0.267,
+   "at": [
+    0.1961,
+    0.2467
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 5,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "27.4",
+   "right": true,
+   "sentence": 10,
+   "of": 21,
+   "share": 0.329,
+   "at": [
+    0.5485,
+    0.6105
+   ],
+   "holds an answer": true,
+   "chance": 0.09523809523809523
+  },
+  {
+   "i": 6,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "CIC",
+   "right": true,
+   "sentence": 2,
+   "of": 21,
+   "share": 0.44,
+   "at": [
+    0.0509,
+    0.1924
+   ],
+   "holds an answer": true,
+   "chance": 0.19047619047619047
+  },
+  {
+   "i": 7,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "4\u20136 \u00d7 cheaper",
+   "right": true,
+   "sentence": 19,
+   "of": 21,
+   "share": 0.555,
+   "at": [
+    0.9332,
+    0.9682
+   ],
+   "holds an answer": true,
+   "chance": 0.047619047619047616
+  },
+  {
+   "i": 8,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "Code-execution grounding and evidence-gated generation",
+   "right": true,
+   "sentence": 4,
+   "of": 21,
+   "share": 0.232,
+   "at": [
+    0.2512,
+    0.3482
+   ],
+   "holds an answer": true,
+   "chance": 0.14285714285714285
+  },
+  {
+   "i": 9,
+   "route": "texts",
+   "n": 2,
+   "part": 0,
+   "said": "5.3",
+   "right": true,
+   "sentence": 16,
+   "of": 21,
+   "share": 0.249,
+   "at": [
+    0.7822,
+    0.8792
+   ],
+   "holds an answer": true,
+   "chance": 0.09523809523809523
+  },
+  {
+   "i": 10,
+   "route": "texts",
+   "n": 3,
+   "part": 0,
+   "said": "86%",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.683,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 11,
+   "route": "texts",
+   "n": 3,
+   "part": 0,
+   "said": "86%",
+   "right": false,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.7,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 12,
+   "route": "texts",
+   "n": 3,
+   "part": 0,
+   "said": "98%",
+   "right": true,
+   "sentence": 7,
+   "of": 13,
+   "share": 0.523,
+   "at": [
+    0.5819,
+    0.6554
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 13,
+   "route": "texts",
+   "n": 3,
+   "part": 0,
+   "said": "lexical quality",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.404,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 15,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "Herding",
+   "right": true,
+   "sentence": 3,
+   "of": 12,
+   "share": 0.464,
+   "at": [
+    0.1548,
+    0.2335
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 16,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "250",
+   "right": true,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.707,
+   "at": [
+    0.467,
+    0.5863
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 17,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "13%",
+   "right": false,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.755,
+   "at": [
+    0.467,
+    0.5863
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 18,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "Information asymmetry",
+   "right": true,
+   "sentence": 7,
+   "of": 12,
+   "share": 0.252,
+   "at": [
+    0.5863,
+    0.665
+   ],
+   "holds an answer": true,
+   "chance": 0.6666666666666666
+  },
+  {
+   "i": 19,
+   "route": "texts",
+   "n": 4,
+   "part": 0,
+   "said": "FutureX",
+   "right": false,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.683,
+   "at": [
+    0.467,
+    0.5863
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 21,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "State-of-the-art models",
+   "right": true,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.424,
+   "at": [
+    0.4545,
+    0.5603
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 22,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "Deliberation drift",
+   "right": false,
+   "sentence": 4,
+   "of": 17,
+   "share": 0.442,
+   "at": [
+    0.2326,
+    0.3214
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 23,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "It reduces inconsistency and improves accuracy",
+   "right": true,
+   "sentence": 4,
+   "of": 17,
+   "share": 0.502,
+   "at": [
+    0.2326,
+    0.3214
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 24,
+   "route": "texts",
+   "n": 5,
+   "part": 0,
+   "said": "It helps capable models collaborate and correct mistakes",
+   "right": false,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.414,
+   "at": [
+    0.4545,
+    0.5603
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 25,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "+8.5",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.728,
+   "at": [
+    0.2696,
+    0.4201
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 26,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "4.4",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.714,
+   "at": [
+    0.2696,
+    0.4201
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 27,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "recalibrates existing judgments",
+   "right": true,
+   "sentence": 8,
+   "of": 13,
+   "share": 0.477,
+   "at": [
+    0.6176,
+    0.7147
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 28,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "Reflective prompt optimization",
+   "right": false,
+   "sentence": 9,
+   "of": 13,
+   "share": 0.555,
+   "at": [
+    0.7147,
+    0.7994
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 29,
+   "route": "texts",
+   "n": 6,
+   "part": 0,
+   "said": "The errors must be genuinely complementary.",
+   "right": true,
+   "sentence": 11,
+   "of": 13,
+   "share": 0.429,
+   "at": [
+    0.8464,
+    0.9342
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 30,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "0.769",
+   "right": false,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.447,
+   "at": [
+    0.4902,
+    0.6451
+   ],
+   "holds an answer": false,
+   "chance": 0.038461538461538464
+  },
+  {
+   "i": 31,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "1.8",
+   "right": true,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.344,
+   "at": [
+    0.4902,
+    0.6451
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 32,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "Executor",
+   "right": false,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.473,
+   "at": [
+    0.4902,
+    0.6451
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 34,
+   "route": "texts",
+   "n": 7,
+   "part": 0,
+   "said": "Qwen2.5-7B",
+   "right": true,
+   "sentence": 18,
+   "of": 26,
+   "share": 0.578,
+   "at": [
+    0.7866,
+    0.8622
+   ],
+   "holds an answer": true,
+   "chance": 0.038461538461538464
+  },
+  {
+   "i": 20,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "Debate",
+   "right": false,
+   "sentence": 10,
+   "of": 24,
+   "share": 0.09,
+   "at": [
+    0.4805,
+    0.5342
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 35,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "1.6\u00d7 the wall-clock",
+   "right": false,
+   "sentence": 5,
+   "of": 24,
+   "share": 0.364,
+   "at": [
+    0.1973,
+    0.2644
+   ],
+   "holds an answer": true,
+   "chance": 0.041666666666666664
+  },
+  {
+   "i": 36,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "3.4",
+   "right": true,
+   "sentence": 5,
+   "of": 24,
+   "share": 0.322,
+   "at": [
+    0.1973,
+    0.2644
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 37,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "23",
+   "right": true,
+   "sentence": 3,
+   "of": 24,
+   "share": 0.364,
+   "at": [
+    0.1101,
+    0.1866
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 38,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "Persona prompting",
+   "right": false,
+   "sentence": 6,
+   "of": 24,
+   "share": 0.378,
+   "at": [
+    0.2644,
+    0.3315
+   ],
+   "holds an answer": true,
+   "chance": 0.041666666666666664
+  },
+  {
+   "i": 39,
+   "route": "texts",
+   "n": 8,
+   "part": 0,
+   "said": "Ensemble-sampling effect",
+   "right": true,
+   "sentence": 9,
+   "of": 24,
+   "share": 0.251,
+   "at": [
+    0.4349,
+    0.4805
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 33,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "It paid a handoff tax at every boundary to buy back per-step accuracy",
+   "right": false,
+   "sentence": 11,
+   "of": 17,
+   "share": 0.461,
+   "at": [
+    0.5741,
+    0.6672
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 40,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "Ledger-reconciliation",
+   "right": true,
+   "sentence": 7,
+   "of": 17,
+   "share": 0.386,
+   "at": [
+    0.3569,
+    0.4034
+   ],
+   "holds an answer": true,
+   "chance": 0.11764705882352941
+  },
+  {
+   "i": 41,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "10, 20, 50",
+   "right": false,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.583,
+   "at": [
+    0.4034,
+    0.4603
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 42,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "within 9 percentage points",
+   "right": true,
+   "sentence": 9,
+   "of": 17,
+   "share": 0.354,
+   "at": [
+    0.4603,
+    0.5293
+   ],
+   "holds an answer": true,
+   "chance": 0.11764705882352941
+  },
+  {
+   "i": 43,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "Some studies favour one agent while others find team gains growing with task de",
+   "right": false,
+   "sentence": 1,
+   "of": 17,
+   "share": 0.305,
+   "at": [
+    0.0121,
+    0.1086
+   ],
+   "holds an answer": false,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 44,
+   "route": "texts",
+   "n": 9,
+   "part": 0,
+   "said": "Redundancy",
+   "right": false,
+   "sentence": 12,
+   "of": 17,
+   "share": 0.285,
+   "at": [
+    0.6672,
+    0.7224
+   ],
+   "holds an answer": false,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 14,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "None",
+   "right": false,
+   "sentence": 10,
+   "of": 15,
+   "share": 0.23,
+   "at": [
+    0.7148,
+    0.7433
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 45,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "75",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.366,
+   "at": [
+    0.4411,
+    0.5399
+   ],
+   "holds an answer": true,
+   "chance": 0.13333333333333333
+  },
+  {
+   "i": 46,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "8.0",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.443,
+   "at": [
+    0.4411,
+    0.5399
+   ],
+   "holds an answer": false,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 47,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "GPT-5.6-sol",
+   "right": false,
+   "sentence": 12,
+   "of": 15,
+   "share": 0.687,
+   "at": [
+    0.7985,
+    0.9106
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 48,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "0.2",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.475,
+   "at": [
+    0.4411,
+    0.5399
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 49,
+   "route": "texts",
+   "n": 10,
+   "part": 0,
+   "said": "Harnesses",
+   "right": true,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.373,
+   "at": [
+    0.1616,
+    0.2034
+   ],
+   "holds an answer": true,
+   "chance": 0.2
+  },
+  {
+   "i": 0,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "Hierarchical",
+   "right": true,
+   "sentence": 2,
+   "of": 22,
+   "share": 0.239,
+   "at": [
+    0.058,
+    0.1146
+   ],
+   "holds an answer": true,
+   "chance": 0.22727272727272727
+  },
+  {
+   "i": 1,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "16.7-point",
+   "right": false,
+   "sentence": 13,
+   "of": 22,
+   "share": 0.365,
+   "at": [
+    0.5759,
+    0.6146
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 2,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "The Adversarial topology introduced artificial doubt which caused the system to",
+   "right": true,
+   "sentence": 14,
+   "of": 22,
+   "share": 0.279,
+   "at": [
+    0.6146,
+    0.6667
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 3,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "All of the disease categories.",
+   "right": false,
+   "sentence": 18,
+   "of": 22,
+   "share": 0.134,
+   "at": [
+    0.7783,
+    0.8586
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 4,
+   "route": "memories",
+   "n": 1,
+   "part": 0,
+   "said": "16.7-point",
+   "right": true,
+   "sentence": 13,
+   "of": 22,
+   "share": 0.445,
+   "at": [
+    0.5759,
+    0.6146
+   ],
+   "holds an answer": true,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 5,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "27.4",
+   "right": true,
+   "sentence": 2,
+   "of": 21,
+   "share": 0.396,
+   "at": [
+    0.0515,
+    0.1894
+   ],
+   "holds an answer": true,
+   "chance": 0.09523809523809523
+  },
+  {
+   "i": 6,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "hallucinated Critic feedback that the Generator accepts uncritically",
+   "right": true,
+   "sentence": 2,
+   "of": 21,
+   "share": 0.512,
+   "at": [
+    0.0515,
+    0.1894
+   ],
+   "holds an answer": true,
+   "chance": 0.19047619047619047
+  },
+  {
+   "i": 7,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "4\u20136 \u00d7 cheaper",
+   "right": true,
+   "sentence": 19,
+   "of": 21,
+   "share": 0.476,
+   "at": [
+    0.9348,
+    0.9697
+   ],
+   "holds an answer": true,
+   "chance": 0.047619047619047616
+  },
+  {
+   "i": 8,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "Code-executed compliance with evidence-gated generation",
+   "right": false,
+   "sentence": 20,
+   "of": 21,
+   "share": 0.314,
+   "at": [
+    0.9697,
+    1.0
+   ],
+   "holds an answer": true,
+   "chance": 0.14285714285714285
+  },
+  {
+   "i": 9,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "27.4",
+   "right": false,
+   "sentence": 2,
+   "of": 21,
+   "share": 0.404,
+   "at": [
+    0.0515,
+    0.1894
+   ],
+   "holds an answer": false,
+   "chance": 0.09523809523809523
+  },
+  {
+   "i": 28,
+   "route": "memories",
+   "n": 2,
+   "part": 0,
+   "said": "Judge Persona 1",
+   "right": false,
+   "sentence": 2,
+   "of": 21,
+   "share": 0.214,
+   "at": [
+    0.0515,
+    0.1894
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 10,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "86%",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.737,
+   "at": [
+    0.4946,
+    0.5941
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 11,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "twice the speed",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.737,
+   "at": [
+    0.4946,
+    0.5941
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 12,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "comparable to MAS while operating at twice the speed",
+   "right": false,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.614,
+   "at": [
+    0.4946,
+    0.5941
+   ],
+   "holds an answer": false,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 13,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "lexical quality",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.511,
+   "at": [
+    0.4946,
+    0.5941
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 14,
+   "route": "memories",
+   "n": 3,
+   "part": 0,
+   "said": "Lexical quality",
+   "right": false,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.458,
+   "at": [
+    0.4946,
+    0.5941
+   ],
+   "holds an answer": false,
+   "chance": 0.23076923076923078
+  },
+  {
+   "i": 15,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "herding",
+   "right": true,
+   "sentence": 3,
+   "of": 12,
+   "share": 0.553,
+   "at": [
+    0.1523,
+    0.231
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 16,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "250",
+   "right": true,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.825,
+   "at": [
+    0.4695,
+    0.5914
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 17,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "18%",
+   "right": true,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.786,
+   "at": [
+    0.4695,
+    0.5914
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 18,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "information asymmetry",
+   "right": true,
+   "sentence": 7,
+   "of": 12,
+   "share": 0.331,
+   "at": [
+    0.5914,
+    0.6599
+   ],
+   "holds an answer": true,
+   "chance": 0.6666666666666666
+  },
+  {
+   "i": 19,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "PolyGym",
+   "right": true,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.811,
+   "at": [
+    0.4695,
+    0.5914
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 29,
+   "route": "memories",
+   "n": 4,
+   "part": 0,
+   "said": "13%",
+   "right": false,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.574,
+   "at": [
+    0.4695,
+    0.5914
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 20,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "Legal Textual Entailment",
+   "right": true,
+   "sentence": 2,
+   "of": 17,
+   "share": 0.546,
+   "at": [
+    0.1075,
+    0.1805
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 21,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "weaker models",
+   "right": false,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.443,
+   "at": [
+    0.4625,
+    0.572
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 22,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "detrimental drift",
+   "right": false,
+   "sentence": 4,
+   "of": 17,
+   "share": 0.402,
+   "at": [
+    0.2373,
+    0.3286
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 23,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "It reduces inconsistency and improves accuracy",
+   "right": true,
+   "sentence": 4,
+   "of": 17,
+   "share": 0.495,
+   "at": [
+    0.2373,
+    0.3286
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 24,
+   "route": "memories",
+   "n": 5,
+   "part": 0,
+   "said": "It helps to increase the number of diverse agents voting independently",
+   "right": false,
+   "sentence": 10,
+   "of": 17,
+   "share": 0.241,
+   "at": [
+    0.6247,
+    0.6856
+   ],
+   "holds an answer": false,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 25,
+   "route": "memories",
+   "n": 6,
+   "part": 0,
+   "said": "+8.5 to -4.4 percentage points",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.84,
+   "at": [
+    0.2744,
+    0.4238
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 26,
+   "route": "memories",
+   "n": 6,
+   "part": 0,
+   "said": "-4.4",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.846,
+   "at": [
+    0.2744,
+    0.4238
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 27,
+   "route": "memories",
+   "n": 6,
+   "part": 0,
+   "said": "Recalibrates existing judgments",
+   "right": true,
+   "sentence": 8,
+   "of": 13,
+   "share": 0.474,
+   "at": [
+    0.6189,
+    0.7165
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 30,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "0.769",
+   "right": false,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.566,
+   "at": [
+    0.4902,
+    0.641
+   ],
+   "holds an answer": false,
+   "chance": 0.038461538461538464
+  },
+  {
+   "i": 31,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "2-3\u00d7 free compute",
+   "right": false,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.229,
+   "at": [
+    0.4902,
+    0.641
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 32,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "frozen",
+   "right": false,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.29,
+   "at": [
+    0.4902,
+    0.641
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 33,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "The frozen backbone shared by all roles",
+   "right": false,
+   "sentence": 18,
+   "of": 26,
+   "share": 0.41,
+   "at": [
+    0.7825,
+    0.8585
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 34,
+   "route": "memories",
+   "n": 7,
+   "part": 0,
+   "said": "Qwen2.5-B7",
+   "right": false,
+   "sentence": 18,
+   "of": 26,
+   "share": 0.661,
+   "at": [
+    0.7825,
+    0.8585
+   ],
+   "holds an answer": true,
+   "chance": 0.038461538461538464
+  },
+  {
+   "i": 35,
+   "route": "memories",
+   "n": 8,
+   "part": 0,
+   "said": "3.4\u00d7 the token cost",
+   "right": false,
+   "sentence": 5,
+   "of": 24,
+   "share": 0.408,
+   "at": [
+    0.1987,
+    0.2675
+   ],
+   "holds an answer": true,
+   "chance": 0.041666666666666664
+  },
+  {
+   "i": 36,
+   "route": "memories",
+   "n": 8,
+   "part": 0,
+   "said": "3.4\u00d7 the token cost",
+   "right": true,
+   "sentence": 5,
+   "of": 24,
+   "share": 0.352,
+   "at": [
+    0.1987,
+    0.2675
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 37,
+   "route": "memories",
+   "n": 8,
+   "part": 0,
+   "said": "23",
+   "right": true,
+   "sentence": 3,
+   "of": 24,
+   "share": 0.443,
+   "at": [
+    0.1117,
+    0.1883
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 38,
+   "route": "memories",
+   "n": 8,
+   "part": 0,
+   "said": "redundant personas",
+   "right": true,
+   "sentence": 6,
+   "of": 24,
+   "share": 0.374,
+   "at": [
+    0.2675,
+    0.3351
+   ],
+   "holds an answer": true,
+   "chance": 0.041666666666666664
+  },
+  {
+   "i": 39,
+   "route": "memories",
+   "n": 8,
+   "part": 0,
+   "said": "Cognitive diversity",
+   "right": false,
+   "sentence": 1,
+   "of": 24,
+   "share": 0.263,
+   "at": [
+    0.0065,
+    0.0688
+   ],
+   "holds an answer": false,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 40,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "ledger-reconciliation task",
+   "right": true,
+   "sentence": 7,
+   "of": 17,
+   "share": 0.409,
+   "at": [
+    0.3524,
+    0.4047
+   ],
+   "holds an answer": true,
+   "chance": 0.11764705882352941
+  },
+  {
+   "i": 41,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "20, 50, and 100",
+   "right": true,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.587,
+   "at": [
+    0.4047,
+    0.4604
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 42,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "9 percentage points",
+   "right": true,
+   "sentence": 9,
+   "of": 17,
+   "share": 0.348,
+   "at": [
+    0.4604,
+    0.5278
+   ],
+   "holds an answer": true,
+   "chance": 0.11764705882352941
+  },
+  {
+   "i": 43,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "The stylised reliability budget adds to the model's crossover conditions: decom",
+   "right": false,
+   "sentence": 5,
+   "of": 17,
+   "share": 0.21,
+   "at": [
+    0.2293,
+    0.3339
+   ],
+   "holds an answer": false,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 44,
+   "route": "memories",
+   "n": 9,
+   "part": 0,
+   "said": "Redundancy",
+   "right": false,
+   "sentence": 5,
+   "of": 17,
+   "share": 0.258,
+   "at": [
+    0.2293,
+    0.3339
+   ],
+   "holds an answer": false,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 45,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "8.0%",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.394,
+   "at": [
+    0.4366,
+    0.5417
+   ],
+   "holds an answer": true,
+   "chance": 0.13333333333333333
+  },
+  {
+   "i": 46,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "3.3",
+   "right": true,
+   "sentence": 8,
+   "of": 15,
+   "share": 0.403,
+   "at": [
+    0.5417,
+    0.6341
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 47,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "GPT-6-SOL-3",
+   "right": false,
+   "sentence": 12,
+   "of": 15,
+   "share": 0.75,
+   "at": [
+    0.8025,
+    0.913
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 48,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "0.08",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.418,
+   "at": [
+    0.4366,
+    0.5417
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 49,
+   "route": "memories",
+   "n": 10,
+   "part": 0,
+   "said": "context-specific harnesses",
+   "right": true,
+   "sentence": 6,
+   "of": 15,
+   "share": 0.321,
+   "at": [
+    0.3406,
+    0.4366
+   ],
+   "holds an answer": true,
+   "chance": 0.2
+  },
+  {
+   "i": 0,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "Collaborative",
+   "right": false,
+   "sentence": 2,
+   "of": 22,
+   "share": 0.231,
+   "at": [
+    0.0535,
+    0.11
+   ],
+   "holds an answer": true,
+   "chance": 0.22727272727272727
+  },
+  {
+   "i": 1,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "The team with a devil's advocate at diagnosing rare diseases was 50.0% accurate",
+   "right": false,
+   "sentence": 4,
+   "of": 22,
+   "share": 0.14,
+   "at": [
+    0.1397,
+    0.1961
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 3,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "Toxic effects, cardiac malformation",
+   "right": false,
+   "sentence": 6,
+   "of": 22,
+   "share": 0.393,
+   "at": [
+    0.2467,
+    0.2868
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 4,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "10.0%",
+   "right": false,
+   "sentence": 13,
+   "of": 22,
+   "share": 0.339,
+   "at": [
+    0.575,
+    0.6137
+   ],
+   "holds an answer": true,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 17,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "0.0%",
+   "right": false,
+   "sentence": 4,
+   "of": 22,
+   "share": 0.248,
+   "at": [
+    0.1397,
+    0.1961
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 45,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "50.0%",
+   "right": false,
+   "sentence": 4,
+   "of": 22,
+   "share": 0.33,
+   "at": [
+    0.1397,
+    0.1961
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 46,
+   "route": "notes",
+   "n": 1,
+   "part": 0,
+   "said": "0.0",
+   "right": false,
+   "sentence": 13,
+   "of": 22,
+   "share": 0.279,
+   "at": [
+    0.575,
+    0.6137
+   ],
+   "holds an answer": null,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 10,
+   "route": "notes",
+   "n": 3,
+   "part": 0,
+   "said": "86%",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.683,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 11,
+   "route": "notes",
+   "n": 3,
+   "part": 0,
+   "said": "86%",
+   "right": false,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.7,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 12,
+   "route": "notes",
+   "n": 3,
+   "part": 0,
+   "said": "high",
+   "right": false,
+   "sentence": 7,
+   "of": 13,
+   "share": 0.537,
+   "at": [
+    0.5819,
+    0.6554
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 13,
+   "route": "notes",
+   "n": 3,
+   "part": 0,
+   "said": "lexical quality",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.404,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 2,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "Information asymmetry",
+   "right": false,
+   "sentence": 4,
+   "of": 12,
+   "share": 0.162,
+   "at": [
+    0.2335,
+    0.3503
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 5,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "1",
+   "right": false,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.669,
+   "at": [
+    0.467,
+    0.5863
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 14,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "Information asymmetry",
+   "right": false,
+   "sentence": 4,
+   "of": 12,
+   "share": 0.225,
+   "at": [
+    0.2335,
+    0.3503
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 15,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "Herding",
+   "right": true,
+   "sentence": 3,
+   "of": 12,
+   "share": 0.464,
+   "at": [
+    0.1548,
+    0.2335
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 18,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "Information asymmetry",
+   "right": true,
+   "sentence": 7,
+   "of": 12,
+   "share": 0.252,
+   "at": [
+    0.5863,
+    0.665
+   ],
+   "holds an answer": true,
+   "chance": 0.6666666666666666
+  },
+  {
+   "i": 29,
+   "route": "notes",
+   "n": 4,
+   "part": 0,
+   "said": "The judges' errors must be eliminated.",
+   "right": false,
+   "sentence": 7,
+   "of": 12,
+   "share": 0.228,
+   "at": [
+    0.5863,
+    0.665
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 20,
+   "route": "notes",
+   "n": 5,
+   "part": 0,
+   "said": "Legal reasoning",
+   "right": false,
+   "sentence": 2,
+   "of": 17,
+   "share": 0.275,
+   "at": [
+    0.1078,
+    0.1797
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 23,
+   "route": "notes",
+   "n": 5,
+   "part": 0,
+   "said": "The number of debates needed to reach a consensus",
+   "right": false,
+   "sentence": 4,
+   "of": 17,
+   "share": 0.283,
+   "at": [
+    0.2326,
+    0.3214
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 28,
+   "route": "notes",
+   "n": 5,
+   "part": 0,
+   "said": "Judge persona 1",
+   "right": false,
+   "sentence": 15,
+   "of": 17,
+   "share": 0.377,
+   "at": [
+    0.8774,
+    0.9239
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 8,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "Homogeneous multi-agent groundedness",
+   "right": false,
+   "sentence": 1,
+   "of": 13,
+   "share": 0.312,
+   "at": [
+    0.0188,
+    0.1317
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 9,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "+8.5",
+   "right": false,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.708,
+   "at": [
+    0.2696,
+    0.4201
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 19,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "Large language model (LLM) judges",
+   "right": false,
+   "sentence": 1,
+   "of": 13,
+   "share": 0.536,
+   "at": [
+    0.0188,
+    0.1317
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 25,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "+8.5 percentage points",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.741,
+   "at": [
+    0.2696,
+    0.4201
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 26,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "+8.5 percentage points",
+   "right": false,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.741,
+   "at": [
+    0.2696,
+    0.4201
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 30,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "-4.4",
+   "right": false,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.63,
+   "at": [
+    0.2696,
+    0.4201
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 31,
+   "route": "notes",
+   "n": 6,
+   "part": 0,
+   "said": "1.5 times",
+   "right": false,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.499,
+   "at": [
+    0.2696,
+    0.4201
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 32,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "A multi-agent structure",
+   "right": false,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.208,
+   "at": [
+    0.4902,
+    0.6451
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 33,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "The backbone",
+   "right": false,
+   "sentence": 14,
+   "of": 26,
+   "share": 0.336,
+   "at": [
+    0.6829,
+    0.739
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 34,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "MA-Evolve",
+   "right": false,
+   "sentence": 4,
+   "of": 26,
+   "share": 0.232,
+   "at": [
+    0.1463,
+    0.1951
+   ],
+   "holds an answer": false,
+   "chance": 0.038461538461538464
+  },
+  {
+   "i": 47,
+   "route": "notes",
+   "n": 7,
+   "part": 0,
+   "said": "MA-Evolve",
+   "right": false,
+   "sentence": 4,
+   "of": 26,
+   "share": 0.236,
+   "at": [
+    0.1463,
+    0.1951
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 6,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "Silent measurement hazard",
+   "right": false,
+   "sentence": 15,
+   "of": 24,
+   "share": 0.263,
+   "at": [
+    0.6685,
+    0.7034
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 7,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "100%",
+   "right": false,
+   "sentence": 5,
+   "of": 24,
+   "share": 0.229,
+   "at": [
+    0.1973,
+    0.2644
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 16,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "10",
+   "right": false,
+   "sentence": 3,
+   "of": 24,
+   "share": 0.32,
+   "at": [
+    0.1101,
+    0.1866
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 21,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "Ensemble sampling",
+   "right": false,
+   "sentence": 9,
+   "of": 24,
+   "share": 0.202,
+   "at": [
+    0.4349,
+    0.4805
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 22,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "Silent measurement hazard",
+   "right": false,
+   "sentence": 15,
+   "of": 24,
+   "share": 0.3,
+   "at": [
+    0.6685,
+    0.7034
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 24,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "Silent measurement hazard",
+   "right": false,
+   "sentence": 15,
+   "of": 24,
+   "share": 0.212,
+   "at": [
+    0.6685,
+    0.7034
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 27,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "Silent measurement hazard",
+   "right": false,
+   "sentence": 15,
+   "of": 24,
+   "share": 0.223,
+   "at": [
+    0.6685,
+    0.7034
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 35,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "100",
+   "right": false,
+   "sentence": 5,
+   "of": 24,
+   "share": 0.393,
+   "at": [
+    0.1973,
+    0.2644
+   ],
+   "holds an answer": true,
+   "chance": 0.041666666666666664
+  },
+  {
+   "i": 37,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "10",
+   "right": false,
+   "sentence": 3,
+   "of": 24,
+   "share": 0.379,
+   "at": [
+    0.1101,
+    0.1866
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 39,
+   "route": "notes",
+   "n": 8,
+   "part": 0,
+   "said": "Silent measurement hazard",
+   "right": false,
+   "sentence": 15,
+   "of": 24,
+   "share": 0.227,
+   "at": [
+    0.6685,
+    0.7034
+   ],
+   "holds an answer": false,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 36,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "2",
+   "right": false,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.203,
+   "at": [
+    0.4034,
+    0.4603
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 38,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "Multi-agent gains grow with task depth",
+   "right": false,
+   "sentence": 1,
+   "of": 17,
+   "share": 0.438,
+   "at": [
+    0.0121,
+    0.1086
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 40,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "The costs of long contexts and of handoffs between agents were measured on the",
+   "right": false,
+   "sentence": 15,
+   "of": 17,
+   "share": 0.144,
+   "at": [
+    0.8724,
+    0.9603
+   ],
+   "holds an answer": true,
+   "chance": 0.11764705882352941
+  },
+  {
+   "i": 41,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "1, 2, 3",
+   "right": false,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.566,
+   "at": [
+    0.4034,
+    0.4603
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 42,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "The agents came close to the predicted success rate.",
+   "right": false,
+   "sentence": 15,
+   "of": 17,
+   "share": 0.266,
+   "at": [
+    0.8724,
+    0.9603
+   ],
+   "holds an answer": true,
+   "chance": 0.11764705882352941
+  },
+  {
+   "i": 43,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "The text argues that much of the disagreement comes from modelling different bo",
+   "right": false,
+   "sentence": 2,
+   "of": 17,
+   "share": 0.519,
+   "at": [
+    0.1086,
+    0.1569
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 44,
+   "route": "notes",
+   "n": 9,
+   "part": 0,
+   "said": "Reliability model",
+   "right": false,
+   "sentence": 5,
+   "of": 17,
+   "share": 0.289,
+   "at": [
+    0.2328,
+    0.3379
+   ],
+   "holds an answer": false,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 48,
+   "route": "notes",
+   "n": 10,
+   "part": 0,
+   "said": "1/2",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.426,
+   "at": [
+    0.4411,
+    0.5399
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 49,
+   "route": "notes",
+   "n": 10,
+   "part": 0,
+   "said": "Harnesses",
+   "right": true,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.373,
+   "at": [
+    0.1616,
+    0.2034
+   ],
+   "holds an answer": true,
+   "chance": 0.2
+  },
+  {
+   "i": 0,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "Collaborative",
+   "right": false,
+   "sentence": 2,
+   "of": 22,
+   "share": 0.231,
+   "at": [
+    0.0535,
+    0.11
+   ],
+   "holds an answer": true,
+   "chance": 0.22727272727272727
+  },
+  {
+   "i": 1,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "16.7-point Reasoning Gap",
+   "right": false,
+   "sentence": 13,
+   "of": 22,
+   "share": 0.363,
+   "at": [
+    0.575,
+    0.6137
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 2,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "The devil's advocate role introduced artificial doubt, causing the system to re",
+   "right": true,
+   "sentence": 14,
+   "of": 22,
+   "share": 0.381,
+   "at": [
+    0.6137,
+    0.6686
+   ],
+   "holds an answer": true,
+   "chance": 0.09090909090909091
+  },
+  {
+   "i": 4,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "27.3%",
+   "right": false,
+   "sentence": 5,
+   "of": 22,
+   "share": 0.267,
+   "at": [
+    0.1961,
+    0.2467
+   ],
+   "holds an answer": false,
+   "chance": 0.045454545454545456
+  },
+  {
+   "i": 20,
+   "route": "keywords",
+   "n": 1,
+   "part": 0,
+   "said": "Reasoning Gap",
+   "right": false,
+   "sentence": 12,
+   "of": 22,
+   "share": 0.213,
+   "at": [
+    0.5082,
+    0.575
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 5,
+   "route": "keywords",
+   "n": 2,
+   "part": 0,
+   "said": "27.4",
+   "right": true,
+   "sentence": 10,
+   "of": 21,
+   "share": 0.329,
+   "at": [
+    0.5485,
+    0.6105
+   ],
+   "holds an answer": true,
+   "chance": 0.09523809523809523
+  },
+  {
+   "i": 6,
+   "route": "keywords",
+   "n": 2,
+   "part": 0,
+   "said": "CIC",
+   "right": true,
+   "sentence": 2,
+   "of": 21,
+   "share": 0.44,
+   "at": [
+    0.0509,
+    0.1924
+   ],
+   "holds an answer": true,
+   "chance": 0.19047619047619047
+  },
+  {
+   "i": 7,
+   "route": "keywords",
+   "n": 2,
+   "part": 0,
+   "said": "4\u20136 \u00d7 cheaper",
+   "right": true,
+   "sentence": 19,
+   "of": 21,
+   "share": 0.555,
+   "at": [
+    0.9332,
+    0.9682
+   ],
+   "holds an answer": true,
+   "chance": 0.047619047619047616
+  },
+  {
+   "i": 10,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "86%",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.683,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 11,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "86%",
+   "right": false,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.7,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 12,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "98%",
+   "right": true,
+   "sentence": 7,
+   "of": 13,
+   "share": 0.523,
+   "at": [
+    0.5819,
+    0.6554
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 13,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "lexical quality",
+   "right": true,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.404,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 14,
+   "route": "keywords",
+   "n": 3,
+   "part": 0,
+   "said": "The Single-Agent pipeline achieves lexical quality comparable to MAS while redu",
+   "right": false,
+   "sentence": 6,
+   "of": 13,
+   "share": 0.405,
+   "at": [
+    0.4859,
+    0.5819
+   ],
+   "holds an answer": false,
+   "chance": 0.23076923076923078
+  },
+  {
+   "i": 15,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "Herding",
+   "right": true,
+   "sentence": 3,
+   "of": 12,
+   "share": 0.464,
+   "at": [
+    0.1548,
+    0.2335
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 16,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "250",
+   "right": true,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.707,
+   "at": [
+    0.467,
+    0.5863
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 17,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "13%",
+   "right": false,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.755,
+   "at": [
+    0.467,
+    0.5863
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 19,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "FutureX",
+   "right": false,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.683,
+   "at": [
+    0.467,
+    0.5863
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 30,
+   "route": "keywords",
+   "n": 4,
+   "part": 0,
+   "said": "13%",
+   "right": false,
+   "sentence": 6,
+   "of": 12,
+   "share": 0.746,
+   "at": [
+    0.467,
+    0.5863
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 21,
+   "route": "keywords",
+   "n": 5,
+   "part": 0,
+   "said": "State-of-the-art models",
+   "right": true,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.424,
+   "at": [
+    0.4545,
+    0.5603
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 23,
+   "route": "keywords",
+   "n": 5,
+   "part": 0,
+   "said": "It reduces inconsistency and improves accuracy",
+   "right": true,
+   "sentence": 4,
+   "of": 17,
+   "share": 0.502,
+   "at": [
+    0.2326,
+    0.3214
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 24,
+   "route": "keywords",
+   "n": 5,
+   "part": 0,
+   "said": "It helps capable models collaborate and correct mistakes",
+   "right": false,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.414,
+   "at": [
+    0.4545,
+    0.5603
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 26,
+   "route": "keywords",
+   "n": 6,
+   "part": 0,
+   "said": "4.4",
+   "right": true,
+   "sentence": 4,
+   "of": 13,
+   "share": 0.714,
+   "at": [
+    0.2696,
+    0.4201
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 27,
+   "route": "keywords",
+   "n": 6,
+   "part": 0,
+   "said": "recalibrates existing judgments",
+   "right": true,
+   "sentence": 8,
+   "of": 13,
+   "share": 0.477,
+   "at": [
+    0.6176,
+    0.7147
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 28,
+   "route": "keywords",
+   "n": 6,
+   "part": 0,
+   "said": "Reflective prompt optimization",
+   "right": false,
+   "sentence": 9,
+   "of": 13,
+   "share": 0.555,
+   "at": [
+    0.7147,
+    0.7994
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 29,
+   "route": "keywords",
+   "n": 6,
+   "part": 0,
+   "said": "The errors must be genuinely complementary.",
+   "right": true,
+   "sentence": 11,
+   "of": 13,
+   "share": 0.429,
+   "at": [
+    0.8464,
+    0.9342
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 3,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "ALFWorld, WebShop",
+   "right": false,
+   "sentence": 24,
+   "of": 26,
+   "share": 0.268,
+   "at": [
+    0.9683,
+    0.9854
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 9,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "0.097",
+   "right": false,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.631,
+   "at": [
+    0.4902,
+    0.6451
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 31,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "1.8",
+   "right": true,
+   "sentence": 12,
+   "of": 26,
+   "share": 0.344,
+   "at": [
+    0.4902,
+    0.6451
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 33,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "The frozen backbone's lack of role-differentiation headroom compounded by the s",
+   "right": true,
+   "sentence": 14,
+   "of": 26,
+   "share": 0.442,
+   "at": [
+    0.6829,
+    0.739
+   ],
+   "holds an answer": true,
+   "chance": 0.07692307692307693
+  },
+  {
+   "i": 34,
+   "route": "keywords",
+   "n": 7,
+   "part": 0,
+   "said": "Qwen2.5-7B",
+   "right": true,
+   "sentence": 18,
+   "of": 26,
+   "share": 0.578,
+   "at": [
+    0.7866,
+    0.8622
+   ],
+   "holds an answer": true,
+   "chance": 0.038461538461538464
+  },
+  {
+   "i": 8,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "The critic had to be grounded in the assumption that the generation of cleaned",
+   "right": false,
+   "sentence": 3,
+   "of": 24,
+   "share": 0.135,
+   "at": [
+    0.1101,
+    0.1866
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 18,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "The transcripts locate the inefficiency precisely: debate is net-corrective (he",
+   "right": false,
+   "sentence": 18,
+   "of": 24,
+   "share": 0.35,
+   "at": [
+    0.7624,
+    0.8081
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 22,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "transcript overflow",
+   "right": false,
+   "sentence": 15,
+   "of": 24,
+   "share": 0.339,
+   "at": [
+    0.6685,
+    0.7034
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 35,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "1.6\u00d7 the wall-clock",
+   "right": false,
+   "sentence": 5,
+   "of": 24,
+   "share": 0.364,
+   "at": [
+    0.1973,
+    0.2644
+   ],
+   "holds an answer": true,
+   "chance": 0.041666666666666664
+  },
+  {
+   "i": 36,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "3.4",
+   "right": true,
+   "sentence": 5,
+   "of": 24,
+   "share": 0.322,
+   "at": [
+    0.1973,
+    0.2644
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 37,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "23",
+   "right": true,
+   "sentence": 3,
+   "of": 24,
+   "share": 0.364,
+   "at": [
+    0.1101,
+    0.1866
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 38,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "Persona prompting",
+   "right": false,
+   "sentence": 6,
+   "of": 24,
+   "share": 0.378,
+   "at": [
+    0.2644,
+    0.3315
+   ],
+   "holds an answer": true,
+   "chance": 0.041666666666666664
+  },
+  {
+   "i": 39,
+   "route": "keywords",
+   "n": 8,
+   "part": 0,
+   "said": "Ensemble-sampling effect",
+   "right": true,
+   "sentence": 9,
+   "of": 24,
+   "share": 0.251,
+   "at": [
+    0.4349,
+    0.4805
+   ],
+   "holds an answer": true,
+   "chance": 0.08333333333333333
+  },
+  {
+   "i": 25,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "9 percentage points",
+   "right": false,
+   "sentence": 9,
+   "of": 17,
+   "share": 0.326,
+   "at": [
+    0.4603,
+    0.5293
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 32,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "The planner's and critic's prompts turned into a measurable architecture-select",
+   "right": false,
+   "sentence": 16,
+   "of": 17,
+   "share": 0.366,
+   "at": [
+    0.9603,
+    1.0
+   ],
+   "holds an answer": null,
+   "chance": 0.0
+  },
+  {
+   "i": 40,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "Ledger-reconciliation",
+   "right": true,
+   "sentence": 7,
+   "of": 17,
+   "share": 0.386,
+   "at": [
+    0.3569,
+    0.4034
+   ],
+   "holds an answer": true,
+   "chance": 0.11764705882352941
+  },
+  {
+   "i": 41,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "10, 20, 50",
+   "right": false,
+   "sentence": 8,
+   "of": 17,
+   "share": 0.583,
+   "at": [
+    0.4034,
+    0.4603
+   ],
+   "holds an answer": true,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 42,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "within 9 percentage points",
+   "right": true,
+   "sentence": 9,
+   "of": 17,
+   "share": 0.354,
+   "at": [
+    0.4603,
+    0.5293
+   ],
+   "holds an answer": true,
+   "chance": 0.11764705882352941
+  },
+  {
+   "i": 43,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "Some studies favour one agent while others find team gains growing with task de",
+   "right": false,
+   "sentence": 1,
+   "of": 17,
+   "share": 0.305,
+   "at": [
+    0.0121,
+    0.1086
+   ],
+   "holds an answer": false,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 44,
+   "route": "keywords",
+   "n": 9,
+   "part": 0,
+   "said": "Redundancy",
+   "right": false,
+   "sentence": 12,
+   "of": 17,
+   "share": 0.285,
+   "at": [
+    0.6672,
+    0.7224
+   ],
+   "holds an answer": false,
+   "chance": 0.058823529411764705
+  },
+  {
+   "i": 45,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "75",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.366,
+   "at": [
+    0.4411,
+    0.5399
+   ],
+   "holds an answer": true,
+   "chance": 0.13333333333333333
+  },
+  {
+   "i": 46,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "8.0",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.443,
+   "at": [
+    0.4411,
+    0.5399
+   ],
+   "holds an answer": false,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 47,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "GPT-5.6-sol",
+   "right": false,
+   "sentence": 12,
+   "of": 15,
+   "share": 0.687,
+   "at": [
+    0.7985,
+    0.9106
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 48,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "0.2",
+   "right": false,
+   "sentence": 7,
+   "of": 15,
+   "share": 0.475,
+   "at": [
+    0.4411,
+    0.5399
+   ],
+   "holds an answer": true,
+   "chance": 0.06666666666666667
+  },
+  {
+   "i": 49,
+   "route": "keywords",
+   "n": 10,
+   "part": 0,
+   "said": "Harnesses",
+   "right": true,
+   "sentence": 3,
+   "of": 15,
+   "share": 0.373,
+   "at": [
+    0.1616,
+    0.2034
+   ],
+   "holds an answer": true,
+   "chance": 0.2
+  }
+ ]
+}

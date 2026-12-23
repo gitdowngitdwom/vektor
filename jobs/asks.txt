@@ -1,0 +1,5 @@
+asks.py --kind abstracts --texts 99999 --seed 2 --part 0/4 --out runs/asks/abstracts-c0.pt
+asks.py --kind abstracts --texts 99999 --seed 2 --part 1/4 --out runs/asks/abstracts-c1.pt
+asks.py --kind abstracts --texts 99999 --seed 2 --part 2/4 --out runs/asks/abstracts-c2.pt
+asks.py --kind abstracts --texts 99999 --seed 2 --part 3/4 --out runs/asks/abstracts-c3.pt
+asks.py --kind squad --texts 3000 --seed 2 --out runs/asks/squad-c.pt

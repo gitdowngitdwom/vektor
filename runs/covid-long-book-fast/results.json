@@ -1,0 +1,11 @@
+{
+ "train paragraphs": 15130,
+ "memory long-book-fast": {
+  "right": 0.5032051282051282,
+  "f1": 0.582288557868309,
+  "em": 0.3782051282051282,
+  "questions": 312,
+  "handoff ms, median": 48.67883200040524
+ },
+ "done": true
+}

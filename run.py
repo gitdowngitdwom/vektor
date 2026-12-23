@@ -41,6 +41,7 @@ def pick_device() -> torch.device:
     if torch.backends.mps.is_available():
         return torch.device("mps")
     if torch.cuda.is_available():
+        torch.set_float32_matmul_precision("high")   # rented cards multiply several times faster this way
         return torch.device("cuda")
     return torch.device("cpu")
 

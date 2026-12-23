@@ -1,0 +1,13 @@
+{
+ "out": "runs/teach-steps",
+ "model": "Q",
+ "what": "steps",
+ "k": 4,
+ "steps": 600,
+ "batch": 8,
+ "lr": 0.03,
+ "n": 400,
+ "fit": 400,
+ "eval_every": 100,
+ "seed": 0
+}

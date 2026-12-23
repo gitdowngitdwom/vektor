@@ -1,0 +1,17 @@
+{
+ "reader": "Q",
+ "out": "runs/review-practice-calm-lfm",
+ "folder": "data/practice",
+ "team": "L",
+ "score_only": false,
+ "memory": "L:Q:runs/calm-lfm/maps-trained.pt",
+ "level": "",
+ "both": false,
+ "prompt": "three",
+ "chars": 4000,
+ "note_tokens": 120,
+ "routes": "memories",
+ "batch": 2,
+ "max_bytes": 80,
+ "cpu": false
+}

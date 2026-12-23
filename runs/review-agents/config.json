@@ -1,0 +1,17 @@
+{
+ "reader": "Q",
+ "out": "runs/review-agents",
+ "folder": "data/agents",
+ "team": "S",
+ "score_only": false,
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "level": "",
+ "both": false,
+ "prompt": "three",
+ "chars": 4000,
+ "note_tokens": 120,
+ "routes": "texts,memories,notes,texts at once,memories at once,notes at once,nothing",
+ "batch": 2,
+ "max_bytes": 80,
+ "cpu": false
+}

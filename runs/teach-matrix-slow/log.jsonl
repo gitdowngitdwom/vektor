@@ -1,0 +1,24 @@
+{"step": 25, "loss": 1.1713, "gradient norm": 20.608, "s_per_step": 3.745}
+{"step": 50, "loss": 1.1925, "gradient norm": 26.608, "s_per_step": 2.624}
+{"step": 75, "loss": 1.1672, "gradient norm": 25.97, "s_per_step": 2.196}
+{"step": 100, "loss": 1.283, "gradient norm": 17.651, "s_per_step": 1.992, "held-out loss": 1.0517, "held-out right": 0.3125}
+{"step": 125, "loss": 1.0723, "gradient norm": 19.211, "s_per_step": 2.012}
+{"step": 150, "loss": 0.9109, "gradient norm": 5.35, "s_per_step": 1.921}
+{"step": 175, "loss": 1.0666, "gradient norm": 21.708, "s_per_step": 1.85}
+{"step": 200, "loss": 1.1653, "gradient norm": 16.759, "s_per_step": 1.803, "held-out loss": 1.0251, "held-out right": 0.2812}
+{"step": 225, "loss": 0.8732, "gradient norm": 9.239, "s_per_step": 1.85}
+{"step": 250, "loss": 0.9244, "gradient norm": 4.841, "s_per_step": 1.808}
+{"step": 275, "loss": 0.9251, "gradient norm": 10.063, "s_per_step": 1.764}
+{"step": 300, "loss": 0.9075, "gradient norm": 6.663, "s_per_step": 1.732, "held-out loss": 0.9154, "held-out right": 0.2969}
+{"step": 325, "loss": 0.8402, "gradient norm": 8.088, "s_per_step": 1.771}
+{"step": 350, "loss": 0.744, "gradient norm": 5.51, "s_per_step": 1.772}
+{"step": 375, "loss": 0.8846, "gradient norm": 6.598, "s_per_step": 1.824}
+{"step": 400, "loss": 0.8078, "gradient norm": 4.744, "s_per_step": 1.818, "held-out loss": 0.8708, "held-out right": 0.3906}
+{"step": 425, "loss": 0.8201, "gradient norm": 4.782, "s_per_step": 1.862}
+{"step": 450, "loss": 0.8008, "gradient norm": 8.927, "s_per_step": 1.88}
+{"step": 475, "loss": 0.7466, "gradient norm": 13.299, "s_per_step": 1.863}
+{"step": 500, "loss": 0.7502, "gradient norm": 7.695, "s_per_step": 1.842, "held-out loss": 0.8308, "held-out right": 0.375}
+{"step": 525, "loss": 0.8062, "gradient norm": 4.947, "s_per_step": 1.89}
+{"step": 550, "loss": 0.7712, "gradient norm": 9.061, "s_per_step": 1.875}
+{"step": 575, "loss": 0.7994, "gradient norm": 6.99, "s_per_step": 1.858}
+{"step": 600, "loss": 0.6714, "gradient norm": 5.575, "s_per_step": 1.839, "held-out loss": 0.8212, "held-out right": 0.3438}

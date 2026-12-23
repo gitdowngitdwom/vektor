@@ -1,0 +1,18 @@
+{
+ "train paragraphs": 15130,
+ "memory soup-big": {
+  "right": 0.6346153846153846,
+  "f1": 0.6252474827418266,
+  "em": 0.3814102564102564,
+  "questions": 312,
+  "handoff ms, median": 55.43555650000087
+ },
+ "memory big-book-0-last": {
+  "right": 0.6121794871794872,
+  "f1": 0.6023598709401876,
+  "em": 0.3717948717948718,
+  "questions": 312,
+  "handoff ms, median": 54.9884805000076
+ },
+ "done": true
+}
