@@ -16,6 +16,9 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
+    ("protocol", "SmolLM2 and Qwen learn a protocol of their own: a memory over 64, 128 or 256 parallel tracks instead of 6,144 numbers per text piece, with noise on the line. 70% on Wikipedia "
+                 "over 128 tracks (our own choice of 128: 49%, all numbers: 77%)", "memory, trained: right"),
+    ("protocol-pulses", "The same with on/off pulses, 512 per text piece, up to 5% of them wrong: 59% on Wikipedia (random pulses: 8%)", "memory, trained: right"),
     ("longer-0", "SmolLM2 to the bigger Qwen, practice on texts of up to 6,500 characters, on a rented GPU. Averaged with a sister run: long texts get better (55 to 63% at eight "
                  "paragraphs), short ones do not. On the review of ten papers 78% right from memory (94% from the texts)", "memory, trained: right"),
     ("big-book-0", "SmolLM2 to the bigger Qwen, second round on a rented GPU: twice the texts, and a dictionary. Averaged with two sister runs: 83% on Wikipedia (from the texts: "
@@ -309,6 +312,9 @@ def main():
         checks = [e for e in entries if "eval" in e or "check" in e]
         metrics = json.loads((d / "metrics.json").read_text()) if (d / "metrics.json").exists() else None
         there = RUNS / {"big-book-0": "squad-soup-big", "longer-0": "length-longer-1"}.get(run, f"squad-{run}") / "results.json"   # trained on a rented card, scored by a run of its own
+        own = {"protocol": "128 tracks, silent line", "protocol-pulses": "512 pulses, silent line"}.get(run)   # protocol.py's tests
+        if own and (d / "results-learned.json").exists():
+            metrics = {"memory, trained: right": json.loads((d / "results-learned.json").read_text())[own]["right"]}
         if metrics is None and ((d / "results.json").exists() or there.exists()):   # cram.py, zip.py: {set or config: {metric: value}}
             res = {"memory, trained": next(v for v in json.loads(there.read_text()).values() if isinstance(v, dict) and "right" in v)} if there.exists() else \
                 json.loads((d / "results.json").read_text())
