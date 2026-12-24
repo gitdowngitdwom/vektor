@@ -1,0 +1,17 @@
+{
+ "out": "runs/library-papers-small-given-128",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "folder": "data/papers",
+ "chars": 800,
+ "sizes": "10",
+ "best": 3,
+ "letters": 10,
+ "ways": "given: memory",
+ "quick": 30,
+ "max_bytes": 80,
+ "scans": "",
+ "line": "runs/protocol/line.pt:128",
+ "db": null,
+ "half": false,
+ "first": 0
+}

@@ -1,0 +1,11 @@
+{
+ "out": "runs/sound-noise",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "tracks": "512",
+ "wave": true,
+ "samples": 1024,
+ "low": 6,
+ "noise": "none,30,20,15,10,5,0",
+ "test": 48,
+ "fit": 400
+}

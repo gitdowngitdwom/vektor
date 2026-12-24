@@ -1,0 +1,12 @@
+{
+ "out": "runs/sound-aac",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "tracks": "256",
+ "wave": true,
+ "samples": 1024,
+ "low": 6,
+ "line": "runs/protocol/line.pt",
+ "noise": "none,aac:128000,aac:64000,aac:32000",
+ "test": 48,
+ "fit": 400
+}

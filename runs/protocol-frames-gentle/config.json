@@ -1,0 +1,21 @@
+{
+ "out": "runs/protocol-frames-gentle",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "asks": "runs/asks/squad-c.pt,runs/asks/abstracts-c0.pt,runs/asks/abstracts-c1.pt,runs/asks/abstracts-c2.pt",
+ "widest": 256,
+ "start": "runs/protocol/line.pt",
+ "pulses": false,
+ "merge": 4,
+ "steps": 1000,
+ "widths": "256",
+ "texts": 4,
+ "rows": 4,
+ "lr": 0.0001,
+ "average": 0.998,
+ "score": false,
+ "fixed": false,
+ "tracks": "32,64,128,256,512",
+ "lines": "none,10,5",
+ "test": 96,
+ "seed": 0
+}

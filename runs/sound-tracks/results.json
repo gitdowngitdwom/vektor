@@ -1,0 +1,34 @@
+{
+ "6144 tracks": {
+  "right": 0.8,
+  "questions": 195
+ },
+ "1024 tracks": {
+  "right": 0.7897435897435897,
+  "questions": 195
+ },
+ "512 tracks": {
+  "right": 0.7538461538461538,
+  "questions": 195
+ },
+ "256 tracks": {
+  "right": 0.6820512820512821,
+  "questions": 195
+ },
+ "128 tracks": {
+  "right": 0.4512820512820513,
+  "questions": 195
+ },
+ "64 tracks": {
+  "right": 0.11282051282051282,
+  "questions": 195
+ },
+ "32 tracks": {
+  "right": 0.06153846153846154,
+  "questions": 195
+ },
+ "16 tracks": {
+  "right": 0.05641025641025641,
+  "questions": 195
+ }
+}

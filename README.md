@@ -46,6 +46,11 @@ questions about details ([the page](page/papers.html): pick a question, see whic
 So a memory is as good as the text for finding, ahead of a quick search for answering, and behind careful reading. What it saves is the big model's reading:
 277 ms per passage on our Mac, against 124 ms for SmolLM2 reading it and handing it over.
 
+**Can it leave the computer?** As a continuous signal, yes. The two models learned a protocol of their own, with noise on the line: 128 parallel tracks do most of the work of
+6,144 numbers per text piece (69.8% on Wikipedia instead of 77.0%; our own choice of 128 tracks: 48.5%). Put on tones, a paragraph is three seconds of sound, and Qwen answers from the sound
+file, even with hiss on it or after the compression of a voice message ([the page](page/thought-page.html): listen to it). A third model can use the same tracks without practice, with
+some loss. On technical papers a line this thin loses more: names and numbers blur.
+
 **What does not work?** Several memories in one view: they mix up who has what, so each question has to go to one memory. Long texts: a memory
 fades faster than reading does, and on the ten papers of the review the bigger Qwen gets 78% from memory and 94% from the text (measured after
 we had seen that review, so not a clean test). Thinking without words. And the small models are tiny: from the text, too, the small Qwen gets
@@ -81,7 +86,7 @@ used the Mac's GPU, one job at a time through `gpu_lock.py`.
 ## What is where
 
 - `*.py`: one script per experiment, each described in its docstring. For real text: `real.py` (maps, training, tests), `asks.py` (the exam
-  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `point.py` (which sentence an answer came
+  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `point.py` (which sentence an answer came
   from), `page.py` (the review as a web page), `cloud.py` (rented GPUs). For the invented cards: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
   `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format

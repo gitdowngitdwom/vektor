@@ -1,0 +1,41 @@
+{"step": 0, "held-out, 256 tracks, 10 dB": 1.2356953835114837}
+{"step": 25, "answer loss": 1.0514, "gradient norm": 4.699, "s_per_step": 3.25}
+{"step": 50, "answer loss": 1.0911, "gradient norm": 4.828, "s_per_step": 2.95}
+{"step": 75, "answer loss": 1.1213, "gradient norm": 4.577, "s_per_step": 2.85}
+{"step": 100, "answer loss": 1.1233, "gradient norm": 5.71, "s_per_step": 2.69}
+{"step": 125, "answer loss": 1.1633, "gradient norm": 3.479, "s_per_step": 2.69}
+{"step": 150, "answer loss": 1.1581, "gradient norm": 4.698, "s_per_step": 2.78}
+{"step": 175, "answer loss": 1.1493, "gradient norm": 4.236, "s_per_step": 2.73}
+{"step": 200, "answer loss": 1.1486, "gradient norm": 7.778, "s_per_step": 2.74}
+{"step": 225, "answer loss": 1.1416, "gradient norm": 4.12, "s_per_step": 2.76}
+{"step": 250, "answer loss": 1.1362, "gradient norm": 4.504, "s_per_step": 2.73}
+{"step": 275, "answer loss": 1.1542, "gradient norm": 4.675, "s_per_step": 2.77}
+{"step": 300, "answer loss": 1.1675, "gradient norm": 6.98, "s_per_step": 2.74}
+{"step": 325, "answer loss": 1.1646, "gradient norm": 4.741, "s_per_step": 2.75}
+{"step": 350, "answer loss": 1.1668, "gradient norm": 5.574, "s_per_step": 2.74}
+{"step": 375, "answer loss": 1.1725, "gradient norm": 4.539, "s_per_step": 2.75}
+{"step": 400, "answer loss": 1.1475, "gradient norm": 5.051, "s_per_step": 2.74}
+{"step": 425, "answer loss": 1.1602, "gradient norm": 4.877, "s_per_step": 2.71}
+{"step": 450, "answer loss": 1.1125, "gradient norm": 4.41, "s_per_step": 2.68}
+{"step": 475, "answer loss": 1.1133, "gradient norm": 4.813, "s_per_step": 2.79}
+{"step": 500, "answer loss": 1.1468, "gradient norm": 5.312, "s_per_step": 2.72, "held-out, 256 tracks, 10 dB": 1.188206598162651}
+{"step": 525, "answer loss": 1.1325, "gradient norm": 5.177, "s_per_step": 2.79}
+{"step": 550, "answer loss": 1.1372, "gradient norm": 4.61, "s_per_step": 2.77}
+{"step": 575, "answer loss": 1.1248, "gradient norm": 9.896, "s_per_step": 2.78}
+{"step": 600, "answer loss": 1.0726, "gradient norm": 3.422, "s_per_step": 2.72}
+{"step": 625, "answer loss": 1.1198, "gradient norm": 6.442, "s_per_step": 2.65}
+{"step": 650, "answer loss": 1.1009, "gradient norm": 4.949, "s_per_step": 2.7}
+{"step": 675, "answer loss": 1.0993, "gradient norm": 5.191, "s_per_step": 2.77}
+{"step": 700, "answer loss": 1.11, "gradient norm": 4.526, "s_per_step": 2.81}
+{"step": 725, "answer loss": 1.0732, "gradient norm": 5.525, "s_per_step": 2.76}
+{"step": 750, "answer loss": 1.0787, "gradient norm": 5.928, "s_per_step": 2.76}
+{"step": 775, "answer loss": 1.0478, "gradient norm": 4.368, "s_per_step": 2.79}
+{"step": 800, "answer loss": 1.0511, "gradient norm": 5.391, "s_per_step": 2.7}
+{"step": 825, "answer loss": 1.0528, "gradient norm": 4.758, "s_per_step": 2.76}
+{"step": 850, "answer loss": 1.0449, "gradient norm": 5.273, "s_per_step": 2.72}
+{"step": 875, "answer loss": 1.0482, "gradient norm": 6.812, "s_per_step": 2.74}
+{"step": 900, "answer loss": 1.0444, "gradient norm": 3.668, "s_per_step": 2.75}
+{"step": 925, "answer loss": 1.0377, "gradient norm": 4.365, "s_per_step": 2.85}
+{"step": 950, "answer loss": 1.0404, "gradient norm": 7.497, "s_per_step": 2.7}
+{"step": 975, "answer loss": 1.0565, "gradient norm": 3.994, "s_per_step": 2.73}
+{"step": 1000, "answer loss": 1.0306, "gradient norm": 6.021, "s_per_step": 2.73, "held-out, 256 tracks, 10 dB": 1.1389163546264172}

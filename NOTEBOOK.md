@@ -2870,6 +2870,76 @@ passage before it, but not where an answer came from (`data/papers/by-meaning.js
 - The page with every question and the shelf lighting up: `page/papers.html` (`shelf_page.py`).
 - `ask.py` puts any question to the ten papers: the search model leaves 30 passages, SmolLM2 reads those, the big Qwen answers from the memories and names paper and section, in 8 to 11 seconds on the Mac.
 
+### A thought as a stream (24 December)
+
+The user's original picture of this project: the output of a language model not as words but as a continuous signal, many parallel flows that carry the information entangled, over whatever carries a
+signal (sound, light, pulses), without human ideas of how information has to be packed. So: what does a memory look like as a signal, and what kind of line does it need?
+
+**How many tracks? (`sound.py`; sound-tracks)** For every piece of the text Qwen gets 6,144 numbers (keys and values of 24 layers). Principal components, fitted once on 400 other paragraphs (every layer's keys and
+every layer's values counting alike), turn them into parallel tracks. 195 SQuAD questions, small Qwen:
+
+| tracks per piece | 6,144 | 1,024 | 512 | 256 | 128 | 64 | 32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| right | 80.0% | 79.0% | 75.4% | 68.2% | 45.1% | 11.3% | 6.2% |
+
+**A thought as a sound (sound-noise).** Each track gets a tone, its number the tone's strength from piece to piece (a lapped cosine transform, as MP3 uses it), and all of them together are one continuous
+wave in an ordinary WAV file. A paragraph of 700 characters lasts 3.2 seconds (512 tracks, 130 Hz to 11 kHz); read aloud it takes about 45. Qwen answers from the file as well as from the tracks themselves (75.4%), and as
+well with hiss 15 or 10 decibels below the signal (76.4, 76.4%); 5 decibels: 65.6%; hiss as loud as the signal: 34.9%.
+
+**Other ways to send it (`stream.py`; stream, stream-steps).** 1,024 tracks, the noise measured within the signal's own band:
+
+| | right |
+| --- | ---: |
+| as continuous values, no noise | 79.0% |
+| noise 20 / 10 / 5 / 0 decibels below the signal | 77.9 / 74.9 / 68.2 / 28.7% |
+| rounded to steps, the digital way: 3,102 / 2,148 / 1,222 / 768 / 533 bits per piece | 78.5 / 76.4 / 74.4 / 74.9 / 65.1% |
+| on/off pulses, each a random mixture of all tracks: 4,096 / 2,048 / 1,024 / 512 per piece | 50.8 / 38.5 / 20.5 / 7.7% |
+| only the slow half / the slow quarter of every track's movement along the text | 30.3 / 8.7% |
+
+- **A thought bears coarse numbers.** On all 404 questions (stream-404): 1,024 tracks 75.7%, with noise 10 dB down 72.3%, rounded to 770 bits per piece 70.8%; all 6,144 numbers, 98,304 bits, 77.0%. So 128 times fewer bits
+  cost 6 points. Transform coding of caches is known (KVTC, ICLR 2026: 20 times less at under a point of loss).
+- **It fades instead of breaking off,** as signals do and files do not.
+- **Continuous is not better than digital by itself.** A line with noise 10 decibels down could carry 1,771 bits per piece with perfect coding; the rounded version needs 768 for the same answers. Continuous wins in
+  simplicity: nothing has to be coded, and a worse line costs some answers and not all.
+- **Plain on/off pulses are a poor code** for it, at least when nobody has learned to use them.
+- **It does not flow between words, it jumps.** A track is only 0.22 to 0.46 like itself one piece later and 0.1 to 0.28 two pieces later. The strongest tracks are the calmest: a slow drift (what it is about), and on top a jump at
+  every piece (which word). Both models learned from words, so their thoughts move in words. A stream that does not has to be learned.
+
+**A protocol of their own (`protocol.py`; protocol, protocol-pulses).** In the fixed code the tracks are what varies most. Now the way onto the line and off it is learned: a frame's 1,024 components times one matrix give K
+tracks, the line adds noise in proportion to the signal's own strength (shouting does not help), a second matrix gives the components back. Both matrices start as the fixed code and train on Qwen's own exam about
+3,008 SQuAD paragraphs and 7,280 study abstracts (behind the line it must bet on every next piece as with the text in hand); both models and SmolLM2's maps stay frozen. Every text in training gets 64, 128 or 256 tracks
+and 3 to 20 dB by lot, so the first tracks learn to carry the most important things. 2,800 steps, 2.2 hours on the Mac; the running mean of the matrices is kept. 404 SQuAD questions, small Qwen:
+
+| tracks per piece | fixed: silent / 10 dB | learned: silent | 10 dB | 5 dB | 0 dB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 64 | 13.6 / 10.1% | **53.7%** | 38.6% | 20.8% | 7.9% |
+| 128 | 48.5 / 32.7% | **69.8%** | 60.6% | 44.8% | 11.6% |
+| 256 | 67.3 / 59.7% | **71.3%** | 66.6% | 59.2% | 24.8% |
+| 512 | 72.0 / 67.1% | | | | |
+| all 6,144 numbers | 77.0% | | | | |
+
+- **Half the tracks for the same answers:** 128 learned against 256 fixed +2.5 points (-2.8 to 7.8), 256 against 512 -0.7 (-4.4 to 2.9). At equal width +40.1 (35.7 to 44.6) with 64 tracks, +21.3 (16.0 to 26.6)
+  with 128, +4.0 (-0.2 to 8.1) with 256.
+- **Two on one line: take turns, do not talk over each other.** A second speaker of the same strength on the same 256 tracks is noise at 0 dB (24.8%); with 128 tracks each both get 69.8%.
+- **Coarser still (`coarse.py`, 195 questions; all numbers: 80.0%).** 128 learned tracks 77.4%, rounded to half a usual swing 72.3% (413 bits per piece), to a whole one 67.2% (289 bits). The fixed code needed 768 bits
+  for 74.9% and 533 for 65.1%.
+- **Learned pulses:** 512 on/off pulses per piece, started from the learned tracks (random mixtures) and trained for 1,200 steps with up to 5% of them wrong: 59.4%, with 2 / 5 / 10% wrong 56.7 / 52.5 / 33.9%. Random mixtures
+  gave 7.7% with 512 and 50.8% with 4,096. So pulses can be learned, too, but 128 continuous tracks stay 10.4 points better (5.7 to 15.0).
+- **As a voice message (sound-aac, 195 questions):** 256 learned tracks as a WAV file 76.9%, after AAC at 128 / 64 / 32 kbit/s 76.4 / 73.3 / 70.8%. The paragraph is then a file of 15 kB.
+- **The thought has an emphasis of its own (`voice.py`).** Energy per word on the line, mean 1: names 1.24, numbers 1.16, other content words 1.15, little words (the, of, was) 0.78, signs 0.75. The fixed code has nearly the
+  same (1.18, 1.16, 1.10, 0.81, 0.93), so nobody learned to raise their voice: it is in SmolLM2's reading.
+- **On hard text a thin line costs much more (library-papers-small-line-128, library-papers-small-given-*).** The ten papers in full, 60 questions about details, every memory sent over the learned line first. Right by
+  the letter, small Qwen: with the right passage given 71.7% over all numbers, 61.7% over 256 learned tracks, 55.0% over 128; when it has to be found among 715 as well, 46.7% and 26.7% (128 tracks; the right passage is found
+  in 56.7 and 41.7%). What blurs are names and numbers: "axial spondyloarthritis" becomes "Axagarites", "Llama-4-Scout" "Llama-4-Score", 97.62% "97.67%". On Wikipedia the same line loses 7 points. The protocol has practised on
+  Wikipedia and study abstracts, and these papers are neither.
+- *Went wrong:* one frame for four pieces of the text (protocol-frames, 512 tracks for all four, learning rate 5e-4): the watched loss rose from 0.62 to 0.95 in 500 steps. Stopped.
+- **Frames that do not follow the words (protocol-frames-gentle).** The same once more, gently: 256 tracks for four pieces together (64 for each at the start, from the learned line), 1,000 steps at 1e-4. 55.2% on a silent line,
+  44.1% with noise 10 dB down. One frame per piece with 64 tracks: 53.7 and 38.6%, so +1.5 (-2.4 to 5.5) and +5.4 (2.9 to 8.0). The fair control takes that away
+  (protocol-control-64): the line with one frame per piece, after the same extra practice, gets 55.7 and 42.1%. Frames against that: -0.5 (-3.7 to 2.8) and +2.0 (-1.1 to 5.1). It was the practice, not the frames. So far the
+  word piece is the natural beat of this stream.
+- **A third model speaks it at once (protocol-lfm, 195 questions).** LFM2 never practised with this protocol; its own maps into Qwen (calm-lfm) give 70.3% over all numbers. Over the tracks learned with SmolLM2 it gets 52.8% with 128
+  and 53.8% with 256, over the fixed ones 21.5 and 37.9%. So the learned tracks are what Qwen needs, whoever speaks. LFM2 loses 17 points where SmolLM2 loses 3: an accent.
+
 **Where the two models cut words differently.** SmolLM2 reads "dextrose" as " de", "xt", "rose", Qwen as " d", "ext", "rose". The answer
 came out as "dehydrated". On SQuAD, where the first piece of the answer differs (28 of 404 answers), SmolLM2's memory gives 32% and the
 text 64%; where the cuts agree 67% and 78%. Every map may now also read the sender at the last piece of the word (`--wide wnear`): the
@@ -3449,6 +3519,14 @@ python3 -I data/papers/make.py
 sh jobs/papers-mac.sh        # library-papers-small, library-papers-big: frozen before the exam existed, run with the library.py of commit 016fe69
 sh jobs/papers-more-mac.sh   # afterwards: searches that hand on 30 or 100 passages; word search for the big reader's shelves of sixty papers
 python3 -I shelf_page.py --runs small=runs/library-papers-small+runs/library-papers-small-more,big=runs/library-papers-big+runs/library-papers-big-more --graded data/papers/by-meaning.json --out page/papers.html
+# 24 December: a thought as a stream (on the Mac)
+python3 -I sound.py --out runs/sound-tracks --tracks 6144,1024,512,256,128,64,32,16 --test 48
+python3 -I stream.py --out runs/stream --test 48
+sh jobs/protocol-mac.sh        # the learned protocol, its tests, pulses, frames (needs the exam: asks.py --kind squad / abstracts, see jobs/)
+sh jobs/protocol-more-mac.sh   # the ten papers over the learned line, gentler frames and their control
+python3 -I coarse.py --line runs/protocol/line.pt --out runs/protocol-coarse
+python3 -I voice.py --line runs/protocol/line.pt:128
+python3 -I thought_page.py --line runs/protocol/line.pt:256 --out page/thought-page.html
 ```
 
 Run everything with `HF_HUB_OFFLINE=1` once both models are downloaded. Each run writes

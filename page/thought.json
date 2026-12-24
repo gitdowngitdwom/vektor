@@ -1,0 +1,120 @@
+{
+ "paragraphs": [
+  {
+   "article": "Amazon_rainforest",
+   "number": 2,
+   "title": "Dust over the Atlantic",
+   "questions": [
+    "What is the name of the satellite that measured the amount of dust?",
+    "How many tons of dust are blown from the Sahara each year?",
+    "How many miles does the dust travels over the Atlantic Ocean?",
+    "How much Saharan dust falls over the Amazon basin each year?",
+    "How much Saharan dust is blown and falls upon the Caribbean Sea each year?"
+   ]
+  },
+  {
+   "article": "Steam_engine",
+   "number": 2,
+   "title": "The first railway journey"
+  },
+  {
+   "article": "Oxygen",
+   "number": 2,
+   "title": "A mouse in new air",
+   "questions": [
+    "What was the occupation of Joseph Priestley?",
+    "What chemical did Priestley use in his experiments on oxygen?",
+    "What did Priestley name the gas his experiment produced?",
+    "In what year did Priestley publish the findings of his experiments?",
+    "What effect did breathing Priestley's discovered gas have on the experiment's mouse?"
+   ]
+  }
+ ],
+ "deck": "SmolLM2, a tiny language model, has just read a paragraph. This is what it passes to Qwen: no words, one continuous sound. Qwen answers questions from the sound alone.",
+ "legend": "256 tones at once, deep ones at the bottom. The redder, the louder. Every piece of a word shapes all of them for 23 thousandths of a second.",
+ "title1": "They learned a protocol of their own",
+ "text1": "Normally Qwen gets 6,144 numbers for every piece of a word. We gave it far fewer parallel tracks: first the ones that looked best to us, then ones the two models worked out by practice. Right answers to 404 questions:",
+ "note1": "The sounds above use 256 learned tracks: 71% right.",
+ "title2": "Sound is only one way to carry it",
+ "text2": "What counts is how much room a medium has for parallel tracks. Over 128 of them, a paragraph would take:",
+ "note2": "Calculated, not measured. The bars are logarithmic: a tenth of the width is about a factor of 12.",
+ "credit": "The paragraphs come from Wikipedia (Amazon rainforest, Steam engine, Oxygen) by way of the SQuAD 2.0 dataset, CC BY-SA 4.0, and so do the questions: five for each paragraph, picked before any answer was seen.",
+ "bars1": [
+  {
+   "name": "64 tracks, chosen by us",
+   "v": 14,
+   "show": "14%"
+  },
+  {
+   "name": "64 tracks, learned",
+   "v": 54,
+   "show": "54%",
+   "ours": true
+  },
+  {
+   "name": "128 tracks, chosen by us",
+   "v": 49,
+   "show": "49%"
+  },
+  {
+   "name": "128 tracks, learned",
+   "v": 70,
+   "show": "70%",
+   "ours": true
+  },
+  {
+   "name": "All 6,144 numbers",
+   "v": 77,
+   "show": "77%"
+  }
+ ],
+ "bars2": [
+  {
+   "name": "Read aloud, for comparison",
+   "v": 96.8,
+   "show": "45 seconds"
+  },
+  {
+   "name": "Sound we can hear",
+   "v": 79.8,
+   "show": "0.6 seconds",
+   "ours": true
+  },
+  {
+   "name": "Ultrasound in the air",
+   "v": 73.1,
+   "show": "0.1 seconds",
+   "ours": true
+  },
+  {
+   "name": "One Wi-Fi channel",
+   "v": 43.2,
+   "show": "56 millionths of a second",
+   "ours": true
+  },
+  {
+   "name": "Light in a glass fibre",
+   "v": 2.7,
+   "show": "2 billionths of a second",
+   "ours": true
+  }
+ ],
+ "means": [
+  [
+   "It works as a signal",
+   "Qwen answers from the wave as well as from the numbers behind it. And it fades like a radio station: some hiss costs some answers, not all of them. Even squeezed like a voice message, it keeps most of them."
+  ],
+  [
+   "The models can make their own code",
+   "Nobody told them which tracks matter. After two hours of practice, 128 tracks did what took 256 of ours. A third model, LFM2, can use the same code without any practice, with an accent: it loses more on the way."
+  ],
+  [
+   "A thought jumps, it doesn’t flow",
+   "From one piece of a word to the next, every track leaps to a new value. Both models learned from words, so their thoughts move in steps of words. Sending four steps in one go was no better so far."
+  ],
+  [
+   "Text is still smaller",
+   "The letters of a paragraph fit into 700 bytes, its sound needs about twenty times that. What the wave saves is work: SmolLM2 doesn’t have to write, and Qwen doesn’t have to read."
+  ]
+ ]
+}

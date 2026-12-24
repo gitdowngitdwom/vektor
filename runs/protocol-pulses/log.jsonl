@@ -1,0 +1,49 @@
+{"step": 0, "held-out, 512 pulses, 2% wrong": 2.1741383839398623}
+{"step": 25, "answer loss": 0.9947, "gradient norm": 1.291, "s_per_step": 3.28}
+{"step": 50, "answer loss": 0.8245, "gradient norm": 1.138, "s_per_step": 2.85}
+{"step": 75, "answer loss": 0.6902, "gradient norm": 0.933, "s_per_step": 2.74}
+{"step": 100, "answer loss": 0.601, "gradient norm": 1.182, "s_per_step": 2.7}
+{"step": 125, "answer loss": 0.5508, "gradient norm": 1.096, "s_per_step": 2.69}
+{"step": 150, "answer loss": 0.5213, "gradient norm": 0.753, "s_per_step": 2.78}
+{"step": 175, "answer loss": 0.5005, "gradient norm": 0.948, "s_per_step": 2.73}
+{"step": 200, "answer loss": 0.495, "gradient norm": 0.985, "s_per_step": 2.75}
+{"step": 225, "answer loss": 0.4803, "gradient norm": 1.154, "s_per_step": 2.98}
+{"step": 250, "answer loss": 0.4694, "gradient norm": 0.861, "s_per_step": 2.93}
+{"step": 275, "answer loss": 0.4619, "gradient norm": 0.871, "s_per_step": 2.95}
+{"step": 300, "answer loss": 0.4514, "gradient norm": 1.095, "s_per_step": 2.89}
+{"step": 325, "answer loss": 0.4455, "gradient norm": 1.124, "s_per_step": 2.93}
+{"step": 350, "answer loss": 0.4415, "gradient norm": 0.876, "s_per_step": 2.93}
+{"step": 375, "answer loss": 0.4382, "gradient norm": 0.782, "s_per_step": 2.91}
+{"step": 400, "answer loss": 0.4398, "gradient norm": 1.242, "s_per_step": 2.88}
+{"step": 425, "answer loss": 0.4352, "gradient norm": 0.936, "s_per_step": 2.71}
+{"step": 450, "answer loss": 0.4251, "gradient norm": 0.814, "s_per_step": 2.67}
+{"step": 475, "answer loss": 0.4242, "gradient norm": 1.134, "s_per_step": 2.79}
+{"step": 500, "answer loss": 0.4324, "gradient norm": 1.067, "s_per_step": 2.72, "held-out, 512 pulses, 2% wrong": 0.8415390085428953}
+{"step": 525, "answer loss": 0.4321, "gradient norm": 1.453, "s_per_step": 2.78}
+{"step": 550, "answer loss": 0.4195, "gradient norm": 0.799, "s_per_step": 2.76}
+{"step": 575, "answer loss": 0.4202, "gradient norm": 1.772, "s_per_step": 2.77}
+{"step": 600, "answer loss": 0.4126, "gradient norm": 0.517, "s_per_step": 2.73}
+{"step": 625, "answer loss": 0.4091, "gradient norm": 0.884, "s_per_step": 2.65}
+{"step": 650, "answer loss": 0.4019, "gradient norm": 0.815, "s_per_step": 2.7}
+{"step": 675, "answer loss": 0.4049, "gradient norm": 0.819, "s_per_step": 2.76}
+{"step": 700, "answer loss": 0.403, "gradient norm": 1.172, "s_per_step": 2.8}
+{"step": 725, "answer loss": 0.393, "gradient norm": 0.679, "s_per_step": 2.75}
+{"step": 750, "answer loss": 0.3931, "gradient norm": 0.882, "s_per_step": 2.76}
+{"step": 775, "answer loss": 0.3845, "gradient norm": 1.249, "s_per_step": 2.78}
+{"step": 800, "answer loss": 0.3843, "gradient norm": 1.079, "s_per_step": 2.69}
+{"step": 825, "answer loss": 0.3884, "gradient norm": 0.675, "s_per_step": 2.75}
+{"step": 850, "answer loss": 0.3838, "gradient norm": 1.04, "s_per_step": 2.72}
+{"step": 875, "answer loss": 0.3713, "gradient norm": 1.126, "s_per_step": 2.73}
+{"step": 900, "answer loss": 0.3792, "gradient norm": 0.696, "s_per_step": 2.75}
+{"step": 925, "answer loss": 0.3724, "gradient norm": 0.62, "s_per_step": 2.83}
+{"step": 950, "answer loss": 0.3653, "gradient norm": 1.451, "s_per_step": 2.69}
+{"step": 975, "answer loss": 0.3769, "gradient norm": 0.994, "s_per_step": 2.73}
+{"step": 1000, "answer loss": 0.3717, "gradient norm": 0.963, "s_per_step": 2.74, "held-out, 512 pulses, 2% wrong": 0.8159833559766412}
+{"step": 1025, "answer loss": 0.3717, "gradient norm": 1.045, "s_per_step": 2.71}
+{"step": 1050, "answer loss": 0.3638, "gradient norm": 1.028, "s_per_step": 2.71}
+{"step": 1075, "answer loss": 0.352, "gradient norm": 0.857, "s_per_step": 2.78}
+{"step": 1100, "answer loss": 0.3521, "gradient norm": 1.004, "s_per_step": 2.74}
+{"step": 1125, "answer loss": 0.3542, "gradient norm": 0.619, "s_per_step": 2.75}
+{"step": 1150, "answer loss": 0.3582, "gradient norm": 1.194, "s_per_step": 2.76}
+{"step": 1175, "answer loss": 0.3576, "gradient norm": 0.884, "s_per_step": 2.72}
+{"step": 1200, "answer loss": 0.365, "gradient norm": 0.795, "s_per_step": 2.75, "held-out, 512 pulses, 2% wrong": 0.7736284416168928}

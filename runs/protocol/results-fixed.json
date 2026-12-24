@@ -1,0 +1,34 @@
+{
+ "64 tracks, silent line": {
+  "right": 0.13613861386138615,
+  "questions": 404
+ },
+ "64 tracks, 10 dB": {
+  "right": 0.10148514851485149,
+  "questions": 404
+ },
+ "128 tracks, silent line": {
+  "right": 0.48514851485148514,
+  "questions": 404
+ },
+ "128 tracks, 10 dB": {
+  "right": 0.32673267326732675,
+  "questions": 404
+ },
+ "256 tracks, silent line": {
+  "right": 0.6732673267326733,
+  "questions": 404
+ },
+ "256 tracks, 10 dB": {
+  "right": 0.5965346534653465,
+  "questions": 404
+ },
+ "512 tracks, silent line": {
+  "right": 0.7202970297029703,
+  "questions": 404
+ },
+ "512 tracks, 10 dB": {
+  "right": 0.6707920792079208,
+  "questions": 404
+ }
+}

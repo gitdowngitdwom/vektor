@@ -1,0 +1,26 @@
+{"step": 0, "held-out, 512 tracks, 10 dB": 0.6244468130171299}
+{"step": 25, "answer loss": 1.0427, "gradient norm": 8.411, "s_per_step": 3.08}
+{"step": 50, "answer loss": 1.1861, "gradient norm": 12.061, "s_per_step": 2.78}
+{"step": 75, "answer loss": 1.3172, "gradient norm": 10.94, "s_per_step": 2.76}
+{"step": 100, "answer loss": 1.4416, "gradient norm": 14.796, "s_per_step": 2.71}
+{"step": 125, "answer loss": 1.5969, "gradient norm": 8.454, "s_per_step": 2.7}
+{"step": 150, "answer loss": 1.7194, "gradient norm": 12.174, "s_per_step": 2.79}
+{"step": 175, "answer loss": 1.773, "gradient norm": 10.2, "s_per_step": 2.74}
+{"step": 200, "answer loss": 1.8435, "gradient norm": 10.583, "s_per_step": 2.77}
+{"step": 225, "answer loss": 1.8831, "gradient norm": 10.123, "s_per_step": 2.78}
+{"step": 250, "answer loss": 1.9089, "gradient norm": 12.853, "s_per_step": 2.82}
+{"step": 275, "answer loss": 1.9431, "gradient norm": 11.999, "s_per_step": 3.03}
+{"step": 300, "answer loss": 1.9525, "gradient norm": 14.549, "s_per_step": 2.91}
+{"step": 325, "answer loss": 1.9438, "gradient norm": 11.549, "s_per_step": 2.92}
+{"step": 350, "answer loss": 1.9825, "gradient norm": 12.724, "s_per_step": 2.91}
+{"step": 375, "answer loss": 2.0301, "gradient norm": 9.698, "s_per_step": 2.92}
+{"step": 400, "answer loss": 1.9965, "gradient norm": 11.197, "s_per_step": 2.94}
+{"step": 425, "answer loss": 1.9804, "gradient norm": 12.56, "s_per_step": 2.9}
+{"step": 450, "answer loss": 1.9163, "gradient norm": 10.74, "s_per_step": 2.87}
+{"step": 475, "answer loss": 1.9035, "gradient norm": 11.167, "s_per_step": 2.98}
+{"step": 500, "answer loss": 1.9387, "gradient norm": 15.78, "s_per_step": 2.91, "held-out, 512 tracks, 10 dB": 0.9463569428771734}
+{"step": 525, "answer loss": 1.9081, "gradient norm": 13.074, "s_per_step": 2.99}
+{"step": 550, "answer loss": 1.851, "gradient norm": 13.428, "s_per_step": 2.98}
+{"step": 575, "answer loss": 1.842, "gradient norm": 18.474, "s_per_step": 2.99}
+{"step": 600, "answer loss": 1.7567, "gradient norm": 8.519, "s_per_step": 2.92}
+{"step": 625, "answer loss": 1.7972, "gradient norm": 13.708, "s_per_step": 2.66}

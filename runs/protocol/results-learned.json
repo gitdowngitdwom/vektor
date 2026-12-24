@@ -1,0 +1,50 @@
+{
+ "64 tracks, silent line": {
+  "right": 0.5371287128712872,
+  "questions": 404
+ },
+ "64 tracks, 10 dB": {
+  "right": 0.38613861386138615,
+  "questions": 404
+ },
+ "64 tracks, 5 dB": {
+  "right": 0.2079207920792079,
+  "questions": 404
+ },
+ "64 tracks, 0 dB": {
+  "right": 0.07920792079207921,
+  "questions": 404
+ },
+ "128 tracks, silent line": {
+  "right": 0.698019801980198,
+  "questions": 404
+ },
+ "128 tracks, 10 dB": {
+  "right": 0.6064356435643564,
+  "questions": 404
+ },
+ "128 tracks, 5 dB": {
+  "right": 0.44801980198019803,
+  "questions": 404
+ },
+ "128 tracks, 0 dB": {
+  "right": 0.11633663366336634,
+  "questions": 404
+ },
+ "256 tracks, silent line": {
+  "right": 0.7128712871287128,
+  "questions": 404
+ },
+ "256 tracks, 10 dB": {
+  "right": 0.6658415841584159,
+  "questions": 404
+ },
+ "256 tracks, 5 dB": {
+  "right": 0.5915841584158416,
+  "questions": 404
+ },
+ "256 tracks, 0 dB": {
+  "right": 0.24752475247524752,
+  "questions": 404
+ }
+}

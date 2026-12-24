@@ -1,0 +1,7 @@
+{
+ "out": "runs/stream-404",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "tracks": 1024,
+ "ways": "plain,noise:10,steps:3",
+ "test": 96
+}

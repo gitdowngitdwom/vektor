@@ -1,0 +1,18 @@
+{
+ "512 pulses, silent line": {
+  "right": 0.594059405940594,
+  "questions": 404
+ },
+ "512 pulses, 2% wrong": {
+  "right": 0.5668316831683168,
+  "questions": 404
+ },
+ "512 pulses, 5% wrong": {
+  "right": 0.5247524752475248,
+  "questions": 404
+ },
+ "512 pulses, 10% wrong": {
+  "right": 0.33910891089108913,
+  "questions": 404
+ }
+}

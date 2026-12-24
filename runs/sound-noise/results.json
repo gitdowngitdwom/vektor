@@ -1,0 +1,37 @@
+{
+ "512 tracks, no noise": {
+  "right": 0.7538461538461538,
+  "questions": 195,
+  "seconds of sound per paragraph": 3.2275736961451247
+ },
+ "512 tracks, 30 dB": {
+  "right": 0.7589743589743589,
+  "questions": 195,
+  "seconds of sound per paragraph": 3.2275736961451247
+ },
+ "512 tracks, 20 dB": {
+  "right": 0.7384615384615385,
+  "questions": 195,
+  "seconds of sound per paragraph": 3.2275736961451247
+ },
+ "512 tracks, 15 dB": {
+  "right": 0.764102564102564,
+  "questions": 195,
+  "seconds of sound per paragraph": 3.2275736961451247
+ },
+ "512 tracks, 10 dB": {
+  "right": 0.764102564102564,
+  "questions": 195,
+  "seconds of sound per paragraph": 3.2275736961451247
+ },
+ "512 tracks, 5 dB": {
+  "right": 0.6564102564102564,
+  "questions": 195,
+  "seconds of sound per paragraph": 3.2275736961451247
+ },
+ "512 tracks, 0 dB": {
+  "right": 0.3487179487179487,
+  "questions": 195,
+  "seconds of sound per paragraph": 3.2275736961451247
+ }
+}

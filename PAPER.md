@@ -18,6 +18,8 @@ Small language models can pass on what they have read without writing text. One 
 
 **Ten papers in full.** SmolLM2 kept a memory of each of their 715 passages. On 60 new questions about details, the bigger Qwen finds the right passage as often with these memories (70%) as by going through the texts (72%). From memory it answers 53%. When a search method picks three passages for it to read, it answers 42 to 48%, when it goes through all the texts 63%, and through 30 passages that a search model picks 67%.
 
+**A thought as a signal.** The memory can also leave the machine as a continuous signal. Over a protocol that the two models learned by practice, with noise on the line, 128 parallel tracks do most of the work of 6,144 numbers per text piece (69.8% instead of 77.0% on Wikipedia). It bears noise, and even the compression of a voice message. On technical papers it loses more.
+
 **Limits.** Two memories in one view confuse who has what, so each question has to go to one of them. A memory fades as its text gets longer. And the small reader gets only half of the review right, from the texts too.
 
 Everything ran on one Mac mini with 16 GB of memory, except the last trainings and tests, which took about 28 dollars of rented GPU time. These are preliminary results, shared to find collaborators.
@@ -437,6 +439,31 @@ The real review had used titles, abstracts and conclusions. Now SmolLM2 read eve
 - **What it saves is reading.** On the Mac the bigger Qwen needs 277 ms to read a passage. SmolLM2 reads it and hands it over in 124 ms, however big the reader is.
 - **By the letter,** the way we had planned to grade, the memories give 47% and 57%, all the texts 50% and 60%.
 
+### A thought as a signal
+
+This project began with a picture: the output of a language model not as words but as a continuous signal, many parallel flows that carry the information together over any medium. So far a memory was handed over inside one machine, 6,144 numbers for every text piece. What does it need on a line: how many parallel tracks, how exact, how much noise does it bear, and can the models learn a better code than the one we choose?
+
+**The line.** 1,024 principal components of Qwen's keys and values (fitted on 400 other paragraphs) carry nearly everything. A code turns them into K tracks, one number per text piece each, the line adds noise, a second matrix turns them back. In the *fixed* code the tracks are the first K components. In the *learned* one both matrices were trained for 2,800 steps on Qwen's own exam, with another number of tracks and another noise for every text; both models and SmolLM2's maps stayed as they were. Right answers to the 404 SQuAD questions, small Qwen:
+
+| Tracks per text piece | Fixed, silent line | Fixed, noise 10 dB below | Learned, silent line | Learned, noise 10 dB below |
+| --- | --- | --- | --- | --- |
+| 64 | 13.6% | 10.1% | 53.7% | 38.6% |
+| 128 | 48.5% | 32.7% | 69.8% | 60.6% |
+| 256 | 67.3% | 59.7% | 71.3% | 66.6% |
+| 512 | 72.0% | 67.1% | | |
+| all 6,144 numbers | 77.0% | | | |
+
+- **A learned protocol needs half the tracks.** 128 learned tracks do as well as 256 fixed ones (+2.5 points, −2.8 to 7.8), 256 as well as 512 (−0.7, −4.4 to 2.9). On a narrow line the difference is everything: +40.1 points at 64 tracks (35.7 to 44.6).
+- **A third model speaks it at once.** LFM2 never practised with this protocol. Over the 128 tracks learned with SmolLM2 it gets 52.8%, over the fixed ones 21.5%, over all numbers 70.3% (195 questions). The learned tracks are what Qwen needs, whoever speaks.
+- **Coarse numbers are enough.** Rounded to whole steps, the 1,024 components need 770 bits per text piece instead of 98,304 and give 70.8%. Rounding the 128 learned tracks costs 5 points at 413 bits and 10 at 289 (195 questions).
+- **It fades instead of breaking off.** With 256 learned tracks: 71.3% on a silent line, 66.6% with noise 10 decibels below the signal, 59.2% at 5, 24.8% with noise as loud as the signal.
+- **It can be a sound.** One tone per track, the number as its strength, gives one continuous wave: 3.2 seconds for a paragraph that takes 45 seconds to read aloud. Qwen answers from the sound file as well as from the tracks. After compression like that of a voice message it answers 73.3% (64 kbit/s) and 70.8% (32 kbit/s) instead of 76.9% (195 questions).
+- **Pulses.** As on/off pulses the thought needs a code of its own. 4,096 random mixtures of the tracks per text piece give 51%, 512 give 8%, and 512 learned ones 59.4% (52.5% with every twentieth pulse wrong). 128 continuous tracks stay 10.4 points ahead of them (5.7 to 15.0).
+- **It jumps, it does not flow.** A track is only 0.2 to 0.5 like itself one text piece later. With only the slow half of every track's movement 30% of the answers are left. Both models learned from words, so their thoughts move in words. One frame for four text pieces, with as many tracks in all, is no better than one frame per piece after the same practice (−0.5 points, −3.7 to 2.8; with noise +2.0, −1.1 to 5.1).
+- **Important words are louder.** Names, numbers and other content words carry about one and a half times the energy of words like "the" and "of", in the fixed code too: the emphasis is in the thought, not in the protocol.
+- **On hard text a thin line costs more.** On the ten full papers with the right passage given, the small Qwen answers 71.7% over all numbers, 61.7% over 256 learned tracks and 55.0% over 128 (by the letter). Names and numbers blur first: "Llama-4-Scout" arrives as "Llama-4-Score".
+- **It is not smaller than text.** The letters of a paragraph fit in 700 bytes. What a memory saves is work, not space: the receiver does not read, the sender does not write.
+
 ## 9. What did not work
 
 Most of what failed failed for one of two reasons: the receiver's states were mapped without training on the task, or two people's facts shared one packet.
@@ -465,6 +492,9 @@ Most of what failed failed for one of two reasons: the receiver's states were ma
 | One long memory for a long text of separate paragraphs | 55.2% at 6,000 characters, 79.2% with one memory per paragraph | The reader gets lost among the places |
 | Reading a long text in one go and cutting its memory afterwards | 73.0%, against 79.2% for reading in pieces | A small model reads worse late in a long text |
 | Choosing between papers by the full probability of the answer | the right paper in 79% instead of 99% | Long right answers lose against short wrong ones |
+| On/off pulses as random mixtures of the tracks | 7.7% with 512 pulses per text piece, 50.8% with 4,096 | A pulse code has to be learned (59.4% with 512) |
+| Two memories on the same tracks at once | 24.8% over 256 tracks, 69.8% with 128 tracks each | Speakers should share a line, not talk over each other |
+| Keeping only the slow part of every track | 30.3% with half of the movement | A thought jumps from word to word |
 
 ## 10. Related work
 
@@ -507,6 +537,9 @@ Section 8 builds on this work:
 - **Practice a model sets itself** is the self-study of [Cartridges](https://arxiv.org/abs/2506.06266) (Eyuboglu et al., ICLR 2026): a model talks with itself about a document, and one small cache for that document is trained until the model says what it says with the document in view. Here the same signal trains maps that write the memory of any text, from another model's reading.
 - **Whole words at their last piece.** Models put the pieces of a word together at its last one ([Kaplan et al.](https://arxiv.org/abs/2410.05864), ICLR 2025), which is why the maps may read ahead to it. HeteroFold and KVPort above pair the pieces of two tokenizers by where they end; where no piece ends at the same place, HeteroFold falls back to the piece before.
 - **Holding a question against every passage** with a language model is zero-shot re-ranking ([Sachan et al.](https://arxiv.org/abs/2204.07496), EMNLP 2022). In section 8 the passages are another model's memories. Cutting a text after reading it is [late chunking](https://arxiv.org/abs/2409.04701) (Günther et al.), which helps search vectors and did not help here.
+- **Do such messages carry anything?** Three audits of 2026 swap a message between models for one about another question ([Zhang and Emu](https://arxiv.org/abs/2607.26773), [Cheng et al.](https://arxiv.org/abs/2608.04893), [Zeng et al.](https://arxiv.org/abs/2612.28783)) and find that untrained channels often carry little. The last one concludes that a channel helps when it was trained for the receiver and the sender knows something the receiver does not. That is the case here: the memory of another paragraph of the same article gives 4 to 6% on SQuAD, the right one 77%.
+- **Smaller caches.** [KVTC](https://arxiv.org/abs/2511.01815) (Staniszewski and Łańcucki, ICLR 2026) stores a model's own cache in about a twentieth of the space with principal components, rounding and packing, at under a point of loss. The fixed code of section 8 works the same way.
+- **Learned codes for noisy lines** send images as analog values that fade with the line instead of breaking off ([Bourtsoulatze et al.](https://arxiv.org/abs/1809.01733)). In a short search we found no one who does this with the memories of language models.
 
 ## 11. Limits
 
@@ -521,7 +554,7 @@ These results come from four models of 0.35 to 1.5 billion parameters. They show
 - **Numbers on the cards are not held out.** The 90 lucky numbers also appear in training cards; cities, colors and words do not. Without the number questions, SmolLM2 gets 79.7% instead of 84.8% from Qwen's memory, and 48.7% instead of 51.0% from the text.
 - **A small card test.** 64 cards give 512 questions per wording, so differences under about 5 points are within noise.
 - **One set of maps per direction.** Ten models would need 90 sets, unless every model learns one shared format; through Qwen's format (section 7), two models that never trained together reach 55.5%, or 62.1% with maps that tolerate errors: more than from text but well below trained maps.
-- **Large payloads.** A memory handoff carries 1.8 MB per card: 71 positions × 14 Qwen depths × 896 numbers in bfloat16. The card itself is 236 bytes of text. Within one machine this is cheap; across a network it would need compressing.
+- **Payloads.** A memory of a card is 1.8 MB as it is: 71 positions × 14 Qwen depths × 896 numbers in bfloat16. The card itself is 236 bytes of text. On real text about 50 to 100 bytes per text piece keep most of it (section 8), still far more than the letters.
 - **One machine.** All models ran in one process on one Mac mini (M4). Times are medians for one text at a time, without batching.
 - **Spelling.** City names that the two tokenizers split differently come out misspelled in 18% of city answers on cards.
 - **Positions.** In the main condition of section 4 SmolLM2 gets one position per piece of its own splitting of the card, which may hint at spelling. The text-free variant removes that hint and gets 82.8%, or 84.8% with maps trained for it, against 83.6%. All of section 8 is text-free.
@@ -531,7 +564,7 @@ These results come from four models of 0.35 to 1.5 billion parameters. They show
 1. **A sender that does more than read.** A larger model reads and works something out, small ones answer from its memory. This is where a memory could beat the text.
 2. **Fewer losses in the answer.** Finding works. With the right passage in hand the bigger reader still loses one answer in six to the memory.
 3. **A sign for when to split a question.**
-4. **Smaller payloads.** Fewer depths, low-rank maps and 8-bit numbers.
+4. **A stream of its own.** The learned protocol still sends one frame for every text piece. The next one should choose its own pace, serve more than two models, and be trained together with the maps.
 
 Where help would make the biggest difference:
 
@@ -690,4 +723,12 @@ python3 -I late.py --out runs/late-4 --memory S:Q:runs/soup-book/maps-trained.pt
 python3 -I review.py --out runs/pieces-practice-small-early --folder data/practice --chars 800 --routes memories,texts --team S --memory S:Q:runs/soup-book/maps-trained.pt
 #   pieces-covid-small-whole, -early: --folder data/covid/dev --chars 4000, 800; pieces-covidtest-small: data/covid/test, 800; pieces-agents-small: data/agents, 800
 python3 -I library.py --out runs/library-small-test --memory S:Q:runs/soup-book/maps-trained.pt --folder data/covid/test   # library-small-dev: data/covid/dev
+# 24 December: a thought as a stream (on the Mac)
+python3 -I sound.py --out runs/sound-tracks --tracks 6144,1024,512,256,128,64,32,16 --test 48
+python3 -I stream.py --out runs/stream --test 48
+sh jobs/protocol-mac.sh        # the learned protocol, its tests, pulses, frames (needs the exam: asks.py --kind squad / abstracts, see jobs/)
+sh jobs/protocol-more-mac.sh   # the ten papers over the learned line, gentler frames and their control
+python3 -I coarse.py --line runs/protocol/line.pt --out runs/protocol-coarse
+python3 -I voice.py --line runs/protocol/line.pt:128
+python3 -I thought_page.py --line runs/protocol/line.pt:256 --out page/thought-page.html
 ```

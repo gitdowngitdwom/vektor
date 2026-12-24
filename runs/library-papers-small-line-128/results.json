@@ -1,0 +1,26 @@
+{
+ "passages": 715,
+ "memories: ms to take in a passage": 114.94327762580991,
+ "memories: minutes for all questions": 20.706028016408286,
+ "10": {
+  "memories": {
+   "right": 0.26666666666666666,
+   "names the paper": 0.9166666666666666,
+   "paper among the best": 0.95,
+   "finds the passage": 0.4166666666666667,
+   "passage among the best": 0.5833333333333334
+  },
+  "given: memory": {
+   "right": 0.55,
+   "names the paper": 1.0,
+   "paper among the best": 1.0,
+   "finds the passage": 1.0,
+   "passage among the best": 1.0,
+   "against memories": [
+    28.3,
+    18.3,
+    38.3
+   ]
+  }
+ }
+}

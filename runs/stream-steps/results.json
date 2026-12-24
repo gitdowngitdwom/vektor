@@ -1,0 +1,70 @@
+{
+ "how alike neighbours are": {
+  "tracks 0 to 4": [
+   0.373,
+   0.209,
+   0.108,
+   0.071
+  ],
+  "tracks 4 to 16": [
+   0.458,
+   0.284,
+   0.17,
+   0.087
+  ],
+  "tracks 16 to 64": [
+   0.28,
+   0.147,
+   0.069,
+   0.025
+  ],
+  "tracks 64 to 256": [
+   0.219,
+   0.106,
+   0.047,
+   0.015
+  ],
+  "tracks 256 to 1024": [
+   0.22,
+   0.109,
+   0.049,
+   0.017
+  ]
+ },
+ "steps:0.5": {
+  "right": 0.7846153846153846,
+  "questions": 195,
+  "bits per piece": 3102.213345101668,
+  "tracks that move": 1024
+ },
+ "steps:1": {
+  "right": 0.764102564102564,
+  "questions": 195,
+  "bits per piece": 2147.571616039802,
+  "tracks that move": 1024
+ },
+ "steps:1.5": {
+  "right": 0.7538461538461538,
+  "questions": 195,
+  "bits per piece": 1600.4704692255386,
+  "tracks that move": 1024
+ },
+ "steps:2": {
+  "right": 0.7435897435897436,
+  "questions": 195,
+  "bits per piece": 1222.1851356340524,
+  "tracks that move": 1024
+ },
+ "steps:3": {
+  "right": 0.7487179487179487,
+  "questions": 195,
+  "bits per piece": 768.2954633160479,
+  "tracks that move": 1024
+ },
+ "steps:4": {
+  "right": 0.6512820512820513,
+  "questions": 195,
+  "bits per piece": 533.2148654532147,
+  "tracks that move": 929
+ }
+}
