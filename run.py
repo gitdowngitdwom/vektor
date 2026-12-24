@@ -43,6 +43,8 @@ def pick_device() -> torch.device:
     if torch.cuda.is_available():
         torch.set_float32_matmul_precision("high")   # rented cards multiply several times faster this way
         return torch.device("cuda")
+    if torch.accelerator.is_available() and torch.accelerator.current_accelerator().type == "tpu":   # Google's TPUs, with pip install torch_tpu
+        return torch.device("tpu")   # they round the factors of matrix products to 8 significant bits; own.py's training bears that (tpu_check.py --round medium)
     return torch.device("cpu")
 
 

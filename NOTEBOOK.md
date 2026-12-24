@@ -2940,6 +2940,28 @@ and 3 to 20 dB by lot, so the first tracks learn to carry the most important thi
 - **A third model speaks it at once (protocol-lfm, 195 questions).** LFM2 never practised with this protocol; its own maps into Qwen (calm-lfm) give 70.3% over all numbers. Over the tracks learned with SmolLM2 it gets 52.8% with 128
   and 53.8% with 256, over the fixed ones 21.5 and 37.9%. So the learned tracks are what Qwen needs, whoever speaks. LFM2 loses 17 points where SmolLM2 loses 3: an accent.
 
+**The same training in one piece, ready for a TPU (`own.py`, `tpu_check.py`; tpu-check).** Google lends its TPUs to researchers, and since October 2026 there is a PyTorch for them
+(TorchTPU, https://github.com/google-pytorch/torch_tpu; it wants torch 2.11, which we have), so our code can stay PyTorch. But a TPU has every operation compiled first, once for
+every new combination of sizes, and our texts come in every length. What that means can be counted on the Mac, over the first 40 steps of the learned protocol:
+
+| | protocol.py, text by text | own.py, in one piece |
+| --- | ---: | ---: |
+| programs to compile after 1 / 10 / 40 steps | 1,229 / 1,966 / 3,381, still growing | 458 / 460 / 462 |
+| times per step the chip has to stop and hand a number back | 13 | 0 (twice every 25 steps) |
+| operations per step | 55,700 | 14,400 |
+| seconds per step on the Mac | 2.75 | 2.70 |
+
+- **What changed:** the texts come in two sizes only (256 or 512 places, filled up where nothing looks), all questions about a text stand in one row, both models' layers are written out as plain
+  arrays, and positions become angles by plain multiplication (inside a matrix product a TPU would turn position 513 into 512). Loss and gradient are protocol.py's to 2 parts in 100,000.
+  The whole step can be handed over as one program (`--compile`; PyTorch takes it apart without a break), so four programs instead of thousands: reading and learning, in two sizes.
+- **Nothing is missing:** the 87 different operations of a step are all in TorchTPU's source code or built from others that are.
+- **The rounding does no harm (`tpu_rounding.py`).** By default a TPU rounds the factors of every matrix product to 8 significant bits. Simulated on the processor, forwards and backwards, for 24 texts:
+  the gradient changes by 2 to 5% of its size and points the same way (cosine at least 0.9989); in the finer way (16 bits) by less than 0.01%.
+- **Not shown yet:** that it runs on a real TPU, and how fast. `tpu_try.py` finds out with made-up maps, and `tpu.ipynb` runs it in a free Colab notebook.
+  Tested as far as it goes without a TPU: from the public copy in an empty folder, with the notebook's own versions (torch 2.15.0), all parts run on the processor.
+- *Two traps on the way:* newer PyTorch versions do not bear our old trick for "processor only" (a replaced `is_available`), and compiled code keeps the 16-bit sender's half results in
+  32 bits, so its loss moves by 0.5% (0.669 instead of 0.665); with a 32-bit sender the two agree to 0.01%. That is the noise floor of SmolLM2's own rounding, not an error.
+
 **Where the two models cut words differently.** SmolLM2 reads "dextrose" as " de", "xt", "rose", Qwen as " d", "ext", "rose". The answer
 came out as "dehydrated". On SQuAD, where the first piece of the answer differs (28 of 404 answers), SmolLM2's memory gives 32% and the
 text 64%; where the cuts agree 67% and 78%. Every map may now also read the sender at the last piece of the word (`--wide wnear`): the

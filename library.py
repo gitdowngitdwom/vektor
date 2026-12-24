@@ -90,7 +90,8 @@ def main():
     p.add_argument("--quick", type=int, default=30, help="how many passages the search model leaves for \"quick\"")
     p.add_argument("--max-bytes", type=int, default=80)
     p.add_argument("--scans", default="", help="a finished run whose scans of the whole shelf to use again (same reader, maps, texts and questions)")
-    p.add_argument("--line", default="", help="a trained line of protocol.py and how many of its tracks (runs/protocol/line.pt:128): every memory goes over it first")
+    p.add_argument("--line", default="", help="a trained line of protocol.py and how many of its tracks (runs/protocol/line.pt:128, or fixed:128 for the untrained one): every memory goes over it first")
+    p.add_argument("--words", type=int, default=0, help="with --line: so many more tracks for the word pieces themselves (see protocol.py)")
     p.add_argument("--db", type=float, default=None, help="with --line: noise on it, this many decibels below the signal")
     p.add_argument("--half", action="store_true", help="the reader in bfloat16 (the bigger one on a Mac)")
     p.add_argument("--first", type=int, default=0, help="only so many questions (a trial)")
@@ -117,18 +118,23 @@ def main():
     sync = torch.mps.synchronize if dev.type == "mps" else torch.cuda.synchronize if dev.type == "cuda" else (lambda: None)
     empty = torch.mps.empty_cache if dev.type == "mps" else (lambda: None)
 
-    line = None
+    line = words_ = None
     if args.line:
-        from protocol import Line
+        from protocol import Line, Words
         from sound import Code
-        line, width = Line(Code(m, [], Path(f"runs/sound-code-{key}.pt")), 0, args.line.split(":")[0]), int(args.line.split(":")[1])
+        trained, width = args.line.split(":")
+        words_ = Words(m, args.words) if args.words else None
+        line = Line(Code(words_.rest if words_ else m, [], Path(f"runs/sound-code-{key}{'-rest' if words_ else ''}.pt")), int(width), None if trained == "fixed" else trained)
+        width = int(width)
 
     def shelve(route, some):
         """Places behind these passages: behind another model's memories of them, or behind the texts."""
         if line and route == "memories":
             with torch.no_grad():
                 for j in some:
-                    m.known[(parts[j]["text"], 0)] = line.split(line.through(line.code.flat(m.translate(m.states(parts[j]["text"]))), width, args.db))
+                    text = parts[j]["text"]
+                    got = line.through(line.code.flat((words_.rest if words_ else m).translate(m.states(text))), width, args.db)
+                    m.known[(text, 0)] = line.split(got + words_.through(text, args.db) if words_ else got)
         got = m.read([[parts[j]["text"]] for j in some], head) if route == "memories" else reader.read([parts[j]["text"] for j in some])
         m.known.clear()
         return got

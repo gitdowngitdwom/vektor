@@ -8,17 +8,53 @@ that the tracks carry what Qwen needs and not what varies most. Everything else 
 Every text in training gets another number of tracks (the first K of them) and another noise, so one protocol serves narrow and wide, quiet and noisy lines, and
 the first tracks learn to carry the most important things. The teacher is Qwen itself, as in asks.py: behind the line it must bet on every next piece as it does with the text.
 
+With --words the word piece itself gets a few tracks of its own. Straight tracks blur names and numbers ("Llama-4-Scout" arrived as "Llama-4-Score"), because
+half an arrow is not a word. So every piece of the sender's vocabulary has a fixed random pattern on these tracks, and the receiver takes the nearest one, exactly;
+the other tracks then only have to carry what the sender thought about it.
+
     python3 -I protocol.py --out runs/protocol --steps 3000
     python3 -I protocol.py --out runs/protocol --score --tracks 32,64,128,256,512 --lines none,10,5
 """
-import argparse, json, math, random, sys, time
+import argparse, copy, json, math, random, sys, time
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from real import grade, load, spread
+from real import BOOK, BOOKS, grade, load, pieces, spread
 from sound import Code
+
+
+class Words:
+    """The word pieces on a few tracks of their own: a fixed random pattern for every piece of the sender's vocabulary (each track equally strong), and at the
+    receiver the piece with the nearest pattern. What a piece alone means for the memory (the maps' dictionary part) then comes from the receiver's own table."""
+
+    def __init__(self, m, n, seed=0):
+        import torch
+        dev, d = m.R.device, m.S.dim
+        self.m, self.n, self.wrong, self.sent = m, n, 0, 0
+        self.table = BOOKS[(id(m.S.tok), False)]
+        self.patterns = torch.randn(len(self.table), n, generator=torch.Generator().manual_seed(seed)).to(dev)
+        self.patterns /= self.patterns.pow(2).mean(1, keepdim=True).sqrt()
+        at = [d * x["depth"].index(BOOK) for x in m.maps]
+        self.part = torch.cat([x["W"][a:a + d] for x, a in zip(m.maps, at)], 1)   # [size, 6144]
+        self.rest = copy.copy(m)   # the same maps without their dictionary part
+        self.rest.maps = [{**x, "W": x["W"].clone()} for x in m.maps]
+        for x, a in zip(self.rest.maps, at):
+            x["W"][a:a + d] = 0
+
+    def through(self, text, db=None):
+        """The dictionary part of the memory of a text, from the pieces as they arrive."""
+        import torch
+        import torch.nn.functional as F
+        ids = torch.tensor(pieces(self.m.S.tok, text)[0], device=self.patterns.device)
+        if db is not None:
+            t = self.patterns[ids]
+            t = t + torch.randn_like(t) * 10 ** (-db / 20)
+            got = (t @ self.patterns.T).argmax(1)   # all patterns are equally long: the nearest is the one that points the same way
+            self.wrong, self.sent, ids = self.wrong + (got != ids).sum().item(), self.sent + len(ids), got
+        x = self.table[ids].float()
+        return F.pad(x, (0, self.part.shape[0] - x.shape[1])) @ self.part
 
 
 class Line:
@@ -101,6 +137,7 @@ def main():
     p.add_argument("--rows", type=int, default=4)
     p.add_argument("--lr", type=float, default=5e-4)
     p.add_argument("--average", type=float, default=0.998)
+    p.add_argument("--words", type=int, default=0, help="so many more tracks for the word pieces themselves, which arrive exactly")
     p.add_argument("--score", action="store_true")
     p.add_argument("--fixed", action="store_true", help="with --score: the principal components, untrained")
     p.add_argument("--tracks", default="32,64,128,256,512")
@@ -118,8 +155,13 @@ def main():
     reader = Reader(key, torch.float32, "three")
     m, = memories(args.memory, {key: reader}).values()
     R, dev = reader.R, reader.R.device
-    code = Code(m, [], Path(f"runs/sound-code-{key}.pt"))
-    flat = lambda text: code.flat(m.translate(m.states(text)))
+    if args.words:
+        words = Words(m, args.words)
+        train = [] if Path(f"runs/sound-code-{key}-rest.pt").exists() else random.Random(3).sample([q["text"] for ps in load("train", 1, 1000).values() for q in ps], 400)
+        code = Code(words.rest, train, Path(f"runs/sound-code-{key}-rest.pt"))
+    else:
+        words, code = None, Code(m, [], Path(f"runs/sound-code-{key}.pt"))
+    flat = lambda text: code.flat((words.rest if words else m).translate(m.states(text)))
 
     if args.score:
         line = Line(code, args.widest, None if args.fixed else out / "line.pt")
@@ -129,13 +171,17 @@ def main():
             for db in args.lines.split(","):
                 got = []
                 for e in test:
+                    noise = None if db == "none" else float(db)
                     with torch.no_grad():
-                        m.known = {("line", 0): line.split(line.through(flat(e["text"]), k, None if db == "none" else float(db)))}
+                        got_ = line.through(flat(e["text"]), k, noise) if k else code.mean.expand(len(pieces(m.S.tok, e["text"])[0]), -1)
+                        m.known = {("line", 0): line.split(got_ + (words.through(e["text"], noise) if words else 0))}
                     place = m.read([["line"]], PROMPTS["one"][0])[0]
                     jobs = write([{"q": q, "gold": gold, "id": qid, "rule": "solo", "team": [(reader, (key, "line"))]} for qid, q, gold in e["qs"]], {(key, "line"): place}, {}, 80, 400)
                     got += [(grade(j["said"], j["gold"])[0], j["id"], j["said"], e["title"]) for j in jobs]
-                name = f"{k} {'pulses' if line.pulses else 'tracks'}{f' for {line.merge} pieces' if line.merge > 1 else ''}, " + ("silent line" if db == "none" else f"{100 * float(db):.0f}% wrong" if line.pulses else f"{db} dB")
+                name = f"{k}{f' + {args.words}' if words else ''} {'pulses' if line.pulses else 'tracks'}{f' for {line.merge} pieces' if line.merge > 1 else ''}, " + ("silent line" if db == "none" else f"{100 * float(db):.0f}% wrong" if line.pulses else f"{db} dB")
                 res[name] = {"right": float(np.mean([g[0] for g in got])), "questions": len(got)}
+                if words and words.sent:
+                    res[name]["pieces that arrive wrong"], words.wrong, words.sent = words.wrong / words.sent, 0, 0
                 rows += [{"way": name, "id": i, "said": s, "right": bool(r), "title": t} for r, i, s, t in got]
                 print(f"  {name}: right {100 * res[name]['right']:.1f}%", flush=True)
                 tag = "fixed" if args.fixed else "learned"
@@ -172,6 +218,9 @@ def main():
             f = flat(e["text"])
             n = len(f)
             f = torch.cat([f, f[-1:].expand(-n % 128, -1)])   # a few sizes only
+            exact = words.through(e["text"], db) if words else 0
+            if words:
+                exact = torch.cat([exact, exact[-1:].expand(len(f) - n, -1)])
         place = torch.arange(H, H + len(f), device=dev)
         seen = torch.cat([torch.ones(H, dtype=torch.bool), torch.arange(len(f)) < n])
         cos, sin = R.model.model.rotary_emb(before[0][0], place[None])
@@ -182,7 +231,7 @@ def main():
             w = max(len(r["ids"]) for r in part)
             w += -w % 32
             torch.manual_seed(noise_seed)   # the same noise for all questions about one text
-            kv, cache = line.split(line.through(f, k, db, learn=scale is not None and c == 0)), DynamicCache()
+            kv, cache = line.split(line.through(f, k, db, learn=scale is not None and c == 0) + exact), DynamicCache()
             for l, (a, b) in enumerate(kv):
                 a, b = (x.view(len(f), G, -1).transpose(0, 1)[None] for x in (a, b))
                 half = a.shape[-1] // 2

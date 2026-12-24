@@ -79,6 +79,9 @@ python3 -I real.py --out runs/real-sq3 --sender S --receiver Q --maps runs/real-
 This gives the first maps for real text (64% on Wikipedia). The appendix of the paper lists every step after that: Qwen's own exam
 (`asks.py`), the long training (`cloud.py` runs it on rented GPUs), the reviews (`review.py`) and the page (`page.py`).
 
+**Other chips.** `own.py` trains the learned protocol in fixed sizes and in one piece, so that it can be compiled as a whole: `--compile inductor` for NVIDIA cards, `--compile tpu` for
+Google's TPUs. It has not run on a TPU yet; [tpu.ipynb](https://colab.research.google.com/github/gitdowngitdwom/vektor/blob/main/tpu.ipynb) tries that in a free Colab notebook and needs nothing else.
+
 Model checkpoints (`*.pt`) are not in the repository, so runs that build on others must go in this order. The
 paper's appendix lists the command behind every result. Runs with `--cpu` use float32 on the CPU; the others
 used the Mac's GPU, one job at a time through `gpu_lock.py`.
@@ -86,7 +89,7 @@ used the Mac's GPU, one job at a time through `gpu_lock.py`.
 ## What is where
 
 - `*.py`: one script per experiment, each described in its docstring. For real text: `real.py` (maps, training, tests), `asks.py` (the exam
-  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `point.py` (which sentence an answer came
+  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `own.py` (the same training in one piece), `tpu_check.py`, `tpu_rounding.py` and `tpu_try.py` (what a TPU needs), `point.py` (which sentence an answer came
   from), `page.py` (the review as a web page), `cloud.py` (rented GPUs). For the invented cards: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
   `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format

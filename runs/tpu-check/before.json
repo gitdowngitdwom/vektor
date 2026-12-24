@@ -1,0 +1,425 @@
+{
+ "script": "protocol.py",
+ "arguments": [
+  "--out",
+  "runs/try",
+  "--steps",
+  "2800",
+  "--widest",
+  "256",
+  "--widths",
+  "64,128,256",
+  "--lr",
+  "8e-4"
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "programs": 1229,
+   "waits": 171,
+   "operations": 377110
+  },
+  {
+   "step": 2,
+   "programs": 1377,
+   "waits": 184,
+   "operations": 432956
+  },
+  {
+   "step": 3,
+   "programs": 1511,
+   "waits": 197,
+   "operations": 488802
+  },
+  {
+   "step": 4,
+   "programs": 1569,
+   "waits": 210,
+   "operations": 544645
+  },
+  {
+   "step": 5,
+   "programs": 1647,
+   "waits": 223,
+   "operations": 600491
+  },
+  {
+   "step": 6,
+   "programs": 1706,
+   "waits": 236,
+   "operations": 656337
+  },
+  {
+   "step": 7,
+   "programs": 1814,
+   "waits": 249,
+   "operations": 712186
+  },
+  {
+   "step": 8,
+   "programs": 1892,
+   "waits": 262,
+   "operations": 768035
+  },
+  {
+   "step": 9,
+   "programs": 1922,
+   "waits": 275,
+   "operations": 823884
+  },
+  {
+   "step": 10,
+   "programs": 1966,
+   "waits": 288,
+   "operations": 879733
+  },
+  {
+   "step": 11,
+   "programs": 2061,
+   "waits": 301,
+   "operations": 935579
+  },
+  {
+   "step": 12,
+   "programs": 2092,
+   "waits": 314,
+   "operations": 991425
+  },
+  {
+   "step": 13,
+   "programs": 2151,
+   "waits": 327,
+   "operations": 1047268
+  },
+  {
+   "step": 14,
+   "programs": 2196,
+   "waits": 340,
+   "operations": 1103120
+  },
+  {
+   "step": 15,
+   "programs": 2275,
+   "waits": 353,
+   "operations": 1158972
+  },
+  {
+   "step": 16,
+   "programs": 2305,
+   "waits": 366,
+   "operations": 1214818
+  },
+  {
+   "step": 17,
+   "programs": 2365,
+   "waits": 379,
+   "operations": 1270670
+  },
+  {
+   "step": 18,
+   "programs": 2425,
+   "waits": 392,
+   "operations": 1326519
+  },
+  {
+   "step": 19,
+   "programs": 2455,
+   "waits": 405,
+   "operations": 1382362
+  },
+  {
+   "step": 20,
+   "programs": 2499,
+   "waits": 418,
+   "operations": 1438214
+  },
+  {
+   "step": 21,
+   "programs": 2544,
+   "waits": 431,
+   "operations": 1494066
+  },
+  {
+   "step": 22,
+   "programs": 2574,
+   "waits": 444,
+   "operations": 1549918
+  },
+  {
+   "step": 23,
+   "programs": 2633,
+   "waits": 457,
+   "operations": 1605770
+  },
+  {
+   "step": 24,
+   "programs": 2678,
+   "waits": 470,
+   "operations": 1661619
+  },
+  {
+   "step": 25,
+   "programs": 2723,
+   "waits": 483,
+   "operations": 1717468
+  },
+  {
+   "step": 26,
+   "programs": 2768,
+   "waits": 496,
+   "operations": 1773314
+  },
+  {
+   "step": 27,
+   "programs": 2811,
+   "waits": 509,
+   "operations": 1829157
+  },
+  {
+   "step": 28,
+   "programs": 2871,
+   "waits": 522,
+   "operations": 1885006
+  },
+  {
+   "step": 29,
+   "programs": 2900,
+   "waits": 535,
+   "operations": 1940852
+  },
+  {
+   "step": 30,
+   "programs": 2944,
+   "waits": 547,
+   "operations": 1990972
+  },
+  {
+   "step": 31,
+   "programs": 2958,
+   "waits": 560,
+   "operations": 2046821
+  },
+  {
+   "step": 32,
+   "programs": 3003,
+   "waits": 573,
+   "operations": 2102670
+  },
+  {
+   "step": 33,
+   "programs": 3033,
+   "waits": 586,
+   "operations": 2158513
+  },
+  {
+   "step": 34,
+   "programs": 3092,
+   "waits": 599,
+   "operations": 2214362
+  },
+  {
+   "step": 35,
+   "programs": 3135,
+   "waits": 612,
+   "operations": 2270211
+  },
+  {
+   "step": 36,
+   "programs": 3165,
+   "waits": 625,
+   "operations": 2326057
+  },
+  {
+   "step": 37,
+   "programs": 3261,
+   "waits": 638,
+   "operations": 2381909
+  },
+  {
+   "step": 38,
+   "programs": 3291,
+   "waits": 651,
+   "operations": 2437758
+  },
+  {
+   "step": 39,
+   "programs": 3336,
+   "waits": 664,
+   "operations": 2493607
+  },
+  {
+   "step": 40,
+   "programs": 3381,
+   "waits": 677,
+   "operations": 2549459
+  }
+ ],
+ "missing": {},
+ "programs by operation": {
+  "cat": 793,
+  "index.Tensor": 417,
+  "mm": 336,
+  "add.Tensor": 281,
+  "arange.start": 259,
+  "mul.Tensor": 196,
+  "native_layer_norm": 138,
+  "constant_pad_nd": 137,
+  "linear": 86,
+  "bmm": 56,
+  "pow.Tensor_Scalar": 53,
+  "neg": 51,
+  "div.Tensor": 38,
+  "slice_backward": 37,
+  "mul.Scalar": 30,
+  "sub.Tensor": 29,
+  "_scaled_dot_product_attention_math_for_mps": 26,
+  "sum": 22,
+  "cos": 21,
+  "sin": 21,
+  "embedding": 20,
+  "mean.dim": 20,
+  "rsqrt": 20,
+  "silu": 20,
+  "sum.dim_IntList": 20,
+  "arange": 18,
+  "mean": 17,
+  "ne.Scalar": 17,
+  "cumsum": 17,
+  "div.Scalar": 15,
+  "var.correction": 13,
+  "empty.memory_format": 12,
+  "uniform_": 12,
+  "linear_backward": 11,
+  "_safe_softmax": 10,
+  "_softmax_backward_data": 10,
+  "new_zeros": 9,
+  "clamp": 7,
+  "xlogy.Tensor": 6,
+  "add_.Tensor": 6,
+  "index_put": 5,
+  "mul_.Tensor": 4,
+  "sqrt": 3,
+  "_log_softmax": 3,
+  "gather": 3,
+  "rsub.Scalar": 3,
+  "exp": 3,
+  "log": 3,
+  "copy_": 3,
+  "ge.Scalar": 3,
+  "where.self": 3,
+  "scatter_add": 3,
+  "_log_softmax_backward_data": 3,
+  "linalg_vector_norm": 3,
+  "normal_": 2,
+  "ones": 2,
+  "pow.Scalar": 2,
+  "reciprocal": 2,
+  "norm.ScalarOpt_dim": 2,
+  "silu_backward": 2,
+  "zeros_like": 2,
+  "lerp_.Scalar": 2,
+  "addcmul_": 2,
+  "addcdiv_": 2,
+  "arange.start_step": 1,
+  "fill_.Scalar": 1,
+  "index_add_": 1,
+  "eq.Scalar": 1,
+  "all": 1,
+  "ones_like": 1,
+  "scalar_tensor": 1,
+  "zeros": 1,
+  "stack": 1
+ },
+ "seen": {
+  "mul.Tensor": 315581,
+  "slice.Tensor": 253759,
+  "add.Tensor": 230730,
+  "view": 186135,
+  "transpose.int": 177908,
+  "linear": 116895,
+  "cat": 114807,
+  "expand": 103531,
+  "clone": 102562,
+  "unsqueeze": 90446,
+  "_unsafe_view": 88699,
+  "neg": 66527,
+  "pow.Tensor_Scalar": 65263,
+  "mul.Scalar": 61567,
+  "slice_backward": 60826,
+  "linear_backward": 52954,
+  "detach": 49512,
+  "sum.dim_IntList": 47181,
+  "bmm": 46449,
+  "_to_copy": 43904,
+  "mean.dim": 33904,
+  "rsqrt": 33904,
+  "squeeze.dim": 30624,
+  "lift_fresh": 22463,
+  "silu": 16640,
+  "div.Scalar": 15631,
+  "zeros": 15312,
+  "index.Tensor": 14352,
+  "select.int": 13729,
+  "native_layer_norm": 13521,
+  "_scaled_dot_product_attention_math_for_mps": 8984,
+  "mm": 7928,
+  "_safe_softmax": 7656,
+  "silu_backward": 7656,
+  "_softmax_backward_data": 7656,
+  "div.Tensor": 4078,
+  "sub.Tensor": 1661,
+  "t": 1276,
+  "clamp": 870,
+  "cos": 832,
+  "sin": 832,
+  "rsub.Scalar": 830,
+  "xlogy.Tensor": 830,
+  "sum": 748,
+  "add_.Tensor": 716,
+  "new_zeros": 639,
+  "embedding": 624,
+  "arange.start": 623,
+  "sqrt": 495,
+  "empty.memory_format": 468,
+  "uniform_": 466,
+  "mean": 417,
+  "randn_like": 415,
+  "permute": 415,
+  "split.Tensor": 415,
+  "_log_softmax": 415,
+  "gather": 415,
+  "exp": 415,
+  "log": 415,
+  "alias": 343,
+  "ones_like": 319,
+  "scalar_tensor": 319,
+  "ge.Scalar": 319,
+  "where.self": 319,
+  "scatter_add": 319,
+  "_log_softmax_backward_data": 319,
+  "index_put": 319,
+  "mul_.Tensor": 238,
+  "arange": 209,
+  "ne.Scalar": 208,
+  "cumsum": 208,
+  "eq.Scalar": 208,
+  "all": 208,
+  "constant_pad_nd": 208,
+  "var.correction": 160,
+  "copy_": 160,
+  "linalg_vector_norm": 120,
+  "ones": 114,
+  "lerp_.Scalar": 80,
+  "addcmul_": 80,
+  "addcdiv_": 80,
+  "reciprocal": 42,
+  "stack": 40,
+  "zeros_like": 4,
+  "normal_": 2,
+  "arange.start_step": 2,
+  "pow.Scalar": 2,
+  "norm.ScalarOpt_dim": 2,
+  "fill_.Scalar": 1,
+  "index_add_": 1
+ }
+}

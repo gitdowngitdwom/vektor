@@ -30,5 +30,6 @@ data/papers/*
 !data/papers/questions.json
 !data/papers/by-meaning.json
 !data/papers/page.json
+!data/tpu-ops.json
 .gpu.*
 .DS_Store

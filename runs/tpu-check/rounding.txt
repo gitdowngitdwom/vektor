@@ -1,0 +1,12 @@
+fresh squad loss 1.2946 {'high': (1e-05, '5.7e-05', 1.00012), 'medium': (0.00304, '3.6e-02', 0.99953)}
+fresh abstracts loss 1.7748 {'high': (-1e-05, '5.5e-05', 1.00007), 'medium': (0.0023, '4.2e-02', 0.99918)}
+fresh squad loss 1.6379 {'high': (0.0, '3.4e-05', 1.00017), 'medium': (-8e-05, '2.1e-02', 0.99995)}
+fresh abstracts loss 1.5093 {'high': (-0.0, '3.1e-05', 1.0001), 'medium': (0.00195, '4.2e-02', 0.9993)}
+fresh squad loss 1.172 {'high': (1e-05, '4.5e-05', 1.0001), 'medium': (-0.00301, '3.1e-02', 0.99962)}
+fresh abstracts loss 1.2399 {'high': (-0.0, '4.8e-05', 1.00008), 'medium': (0.00662, '2.5e-02', 0.99977)}
+runs/protocol/line.pt squad loss 0.8628 {'high': (-0.0, '7.7e-05', 1.00013), 'medium': (0.00156, '3.4e-02', 0.99955)}
+runs/protocol/line.pt abstracts loss 0.6471 {'high': (0.0, '4.3e-05', 1.00008), 'medium': (-0.00284, '2.7e-02', 0.99973)}
+runs/protocol/line.pt squad loss 1.3493 {'high': (-1e-05, '4.7e-05', 1.00007), 'medium': (-0.00227, '3.4e-02', 0.99954)}
+runs/protocol/line.pt abstracts loss 0.5723 {'high': (-0.0, '5.8e-05', 1.00008), 'medium': (-0.00222, '3.7e-02', 0.9995)}
+runs/protocol/line.pt squad loss 0.7263 {'high': (-0.0, '4.6e-05', 1.00009), 'medium': (-0.0058, '3.9e-02', 0.99947)}
+runs/protocol/line.pt abstracts loss 0.4941 {'high': (0.0, '5.4e-05', 1.00009), 'medium': (-0.00264, '5.1e-02', 0.99888)}
