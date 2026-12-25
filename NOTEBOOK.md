@@ -3248,6 +3248,88 @@ fitted, and looks for their words elsewhere by itself, near a place and anywhere
 - Where the right text was found (57.3%), 57.0% are right, elsewhere 3.1%. With the right text in hand the second thought's places bring as much as reading all of it (-0.3, -4.7 to 4.0). What is left to gain lies in finding, and in a reader of half a billion parameters.
 - An example: "Elle Royal's video 'What Can I Say' went viral after she was featured as 'Female Artist of the Week' by a video blog founded in what year?" The first thought brings places from "Elle Royal", the second one goes from there to "WorldStarHipHop". 2005, right.
 
+**Asking until it knows (`turns.py`, `bring.py`; turns-signal, turns-bare, turns-what).** So far I prescribed how many thoughts a question gets. Now one-step questions (SQuAD) and two-step ones (HotpotQA) lie in one pile about one library, 12,000 to practise on, and the reader is to notice by itself whether what came back is
+enough.
+
+*First attempt: a success that was none.* After the first thought, one direction in Qwen's state behind the places that came back was to say "enough" or "ask on". On 600 test questions it was right in 96.7%, and with it Qwen gave 50.0% right answers, against 50.2% when it was told what each question needs (always
+one thought 40.7%, always two 24.5%). It looked finished. The control: the same direction learned from the question alone, before anything has come back, is right in 97.1% of the practice questions (behind the places 98.0%). The two kinds of questions come from two collections, and their style gives them away. Where the
+first thought had brought a wrong text, Qwen still said "enough" in 90% of the one-step questions; where it had happened to bring the answer to a two-step question right away, it said "not enough" in 95%. It had noticed what kind of question it was, and nothing about what it knew.
+
+*So every question is learned from behind several texts:* the right one, the one that only leads on, and the ones that the request itself would have brought by mistake (2,000 questions, 8,000 looks). Now the style of a question says nothing, by construction: from the question alone the right text is above a wrong one in
+50.0%. The reader's state says one of three things: this is enough; it leads on (a second thought starts from here); neither (the next best text, please). It is three straight directions in the state at the question's last piece, nothing else; bent paths on the same states were no better.
+
+*What has to come back so that the reader notices? (turns-what: the same questions and the same texts of the first turn, different things in front of Qwen; 400 questions that nothing was learned from)*
+
+| in front of the reader | the right text above a wrong one: one step | two steps | loss |
+| --- | ---: | ---: | ---: |
+| the 20% of the places that it asks for | 84.8% | 79.7% | 0.671 |
+| their words as text | 85.2% | 82.4% | 0.625 |
+| 40% | 93.3% | 87.6% | 0.518 |
+| **the 20% and the text's first 12 places** | **90.0%** | **96.1%** | **0.484** |
+| the same as text | 92.4% | 97.4% | 0.451 |
+| the whole text as a signal | 96.7% | 96.7% | 0.383 |
+| the whole text, read by Qwen | 96.7% | 98.0% | 0.327 |
+
+A text has to introduce itself. The places that fit best were chosen because they fit, those of a wrong text, too; what is missing is whom or what the text is about, and that stands at its beginning. Twelve places more (a paragraph has about 150) are worth more than twice as many of the best fitting ones. So they always
+come along now.
+
+*The search.* The reader's beliefs lie on rankings. At first all of it lies on the ranking of the first thought; when a look says "this leads on", so much of it goes to the ranking of the second thought from there, and as much as it says "neither" stays with the texts that are left. The next look goes wherever the
+belief is greatest. When the belief in "enough" passes a half, Qwen answers; if it never does, it answers from the look that came closest. What the state says and how sure the search was are weighed with a dozen numbers learned on the 400 watched questions.
+
+*And for the answer (the same 400 practice questions with their right texts given, signal and words in two views):* 72.0% right from 30% of the places, **77.0% with the first twelve besides** (+5.0, 2.8 to 7.5); from 20% and the first twelve 70.5%; with both texts of a two-step question in front, 74.5%; Qwen reading the
+last text itself 72.0%, both texts 68.2%. So the introduction comes along for the answer, too. (Practice paragraphs flatter the maps, which were trained on articles of this half of SQuAD.)
+
+*Practice: how often it settles on the right text (400 watched questions among 6,825 texts, at most six looks, answering at a belief of 50%)*
+
+| | found | one step | two steps | looks | when it says "enough", right |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| thoughts, only the 20% asked for (turns-bare) | 73.5% | 79.2% | 67.4% | 2.9 | 82.9% |
+| **thoughts, and every text introduces itself** | **77.2%** | 84.5% | 69.4% | 2.6 | 87.0% |
+| the rival: bge finds whole texts, Qwen reads them | 88.2% | 91.8% | 84.5% | 2.2 | 92.5% |
+
+The rival does everything the same with text: the search model finds texts by the question, then by the question with what was found; the reader reads them in full; three directions in its state are learned from the same number of questions. What the state and the search say together is right about 86.5% of the looks without
+introductions, 89.2% with them, 88.0% for the rival; the state alone 80.4 / 83.6 / 85.0%, the search alone 78.9 / 79.6 / 74.0%. Each knows something that the other does not.
+
+*The test (300 questions of either kind, the ones of the second thought and new one-step ones from SQuAD's other half; one library of 3,842 texts; settings as practice chose them):*
+
+| | right | one step | two steps | settled on the right text | looks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| with text: bge finds one, Qwen reads it | 35.7% | 60.7% | 10.7% | 44.7% | 1 |
+| with text, the usual way: the best three / five at once | 41.7 / 41.3% | 60.7 / 56.0% | 22.7 / 26.7% | (among them 70.0 / 80.3%) | 1 |
+| one thought for every question | 41.0% | 65.7% | 16.3% | 50.0% | 1 |
+| one or two thoughts, going by the style of the question | 47.7% | 63.0% | 32.3% | 63.3% | 1.5 |
+| one or two thoughts, told which | 50.0% | 65.7% | 34.3% | 66.2% | 1.5 |
+| **thoughts, until it knows** | **52.2%** | **69.3%** | **35.0%** | **67.5%** | 2.6 |
+| with text, one or two steps, told which | 44.8% | 60.7% | 29.0% | 60.5% | 1.5 |
+| **with text, until it knows** | **56.8%** | **68.3%** | **45.3%** | **78.0%** | 2.9 |
+| the right texts given, places of them / read | 70.2 / 68.8% | 79.0 / 78.7% | 61.3 / 59.0% | | |
+
+- **Noticing for itself is worth more than being told** how many steps a question takes (+2.2, -0.3 to 4.7: likely), and more than guessing it from the question (+4.5, 2.0 to 7.2). Against one thought for everything it is +11.2 (7.3 to 15.0), against the usual three texts at once +10.5 (6.2 to 15.0).
+- **But the rival with the same ability is ahead:** -4.7 (-9.0 to -0.3). On one-step questions the two are level (+1.0, -5.0 to 7.0), on two-step ones thoughts are 10.3 points behind (4.0 to 16.7). Told how many steps to take, thoughts had been ahead of text (50.0 against 44.8%): text gains 12 points from noticing for itself, thoughts 2.
+  Why, the next table shows.
+- **What Qwen takes in:** 104 places of memory per question, against 363 pieces of text. No word goes out in either direction until the answer, where the words of the places come along.
+- **It knows how sure it is.** Where it says "enough" (79.0% of the questions) 59.9% of the answers are right, elsewhere 23.0% (text: 65.0 and 36.1%).
+- For text alone this is a finding of its own: the same small search model and the same small reader give 41.7% with the best three texts in view, and 56.8% if the reader looks at one text at a time and three learned directions in its state say when to stop and from where to go on.
+
+*Why the second turn is weak (turns-what): behind the first text that leads on, is this the right second one? The same questions and texts, 214 pairs of a right one and a wrong one:*
+
+| in front of the reader | the right second text above a wrong one | loss |
+| --- | ---: | ---: |
+| both texts, 20% and the first twelve places of each, as a signal | 82.7% | 0.653 |
+| the second text alone, the same | 83.6% | 0.614 |
+| both, 40% of the second | 85.0% | 0.578 |
+| both, all of both | 86.0% | 0.519 |
+| **the words of the 20% and the first twelve of each** | **94.4%** | 0.449 |
+| the second text alone, read by Qwen | 93.5% | 0.338 |
+| both texts, read | 98.1% | 0.287 |
+
+More signal hardly helps, a few dozen words do. The first turn asks whether a text is about what the question asks about; there the signal is as good as words. The second one asks whether this is the one whom the first text named, and that hangs on letters. A signal carries what a name means, not how it is written:
+the weakness that the requests lost with spelling is still there in what comes back. For the answer the words of the places have come along all the time. Next they will come along for judging, too.
+
+Close to this: a small network on a model's states while it writes decides about another search (Probing-RAG, https://arxiv.org/abs/2410.13339), and LAnR (https://arxiv.org/abs/2604.17866) has a head that says stop once all texts are there; both within one model, with text coming back. HALT (https://arxiv.org/abs/2608.02009) checks claim by claim
+with a second model. Adaptive-RAG (https://arxiv.org/abs/2403.14403) sorts questions before anything is read; where none of its strategies answers one, its label is the collection that the question comes from, which is the trap above.
+
+
 Known within one model: heads that point at the answer decide which part of a long context is kept (CompressKV, https://arxiv.org/abs/2508.02401), a coarse pass first and a selection later (RocketKV, https://arxiv.org/abs/2502.14051), coarse bits first and
 finer ones after them for all of the memory (Lynx, https://www.alphaxiv.org/abs/2607.01831). Where models hand each other memories, the sender decides what to send (KVComm, https://arxiv.org/abs/2510.03346; SelectKV, https://arxiv.org/abs/2610.37779) or all of it
 crosses (Lee et al., https://arxiv.org/abs/2607.28979). A question that looks for places instead of texts is phrase retrieval (Seo et al., https://arxiv.org/abs/1804.07726; Lee et al., https://arxiv.org/abs/2012.12624), and one short vector for every piece of the question comes from

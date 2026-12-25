@@ -1,0 +1,51 @@
+{
+ "questions": 600,
+ "texts": 3842,
+ "finds": {
+  "one thought, straight for the answer: the text with the answer first": {
+   "1 step": 0.7733333333333333,
+   "2 steps": 0.22666666666666666
+  },
+  "the first thought: the text to start from first": {
+   "1 step": 0.8,
+   "2 steps": 0.6733333333333333
+  },
+  "the second thought: the text with the answer first": {
+   "1 step": 0.04,
+   "2 steps": 0.5233333333333333
+  }
+ },
+ "right": {
+  "always one thought, straight for the answer": {
+   "all": 0.4066666666666667,
+   "1 step": 0.6666666666666666,
+   "2 steps": 0.14666666666666667
+  },
+  "always the first thought only": {
+   "all": 0.365,
+   "1 step": 0.6633333333333333,
+   "2 steps": 0.06666666666666667
+  },
+  "always two thoughts": {
+   "all": 0.245,
+   "1 step": 0.15,
+   "2 steps": 0.34
+  },
+  "as many as the reader thinks it takes": {
+   "all": 0.5,
+   "1 step": 0.6633333333333333,
+   "2 steps": 0.33666666666666667
+  },
+  "as many as it really takes (told)": {
+   "all": 0.5016666666666667,
+   "1 step": 0.6633333333333333,
+   "2 steps": 0.34
+  }
+ },
+ "is it enough": {
+  "right": 0.9666666666666667,
+  "right where the first thought found the right text": 0.9864253393665159,
+  "says enough, 1 step": 0.98,
+  "says enough, 2 steps": 0.04666666666666667
+ }
+}

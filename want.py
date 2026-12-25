@@ -117,6 +117,17 @@ def roomy(k, device, step=64):
     return x.to(device), (torch.arange(x.shape[1]) < len(k))[None].to(device)
 
 
+def around(fit):
+    """The best fit within 4 and within 16 places (AROUND) of every place [..., places]: each from the narrower one before, moved to and fro. The same as a running maximum over 9 and 33 places,
+    only much faster."""
+    import torch
+    both = lambda x, by: torch.maximum(x[..., :-2 * by], x[..., 2 * by:])
+    x = torch.nn.functional.pad(fit, (16, 16), value=-1e4)
+    x = torch.maximum(both(x, 1), x[..., 1:-1])   # within one place
+    x = torch.maximum(both(x, 3), x[..., 3:-3])   # within four
+    return x[..., 12:-12], both(both(x, 4), 8)
+
+
 NAMES = ("q", "k", "warm", "v", "f", "g", "loud", "mean", "axes", "a", "b", "h", "back")
 
 
@@ -131,13 +142,14 @@ class Want:
         import torch
         if path:
             z = torch.load(path)
-            self.heads, self.free, names = z["heads"], z.get("free", False), [n for n in NAMES if n in z]
+            self.heads, self.free, self.intro, names = z["heads"], z.get("free", False), z.get("intro", 0), [n for n in NAMES if n in z]
             for n in names:
                 setattr(self, n, z[n].to(device))
         else:
             r = torch.Generator().manual_seed(seed)
             some = lambda a, b: (torch.randn(a, b, generator=r) / math.sqrt(a)).to(device).requires_grad_()
             self.heads, self.free, self.q, self.k = heads, axes is not None, some(size, numbers), some((2 * near + 1) * WIDE, numbers)   # free: it needs nothing but the question
+            self.intro = 0   # so many first places of a text stood before the reader when it learned to go on from there (second.py)
             self.warm = torch.tensor([0.0, 1.0 if heads else 0.0], device=device, requires_grad=True)   # how sharply it tells places apart, how far it goes by the pointing heads
             if words:
                 self.v, self.f, self.g = some(MIND, words), some(WIDE, words), torch.zeros(MIND, device=device, requires_grad=True)   # a piece's vector, a place's, how much a piece counts
@@ -171,7 +183,7 @@ class Want:
 
     def save(self, path):
         import torch
-        torch.save({n: getattr(self, n).detach().cpu() for n in NAMES if hasattr(self, n)} | {"heads": self.heads, "free": self.free, "depths": DEPTHS}, path)
+        torch.save({n: getattr(self, n).detach().cpu() for n in NAMES if hasattr(self, n)} | {"heads": self.heads, "free": self.free, "intro": self.intro, "depths": DEPTHS}, path)
 
     def __call__(self, *a, **b):
         """The places' shares of a request, as logarithms; see score."""
@@ -276,10 +288,12 @@ class Want:
     def fits(self, m, words, shelf, also=None):
         """How well the best place of every memory on a shelf fits every question [questions, memories]: what score says, for all of them at once."""
         import torch
-        import torch.nn.functional as F
         if len(m) > 8:   # a few questions at a time: all pieces against all places take room
             cut = lambda z, c: None if z is None else tuple(x[c:c + 8] for x in z)
             return torch.cat([self.fits(m[c:c + 8], cut(words, c), shelf, cut(also, c)) for c in range(0, len(m), 8)])
+        if words is not None:   # pieces that no question of these has need no comparing
+            far = int(words[1].amax(0).nonzero().max()) + 1 if words[1].any() else 1
+            words = tuple(x[:, :far + -far % 8] for x in words)
         Q, out = len(m), torch.zeros(len(m), sum(len(some) for some, *_ in shelf), device=m.device)
         aim, parts = m @ self.q, []   # parts: (vectors [questions, pieces, words], how much each counts, how loud near and anywhere)
         if self.words:
@@ -297,8 +311,8 @@ class Want:
             for say, count, loud in parts:
                 fit = (torch.einsum("qwd,npd->qnwp", say, b.float()) / math.sqrt(self.words)).masked_fill(~there[None, :, None], -1e4).flatten(0, 1)   # [questions * memories, pieces, places]
                 much = count.repeat_interleave(n, 0)[..., None]
-                for x, far in zip(loud, AROUND):
-                    s = s + x.exp() * (F.max_pool1d(fit, 2 * far + 1, 1, far) * much).sum(1).view(Q, n, P)
+                for x, within in zip(loud, around(fit)):
+                    s = s + x.exp() * (within * much).sum(1).view(Q, n, P)
                 if len(loud) > 2:
                     s = s + loud[2].exp() * (fit.amax(2) * much[..., 0]).sum(1).view(Q, n, 1)
             out[:, some] = s.masked_fill(~there[None], -torch.inf).amax(2)

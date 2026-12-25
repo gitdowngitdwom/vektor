@@ -100,42 +100,41 @@
  "union_title": "Where it does not pay",
  "union": "4 × 33",
  "catch": "Every question fetches its own places. The four or so questions about a paragraph together need as many numbers as sending all of it once, well enough. So asking pays on a full shelf, where most of what stands there is never asked about. And the letters of a text always take less room than a memory of it: what is saved is reading, not space.",
- "foot": "404 questions, right when the answer contains one that people accepted. Counted by exact matches, two sentences as text are ahead (71 against 64%). The reader is Qwen2.5-0.5B, the other model SmolLM2-360M; both stay as they are. What was learned: a few small matrices between them. Two thoughts: 300 other questions; Qwen’s had practised on 5,507 of the kind, the search methods had not. Paragraphs: Wikipedia, from <a href=\"https://rajpurkar.github.io/SQuAD-explorer/\">SQuAD 2.0</a> and <a href=\"https://hotpotqa.github.io/\">HotpotQA</a>, CC BY-SA 4.0. Code and all results, also what failed: <a href=\"https://github.com/gitdowngitdwom/vektor\">github.com/gitdowngitdwom/vektor</a>.",
+ "foot": "404 questions, right when the answer contains one that people accepted. Counted by exact matches, two sentences as text are ahead (71 against 64%). The reader is Qwen2.5-0.5B, the other model SmolLM2-360M; both stay as they are. What was learned: a few small matrices between them. Asking until it knows: 600 other questions, up to six looks each; Qwen’s thoughts had practised on 11,000 of the kinds, the search model had not. With text it is ahead, but Qwen reads three times as much for it. Paragraphs: Wikipedia, from <a href=\"https://rajpurkar.github.io/SQuAD-explorer/\">SQuAD 2.0</a> and <a href=\"https://hotpotqa.github.io/\">HotpotQA</a>, CC BY-SA 4.0. Code and all results, also what failed: <a href=\"https://github.com/gitdowngitdwom/vektor\">github.com/gitdowngitdwom/vektor</a>.",
  "second": {
-  "run": "second-spell",
-  "way": "two thoughts, over the best 3 first texts, signal and words"
+  "run": "turns",
+  "way": "until it knows, 6 looks at most, sure 0.5"
  },
- "two_open": 3,
- "two_title": "Some questions take two thoughts",
- "two_text": "SmolLM2 has read 2,934 texts, Qwen none of them. These questions do not say whom or what to look for. So Qwen asks twice: its first thought goes for the name that leads on, the second one points back at what came and asks about that. Not a word goes out, not even the name. Below are the first twelve questions of the test, as they came; five of them end well.",
- "find_title": "How often the text with the answer comes first among 2,934",
+ "two_open": 6,
+ "two_title": "Qwen asks until it knows",
+ "two_text": "SmolLM2 has read 3,842 texts, Qwen none of them. Some questions need one text, some need two, and nobody tells Qwen which. It thinks, and one text sends back its first words and the fifth that fits best. Then Qwen’s own state says whether that is enough, whether it leads on, or whether it was the wrong text. Not a word goes out, not even a name. Below are the first six questions of either kind from the test, as they came; SHOWN of them end well.",
+ "find_title": "Right answers to 600 questions of both kinds",
  "find": [
   {
-   "name": "One thought",
-   "run": "second-spell",
+   "name": "One text per question, found by a search model (bge) and read by Qwen",
+   "file": "results-bge.json",
    "way": "one thought, straight for the answer"
   },
   {
-   "name": "Word search in two steps, with text",
-   "run": "second-spell",
-   "way": "BM25, two steps"
+   "name": "The usual way: the three best texts at once",
+   "file": "results-bge.json",
+   "way": "the best 3 at once, the best one first"
   },
   {
-   "name": "ColBERT in two steps, with text",
-   "run": "second-spell",
-   "way": "ColBERT small, two steps"
+   "name": "One thought per question",
+   "file": "results.json",
+   "way": "one thought, straight for the answer"
   },
   {
-   "name": "Qwen3-Embedding, a large search model, in two steps with text",
-   "run": "second-rivals",
-   "way": "Qwen3, two steps, read"
+   "name": "The same search with text, but Qwen looks on until it knows",
+   "file": "results-bge.json",
+   "way": "until it knows, 6 looks at most, sure 0.7"
   },
   {
-   "name": "Two thoughts",
-   "run": "second-spell",
-   "way": "two thoughts, over the best 3 first texts",
+   "name": "Thoughts, until it knows",
+   "file": "results.json",
+   "way": "until it knows, 6 looks at most, sure 0.5",
    "key": true
   }
- ],
- "find_what": "the text with the answer first"
+ ]
 }

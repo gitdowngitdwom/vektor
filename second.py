@@ -95,16 +95,27 @@ class Pair:
                     torch.mps.empty_cache()
         return out
 
-    def behind(self, texts, seen, asks):
-        """The reader's states at every piece of each question [questions, pieces, depths * size], with nothing in front of it but some places of the memory of one text each, as the line carries
-        them, and which pieces there are. seen: the places that came back."""
+    def bring(self, texts, seen):
+        """What comes back from some texts, as it crosses the line: for each (the places, their tracks, how many places the text has). It stays with the reader."""
+        x, n = self.start(texts)
+        x = x.half().cpu()
+        return [(np.asarray(at), x[i, np.asarray(at)], n[i]) for i, at in enumerate(seen)]
+
+    def behind(self, parts, asks):
+        """The reader's states at every piece of each question [questions, pieces, depths * size], with nothing in front of it but what has come back so far, and which pieces there are. parts: for
+        every question what came from one text or from several, in that order (see bring)."""
         import torch
         R, H, dev, kept, w = self.R, self.whole.H, self.R.device, {}, max(map(len, asks))
-        w += -w % 8
-        x, n = self.start(texts)
-        there = torch.zeros(x.shape[:2])
-        for i, at in enumerate(seen):
-            there[i, torch.as_tensor(np.array(at))] = 1
+        w, P = w + -w % 8, max(sum(len(at) for at, *_ in some) for some in parts)
+        P += -P % 32
+        heard, stand, there, n = torch.zeros(len(parts), P, self.line.A.shape[0]), torch.zeros(len(parts), P), torch.zeros(len(parts), P), []
+        for i, some in enumerate(parts):
+            k = far = 0
+            for at, tracks, long in some:
+                here = slice(k, k + len(at))
+                heard[i, here], stand[i, here], there[i, here] = tracks.float(), torch.tensor(H + far + at, dtype=torch.float32), 1
+                k, far = k + len(at), far + long
+            n.append(far)   # the question stands behind the last text
         ids = torch.tensor([a + [R.eos] * (w - len(a)) for a in asks], device=dev)
         on, j = torch.tensor([[k < len(a) for k in range(w)] for a in asks], device=dev), torch.arange(w, device=dev)[None]
         place = H + torch.tensor(n, device=dev)[:, None] + j
@@ -114,7 +125,7 @@ class Pair:
                 kept[l] = x
         with torch.no_grad():
             layers(SimpleNamespace(layers=R.model.model.layers[:max(DEPTHS)], norm=lambda x: x), R.emb(ids), *angles(self.whole.freq, place),
-                   self.whole.mask({"ask": ids, "row": torch.where(on, 0, -1 - j), "there": there.to(dev)}), self.whole.memory(x @ self.line.A, self.line.B), look)
+                   self.whole.mask({"ask": ids, "row": torch.where(on, 0, -1 - j), "there": there.to(dev)}), self.whole.memory(heard.to(dev) @ self.line.A, self.line.B, place=stand.to(dev)), look)
         return states(kept), on
 
     def places(self, want, thought, i, keys, share=SHARE, also=None):
@@ -146,14 +157,15 @@ def past(want, keys, thought, also=None):
     """Requests past a whole library [requests, texts]: how well the best place of every text fits. The library's keys are on the GPU only for this long: beside them there is no room for a
     second reading."""
     import torch
-    dev, (m, words), got = want.q.device, thought, []
+    dev, (m, words), got, order = want.q.device, thought, [], np.argsort([-int(x.nonzero().max()) if x.any() else 0 for x in thought[1][1]], kind="stable")   # long questions together
+    m, words, also = m[order], tuple(x[order] for x in words), also and tuple(x[order] for x in also)
     free = torch.mps.empty_cache if dev.type == "mps" else (lambda: None)
     with torch.no_grad():
         shelf = want.shelf(keys, dev)
         for c in range(0, len(m), 8):
             got.append(want.fits(m[c:c + 8].to(dev), tuple(x[c:c + 8].to(dev) for x in words), shelf, None if also is None else tuple(x[c:c + 8].to(dev) for x in also)).cpu())
             free()   # what the GPU set aside for this
-    return torch.cat(got).numpy()
+    return torch.cat(got)[np.argsort(order)].numpy()
 
 
 def named(text, title):
@@ -200,7 +212,8 @@ def gather(args, out):
 def think(args, out):
     """The same questions, taken in behind the places that the first thought brings back from the text they start from."""
     import torch
-    pair, items, kept = Pair(args), torch.load(out / "questions.pt"), torch.load(out / "texts.pt")
+    pair, kept = Pair(args), torch.load(out / "texts.pt")
+    items = [x for x in torch.load(out / "questions.pt") if x.get("kind", 2) == 2]   # (turns.py's pile also holds questions that need no second turn)
     pair.first, t0, some_of = Want(pair.R.device, out / "first.pt"), time.time(), []
     keys = Kept(kept["keys"], kept["texts"], pair.first.spells)
     order = sorted(range(len(items)), key=lambda i: len(kept["keys"][items[i]["start"]]))
@@ -212,7 +225,8 @@ def think(args, out):
         for s, e in zip(seen, some):
             e["came"] = any(set(x) <= set(s.tolist()) for x in e["via"])
         some_of += [e["came"] for e in some]
-        m, (w, _) = pair.first.made(*pair.behind([kept["texts"][i] for i in at], seen, asks), asks)
+        seen = [np.union1d(np.arange(min(args.intro, len(kept["keys"][i]))), s) for i, s in zip(at, seen)]
+        m, (w, _) = pair.first.made(*pair.behind([[b] for b in pair.bring([kept["texts"][i] for i in at], seen)], asks), asks)
         for j, e in enumerate(some):
             e["m"], e["w"], e["back"] = m[j].half().cpu(), w[j, :len(asks[j]), :MIND].half().cpu(), back[j]
         if c % 1600 == 0:
@@ -230,12 +244,12 @@ def learn(args, out, turn=2):
     dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
     kept, items, rng = torch.load(out / "texts.pt"), torch.load(out / ("questions.pt" if turn == 1 else "questions-second.pt")), random.Random(0)
     aim, goals = ("start", "via") if turn == 1 else ("end", "at")   # in which of its texts, and at which places
-    items = [x for x in items if turn == 1 or x.get("kind", 2) == 2]   # (turns.py's pile also holds questions that need no second turn)
+    items = [x for x in items if turn == 1 or x.get("kind", 2) == 2]
     watch, items = items[:args.watch], items[args.watch:]
     seen = {x[k] for x in watch for k in ("start", "end")}
     items = [x for x in items if x["end"] not in seen and x["start"] not in seen]   # nothing that is watched is learned from
     second = Want(dev, args.first)   # either turn begins with a request that asks for answers; the sender's keys stay
-    points = turn == 2 and not args.no_back
+    points, second.intro = turn == 2 and not args.no_back, args.intro * (turn == 2)
     if points:
         second.back = torch.tensor([0.0, 0.0, 0.0], device=dev)
     keys, spell = Kept(kept["keys"], kept["texts"], second.spells), int(second.spells)
@@ -358,7 +372,7 @@ def test(args, out):
                 at, some = firsts[c:c + 8, b], asks[c:c + 8]
                 thought = pair.first.think(R, some)
                 seen, back = zip(*[pair.places(pair.first, thought, j, keys[i], args.share) for j, i in enumerate(at)])
-                thoughts.append(home(second.made(*pair.behind([texts[i] for i in at], seen, some), some)))
+                thoughts.append(home(second.made(*pair.behind([[b] for b in pair.bring([texts[i] for i in at], seen)], some), some)))
                 backs += back
                 free()
             found[b] = past(second, keys, together(thoughts), tuple(torch.stack(x) for x in zip(*backs)))
@@ -406,7 +420,7 @@ def test(args, out):
             trace[i] = {} if over is None else {"first text": title[texts[over[i]]], "first places": top.tolist()}
             if over is not None:
                 also = tuple(x[None].to(R.device) for x in back)
-                top, _ = pair.places(second, second.made(*pair.behind([texts[over[i]]], [top], [asks[i]]), [asks[i]]), 0, keys[at[i]], args.last, also)
+                top, _ = pair.places(second, second.made(*pair.behind([pair.bring([texts[over[i]]], [top])], [asks[i]]), [asks[i]]), 0, keys[at[i]], args.last, also)
             arrived.append(talk.arrive(pair.code.flat(pair.m.translate(pair.m.states(texts[at[i]]))), [top])[1])
             tops.append(top)
             trace[i] |= {"places": top.tolist()}
@@ -457,6 +471,7 @@ def main():
     p.add_argument("--questions", type=int, default=6000, help="with --gather: so many practice questions, three texts each")
     p.add_argument("--share", type=float, default=SHARE, help="so much of the first text comes back before the second thought")
     p.add_argument("--last", type=float, default=0.3, help="with --test: so much of the last text comes back for the answer")
+    p.add_argument("--intro", type=int, default=0, help="with --think and --learn: so many places from the beginning of the first text come back as well (turns.py)")
     p.add_argument("--watch", type=int, default=400)
     p.add_argument("--steps", type=int, default=2000)
     p.add_argument("--look", type=int, default=500)

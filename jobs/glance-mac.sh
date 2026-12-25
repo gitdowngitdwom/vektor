@@ -82,3 +82,16 @@ gpu seek.py --cpu --out runs/seek-spell --want runs/want-spell/want.pt --squad -
 two second-spell want-spell
 # stronger rivals for the two steps with text, and Qwen reading what they find (runs/second-rivals; this gives the same numbers, but reads every text several times)
 gpu second.py --out runs/second-spell --first runs/want-spell/want.pt --test --rivals MiniLM,bge,Qwen3
+# one-step and two-step questions in one pile: the reader notices by itself whether it knows enough (turns.py)
+gpu turns.py --out runs/turns --mix
+for step in learn-first think learn; do gpu second.py --out runs/turns --first runs/want-spell/want.pt --$step; done
+# (the first attempt, one text per question, is in the turns.py of commit 9c4053f: it learned the style of the questions; runs/turns-bare/results-style.json)
+# runs/turns-bare is what these steps wrote with --mute --intro 0 (only the places asked for), runs/turns-signal what they and the test wrote with --mute (and the first places of every text)
+for step in look enough practice; do gpu turns.py --out runs/turns --$step; done
+# the rival: the same with text (a search model finds whole texts, the reader reads them)
+for step in look enough practice test; do gpu turns.py --out runs/turns --text bge --$step --cpu; done
+gpu turns.py --out runs/turns --test
+# what has to come back so that the reader notices? The same questions and texts, different things in front of it
+gpu bring.py --out runs/turns-what --turn 1
+gpu bring.py --out runs/turns-what --turn 2
+gpu bring.py --out runs/turns-what --answers

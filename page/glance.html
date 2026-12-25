@@ -42,6 +42,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offse
 .turns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-bottom:18px}
 .turns .text{grid-area:auto}.turns h3{font:600 19px/1.2 "Zilla Slab",Rockwell,serif;margin:2px 0 10px}.turns small{font-size:15px}
 .turns p{font-size:16px;line-height:1.55}
+.turns details{padding-block:16px}.turns summary{cursor:pointer;list-style:none;display:grid;gap:2px}.turns summary::-webkit-details-marker{display:none}.turns summary h3{margin:0 0 4px}
+.turns summary b{font-weight:600;font-size:17px;line-height:1.35}.turns summary small{opacity:.85}.turns details[open] summary{margin-bottom:12px}.turns summary:focus-visible{outline:3px solid var(--mark);outline-offset:4px;border-radius:6px}
 .turns .w span{color:transparent;user-select:none;background:linear-gradient(var(--line),var(--line)) 0 58%/100% .5em no-repeat}
 .turns .w span.s{color:var(--ink);font-weight:600;background:none}
 .found{margin-top:clamp(28px,4vw,48px)}.found h3{font:700 clamp(21px,2.6vw,27px)/1.15 "Zilla Slab",Rockwell,serif;margin:0}
@@ -141,14 +143,18 @@ const bars = (id, rows) => $(id).innerHTML = rows.map(r => `<li${r.key ? ' class
 bars('main', D.main); bars('why', D.why); bars('find', D.find);
 for (const k of ['note', 'claim', 'why_title', 'why_text', 'union_title', 'union', 'catch', 'two_title', 'two_text', 'find_title']) $(k).textContent = D[k];
 let n = D.two_open || 0, later = [];
+const nth = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'], thinks = ['“That is enough, I can answer.”', '“That leads on, I ask about it.”', '“Not the right text.”'];
 function turns() {
-  const x = D.two[n], card = (t, name) => `<article class="text"><small>${name}</small><h3>${esc(t.title)}</h3><p class="w">${t.words.map(v => `<span>${esc(v)}</span>`).join(' ')}</p></article>`;
+  const x = D.two[n], card = (t, k) => {
+    const v = t.sure ? 0 : t.says[1] > t.says[2] ? 1 : 2, pc = i => Math.round(100 * t.says[i]) + '%';
+    return `<details class="text"${v < 2 || k === x.from ? ' open' : ''}><summary><small>${nth[k]} text${t.on ? ', asked for from what came before' : ''}</small><h3>${esc(t.title)}</h3><b>${thinks[v]}</b><small>enough ${pc(0)}, leads on ${pc(1)}, neither ${pc(2)}</small></summary>`
+      + `<p class="w">${t.words.map(v => `<span>${esc(v)}</span>`).join(' ')}</p></details>`; };
   $('nth').textContent = `Question ${n + 1} of ${D.two.length}`;
   $('asked').textContent = x.q;
-  $('turns').innerHTML = card(x.first, 'What the first thought brings back') + card(x.second, 'What the second one brings back');
-  $('said2').innerHTML = `<div><dt>Qwen’s answer</dt><dd>${esc(x.said)}</dd>${verdict(x.right)}</div>` + (x.right ? '' : `<div><dt>Accepted answer</dt><dd>${esc(x.gold)}</dd></div>`);
+  $('turns').innerHTML = x.looks.map(card).join('');
+  $('said2').innerHTML = `<div><dt>${esc(x.sure ? 'Qwen’s answer' : `Not sure of any. Qwen answers from the ${nth[x.from].toLowerCase()} text:`)}</dt><dd>${esc(x.said)}</dd>${verdict(x.right)}</div>` + (x.right ? '' : `<div><dt>Accepted answer</dt><dd>${esc(x.gold)}</dd></div>`);
   later.forEach(clearTimeout); later = [];
-  [x.first, x.second].forEach((t, k) => { const w = $('turns').children[k].querySelector('.w').children; t.at.forEach((i, j) => still ? w[i].className = 's' : later.push(setTimeout(() => w[i].className = 's', 250 + 1400 * k + 30 * j))); });
+  x.looks.forEach((t, k) => { const w = $('turns').children[k].querySelector('.w').children; t.at.forEach((i, j) => still ? w[i].className = 's' : later.push(setTimeout(() => w[i].className = 's', 250 + 900 * k + 25 * j))); });
 }
 const step = d => { n = (n + d + D.two.length) % D.two.length; turns(); };
 $('back').onclick = () => step(-1);

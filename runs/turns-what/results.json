@@ -1,0 +1,105 @@
+{
+ "turn 1": {
+  "20%": {
+   "loss": 0.671,
+   "one step: the right text above a wrong one": 0.848,
+   "two steps: the right text above a wrong one": 0.797
+  },
+  "20% and first 12": {
+   "loss": 0.484,
+   "one step: the right text above a wrong one": 0.9,
+   "two steps: the right text above a wrong one": 0.961
+  },
+  "40%": {
+   "loss": 0.518,
+   "one step: the right text above a wrong one": 0.933,
+   "two steps: the right text above a wrong one": 0.876
+  },
+  "all of it": {
+   "loss": 0.383,
+   "one step: the right text above a wrong one": 0.967,
+   "two steps: the right text above a wrong one": 0.967
+  },
+  "the words of 20%": {
+   "loss": 0.625,
+   "one step: the right text above a wrong one": 0.852,
+   "two steps: the right text above a wrong one": 0.824
+  },
+  "the words of 20% and first 12": {
+   "loss": 0.451,
+   "one step: the right text above a wrong one": 0.924,
+   "two steps: the right text above a wrong one": 0.974
+  },
+  "the text, read": {
+   "loss": 0.327,
+   "one step: the right text above a wrong one": 0.967,
+   "two steps: the right text above a wrong one": 0.98
+  }
+ },
+ "turn 2": {
+  "both texts, 20% and first 12 each": {
+   "loss": 0.653,
+   "two steps: the right text above a wrong one": 0.827
+  },
+  "the second alone, 20% and first 12": {
+   "loss": 0.614,
+   "two steps: the right text above a wrong one": 0.836
+  },
+  "both, 40% and first 12 of the second": {
+   "loss": 0.578,
+   "two steps: the right text above a wrong one": 0.85
+  },
+  "both, all of the second": {
+   "loss": 0.502,
+   "two steps: the right text above a wrong one": 0.86
+  },
+  "both, all of both": {
+   "loss": 0.519,
+   "two steps: the right text above a wrong one": 0.86
+  },
+  "their words, 20% and first 12 each": {
+   "loss": 0.449,
+   "two steps: the right text above a wrong one": 0.944
+  },
+  "both texts, read": {
+   "loss": 0.287,
+   "two steps: the right text above a wrong one": 0.981
+  },
+  "the second text alone, read": {
+   "loss": 0.338,
+   "two steps: the right text above a wrong one": 0.935
+  }
+ },
+ "answers": {
+  "30%": {
+   "right": 0.72,
+   "one step": 0.71,
+   "two steps": 0.731
+  },
+  "30% and first 12": {
+   "right": 0.77,
+   "one step": 0.758,
+   "two steps": 0.782
+  },
+  "20% and first 12": {
+   "right": 0.705,
+   "one step": 0.705,
+   "two steps": 0.705
+  },
+  "both texts, 30% of the last one, each with its first 12": {
+   "right": 0.745,
+   "one step": 0.758,
+   "two steps": 0.731
+  },
+  "the text, read": {
+   "right": 0.72,
+   "one step": 0.686,
+   "two steps": 0.756
+  },
+  "both texts, read": {
+   "right": 0.682,
+   "one step": 0.686,
+   "two steps": 0.679
+  }
+ }
+}

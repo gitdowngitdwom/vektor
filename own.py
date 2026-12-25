@@ -116,8 +116,9 @@ class Whole:
         each = self.judge(self.memory(heard, B, b.get("arrived")), b)
         return (each * b["weight"]).sum(), t.detach(), each.detach()
 
-    def memory(self, heard, B, arrived=None):
-        """The reader's memory [layers, 2, texts, heads, places, size] from the tracks as they arrived [texts, places, tracks]: its own beginning, then the text."""
+    def memory(self, heard, B, arrived=None, place=None):
+        """The reader's memory [layers, 2, texts, heads, places, size] from the tracks as they arrived [texts, places, tracks]: its own beginning, then the text. place: where they stand
+        [texts, places], if not one behind the other from the first on."""
         import torch
         import torch.nn.functional as F
         T, P, _ = heard.shape
@@ -127,7 +128,7 @@ class Whole:
             y = y + F.pad(x, (0, self.words.part.shape[0] - x.shape[-1])) @ self.words.part
         G, d = self.head.shape[3], self.head.shape[5]
         y = y.view(T, P, self.L, 2, G, d).permute(2, 3, 0, 4, 1, 5)
-        cos, sin = angles(self.freq, torch.arange(self.H, self.H + P, device=heard.device)[None])
+        cos, sin = angles(self.freq, torch.arange(self.H, self.H + P, device=heard.device)[None] if place is None else place)
         y = torch.stack((turned(y[:, 0], cos[None], sin[None]), y[:, 1]), 1)
         return torch.cat([self.head.expand(-1, -1, T, -1, -1, -1), y], 4)
 
