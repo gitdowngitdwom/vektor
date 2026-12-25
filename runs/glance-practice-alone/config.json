@@ -1,0 +1,15 @@
+{
+ "out": "runs/glance-practice-alone",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 64,
+ "closer": 256,
+ "rules": false,
+ "heads": 5,
+ "around": "alone",
+ "practice": true,
+ "even": "64,96,256",
+ "ways": "asked:5,asked:10,asked:20,told:5,told:10",
+ "db": null,
+ "test": 64
+}

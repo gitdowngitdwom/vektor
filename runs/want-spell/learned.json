@@ -1,0 +1,32 @@
+{
+ "config": {
+  "out": "runs/want-spell",
+  "gather": false,
+  "learn": true,
+  "alone": false,
+  "memory": "S:Q:runs/soup-book/maps-trained.pt",
+  "asks": "runs/asks/squad-c.pt,runs/asks/abstracts-c0.pt,runs/asks/abstracts-c1.pt,runs/asks/abstracts-c2.pt",
+  "line": "runs/talk/line.pt",
+  "glances": "8,16,32,64",
+  "at_once": 1,
+  "heads": "runs/glance/heads.json:5",
+  "texts": 0,
+  "more": 0,
+  "start": "runs/want-library-2/want.pt",
+  "spell": true,
+  "steps": 3000,
+  "lr": 0.0005,
+  "look": 500,
+  "numbers": 320,
+  "words": 0,
+  "near": 2,
+  "drop": 0.5,
+  "among": 16,
+  "mates": 8,
+  "tries": "",
+  "cpu": true
+ },
+ "whole answer among 10%": {
+  "": 0.7672
+ }
+}

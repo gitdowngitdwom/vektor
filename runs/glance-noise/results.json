@@ -1,0 +1,27 @@
+{
+ "even:64": {
+  "right": 0.37376237623762376,
+  "questions": 404,
+  "tracks per piece": 64.0
+ },
+ "even:128": {
+  "right": 0.6212871287128713,
+  "questions": 404,
+  "tracks per piece": 128.0
+ },
+ "even:256": {
+  "right": 0.6757425742574258,
+  "questions": 404,
+  "tracks per piece": 256.0
+ },
+ "asked:10": {
+  "right": 0.6311881188118812,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ },
+ "asked:20": {
+  "right": 0.6361386138613861,
+  "questions": 404,
+  "tracks per piece": 102.95
+ }
+}

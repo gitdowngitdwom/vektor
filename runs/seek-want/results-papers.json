@@ -1,0 +1,35 @@
+{
+ "passages": 715,
+ "questions": 60,
+ "ms per question": 145.4,
+ "a thought": {
+  "first": 0.6,
+  "among 3": 0.7333333333333333,
+  "among 10": 0.8333333333333334,
+  "among 30": 0.9166666666666666
+ },
+ "word search (BM25)": {
+  "first": 0.43333333333333335,
+  "among 3": 0.55,
+  "among 10": 0.8,
+  "among 30": 0.8666666666666667
+ },
+ "a search model (MiniLM)": {
+  "first": 0.2833333333333333,
+  "among 3": 0.43333333333333335,
+  "among 10": 0.7166666666666667,
+  "among 30": 0.8666666666666667
+ },
+ "a search model (bge)": {
+  "first": 0.35,
+  "among 3": 0.5166666666666667,
+  "among 10": 0.7,
+  "among 30": 0.8166666666666667
+ },
+ "a thought and word search together": {
+  "first": 0.6166666666666667,
+  "among 3": 0.8,
+  "among 10": 0.9,
+  "among 30": 0.9666666666666667
+ }
+}

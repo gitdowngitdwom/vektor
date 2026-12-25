@@ -1,0 +1,19 @@
+{
+ "out": "runs/glance-practice-alone-exact",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 0,
+ "closer": 256,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "thought": false,
+ "want": "runs/want-alone/want.pt",
+ "around": "three behind",
+ "practice": true,
+ "even": "",
+ "ways": "exact:5,exact:10,exact:20",
+ "db": null,
+ "test": 64,
+ "time": false,
+ "cpu": false
+}

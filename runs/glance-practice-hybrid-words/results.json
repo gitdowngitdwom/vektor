@@ -1,0 +1,27 @@
+{
+ "words only:10": {
+  "right": 0.5745454545454546,
+  "questions": 275,
+  "tracks per piece": 1.6458181818181814
+ },
+ "words only:20": {
+  "right": 0.6654545454545454,
+  "questions": 275,
+  "tracks per piece": 3.2469090909090914
+ },
+ "words only:30": {
+  "right": 0.6727272727272727,
+  "questions": 275,
+  "tracks per piece": 4.845090909090909
+ },
+ "vote with words:10": {
+  "right": 0.64,
+  "questions": 275,
+  "tracks per piece": 31.93054545454546
+ },
+ "vote with words:30": {
+  "right": 0.7490909090909091,
+  "questions": 275,
+  "tracks per piece": 86.28436363636364
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "even:16": {
+  "right": 0.05090909090909091,
+  "questions": 275,
+  "tracks per piece": 16.0
+ },
+ "asked:5": {
+  "right": 0.43272727272727274,
+  "questions": 275,
+  "tracks per piece": 33.808
+ },
+ "asked:10": {
+  "right": 0.48727272727272725,
+  "questions": 275,
+  "tracks per piece": 45.70218181818181
+ },
+ "asked:20": {
+  "right": 0.48727272727272725,
+  "questions": 275,
+  "tracks per piece": 69.65963636363637
+ },
+ "sure:80": {
+  "right": 0.4909090909090909,
+  "questions": 275,
+  "tracks per piece": 79.63454545454546
+ },
+ "sure:90": {
+  "right": 0.49454545454545457,
+  "questions": 275,
+  "tracks per piece": 109.16363636363636
+ },
+ "told:10": {
+  "right": 0.7054545454545454,
+  "questions": 275,
+  "tracks per piece": 40.781090909090906
+ },
+ "words only:10": {
+  "right": 0.5236363636363637,
+  "questions": 275,
+  "tracks per piece": 17.64581818181818
+ }
+}

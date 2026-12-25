@@ -1,0 +1,59 @@
+{
+ "48 + 16 tracks, silent line": {
+  "right": 0.6113861386138614,
+  "questions": 404
+ },
+ "48 + 16 tracks, 10 dB": {
+  "right": 0.5099009900990099,
+  "questions": 404,
+  "pieces that arrive wrong": 0.0007031854299978904
+ },
+ "48 + 16 tracks, 5 dB": {
+  "right": 0.25495049504950495,
+  "questions": 404,
+  "pieces that arrive wrong": 0.2290274945503129
+ },
+ "48 + 16 tracks, 0 dB": {
+  "right": 0.08168316831683169,
+  "questions": 404,
+  "pieces that arrive wrong": 0.8902327543773293
+ },
+ "112 + 16 tracks, silent line": {
+  "right": 0.7103960396039604,
+  "questions": 404
+ },
+ "112 + 16 tracks, 10 dB": {
+  "right": 0.6608910891089109,
+  "questions": 404,
+  "pieces that arrive wrong": 0.0006328668869981014
+ },
+ "112 + 16 tracks, 5 dB": {
+  "right": 0.3787128712871287,
+  "questions": 404,
+  "pieces that arrive wrong": 0.22628507137332116
+ },
+ "112 + 16 tracks, 0 dB": {
+  "right": 0.11633663366336634,
+  "questions": 404,
+  "pieces that arrive wrong": 0.8890373391463329
+ },
+ "240 + 16 tracks, silent line": {
+  "right": 0.7054455445544554,
+  "questions": 404
+ },
+ "240 + 16 tracks, 10 dB": {
+  "right": 0.6831683168316832,
+  "questions": 404,
+  "pieces that arrive wrong": 0.0007031854299978904
+ },
+ "240 + 16 tracks, 5 dB": {
+  "right": 0.4777227722772277,
+  "questions": 404,
+  "pieces that arrive wrong": 0.22790239786231628
+ },
+ "240 + 16 tracks, 0 dB": {
+  "right": 0.12871287128712872,
+  "questions": 404,
+  "pieces that arrive wrong": 0.891357851065326
+ }
+}

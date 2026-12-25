@@ -1,0 +1,19 @@
+{
+ "out": "runs/glance-sentence-colbert",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 0,
+ "closer": 256,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "thought": false,
+ "want": "runs/want-alone-128/want.pt",
+ "around": "three behind",
+ "practice": false,
+ "even": "",
+ "ways": "ColBERT small:1,ColBERT small:2,ColBERT:1,ColBERT:2",
+ "db": null,
+ "test": 96,
+ "time": false,
+ "cpu": true
+}

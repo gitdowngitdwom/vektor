@@ -1,0 +1,27 @@
+{
+ "focus:10": {
+  "right": 0.4876237623762376,
+  "questions": 404,
+  "tracks per piece": 64.0
+ },
+ "focus:20": {
+  "right": 0.5198019801980198,
+  "questions": 404,
+  "tracks per piece": 64.0
+ },
+ "alone:10": {
+  "right": 0.6435643564356436,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ },
+ "alone:20": {
+  "right": 0.6955445544554455,
+  "questions": 404,
+  "tracks per piece": 102.95
+ },
+ "asked:10": {
+  "right": 0.7252475247524752,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ }
+}

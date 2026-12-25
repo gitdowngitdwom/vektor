@@ -1,0 +1,12 @@
+{
+ "with words:20": {
+  "right": 0.5927272727272728,
+  "questions": 275,
+  "tracks per piece": 33.09345454545455
+ },
+ "vote with words:20": {
+  "right": 0.72,
+  "questions": 275,
+  "tracks per piece": 33.09345454545455
+ }
+}

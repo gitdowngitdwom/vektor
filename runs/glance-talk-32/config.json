@@ -1,0 +1,19 @@
+{
+ "out": "runs/glance-talk-32",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/talk/line.pt",
+ "sketch": 32,
+ "closer": 256,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "thought": true,
+ "want": "",
+ "around": "three behind",
+ "practice": false,
+ "even": "32",
+ "ways": "asked:5,asked:10,asked:20,told:10",
+ "db": null,
+ "test": 96,
+ "time": false,
+ "cpu": false
+}

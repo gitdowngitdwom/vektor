@@ -1,0 +1,20 @@
+{
+ "config": {
+  "out": "runs/want",
+  "gather": false,
+  "learn": true,
+  "memory": "S:Q:runs/soup-book/maps-trained.pt",
+  "asks": "runs/asks/squad-c.pt,runs/asks/abstracts-c0.pt,runs/asks/abstracts-c1.pt,runs/asks/abstracts-c2.pt",
+  "line": "runs/talk/line.pt",
+  "glances": "8,16,32,64",
+  "heads": "runs/glance/heads.json:5",
+  "texts": 6000,
+  "more": 0,
+  "steps": 4000,
+  "tries": "",
+  "cpu": true
+ },
+ "whole answer among 10%": {
+  "": 0.7392128971076339
+ }
+}

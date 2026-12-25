@@ -2962,6 +2962,292 @@ every new combination of sizes, and our texts come in every length. What that me
 - *Two traps on the way:* newer PyTorch versions do not bear our old trick for "processor only" (a replaced `is_available`), and compiled code keeps the 16-bit sender's half results in
   32 bits, so its loss moves by 0.5% (0.669 instead of 0.665); with a 32-bit sender the two agree to 0.01%. That is the noise floor of SmolLM2's own rounding, not an error.
 
+**Spelling and thinking on separate tracks (`--words`; words-fixed, own-words, own-plain, library-papers-small-given-*-words).** On a narrow line names blur ("Llama-4-Scout" arrives as
+"Llama-4-Score"), because half an arrow is not a word. So 16 of the tracks now spell the word piece: every piece of SmolLM2's vocabulary has a fixed random pattern on them, the receiver
+takes the nearest one and looks up what this piece alone means for the memory (the maps' dictionary part); the other tracks only have to carry the rest. The same 404 questions, the same number of
+tracks in all; the learned lines trained alike (own.py, 2,800 steps):
+
+| tracks in all | fixed, plain: silent / 10 dB | fixed, 16 of them for words | learned, plain: silent / 10 / 5 / 0 dB | learned, 16 of them for words |
+| --- | ---: | ---: | ---: | ---: |
+| 64 | 13.6 / 10.1% | 17.6 / 13.1% | 53.0 / 38.6 / 23.8 / 8.4% | **61.1 / 51.0** / 25.5 / 8.2% |
+| 128 | 48.5 / 32.7% | 55.0 / 41.1% | 72.3 / 64.4 / 46.8 / 13.6% | 71.0 / 66.1 / 37.9 / 11.6% |
+| 256 | 67.3 / 59.7% | 68.3 / 57.9% | 73.3 / 69.1 / 58.9 / 30.7% | 70.5 / 68.3 / 47.8 / 12.9% |
+
+- **It only pays on the narrowest line:** +8.2 points with 64 tracks (3.8 to 13.0), +12.4 with noise 10 dB down (8.2 to 17.0). With 128 and 256 learned tracks nothing (-1.2, -5.1 to 3.0; -2.7, -6.6 to 1.4):
+  the words cross those anyway.
+- **A wrong word is worse than a blurred one.** With noise 5 dB down 23% of the pieces arrive as another word, and the line with word tracks loses 8.9 and 11.1 points against the plain one (128, 256 tracks).
+- **On the ten papers it does what it should, and still does not help:** 41 of 60 right with 256 tracks either way, with 128 tracks 34 instead of 37. "Llamas-4-Score" becomes "Llama-4-Scout" and "Acute lymphocytic leukemia"
+  "Axial spondyloarthritis", but the 16 tracks are missing elsewhere: Qwen now more often looks in the wrong place ("Aggregator" for "Optional Writer").
+- **How much is luck:** own-plain is last night's training once more, with other texts drawn and other noise. On a silent line it is 0.7 points worse with 64 tracks and 2.5 and 2.0 better with 128 and 256 (all three may be chance),
+  on the ten papers 41 instead of 37 and 37 instead of 33 of 60. So two equal trainings differ by up to 4 of the 60 questions, and last night's numbers for the papers (61.7 and 55.0%) were on the low side: the mean of both is 65.0% with 256
+  tracks and 58.3% with 128.
+
+**First a glance, then a closer look where the reader asks for it (`glance.py`; glance, glance-why, glance-rules-*, glance-practice-*).** Until here the sender talks without knowing what will matter, and every piece
+of the text gets the same number of tracks. Now signals go both ways, still without a word:
+1. **A glance:** every piece on the first 64 tracks of the learned line (own-plain), 1% of the memory's numbers.
+2. **Asking back:** Qwen takes in the question over this blurred memory. Where its attention rests in the text is its request: a list of places, a few bytes.
+3. **A closer look:** for these places only, the sender sends tracks 65 to 256 as well, and Qwen answers.
+
+*Where to look (glance --rules, 588 questions about paragraphs from SQuAD's training half, one half of the articles to choose, the other to check).* Few of Qwen's 336 attention heads point at the answer, all in layers 16 to 20. The best five
+together (17.8, 19.2, 16.7, 20.12, 20.11) have 72 / 84 / 94% of the answer's places among the 5 / 10 / 20% they rest on most, over a memory of 64 tracks; over the full memory 81 / 91 / 97%, over 32 tracks 59 / 74 / 86% and over 16 tracks
+49 / 64 / 79% (there with their own best five), although the line never practised with so few. **Qwen can see where the answer is before it can read what it says.** What comes along with a place (the one before and the three behind it) was chosen on
+64 more paragraphs of the training half (glance-practice-*). Then the test, once, the same 404 questions as always:
+
+| what crosses the line | tracks per piece | right |
+| --- | ---: | ---: |
+| 64 tracks for every piece | 64 | 53.0% |
+| 80 / 96 for every piece | 80 / 96 | 61.9 / 65.8% |
+| 128 / 256 for every piece | 128 / 256 | 72.3 / 73.3% |
+| **the glance, and 5% of the places asked for** | 74 | **69.1%** |
+| **10%** | 84 | **72.5%** |
+| 20 / 30% | 103 / 122 | 73.5 / 74.3% |
+| 10%, asked for in two rounds | 84 | 73.3% |
+| 10% drawn by lot / that surprised the sender / that are blurred most | 84 | 49.0 / 48.3 / 52.2% |
+| 10% around the answer itself (not a way to do it: the most that asking could bring) | 84 | 86.4% |
+| no memory, but the words at the 10 / 20% asked for, as text | | 61.6 / 70.0% |
+
+- **Asking back saves tracks:** +6.7 points over an even line with 96 tracks (2.6 to 10.8), and level with 128 (+0.2, -3.7 to 4.1) and 256 (-0.7, -4.9 to 3.4).
+- **It is the details that help, not the pointing (glance-why).** If Qwen only stops looking at everything it did not ask for, it gets 48.8%, no more than from the glance (-4.2, -8.0 to -0.3).
+- **And the blurred rest counts:** the closer looks alone, without the glance around them, bring 64.4%, with it 72.5% (+8.2, 3.2 to 13.1).
+- **A closer look in the wrong place does harm:** 20% drawn by lot make it 6.9 points worse than the glance alone (3.1 to 11.0). What is sharp draws attention.
+- **Nobody can guess for the reader:** closer looks at the pieces that SmolLM2 itself found hardest to guess (as people take longer over such words) or that lose most in the glance bring nothing (-1.0 and +1.5 points with 20%).
+- **All 6,144 numbers for the places asked for are worse than 256 learned tracks:** 68.3 against 72.5% (4.2 points, 0.7 to 7.6). Exact numbers among blurred ones do not fit together.
+- **Against text:** the words at the same places, read as text, give 61.6% (10.9 points less, 5.5 to 16.2), at twice as many places 70.0% (3.5 less, -1.2 to 8.0). Read behind the glance they confuse it (50.7%). In bits text stays the smallest by far:
+  a whole paragraph costs about 16 bits per piece. What the signal saves is the reading, not the bits.
+- **The catch: it pays per question.** One question asks for 10% of the places, the 4.2 questions about a paragraph together for 34%. For all of them that is 130 tracks per piece, no less than the even line that does as well. So asking back is for shelves
+  where most of what is there is never asked about.
+- **The ten papers (60 questions, the right passage given; library-papers-small-given-glance-64-*):** 43.3% from the glance, 56.7% with 10% asked for, 65.0% with 20% (103 tracks per piece). An even line with 256 tracks: 61.7 and 68.3% (two trainings); all numbers 71.7%.
+- **On a noisy line (10 dB: noise with a tenth of the signal's power; glance-noise):** the glance alone falls from 53.0 to 37.4%, with 10% asked for from 72.5 to 63.1%. That is level with 128 tracks for every piece (62.1%; +1.0, -3.7 to 5.7) at two
+  thirds of the numbers, and a little short of 256 (67.6%; -4.5, -9.4 to 0.5). The request itself hardly suffers: the whole answer is asked for in 82% of the questions instead of 84%.
+- **In time (glance-time; 32 paragraphs, one question each, medians on the Mac's GPU):** the glance reaches Qwen in 12 ms, taking in the question and asking back takes 30, the closer look 6: 48 ms for the exchange. Reading the paragraph itself takes Qwen 115 ms.
+  SmolLM2's own reading, 97 ms, is done once for all questions. After either, the question has to be taken in (again), 112 ms with the first piece of the answer.
+
+*What Qwen asks to see (the 404 test questions, 10% of the places):* in 84% of the questions the whole answer is among it, and then 82% are right; in 10% a part of it (38% right), in 6% none of it (0% right). So nearly all that is left to gain
+lies in the asking. The answer itself makes up 26% of what is asked for, words of the question 9%, the rest stands around them. Names (14%) and numbers (13%) are asked for more often than other words (9%), and nobody told it to.
+
+**Asking with a thought (`--thought`; glance-ask-64, glance-ask-16, glance-practice-ask-*).** Pointing at its own blurred memory is one way to ask. The other: the question itself goes to the sender, as what Qwen's five pointing heads
+search with at its end (64 numbers each, 320 in all), and the sender holds it against its own sharp memory. Attention across two models. How much of the answer is among the 10% of the places that fit best (294 questions, each way with its own best five heads):
+
+| Qwen has read the question | pointing at its own memory | asking with a thought |
+| --- | ---: | ---: |
+| over 64 tracks | 84% | 85% |
+| over 16 tracks | 64% | **74%** |
+| without anything in front of it | | 66% |
+| over the full memory | 91% | |
+
+So with a decent glance it makes no difference, with a thin one it helps, and even a question asked blindly finds the right tenth two times out of three. In answers (225 on practice paragraphs, 10% asked for): over 64 tracks 67.6 against 69.5%, over 16
+tracks 45.1 against 38.9%, with 20% asked for 52.0 against 48.0%. From 16 tracks alone Qwen gets 6.5%, as good as nothing.
+
+*Went wrong:* **the same thought as a search engine (`seek.py`; seek).** If one thought finds the place in a text, can it find the text in a library? The question's search vectors against the keys of all passages at once would replace going through all of them
+one by one. The best heads, chosen among all 336 on 500 paragraphs of SQuAD's training half, put the right paragraph first in 7.8% of the cases; among 175 paragraphs of the other half in 15.1%, word search in 89.4%, search models in 87.1 and 90.6%. Inside the right text
+the same vectors point as well as before (66%), so it is no mistake in the code: attention compares the places of one text with each other, not texts.
+
+*Learned instead (`seek.py --learn`; seek-learned):* one matrix makes 320 numbers of Qwen's states at the end of the question, another one gives every place of a memory its key; learned from 26,681 questions about 8,977 texts in 7 minutes (after an hour of
+reading), both models as they are. Now the right one of the 175 paragraphs comes first in 65.7% of the cases instead of 15.1%. But word search has 89.4%, and on the ten papers (60 questions, 715 passages) the thought puts a right passage first in 3%, among
+the first 30 in 58%; word search has 43 and 87%. Added up, word search and the thought have it among the first 30 in 98%, which looked good until the rival got the same help: word search and a small search model (MiniLM) have it there in 97%, and first in 53
+instead of 48%. **So a learned thought finds texts, but it brings nothing that an ordinary search model does not.** (One vector per question, that is. With a short one for each of its words it is another story, see "One thought, a whole library" below.)
+
+**The exchange practised as a whole (`talk.py`; talk, glance-talk-*, library-papers-small-given-talk-*).** The line above never practised with few tracks, nor with sharp places among blurred ones. Now its two matrices learn the whole exchange in
+2,000 steps from own-plain (2.5 hours on the Mac, both models as they are): a glance of 8, 16 or 32 tracks by lot, the thought, closer looks at up to 20% of the places. The answer counts, and half as much where the thought looks (it should look where
+it looks with everything in front of it). How far Qwen's bets on held-out study abstracts are from those behind the text, before and after, 10% asked for: 2.15 and 1.40 over 8 tracks, 2.06 and 1.37 over 16, 1.57 and 1.13 over 32. The same 404
+questions (in brackets the tracks per piece, the question's own 320 numbers among them):
+
+| glance | alone | 5% asked for | 10% | 20% | 10% around the answer itself |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 8 tracks | 6.9% | 39.1% (23) | 46.3% (36) | 50.5% (61) | 78.0% (34) |
+| 16 tracks | 5.9% | 46.0% (31) | 52.2% (43) | 53.7% (67) | 77.2% (41) |
+| 32 tracks | 9.4% | 51.7% (46) | 54.7% (57) | 55.4% (80) | 77.2% (55) |
+
+- **A third fewer numbers, but only at the lower end:** 43 per piece do as well as 64 for all alike (52.2 against 53.0%; -0.7, -5.9 to 4.4). Asking for more does not lead on from there: at 67 per piece it is 8.2 points behind an even line of 80 (2.6 to 13.7).
+- **The most that asking could bring is far away:** with the closer looks around the answer itself 77 to 78% are right, at 34 and 41 numbers per piece as many as an even line gets with 256.
+- On the ten papers (right passage given, 10 / 20% asked for) a glance of 8 tracks brings 35.0 / 40.0%, one of 16 tracks 43.3 / 41.7%, one of 64 (without practice) 56.7 / 65.0%.
+
+**A request of its own (`want.py`; want, glance-practice-want-*).** Nobody ever taught those five heads to ask another model. So the reader learns it: one matrix makes 320 numbers of its states at the end of the question (taken in over the glance), another
+one gives every place of the sender's sharp memory its key; learned from where the answers stand, 14,723 questions about 5,412 texts, in three minutes after an hour of reading. On 2,109 questions about other articles the whole answer is among the places asked for:
+
+| | 5% asked for | 10% | 20% |
+| --- | ---: | ---: | ---: |
+| the five heads | 48.5% | 67.2% | 83.4% |
+| learned, with the heads' own pointing added | 53.0% | 73.9% | 88.6% |
+| the same, and a place's key knows its two neighbours on each side | 54.4% | 75.1% | 90.6% |
+| and without the heads | 53.2% | 75.6% | 90.5% |
+
+So the borrowed heads are no longer needed. It helps most where the glance is thin (over 8 tracks, 10% asked for: 69.0 instead of 58.6%), and it can say how sure it is: asked for as many places as it takes to be 80% sure, the whole answer is among them in
+94.3%, with 24.3% of the text.
+
+**A thin glance misleads (glance-practice-want-*, 275 questions about practice paragraphs).** But the better request brings hardly more right answers over the practised line: over 8 tracks 40.4 / 45.1 / 46.2% with 5 / 10 / 20% asked for, over 16 tracks 43.3 / 48.7 / 48.7,
+over 32 tracks 49.8 / 52.0 / 48.4. The more is asked for, the less Qwen makes of it: where the whole answer is among the places, 78 to 82% are right with 5% asked for, 65 to 67% with 10% and 53 to 55% with 20%. The words at the same 10% of the places, as text and without any
+memory, bring 49.8, 52.4 and 54.5%: no worse than the signal, for a few bytes. A memory of 8 or 16 tracks is not a faint picture of the text but a wrong one, and the sharp places drown in it.
+
+**No glance at all: only the question goes out (`want.py --alone`, `glance.py --sketch 0`; want-alone, glance-practice-blind-256, glance-practice-alone-*, glance-alone).** Qwen takes in the question with nothing in front of it. Its thought goes to
+SmolLM2, who holds it against its own sharp memory of the text, and only the places that fit come back, each on 256 tracks. Qwen sees these and nothing else: the attention of one model in the memory of another.
+
+*Is it enough to see so little?* Yes. With the twentieth of the text around the answer 76.7% of the 275 practice questions are right, with a tenth 80.4%, at 14 and 26 numbers per piece.
+
+*Can a question ask blindly?* With the five heads' own thought hardly: 33.5 / 39.6 / 49.8% with 5 / 10 / 20% asked for. So the request is learned once more, now from the question alone: 320 numbers for what is wanted and 64 for each of the question's word
+pieces, because an answer stands near the question's own words (at most 4 or 16 places away). The sender keeps two keys for every place, made by one matrix each. 61,160 questions about 18,313 texts, 85 minutes of reading and 11 of learning; how
+often the whole answer is among the places asked for (2,500 questions about other articles):
+
+| | numbers per question | 5% asked for | 10% | 20% |
+| --- | ---: | ---: | ---: | ---: |
+| over a glance of 8 to 64 tracks, learned (see above) | 320 and the glance | 53.2% | 75.6% | 90.5% |
+| **from the question alone: one vector, and a short one per word piece** | about 1,060 | **59.7%** | **79.5%** | **91.2%** |
+| **the same, smaller (128 numbers and 32 per word piece; want-alone-128)** | 500 | **59.3%** | **78.8%** | **91.7%** |
+| smaller still (64 and 16; learned half as long) | 250 | 54.4% | 74.7% | 89.4% |
+| one vector of 320 numbers only (also half as long) | 320 | 51.5% | 72.1% | 87.6% |
+
+So a question finds its place better without having seen anything of the text than after a thin glance, if it may also say its words. And it knows how sure it is: asked for as many places as it takes to be half sure, the whole answer is among them in 71.7%
+with 8.7% of the text, 90% sure: 95.4% with 25.5%.
+
+*In answers (275 practice questions about 64 paragraphs; the 404 test questions come once, at the end).* In brackets the numbers per piece, the question's own 8 among them:
+
+| what comes back | 5% asked for | 10% | 20% | as many as it takes to be 70% sure |
+| --- | ---: | ---: | ---: | ---: |
+| 256 tracks for each place, over the line as it was (own-plain) | 55.3% (22) | 61.5% (35) | 68.7% (60) | 65.5% (39) |
+| **all 6,144 numbers for each place** (glance-practice-alone-exact) | 57.5% (330) | 68.4% (634) | **78.9%** (1,248) | |
+| the words at the same places, as text | 53.5% | 58.9% | 65.8% | |
+| *for comparison:* 64 tracks for every place, nothing asked for | 46.2% (64) | | | |
+| that glance, and what the heads ask for over it | | 69.5% (84) | | |
+
+- **The asking is no longer what limits it.** With 20% asked for the whole answer is among it in 95% of the questions (with the heads' own blind thought in 68%).
+- **The signal beats the words at the same places here, too:** with all its numbers by 13.1 points with 20% asked for (7.7 to 18.8), by 9.5 with 10% (3.5 to 15.6). 12 of the 64 paragraphs were among those the maps had practised on; on the other 52
+  it is 78.0 against 63.2%. A fragment of text often does not say what it is about; a fragment of memory was made by a model that had read everything before it.
+- **Over the line the signal does not beat the words.** "Right" means that an accepted answer is in what Qwen says, and that flatters long answers: over 256 tracks it says 4.4 words with 20% asked for, from the words 2.4. Counted by exact matches (and by F1), with 20% asked for: the line
+  46.9% (63.2), the words 57.8% (68.2), all numbers 64.0% (77.6). From coarse numbers Qwen cannot tell where an answer ends.
+- **Now the line is the bottleneck:** 256 tracks for the fetched places lose 10.2 points against all numbers (5.0 to 15.6) with 20% asked for, 6.9 with 10%. It learned to carry whole texts, where one place makes up for another. Even the 1,024 strongest components, 97.8% of
+  what moves in a memory, lose 5.8 points (1.8 to 10.1).
+- **Many places coarsely are better than a few finely (glance-practice-split-*, the request with 500 numbers).** At 30 numbers per piece a fifth of the places on 128 tracks brings 64.0%, a tenth on 256 brings 60.0%. Further on: 66.2% at 43 (30% on 128), 67.6% at 55 (40% on 128),
+  65.1% at 56 (20% on 256), 71.6% at 81 (30% on 256), 73.1% at 212 (20% on 1,024).
+- **Practising the exchange made it worse, by my own mistake (`talk.py --told 1`; talk-alone, glance-practice-talk-alone-256).** 2,000 steps from own-plain, 1.7 hours. So that the line would learn from every question, the answer's places were always among those that came back, whatever the
+  request had asked for. That was practice with the answer in the hand: the line learned to say what is there instead of what fits. Answers got shorter and more exact (exact matches with 10 / 20% asked for 54.5 / 50.2% instead of 45.1 / 44.7, same request), but too short ("28 April" instead
+  of "28 April 2015"), and more places no longer help: right 56.7 / 53.5% instead of 60.0 / 65.1. The tests go on with the line as it was.
+- **Signal and words err in different places, so let both speak (glance-practice-hybrid-*).** With 20% asked for, over the line, each is right in 66 to 69%, at least one of them in 78.9%. The signal knows better which thing is meant, the words have the names letter by letter
+  ("William Hulbert", not "William H. Huxtable"). The words of the places cost a few bits more. In one view with the signal they disturb (59.3%, on 128 tracks). In two views that write one answer together, letter by letter (`vote.py`'s rule "product"), they bring 72.0% on 128
+  tracks (33 numbers per piece), 70.5% on 256 (59), and with 30% asked for 74.9% (86): 8.0 points more than the signal alone (2.9 to 13.3), 5.5 more than the words alone (1.8 to 9.2); 63.6% exact matches instead of 42.5 and 58.2.
+*The test (glance-alone, glance-sentence*; the 404 questions, once, with what practice had chosen: the request with 500 numbers, 128 tracks, the line as it was):*
+
+| what Qwen gets of the paragraph | numbers per piece | right | exact matches | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| nothing but the signal from the 20% it asks for | 30 | 68.8% | 47.8% | 63.7 |
+| signal and words from the 20% | 33 | **76.7%** | 64.4% | 76.1 |
+| **signal and words from the 30%** | 47 | **80.4%** | 63.6% | 76.4 |
+| only the words from the 20 / 30% | | 67.1 / 68.6% | 59.2 / 59.2% | 69.2 / 70.7 |
+| all 6,144 numbers from the 10 / 20% | 634 / 1,246 | 67.1 / 72.0% | 58.9 / 56.9% | 71.0 / 72.0 |
+| the sentence that holds most of its request, as text; the best two | | 75.0 / **79.2%** | 66.8 / **71.0%** | 77.4 / **80.1** |
+| the sentence that a search model picks, as text: BM25, MiniLM, bge | | 67.3 / 67.8 / 69.8% | 60.6 / 60.6 / 62.6% | 71.0 / 70.8 / 73.5 |
+| the same with ColBERTv2 / its small sibling | | 73.8 / 72.8% | 65.6 / 64.9% | 76.6 / 75.6 |
+| two sentences picked by MiniLM / ColBERTv2 / its small sibling | | 74.3 / 75.2 / 76.2% | 66.1 / 67.1 / 67.6% | 75.7 / 76.8 / 76.9 |
+| *everything, blurred:* 64 / 96 / 128 / 256 tracks for every piece | 64 / 96 / 128 / 256 | 53.0 / 65.8 / 72.3 / 73.3% | 49.0 / 60.6 / 67.6 / 69.3% | 61.3 / 72.7 / 76.6 / 77.5 |
+| *everything:* the whole memory / the text itself | 6,144 / | 77.0 / 77.5% | | |
+
+- **Without a word: 68.8% with 30 numbers per piece,** 15.8 points more than 64 for everything (11.3 to 20.4). A third of the numbers for the same answers (96 for everything: 65.8%).
+- **With the words of the places it is as good as reading it all:** 80.4%, 7.2 points above 256 tracks for everything (1.9 to 12.9), 11.9 above the words alone (8.6 to 15.2). In exact matches it stays behind the best two sentences as text (63.6 against 71.0%).
+- **The thought finds a sentence as well as the best ready-made search models, or better:** its best one brings 7.2 points more than MiniLM's (3.2 to 11.8), 5.2 more than bge's (2.3 to 8.1), and is level with ColBERT's (+1.2, -1.9 to 4.5, and +2.2, -0.8 to 5.6); its best two
+  are 5.0 points ahead of MiniLM's (1.3 to 8.8), 4.0 of ColBERTv2's (0.7 to 7.5) and 3.0 of its small sibling's (0.0 to 6.1).
+- **Practice had flattered the signal.** All its numbers from 20% of the places gave 78.9% there and give 72.0% here, only 5.0 points more than the words (0.7 to 9.2). Few of the practice paragraphs had been in the maps' own training, but 61 of their 64 articles.
+- **The rest of the catch:** still per question. But 4.2 questions about a paragraph now cost 4.2 times 30 numbers, as much as 128 for everything once.
+
+**One thought, a whole library (`want.py --among`, `seek.py --want`; want-library, seek-want).** A request that depends on the question alone can go past many memories at once: its best place anywhere is the answer to "where?". For that the places of 16 texts compete in
+practice, up to four of them paragraphs of the same article (want-library: 3,000 more steps from want-alone, 35 minutes on the processor; want-library-2: 3,000 more, up to eight of an article, and the question's words also count anywhere in a text). How often a right passage comes first, and is among the first three:
+
+| | 175 Wikipedia paragraphs, 350 questions | the ten papers in full, 715 passages, 60 questions |
+| --- | ---: | ---: |
+| **one thought of Qwen's, held against SmolLM2's memories** (seek-want-2) | **93.1 / 98.0%** | **66.7 / 71.7%** |
+| the same after the first 3,000 steps (seek-want) | 90.9 / 97.4% | 60.0 / 73.3% |
+| the same after 3,000 more with spelling (seek-spell, see below) | 92.6 / 98.3% | 56.7 / 75.0% |
+| word search (BM25) | 89.4 / 96.3% | 43.3 / 55.0% |
+| search models with one vector per text: MiniLM, bge | 87.1 / 97.7%, 90.6 / 98.9% | 28.3 / 43.3%, 35.0 / 51.7% |
+| search models with a vector per word piece: ColBERTv2, answerai-colbert-small | 96.3 / 99.7%, 97.1 / 99.7% | 55.0 / 78.3%, 61.7 / 78.3% |
+| the thought and word search added up | 94.6 / 98.3% | 63.3 / 80.0% |
+| the thought and ColBERTv2 added up | 97.4 / 99.7% | 68.3 / 80.0% |
+
+- **On the papers one thought does what 21 seconds of going through every passage did** (Qwen holding the question against each of the 715 memories, library-papers-small: the right passage first in 56.7%, among three in 75.0%), in 0.15 seconds on the processor. Against word search
+  it is ahead by 23.3 points at first place (10.0 to 36.7) and 16.7 among three (3.3 to 30.0). The three versions of the request have a right passage first in 57 to 67% and among three in 72 to 75%: with 60 questions that is how much chance there is in these numbers.
+- **The fair rival is ColBERT,** built for exactly this and trained on hundreds of thousands of search questions. It is ahead on Wikipedia (3.1 points at first place, 0.6 to 5.7), on the papers it is level: ColBERTv2 is 11.7 points behind at first place (0.0 to 23.3) and 6.7 ahead
+  among three (-3.3 to 16.7). What the thought has instead: no model of its own (four small matrices between two language models that stay as they are), no second reading of the library, and what it finds comes back as memory, ready to answer from.
+
+**From the question to the answer in ten papers (library-papers-small-thought).** The thought goes past all 715 memories; from the best three passages the signal (128 tracks) and the words of 30% of the places come back, Qwen answers behind each, and the likeliest answer counts as before
+(`vote.choose`). Right answers, small Qwen, 60 questions, by the letter:
+
+| who finds | what Qwen gets | the likeliest of three | only the first one |
+| --- | --- | ---: | ---: |
+| **the thought** | signal and words from 30% of the places | 41.7% | **48.3%** |
+| the thought | the texts | 41.7% | 41.7% |
+| ColBERT's small sibling | signal and words | 38.3% | 46.7% |
+| ColBERT's small sibling / ColBERTv2 | the texts | 46.7 / 46.7% | 40.0 / 36.7% |
+| BM25 | the texts | 35.0% | |
+| Qwen itself, passage by passage, 21 seconds per question | the memories / the texts | 46.7 / 50.0% | |
+| the right passage given | signal and words from 30% / all of the memory / the text | 70.0 / 71.7 / 70.0% | |
+
+- **With the right passage in hand 47 numbers per piece and its words now do as well as the text on hard papers, too** (70.0%; a line of 256 tracks for everything: 61.7 and 68.3%, two trainings).
+- **Choosing among three spoils it:** the thought had the right passage first in 66.7% of the questions, after the choice by the likeliest answer it is 55.0%. From the places that fit a question best every passage looks convincing. That only the first one should count is a rule made
+  after seeing this, so it needs another test. With 60 questions none of these differences is certain (thought and signal against ColBERT's small sibling and text, only the first: +8.3, -3.3 to 20.0).
+
+**A second thought: questions that can only be asked once the first answer is there (`second.py`, `data/hotpot/make.py`; second, second-spell).** "The actor playing Father Gabriel Stokes was born when?" One text names the actor, another one has the date, and the question does not say
+whom to look for. HotpotQA has 29,759 such questions to practise on and 2,711 to test (the first text names the second one's subject, the question does not, and the answer stands in the second text alone). Now the exchange goes on for a second turn: Qwen's thought goes past the
+memories of all texts, the best fitting 20% of the places come back from the best text, Qwen takes in the question again with these places in front of it (all of them on 1,024 tracks, and nothing else), and thinks again. Both models and the sender's keys stay as they are; how
+Qwen turns its states into a request is learned for each turn, from 5,507 questions and their texts. The test: 300 other questions, a library of 2,934 paragraphs, eight for every question that a word search had found for it and that do not help.
+
+*First attempt: two thoughts worse than one.* With the request for one-step questions as the first thought, the text with the answer came first in 19.3%, with a single thought in 25.3%. A request that only knows one-step questions runs straight for the answer: asked "born when?"
+it goes to some text with a date of birth, and has the text to start from first in 22.3% of the cases (ColBERT: 78.7%). So the first thought has to learn to ask for what leads on: the place where the first text names the second one's subject.
+
+*Spelling.* Even so it found the right text to start from in only 48% of 400 practice questions (among 1,196 texts). What was missing were the letters: a thought carries what "Gabriel Stokes" means, not how it is written. So the vector of every word piece of a question may now also
+say which piece it is, and the key of every place in the memory as well, in the same 64 numbers: one matrix for each model's own table of word vectors, begun with what both vocabularies share (canonical correlation over the 39,237 pieces that both have; a piece that was not used
+for it finds its twin among all of them in 95.9% of the cases). Then learned on:
+
+| the text to start from, among 1,196 (400 practice questions) | first | among three |
+| --- | ---: | ---: |
+| a request for one-step questions | 26.0% | 41.5% |
+| learned to ask for what leads on | 48.2% | 66.5% |
+| **the same, and it spells** | **81.0%** | **93.0%** |
+
+*Pointing back.* The second thought has to pass on a name that Qwen has only just read, and names do not fit into a few numbers of meaning. People point: "when was *he* born?" So does the second request. The sender knows which places it has just sent and how well each of them
+fitted, and looks for their words elsewhere by itself, near a place and anywhere in its text. That costs no number at all.
+
+| the text with the answer, among 2,934 (300 test questions) | first | among three | among ten |
+| --- | ---: | ---: | ---: |
+| one thought, straight for the answer | 25.3% | 44.0% | 63.3% |
+| two thoughts | 34.3% | 52.3% | 70.7% |
+| two thoughts, following up the best three first texts | 37.0% | 54.7% | 73.7% |
+| two thoughts, with spelling and pointing back | 56.3% | 66.7% | 78.0% |
+| **the same, following up the best three first texts** | **57.3%** | **70.0%** | **83.7%** |
+| with text: word search (BM25), one step / two steps / two with the best sentence only | 14.3 / 31.0 / 27.7% | 29.7 / 45.0 / 46.3% | 61.0 / 66.7 / 65.7% |
+| ColBERT's small sibling, the same | 14.0 / 29.0 / 27.7% | 57.0 / 46.7 / 45.3% | 83.3 / 67.7 / 67.3% |
+
+(Two steps with text: the search gets the question, then the question together with the text it found first, or with the best sentence of it.)
+
+- **Two thoughts find what one cannot:** 34.7 points more than one (28.3 to 41.3), 26.3 more than word search in two steps (19.3 to 33.3), 28.3 more than ColBERT's small sibling (21.0 to 35.7). In fairness: Qwen's two requests have practised on 5,507 questions of this kind, the
+  search methods have not; and following a question with a whole text is a crude second step for them.
+- **Spelling and pointing back make 20.3 points of it** (13.0 to 27.7). Pointing back worked before anything was learned for it: behind the right first text the answer's text came first in 61.2% of the practice questions right away, in 80.8% after 500 steps (without both: 51.2%
+  after 3,000).
+- The first thought finds the text to start from in 71.7% (one that goes straight for the answer in 25.3%). Then the second one is right in 71.6%, otherwise in 17.6%.
+
+- One more thing went wrong on the way: at first the text that is already there took part in the second turn's practice. Its own words fit best what the request points back at, so the pointing was being unlearned.
+
+*Answers (the same 300 questions; Qwen gets what comes back from the one text that was found, 30% of its places):*
+
+| | right |
+| --- | ---: |
+| nothing at all | 2.7% |
+| one thought, signal only / signal and words | 15.3 / 14.7% |
+| **two thoughts, signal only / signal and words** | **32.7 / 34.0%** |
+| BM25 / ColBERT's small sibling, one step, Qwen reads the text | 10.7 / 9.3% |
+| the same in two steps | 18.7 / 19.0% |
+| the same in two steps with the best sentence only | 15.7 / 16.0% |
+| the right text handed over: the second thought's places, signal only / signal and words | 55.3 / 58.7% |
+| the right text handed over, read by Qwen | 59.0% |
+
+- **Two thoughts answer more than twice as many as one** (+19.3, 13.7 to 25.0) and 15.0 points more than the best search in two steps with text (9.3 to 20.7); without any word coming back it is still 13.7 (7.7 to 19.7).
+- Where the right text was found (57.3%), 57.0% are right, elsewhere 3.1%. With the right text in hand the second thought's places bring as much as reading all of it (-0.3, -4.7 to 4.0). What is left to gain lies in finding, and in a reader of half a billion parameters.
+- An example: "Elle Royal's video 'What Can I Say' went viral after she was featured as 'Female Artist of the Week' by a video blog founded in what year?" The first thought brings places from "Elle Royal", the second one goes from there to "WorldStarHipHop". 2005, right.
+
+Known within one model: heads that point at the answer decide which part of a long context is kept (CompressKV, https://arxiv.org/abs/2508.02401), a coarse pass first and a selection later (RocketKV, https://arxiv.org/abs/2502.14051), coarse bits first and
+finer ones after them for all of the memory (Lynx, https://www.alphaxiv.org/abs/2607.01831). Where models hand each other memories, the sender decides what to send (KVComm, https://arxiv.org/abs/2510.03346; SelectKV, https://arxiv.org/abs/2610.37779) or all of it
+crosses (Lee et al., https://arxiv.org/abs/2607.28979). A question that looks for places instead of texts is phrase retrieval (Seo et al., https://arxiv.org/abs/1804.07726; Lee et al., https://arxiv.org/abs/2012.12624), and one short vector for every piece of the question comes from
+ColBERT (https://arxiv.org/abs/2004.12832); there encoders are trained for it and what comes back is text. Looking up a model's own past keys and values is Memorizing Transformers (https://arxiv.org/abs/2203.08913). A model's inner state as the question came up this year within one model:
+ElasticMem (https://arxiv.org/abs/2605.30690) asks a memory made by its own frozen original, once, and gets whole chunks back as soft tokens; LAnR (https://arxiv.org/abs/2604.17866) asks up to four times, fine-tunes the whole model for it, and gets text back. Asking again with what was
+found first is multi-hop retrieval (Xiong et al., https://arxiv.org/abs/2009.12756; Baleen, https://arxiv.org/abs/2101.00436). Between two different frozen models, with the reader's question deciding what the sender sends, a short search found nothing.
+
 **Where the two models cut words differently.** SmolLM2 reads "dextrose" as " de", "xt", "rose", Qwen as " d", "ext", "rose". The answer
 came out as "dehydrated". On SQuAD, where the first piece of the answer differs (28 of 404 answers), SmolLM2's memory gives 32% and the
 text 64%; where the cuts agree 67% and 78%. Every map may now also read the sender at the last piece of the word (`--wide wnear`): the

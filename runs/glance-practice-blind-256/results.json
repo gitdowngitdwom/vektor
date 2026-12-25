@@ -1,0 +1,32 @@
+{
+ "asked:5": {
+  "right": 0.33454545454545453,
+  "questions": 275,
+  "tracks per piece": 16.201818181818183
+ },
+ "asked:10": {
+  "right": 0.39636363636363636,
+  "questions": 275,
+  "tracks per piece": 28.89454545454545
+ },
+ "asked:20": {
+  "right": 0.49818181818181817,
+  "questions": 275,
+  "tracks per piece": 54.462545454545456
+ },
+ "asked:30": {
+  "right": 0.6,
+  "questions": 275,
+  "tracks per piece": 80.0501818181818
+ },
+ "told:5": {
+  "right": 0.7672727272727272,
+  "questions": 275,
+  "tracks per piece": 13.746909090909089
+ },
+ "told:10": {
+  "right": 0.8036363636363636,
+  "questions": 275,
+  "tracks per piece": 26.430545454545456
+ }
+}

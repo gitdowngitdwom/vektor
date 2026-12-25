@@ -1,0 +1,18 @@
+{
+ "out": "runs/glance-noise",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 64,
+ "closer": 256,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "thought": false,
+ "around": "three behind",
+ "practice": false,
+ "even": "64,128,256",
+ "ways": "asked:10,asked:20",
+ "db": 10.0,
+ "test": 96,
+ "time": false,
+ "cpu": false
+}

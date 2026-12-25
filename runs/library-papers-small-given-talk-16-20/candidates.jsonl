@@ -1,0 +1,72 @@
+{"i": 0, "route": "memories", "n": 1, "part": 2, "said": "16.5%", "right": true, "f1": 1.0, "em": true, "ll": -0.55, "asked": 14.693, "who": ""}
+{"i": 1, "route": "memories", "n": 1, "part": 7, "said": "Axial spondyloarthritis", "right": true, "f1": 1.0, "em": true, "ll": -3.31, "asked": 22.458, "who": ""}
+{"i": 2, "route": "memories", "n": 1, "part": 14, "said": "Senior Resident", "right": true, "f1": 1.0, "em": true, "ll": -1.188, "asked": 4.119, "who": ""}
+{"i": 3, "route": "memories", "n": 1, "part": 20, "said": "50%", "right": false, "f1": 0.0, "em": false, "ll": -3.117, "asked": 12.051, "who": ""}
+{"i": 4, "route": "memories", "n": 1, "part": 24, "said": "Cardiac Malformations", "right": false, "f1": 0.0, "em": false, "ll": -2.194, "asked": 28.737, "who": ""}
+{"i": 5, "route": "memories", "n": 1, "part": 27, "said": "Control Agent-RL", "right": false, "f1": 0.0, "em": false, "ll": -4.748, "asked": 44.96, "who": ""}
+{"i": 6, "route": "memories", "n": 2, "part": 48, "said": "100 tables for 100 rows are planted errors are 100 tables are planted errors ar", "right": false, "f1": 0.0, "em": false, "ll": -47.611, "asked": 14.368, "who": ""}
+{"i": 7, "route": "memories", "n": 2, "part": 56, "said": "menus", "right": false, "f1": 0.0, "em": false, "ll": -2.036, "asked": 18.24, "who": ""}
+{"i": 8, "route": "memories", "n": 2, "part": 73, "said": "C3", "right": true, "f1": 1.0, "em": true, "ll": -1.452, "asked": 20.098, "who": ""}
+{"i": 9, "route": "memories", "n": 2, "part": 76, "said": "48.1% of the objections were coinflip-friendly coinflip-quality approximately 3", "right": false, "f1": 0.0, "em": false, "ll": -31.524, "asked": 13.131, "who": ""}
+{"i": 9, "route": "memories", "n": 2, "part": 117, "said": "23.5%", "right": true, "f1": 1.0, "em": true, "ll": -2.074, "asked": 11.617, "who": ""}
+{"i": 10, "route": "memories", "n": 2, "part": 108, "said": "three or more agents", "right": false, "f1": 0.0, "em": false, "ll": -2.423, "asked": 18.867, "who": ""}
+{"i": 11, "route": "memories", "n": 2, "part": 125, "said": "62", "right": true, "f1": 1.0, "em": true, "ll": -0.591, "asked": 19.744, "who": ""}
+{"i": 12, "route": "memories", "n": 3, "part": 142, "said": "RMGenie", "right": false, "f1": 0.0, "em": false, "ll": -4.13, "asked": 20.986, "who": ""}
+{"i": 13, "route": "memories", "n": 3, "part": 146, "said": "The Librarian", "right": true, "f1": 1.0, "em": true, "ll": -4.763, "asked": 4.805, "who": ""}
+{"i": 13, "route": "memories", "n": 3, "part": 166, "said": "The Librarian agent", "right": true, "f1": 1.0, "em": true, "ll": -3.345, "asked": 11.729, "who": ""}
+{"i": 14, "route": "memories", "n": 3, "part": 151, "said": "The Aggregator Agent", "right": false, "f1": 0.0, "em": false, "ll": -5.346, "asked": 10.075, "who": ""}
+{"i": 15, "route": "memories", "n": 3, "part": 155, "said": "August 2025", "right": true, "f1": 1.0, "em": true, "ll": -0.218, "asked": 17.265, "who": ""}
+{"i": 15, "route": "memories", "n": 3, "part": 167, "said": "August 2025", "right": true, "f1": 1.0, "em": true, "ll": -0.196, "asked": 13.776, "who": ""}
+{"i": 16, "route": "memories", "n": 3, "part": 159, "said": "7,840 seconds", "right": false, "f1": 0.0, "em": false, "ll": -3.029, "asked": 16.688, "who": ""}
+{"i": 17, "route": "memories", "n": 3, "part": 163, "said": "2.50%", "right": false, "f1": 0.0, "em": false, "ll": -1.735, "asked": -0.008, "who": ""}
+{"i": 18, "route": "memories", "n": 4, "part": 179, "said": "12,100", "right": true, "f1": 1.0, "em": true, "ll": -1.41, "asked": 31.544, "who": ""}
+{"i": 19, "route": "memories", "n": 4, "part": 198, "said": "calibrated", "right": false, "f1": 0.0, "em": false, "ll": -0.785, "asked": 13.068, "who": ""}
+{"i": 20, "route": "memories", "n": 4, "part": 209, "said": "Standard Debate", "right": false, "f1": 0.0, "em": false, "ll": -0.456, "asked": 10.624, "who": ""}
+{"i": 20, "route": "memories", "n": 4, "part": 247, "said": "Multi-Agent Deliberation", "right": false, "f1": 0.0, "em": false, "ll": -3.348, "asked": 10.37, "who": ""}
+{"i": 21, "route": "memories", "n": 4, "part": 215, "said": "72%", "right": true, "f1": 1.0, "em": true, "ll": -0.157, "asked": 29.841, "who": ""}
+{"i": 22, "route": "memories", "n": 4, "part": 232, "said": "Multi-Agent Deliberation (MLD)", "right": false, "f1": 0.0, "em": false, "ll": -8.085, "asked": 5.797, "who": ""}
+{"i": 23, "route": "memories", "n": 4, "part": 260, "said": "Nervous", "right": true, "f1": 1.0, "em": true, "ll": -1.442, "asked": -0.753, "who": ""}
+{"i": 23, "route": "memories", "n": 4, "part": 261, "said": "Nervous", "right": true, "f1": 1.0, "em": true, "ll": -2.141, "asked": -1.738, "who": ""}
+{"i": 23, "route": "memories", "n": 4, "part": 262, "said": "No", "right": false, "f1": 0.0, "em": false, "ll": -2.546, "asked": -3.892, "who": ""}
+{"i": 24, "route": "memories", "n": 5, "part": 278, "said": "30B", "right": true, "f1": 1.0, "em": true, "ll": -1.619, "asked": 23.053, "who": ""}
+{"i": 24, "route": "memories", "n": 5, "part": 298, "said": "30B parameters", "right": true, "f1": 1.0, "em": true, "ll": -1.443, "asked": 38.839, "who": ""}
+{"i": 25, "route": "memories", "n": 5, "part": 289, "said": "L-MAD", "right": false, "f1": 0.0, "em": false, "ll": -1.905, "asked": 2.466, "who": ""}
+{"i": 26, "route": "memories", "n": 5, "part": 294, "said": "A6000 GPU", "right": true, "f1": 0.667, "em": false, "ll": -2.406, "asked": -1.229, "who": ""}
+{"i": 27, "route": "memories", "n": 5, "part": 306, "said": "70%", "right": false, "f1": 0.0, "em": false, "ll": -0.946, "asked": 37.094, "who": ""}
+{"i": 28, "route": "memories", "n": 5, "part": 309, "said": "17-24", "right": true, "f1": 1.0, "em": true, "ll": -1.95, "asked": 4.918, "who": ""}
+{"i": 29, "route": "memories", "n": 5, "part": 316, "said": "Plaintiff", "right": false, "f1": 0.0, "em": false, "ll": -2.332, "asked": 2.31, "who": ""}
+{"i": 30, "route": "memories", "n": 6, "part": 329, "said": "Composed set", "right": false, "f1": 0.0, "em": false, "ll": -1.578, "asked": 4.333, "who": ""}
+{"i": 30, "route": "memories", "n": 6, "part": 362, "said": "Wikipedia", "right": false, "f1": 0.0, "em": false, "ll": -4.882, "asked": -0.64, "who": ""}
+{"i": 31, "route": "memories", "n": 6, "part": 333, "said": "GPT-5.5", "right": false, "f1": 0.0, "em": false, "ll": -1.249, "asked": 9.193, "who": ""}
+{"i": 31, "route": "memories", "n": 6, "part": 359, "said": "GPT-5 mini", "right": true, "f1": 1.0, "em": true, "ll": -1.358, "asked": 4.976, "who": ""}
+{"i": 32, "route": "memories", "n": 6, "part": 338, "said": "54.3%", "right": true, "f1": 1.0, "em": true, "ll": -1.806, "asked": 11.006, "who": ""}
+{"i": 33, "route": "memories", "n": 6, "part": 346, "said": "Gradient-boosted voting examples change the number of winning examples from fir", "right": true, "f1": 0.182, "em": false, "ll": -49.747, "asked": 3.081, "who": ""}
+{"i": 34, "route": "memories", "n": 6, "part": 353, "said": "40", "right": false, "f1": 0.0, "em": false, "ll": -0.434, "asked": 1.671, "who": ""}
+{"i": 35, "route": "memories", "n": 6, "part": 366, "said": "1,950", "right": true, "f1": 1.0, "em": true, "ll": -0.861, "asked": 2.433, "who": ""}
+{"i": 36, "route": "memories", "n": 7, "part": 375, "said": "32.2", "right": true, "f1": 1.0, "em": true, "ll": -2.015, "asked": 19.16, "who": ""}
+{"i": 36, "route": "memories", "n": 7, "part": 412, "said": "32.2", "right": true, "f1": 1.0, "em": true, "ll": -3.032, "asked": 10.801, "who": ""}
+{"i": 37, "route": "memories", "n": 7, "part": 397, "said": "reflection", "right": true, "f1": 1.0, "em": true, "ll": -0.815, "asked": 8.14, "who": ""}
+{"i": 38, "route": "memories", "n": 7, "part": 401, "said": "the single Critic note", "right": false, "f1": 0.0, "em": false, "ll": -2.333, "asked": 16.533, "who": ""}
+{"i": 38, "route": "memories", "n": 7, "part": 402, "said": "The planner's sub-goals and the critic's notes end up a single agent uses the s", "right": false, "f1": 0.0, "em": false, "ll": -37.287, "asked": 9.758, "who": ""}
+{"i": 39, "route": "memories", "n": 7, "part": 415, "said": "Heat&Place", "right": false, "f1": 0.0, "em": false, "ll": -3.231, "asked": 12.569, "who": ""}
+{"i": 40, "route": "memories", "n": 7, "part": 419, "said": "420", "right": true, "f1": 1.0, "em": true, "ll": -0.794, "asked": 1.8, "who": ""}
+{"i": 41, "route": "memories", "n": 7, "part": 437, "said": "0.185", "right": false, "f1": 0.0, "em": false, "ll": -1.427, "asked": -1.913, "who": ""}
+{"i": 42, "route": "memories", "n": 8, "part": 456, "said": "Meta Muse-Glimmer-30", "right": false, "f1": 0.4, "em": false, "ll": -2.039, "asked": 10.345, "who": ""}
+{"i": 42, "route": "memories", "n": 8, "part": 502, "said": "Muse Glimmer", "right": true, "f1": 1.0, "em": true, "ll": -0.325, "asked": -2.748, "who": ""}
+{"i": 43, "route": "memories", "n": 8, "part": 470, "said": "83", "right": true, "f1": 1.0, "em": true, "ll": -1.032, "asked": 24.384, "who": ""}
+{"i": 44, "route": "memories", "n": 8, "part": 479, "said": "personas that were nearly identical", "right": false, "f1": 0.0, "em": false, "ll": -5.204, "asked": 5.438, "who": ""}
+{"i": 45, "route": "memories", "n": 8, "part": 483, "said": "Llama-4-Scout", "right": true, "f1": 1.0, "em": true, "ll": -3.387, "asked": 19.571, "who": ""}
+{"i": 46, "route": "memories", "n": 8, "part": 501, "said": "LFM family", "right": true, "f1": 1.0, "em": true, "ll": -2.312, "asked": 7.949, "who": ""}
+{"i": 47, "route": "memories", "n": 8, "part": 510, "said": "ten times", "right": false, "f1": 0.5, "em": false, "ll": -0.93, "asked": 21.585, "who": ""}
+{"i": 48, "route": "memories", "n": 9, "part": 556, "said": "21", "right": true, "f1": 1.0, "em": true, "ll": -1.125, "asked": 24.726, "who": ""}
+{"i": 49, "route": "memories", "n": 9, "part": 585, "said": "GPT-4", "right": false, "f1": 0.0, "em": false, "ll": -2.687, "asked": 3.893, "who": ""}
+{"i": 50, "route": "memories", "n": 9, "part": 593, "said": "5.5", "right": false, "f1": 0.0, "em": false, "ll": -3.846, "asked": -1.242, "who": ""}
+{"i": 51, "route": "memories", "n": 9, "part": 600, "said": "digit-free administrative lines", "right": false, "f1": 0.667, "em": false, "ll": -2.206, "asked": 3.395, "who": ""}
+{"i": 52, "route": "memories", "n": 9, "part": 603, "said": "309", "right": false, "f1": 0.0, "em": false, "ll": -1.559, "asked": 7.322, "who": ""}
+{"i": 53, "route": "memories", "n": 9, "part": 630, "said": "200", "right": false, "f1": 0.0, "em": false, "ll": -1.161, "asked": 17.101, "who": ""}
+{"i": 54, "route": "memories", "n": 10, "part": 646, "said": "MLEvol", "right": false, "f1": 0.0, "em": false, "ll": -2.555, "asked": 29.347, "who": ""}
+{"i": 55, "route": "memories", "n": 10, "part": 669, "said": "25% of the time", "right": false, "f1": 0.0, "em": false, "ll": -6.295, "asked": 15.212, "who": ""}
+{"i": 56, "route": "memories", "n": 10, "part": 672, "said": "Claude Oplep and GPT-Astra", "right": false, "f1": 0.444, "em": false, "ll": -7.428, "asked": 9.542, "who": ""}
+{"i": 57, "route": "memories", "n": 10, "part": 691, "said": "96.81% at k=1", "right": false, "f1": 0.0, "em": false, "ll": -5.343, "asked": 10.345, "who": ""}
+{"i": 58, "route": "memories", "n": 10, "part": 705, "said": "terminal reviewer", "right": true, "f1": 1.0, "em": true, "ll": -1.362, "asked": 32.305, "who": ""}
+{"i": 59, "route": "memories", "n": 10, "part": 714, "said": "straight-line extrapolation", "right": true, "f1": 1.0, "em": true, "ll": -3.088, "asked": 13.693, "who": ""}

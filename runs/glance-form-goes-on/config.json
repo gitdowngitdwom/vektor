@@ -1,0 +1,16 @@
+{
+ "out": "runs/glance-form-goes-on",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 64,
+ "closer": 256,
+ "form": "goes on",
+ "rules": false,
+ "heads": 5,
+ "around": "three behind",
+ "practice": true,
+ "even": "",
+ "ways": "words:10,words:20",
+ "db": null,
+ "test": 48
+}

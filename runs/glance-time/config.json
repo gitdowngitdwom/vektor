@@ -1,0 +1,18 @@
+{
+ "out": "runs/glance-time",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/talk/line.pt",
+ "sketch": 32,
+ "closer": 256,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "thought": true,
+ "around": "three behind",
+ "practice": false,
+ "even": "64,80,96,128,256",
+ "ways": "asked:5,asked:10,asked:20,asked:30,twice:10,twice:20,exact:5,exact:10,exact:20,lot:10,lot:20,surprise:10,surprise:20,blur:10,blur:20,told:10,words:5,words:10,words:20,words only:5,words only:10,words only:20",
+ "db": null,
+ "test": 96,
+ "time": true,
+ "cpu": false
+}

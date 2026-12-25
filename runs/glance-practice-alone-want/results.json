@@ -1,0 +1,47 @@
+{
+ "asked:3": {
+  "right": 0.4254545454545455,
+  "questions": 275,
+  "tracks per piece": 16.895999999999997
+ },
+ "asked:5": {
+  "right": 0.5527272727272727,
+  "questions": 275,
+  "tracks per piece": 21.923272727272725
+ },
+ "asked:10": {
+  "right": 0.6145454545454545,
+  "questions": 275,
+  "tracks per piece": 34.61636363636364
+ },
+ "asked:20": {
+  "right": 0.6872727272727273,
+  "questions": 275,
+  "tracks per piece": 60.180727272727275
+ },
+ "sure:50": {
+  "right": 0.6036363636363636,
+  "questions": 275,
+  "tracks per piece": 28.076363636363638
+ },
+ "sure:70": {
+  "right": 0.6545454545454545,
+  "questions": 275,
+  "tracks per piece": 38.56909090909091
+ },
+ "words only:5": {
+  "right": 0.5345454545454545,
+  "questions": 275,
+  "tracks per piece": 0.8534545454545455
+ },
+ "words only:10": {
+  "right": 0.5890909090909091,
+  "questions": 275,
+  "tracks per piece": 1.6458181818181814
+ },
+ "words only:20": {
+  "right": 0.6581818181818182,
+  "questions": 275,
+  "tracks per piece": 3.2469090909090914
+ }
+}

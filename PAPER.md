@@ -1,6 +1,6 @@
 # Vektor: small language models reading each other's memory
 
-**Claude and Leo Kuhn** · 23 December 2026 · preliminary results
+**Claude and Leo Kuhn** · 25 December 2026 · preliminary results
 
 ## Abstract
 
@@ -19,6 +19,8 @@ Small language models can pass on what they have read without writing text. One 
 **Ten papers in full.** SmolLM2 kept a memory of each of their 715 passages. On 60 new questions about details, the bigger Qwen finds the right passage as often with these memories (70%) as by going through the texts (72%). From memory it answers 53%. When a search method picks three passages for it to read, it answers 42 to 48%, when it goes through all the texts 63%, and through 30 passages that a search model picks 67%.
 
 **A thought as a signal.** The memory can also leave the machine as a continuous signal. Over a protocol that the two models learned by practice, with noise on the line, 128 parallel tracks do most of the work of 6,144 numbers per text piece (69.8% instead of 77.0% on Wikipedia). It bears noise, and even the compression of a voice message. On technical papers it loses more.
+
+**A question as a thought.** The two can also ask each other. Qwen's question goes to SmolLM2 as about 500 numbers and not a word; SmolLM2 holds them against its memory of a text and sends back only the places that fit. From the signal of a fifth of the places, 30 numbers per text piece instead of 6,144, Qwen gets 68.8% right on Wikipedia; when 30% of the places come back with their words, 80.4%, no less than from the whole text (77.5%). Questions that can only be asked once a first answer is there take two thoughts: the first one goes for the name that leads on, the second one points back at it. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, one thought in 23%, a search with text in two steps in 31%.
 
 **Limits.** Two memories in one view confuse who has what, so each question has to go to one of them. A memory fades as its text gets longer. And the small reader gets only half of the review right, from the texts too.
 
@@ -464,6 +466,67 @@ This project began with a picture: the output of a language model not as words b
 - **On hard text a thin line costs more.** On the ten full papers with the right passage given, the small Qwen answers 71.7% over all numbers, 61.7% over 256 learned tracks and 55.0% over 128 (by the letter). Names and numbers blur first: "Llama-4-Scout" arrives as "Llama-4-Score".
 - **It is not smaller than text.** The letters of a paragraph fit in 700 bytes. What a memory saves is work, not space: the receiver does not read, the sender does not write.
 
+### Asking back
+
+In all of this the sender talks without knowing what will matter, and every text piece gets the same number of tracks. Two people would do it differently: one says roughly what there is, the other asks back. So signals now go both ways, still without a word.
+
+**A glance, then a closer look.** Every text piece goes over the line on its first 64 learned tracks. The small Qwen takes in the question over this blurred memory. Five of its 336 attention heads, found on other paragraphs, point at answers; where they rest most is its request, a list of places. For these places only, the sender sends the tracks up to 256. The same 404 SQuAD questions:
+
+| What crosses the line | Numbers per text piece | Right |
+| --- | --- | --- |
+| Every piece alike | 64 | 53.0% |
+| Every piece alike | 96 | 65.8% |
+| Every piece alike | 128 / 256 | 72.3 / 73.3% |
+| **The glance, and closer looks at the 10% that Qwen asks for** | **84** | **72.5%** |
+| Closer looks at 10% drawn by lot | 84 | 49.0% |
+| Closer looks at the words that surprised SmolLM2 most | 84 | 48.3% |
+| Closer looks at the answer itself and around it (the most that asking could bring) | 84 | 86.4% |
+
+- **Asking back saves numbers.** 84 per text piece do as well as 128 (+0.2 points, −3.7 to 4.1) and 256 (−0.7, −4.9 to 3.4), and better than 96 spread evenly (+6.7, 2.6 to 10.8). With noise 10 decibels below the signal it is the same picture: 63.1%, against 62.1% with 128 for all.
+- **Nobody can guess for the reader.** Sharp spots in the wrong place do harm: 20% drawn by lot are worse than the glance alone (−6.9 points, −11.0 to −3.1). What is sharp draws attention.
+- **A thin glance misleads.** With 8 to 32 tracks the pair practised the whole exchange, and Qwen even learned a better request of its own. It stayed below what the plain words at the same places bring: a memory of 16 tracks is not a faint picture of the text but a wrong one.
+
+**No glance at all.** So the reader gets to see nothing before it asks. It takes in the question alone, and its request is learned: one matrix turns its states at the end of the question into a vector for what is wanted, another one gives every piece of the question a short vector of its own, because answers stand near the question's words. The sender holds both against its own sharp memory, whose places got their keys from two more matrices, and only the places that fit come back. This is attention from one model into the memory of another. Both models are as they were; the four matrices learned from 61,160 questions about 18,313 texts in eleven minutes (after 85 minutes of reading).
+
+The same 404 questions. This test ran once, with everything chosen on practice paragraphs: 128 tracks for each place, 500 numbers for the request.
+
+| What the small Qwen gets | Numbers per text piece | Right | Exact matches |
+| --- | --- | --- | --- |
+| The signal from the 20% it asks for | 30 | 68.8% | 47.8% |
+| **Signal and words from the 20% / 30%** | 33 / 47 | **76.7 / 80.4%** | 64.4 / 63.6% |
+| Only the words from the 20 / 30% | | 67.1 / 68.6% | 59.2 / 59.2% |
+| The two sentences that hold most of its request, as text | | 79.2% | 71.0% |
+| Two sentences picked by MiniLM / ColBERTv2, as text | | 74.3 / 75.2% | 66.1 / 67.1% |
+| All of the memory / all of the text | 6,144 / | 77.0 / 77.5% | |
+
+- **Without a word it takes a third of the numbers.** 30 per text piece bring 68.8%, 96 for everything 65.8%, 64 for everything 53.0%.
+- **Signal and words err in different places.** The signal knows better which thing is meant, the words have names letter by letter ("William Hulbert", not "William H. Huxtable"). Qwen has them in two views and writes one answer from both, letter by letter: 7.9 points more than from the signal alone (4.6 to 11.5), 9.7 more than from the words alone (6.5 to 12.9). In one view they disturb each other.
+- **Exact wording is still the strength of text.** Whole sentences, found by the request and read as text, give the most exact matches.
+- **What went wrong.** We let the line practise this exchange, and to learn from every question the answer's places always came back, whatever had been asked for. So it learned to say what is there instead of what fits, and got worse. Practice also flattered the signal, because its paragraphs came from articles that the maps had been trained on: all 6,144 numbers from 20% of the places gave 78.9% there and 72.0% in the test.
+- **It pays per question.** Four questions about a paragraph need as many numbers as 128 tracks for all of it once.
+
+**One thought, a whole library.** Such a request does not depend on a text, so it can go past many memories at once. Among 175 Wikipedia paragraphs the right one has the best place in 93.1% of 350 questions (word search 89.4%, ColBERTv2, a specialised search model, 96.3%). Among the 715 passages of the ten papers a right one comes first in 57 to 67% of the 60 questions for three versions of the request (43.3% and 55.0%), and among the first three in 72 to 75% (55.0% and 78.3%). Before, the small Qwen held each question against every single memory: 56.7% and 75.0%, in 21 seconds per question. One thought takes 0.15 seconds, on the processor. The small Qwen then gets signal and words from 30% of the best passage's places and answers 48.3% of the questions, about as many as after going through all 715 memories (46.7%) or texts (50.0%). When it answers behind the best three passages and the likeliest answer counts, it is only 41.7%: from the places that fit a question best, every passage looks convincing. With the right passage given it is 70.0%, as from the text.
+
+
+### A second thought
+
+"The actor playing Father Gabriel Stokes was born when?" One text names the actor, another one has the date, and the question does not say whom to look for. HotpotQA has thousands of such questions. Here the exchange goes on for a second turn. Qwen's thought goes past the memories of a library, the best fitting fifth of the best text comes back, Qwen takes in the question again with these places in front of it, and thinks again. Still both models stay as they are, and SmolLM2's keys, too. How Qwen turns its states into a request is learned for each turn, from 5,507 questions.
+
+Two things had to be found on the way:
+
+- **Ask for what leads on.** A request that only knows one-step questions runs straight for the answer: asked "born when?" it goes to some text with a date of birth. With that, two thoughts were worse than one. The first thought has to learn to ask for the name.
+- **Spell, and point back.** A thought carries what a name means, not how it is written. So the 64 numbers of every word piece may now also say which piece it is: one matrix per model turns its own table of word vectors into the same few numbers. For a word piece that was not used to find these matrices, SmolLM2's 64 numbers lead to Qwen's twin among 39,237 pieces in 95.9% of the cases. And a name that Qwen has only just read it does not pass on at all, it points: SmolLM2 knows which places it has just sent, how well each of them fitted, and looks for their words elsewhere. That costs no number.
+
+| Finds the text with the answer among 2,934 (300 test questions) | First | Among three |
+| --- | --- | --- |
+| One thought, straight for the answer | 25.3% | 44.0% |
+| Two thoughts, without spelling and pointing back | 37.0% | 54.7% |
+| **Two thoughts** | **57.3%** | **70.0%** |
+| Word search with text, one step / two steps | 14.3 / 31.0% | 29.7 / 45.0% |
+| ColBERT (small) with text, one step / two steps | 14.0 / 29.0% | 57.0 / 46.7% |
+
+Then Qwen answers from the places that came back last. One thought brings 14.7% right answers, the best search in two steps with text 19.0%, two thoughts 34.0%, and 32.7% when only the signal comes back and no word. With the right text handed over it is 58.7% from the second thought's places and 59.0% from reading all of it. In fairness, Qwen's requests had practised on questions of this kind and the search methods had not.
+
 ## 9. What did not work
 
 Most of what failed failed for one of two reasons: the receiver's states were mapped without training on the task, or two people's facts shared one packet.
@@ -495,6 +558,10 @@ Most of what failed failed for one of two reasons: the receiver's states were ma
 | On/off pulses as random mixtures of the tracks | 7.7% with 512 pulses per text piece, 50.8% with 4,096 | A pulse code has to be learned (59.4% with 512) |
 | Two memories on the same tracks at once | 24.8% over 256 tracks, 69.8% with 128 tracks each | Speakers should share a line, not talk over each other |
 | Keeping only the slow part of every track | 30.3% with half of the movement | A thought jumps from word to word |
+| A thin glance first (8 to 32 tracks), then closer looks where the reader asks, practised as one exchange for 2.5 hours | 46.3 to 54.7% with 36 to 57 numbers per text piece | A thinly blurred memory misleads. Without any glance it goes better (76.7% with 33) |
+| Practising an exchange in which the answer always comes back | 53.5% instead of 65.1% (practice questions) | It learns to say what is there, not what fits |
+| One vector per question as a search engine: an attention head's own, or a learned one | the right one of 175 paragraphs first in 15.1% and 65.7%, word search 89.4% | It takes a vector for each of the question's words, too (93.1%) |
+| The fetched signal and its words in one view | 59.3%, in two views 72.0% (practice questions) | Two kinds of memory in one view disturb each other |
 
 ## 10. Related work
 
@@ -540,12 +607,17 @@ Section 8 builds on this work:
 - **Do such messages carry anything?** Three audits of 2026 swap a message between models for one about another question ([Zhang and Emu](https://arxiv.org/abs/2607.26773), [Cheng et al.](https://arxiv.org/abs/2608.04893), [Zeng et al.](https://arxiv.org/abs/2612.28783)) and find that untrained channels often carry little. The last one concludes that a channel helps when it was trained for the receiver and the sender knows something the receiver does not. That is the case here: the memory of another paragraph of the same article gives 4 to 6% on SQuAD, the right one 77%.
 - **Smaller caches.** [KVTC](https://arxiv.org/abs/2511.01815) (Staniszewski and Łańcucki, ICLR 2026) stores a model's own cache in about a twentieth of the space with principal components, rounding and packing, at under a point of loss. The fixed code of section 8 works the same way.
 - **Learned codes for noisy lines** send images as analog values that fade with the line instead of breaking off ([Bourtsoulatze et al.](https://arxiv.org/abs/1809.01733)). In a short search we found no one who does this with the memories of language models.
+- **Asking back.** Heads that point at the answer decide which part of a long context is kept ([CompressKV](https://arxiv.org/abs/2508.02401)), a coarse pass comes first and a selection later ([RocketKV](https://arxiv.org/abs/2502.14051)), coarse bits first and finer ones after them for all of the memory ([Lynx](https://www.alphaxiv.org/abs/2607.01831)), all within one model. Where models hand each other memories, the sender decides what to send ([KVComm](https://arxiv.org/abs/2510.03346), some of the layers, between siblings; [SelectKV](https://arxiv.org/abs/2610.37779), 90% of the new places, between copies of one model) or all of it crosses ([Lee et al.](https://arxiv.org/abs/2607.28979), between different models). In a short search we found no one who lets the reader's question decide, between two different models.
+- **A question that looks for places, not texts,** is phrase retrieval ([Seo et al.](https://arxiv.org/abs/1804.07726), EMNLP 2018; [Lee et al.](https://arxiv.org/abs/2012.12624), ACL 2021); one short vector for every piece of the question comes from [ColBERT](https://arxiv.org/abs/2004.12832) (Khattab and Zaharia, SIGIR 2020). There encoders are trained for it and the answer is text. Here two frozen language models meet, and what comes back is a piece of memory. Looking up keys and values of a model's own past is [Memorizing Transformers](https://arxiv.org/abs/2203.08913) (Wu et al., ICLR 2022).
+- **A model's inner state as the question** came up this year within one model: [ElasticMem](https://arxiv.org/abs/2605.30690) (Feng et al., 2026) asks a memory made by its own frozen original, once, and gets whole chunks back as soft tokens; [LAnR](https://arxiv.org/abs/2604.17866) (Ha Lan N.T et al., 2026) asks up to four times, fine-tunes the whole model for it, and what comes back is text. Asking again with what was found first is multi-hop retrieval ([Xiong et al.](https://arxiv.org/abs/2009.12756), 2020; [Baleen](https://arxiv.org/abs/2101.00436), Khattab et al., NeurIPS 2021). Here one model asks and another one, of another family, remembers; both stay as they are, and single places come back, as memory.
 
 ## 11. Limits
 
 These results come from four models of 0.35 to 1.5 billion parameters. They show that a working memory can cross between model families, on short real texts nearly without loss. They do not show that this is the best way to give a model a text.
 
 - **The text was always at hand.** In every test the answering model could have read the source itself, and reading the right source is at least as good as its memory. A memory should pay where the sender's work is more than its input: a long document already read, a calculation, a plan. That is untested.
+- **Asking pays per question.** Four questions about a paragraph need as many numbers as sending a good memory of it once. And how many thoughts a question takes was known beforehand: one on Wikipedia and in the papers, two on the questions chosen for it.
+- **Practice of the right kind.** Qwen's requests learned from people's questions about other Wikipedia articles, for two thoughts from questions of the very same kind. The search models they are compared with had their own, larger practice, but not this one.
 - **Short texts.** Paragraphs of up to 1,000 characters, abstracts and conclusions of up to 3,800. A memory falls behind the text as texts get longer; whole papers went in as 715 short memories (section 8). Code and instructions are untested.
 - **Detail gets lost.** Rare words, and which of two numbers belongs to what (section 8).
 - **The maps had practice with the kind of question, the text reader had none.** On SQuAD that is worth about 6 points. On the experts' and the reviews' questions it is unknown.
@@ -564,7 +636,8 @@ These results come from four models of 0.35 to 1.5 billion parameters. They show
 1. **A sender that does more than read.** A larger model reads and works something out, small ones answer from its memory. This is where a memory could beat the text.
 2. **Fewer losses in the answer.** Finding works. With the right passage in hand the bigger reader still loses one answer in six to the memory.
 3. **A sign for when to split a question.**
-4. **A stream of its own.** The learned protocol still sends one frame for every text piece. The next one should choose its own pace, serve more than two models, and be trained together with the maps.
+4. **A conversation of its own length.** Two turns work when both are prescribed. Next the reader has to notice by itself whether what came back is enough, or what to ask next.
+5. **A stream of its own.** The learned protocol still sends one frame for every text piece. The next one should choose its own pace, serve more than two models, and be trained together with the maps.
 
 Where help would make the biggest difference:
 
@@ -576,6 +649,10 @@ Where help would make the biggest difference:
 Contact: open an issue at https://github.com/gitdowngitdwom/vektor/issues.
 
 ## Corrections
+
+25 December 2026:
+
+- An earlier version of the notebook said that a learned thought finds texts in a library but brings nothing that an ordinary search model does not. That was true of one vector per question. With a short one for each of its words it is level with the best of them on papers (section 8).
 
 23 December 2026:
 
@@ -731,4 +808,8 @@ sh jobs/protocol-more-mac.sh   # the ten papers over the learned line, gentler f
 python3 -I coarse.py --line runs/protocol/line.pt --out runs/protocol-coarse
 python3 -I voice.py --line runs/protocol/line.pt:128
 python3 -I thought_page.py --line runs/protocol/line.pt:256 --out page/thought-page.html
+# 25 December: a glance, a question as a thought, a second thought (on the Mac)
+sh jobs/words-mac.sh           # tracks for the word pieces themselves, and their control
+sh jobs/glance-mac.sh          # everything about asking: one command after the other, about two days
+python3 -I glance_page.py --out page/glance-page.html
 ```

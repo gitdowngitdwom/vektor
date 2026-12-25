@@ -1,0 +1,16 @@
+{
+ "out": "runs/glance-why",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 64,
+ "closer": 256,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "around": "three behind",
+ "practice": false,
+ "even": "",
+ "ways": "focus:10,focus:20,alone:10,alone:20,asked:10",
+ "db": null,
+ "test": 96,
+ "cpu": false
+}

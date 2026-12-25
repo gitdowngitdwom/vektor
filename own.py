@@ -108,33 +108,46 @@ class Whole:
 
     def loss(self, A, B, start, noise, b):
         """How far the reader's bets behind the line are from those behind the text, summed over the texts with their weights; the tracks as they leave; and the loss of every text."""
-        import torch
-        import torch.nn.functional as F
-        T, P, _ = start.shape
         on, there = b["tracks"][:, None], b["there"][:, :, None]     # which tracks a text may use, which places it has
         t = start @ A * on
         level = (t.pow(2) * there).sum((1, 2)) / (there.sum((1, 2)) * on.sum((1, 2))) * b["hiss"]     # hiss: noise over signal, 0 for a silent line
         p, level = b["power"], level[:, None, None]
         heard = (t + (level + 1e-12).sqrt() * noise) * p / (p + level.detach()) * on
+        each = self.judge(self.memory(heard, B, b.get("arrived")), b)
+        return (each * b["weight"]).sum(), t.detach(), each.detach()
+
+    def memory(self, heard, B, arrived=None):
+        """The reader's memory [layers, 2, texts, heads, places, size] from the tracks as they arrived [texts, places, tracks]: its own beginning, then the text."""
+        import torch
+        import torch.nn.functional as F
+        T, P, _ = heard.shape
         y = heard @ B @ self.up + self.mean
         if self.words:
-            x = self.table[b["arrived"]].float()
+            x = self.table[arrived].float()
             y = y + F.pad(x, (0, self.words.part.shape[0] - x.shape[-1])) @ self.words.part
         G, d = self.head.shape[3], self.head.shape[5]
         y = y.view(T, P, self.L, 2, G, d).permute(2, 3, 0, 4, 1, 5)
-        cos, sin = angles(self.freq, torch.arange(self.H, self.H + P, device=start.device)[None])
+        cos, sin = angles(self.freq, torch.arange(self.H, self.H + P, device=heard.device)[None])
         y = torch.stack((turned(y[:, 0], cos[None], sin[None]), y[:, 1]), 1)
-        memory = torch.cat([self.head.expand(-1, -1, T, -1, -1, -1), y], 4)
-        S = b["ask"].shape[1]
-        mine = (b["row"][:, :, None] == b["row"][:, None]) & torch.ones(S, S, dtype=torch.bool, device=start.device).tril()
-        mask = torch.cat([torch.ones(T, S, self.H, dtype=torch.bool, device=start.device), b["there"].bool()[:, None].expand(-1, S, -1), mine], 2)[:, None]
-        h = layers(self.R.model.model, self.R.emb(b["ask"]), *angles(self.freq, b["place"]), mask, memory)
+        return torch.cat([self.head.expand(-1, -1, T, -1, -1, -1), y], 4)
+
+    def mask(self, b):
+        """What every piece of the questions may look at: the memory's places, and what came before it in its own question."""
+        import torch
+        T, S = b["ask"].shape
+        mine = (b["row"][:, :, None] == b["row"][:, None]) & torch.ones(S, S, dtype=torch.bool, device=b["row"].device).tril()
+        return torch.cat([torch.ones(T, S, self.H, dtype=torch.bool, device=mine.device), b["there"].bool()[:, None].expand(-1, S, -1), mine], 2)[:, None]
+
+    def judge(self, memory, b):
+        """How far the reader's bets behind these memories are from those behind the texts themselves: the loss of every text."""
+        import torch
+        T = len(b["ask"])
+        h = layers(self.R.model.model, self.R.emb(b["ask"]), *angles(self.freq, b["place"]), self.mask(b), memory)
         q = self.R.model.lm_head(h.flatten(0, 1)[b["at"].flatten()]).float().log_softmax(-1).gather(1, b["top"].flatten(0, 1))
         bets = b["bets"].flatten(0, 1)
         left, over = (1 - bets.sum(1)).clamp(min=0), (1 - q.exp().sum(1)).clamp(min=1e-6)
         kl = (torch.xlogy(bets, bets) - bets * q).sum(1) + torch.xlogy(left, left) - left * over.log()
-        each = (kl * b["share"].flatten()).view(T, -1).sum(1)
-        return (each * b["weight"]).sum(), t.detach(), each.detach()
+        return (kl * b["share"].flatten()).view(T, -1).sum(1)
 
 
 def batch(m, H, items, widths, hiss, weight, P, read, ask, most, widest):

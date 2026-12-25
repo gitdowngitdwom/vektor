@@ -1,0 +1,55 @@
+{
+ "questions": 300,
+ "texts": 2934,
+ "finds": {
+  "one thought, straight for the answer": {
+   "the first text first": 0.22333333333333333,
+   "the text with the answer first": 0.25333333333333335,
+   "among three": 0.44,
+   "among ten": 0.6333333333333333
+  },
+  "the first thought": {
+   "the first text first": 0.4166666666666667,
+   "the text with the answer first": 0.05333333333333334,
+   "among three": 0.12,
+   "among ten": 0.23666666666666666
+  },
+  "two thoughts": {
+   "the first text first": 0.013333333333333334,
+   "the text with the answer first": 0.3433333333333333,
+   "among three": 0.5233333333333333,
+   "among ten": 0.7066666666666667
+  },
+  "two thoughts, over the best 3 first texts": {
+   "the first text first": 0.013333333333333334,
+   "the text with the answer first": 0.37,
+   "among three": 0.5466666666666666,
+   "among ten": 0.7366666666666667
+  },
+  "BM25, one step": {
+   "the first text first": 0.6133333333333333,
+   "the text with the answer first": 0.14333333333333334,
+   "among three": 0.2966666666666667,
+   "among ten": 0.61
+  },
+  "BM25, two steps": {
+   "the first text first": 0.08666666666666667,
+   "the text with the answer first": 0.31,
+   "among three": 0.45,
+   "among ten": 0.6666666666666666
+  },
+  "ColBERT small, one step": {
+   "the first text first": 0.7866666666666666,
+   "the text with the answer first": 0.14,
+   "among three": 0.57,
+   "among ten": 0.8333333333333334
+  },
+  "ColBERT small, two steps": {
+   "the first text first": 0.06666666666666667,
+   "the text with the answer first": 0.29,
+   "among three": 0.4666666666666667,
+   "among ten": 0.6766666666666666
+  }
+ },
+ "right": {}
+}

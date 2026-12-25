@@ -1,0 +1,19 @@
+{
+ "out": "runs/glance-alone",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 0,
+ "closer": 128,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "thought": false,
+ "want": "runs/want-alone-128/want.pt",
+ "around": "three behind",
+ "practice": false,
+ "even": "",
+ "ways": "asked:20,vote with words:20,vote with words:30,words only:20,words only:30,sentence:1,sentence:2,exact:10,exact:20",
+ "db": null,
+ "test": 96,
+ "time": false,
+ "cpu": false
+}

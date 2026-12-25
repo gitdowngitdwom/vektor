@@ -17,6 +17,8 @@ done
 # questions that need two paragraphs: HotpotQA, CC BY-SA 4.0 (needs pyarrow: pip install pyarrow)
 curl -fL -o data/hotpot/validation.parquet \
   https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/main/distractor/validation-00000-of-00001.parquet
+mkdir -p data/hotpot/train   # its training half, for the second thought (second.py): 330 MB
+for i in 0 1; do curl -fL -o data/hotpot/train/$i.parquet https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/main/distractor/train-0000$i-of-00002.parquet; done
 python3 -I data/hotpot/make.py
 # experts' questions about research papers: COVID-QA, Apache 2.0
 curl -fL -o data/covid/COVID-QA.json \

@@ -1,0 +1,82 @@
+# Christmas night: first a glance, then a closer look where the reader asks for it (Mac, one after the other)
+export HF_HUB_OFFLINE=1 PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.8
+gpu() { python3 gpu_lock.py -- python3 -I -u "$@"; }
+papers() { gpu library.py --out runs/library-papers-small-$1 --memory S:Q:runs/soup-book/maps-trained.pt --folder data/papers --sizes 10 "${@:2}"; }
+# which attention heads of the reader point at the answer, over a blurred memory? (SQuAD's training half)
+gpu glance.py --out runs/glance --rules
+for k in 32 16; do gpu glance.py --out runs/glance-rules-$k --rules --sketch $k; done
+# the untrained conversation over last night's line: 404 questions; then what it is that helps, the details or the pointing
+gpu glance.py --out runs/glance
+gpu glance.py --out runs/glance-why --even "" --ways focus:10,focus:20,alone:10,alone:20,asked:10
+# the ten papers in full: with the right passage given, then to be found among all 715
+papers given-glance-64-10 --ways "given: memory" --line runs/own-plain/line.pt:64 --closer 256 --share 10
+papers given-glance-64-20 --ways "given: memory" --line runs/own-plain/line.pt:64 --closer 256 --share 20
+papers given-glance-64-0 --ways "given: memory" --line runs/own-plain/line.pt:64
+# asking with a thought (what the pointing heads search with) instead of pointing at places: how well it finds the answer, and what it brings on practice paragraphs
+for k in 64 16; do
+  gpu glance.py --out runs/glance-ask-$k --rules --sketch $k
+  gpu glance.py --out runs/glance-practice-ask-$k --practice --test 64 --sketch $k --even $k --ways asked:10,asked:20
+  gpu glance.py --out runs/glance-practice-ask-$k--thought --practice --test 64 --sketch $k --even "" --ways asked:10,asked:20 --thought
+done
+# the same thought as a search through a whole library: does not work
+for x in choose squad; do gpu seek.py --out runs/seek --$x; done
+# the exchange learned as a whole (talk.py) and its tests
+gpu talk.py --out runs/talk --point 0.5 --steps 2000
+for k in 8 16 32; do gpu glance.py --out runs/glance-talk-$k --line runs/talk/line.pt --sketch $k --thought --even $k --ways asked:5,asked:10,asked:20,told:10; done
+for k in 8 16; do for s in 10 20; do papers given-talk-$k-$s --ways "given: memory" --line runs/talk/line.pt:$k --closer 256 --share $s --thought; done; done
+# a learned search through a library instead (minutes: both models stay as they are)
+gpu seek.py --out runs/seek-learned --learn
+gpu seek.py --out runs/seek-learned --squad --papers
+# the untrained conversation with noise on the line, 10 dB below the signal
+gpu glance.py --out runs/glance-noise --db 10 --even 64,128,256 --ways asked:10,asked:20
+# how long each part of the exchange takes
+gpu glance.py --out runs/glance-time --time
+# a request of its own, learned over glances of 8 to 64 tracks (an hour of reading, then minutes), and what it brings on practice paragraphs
+gpu want.py --out runs/want --gather
+gpu want.py --out runs/want --learn --cpu
+for k in 16 8 32; do gpu glance.py --out runs/glance-practice-want-$k --practice --test 64 --line runs/talk/line.pt --sketch $k --want runs/want/want.pt --even $k --ways asked:5,asked:10,asked:20,sure:80,sure:90,told:10,"words only:10"; done
+for l in own-plain talk; do gpu glance.py --out runs/glance-practice-want-64-$l --practice --test 64 --line runs/$l/line.pt --sketch 64 --want runs/want/want.pt --even 64 --ways asked:5,asked:10,sure:80,sure:90,told:10; done
+gpu glance.py --out runs/glance-practice-talk-16 --practice --test 64 --line runs/talk/line.pt --sketch 16 --thought --even "" --ways asked:5,asked:10,asked:20
+# no glance at all: the question goes out as a thought, and only the places that fit it come back. First with the heads' own thought (glance.py --rules writes heads-blind-thought.json)
+gpu glance.py --out runs/glance-practice-blind-256 --practice --test 64 --sketch 0 --heads runs/glance-ask-64/heads-blind-thought.json:5 --even "" --ways asked:5,asked:10,asked:20,asked:30,told:5,told:10
+# then with a learned one, from the question alone (85 minutes of reading, eleven of learning)
+gpu want.py --out runs/want-alone --gather --alone
+gpu want.py --out runs/want-alone --learn --cpu --words 64 --steps 6000 --look 1500
+gpu glance.py --out runs/glance-practice-alone-want --practice --test 64 --sketch 0 --want runs/want-alone/want.pt --even "" --ways asked:3,asked:5,asked:10,asked:20,sure:50,sure:70,"words only:5","words only:10","words only:20"
+# smaller requests: half the numbers ask as well (a folder with links to what was gathered in runs/want-alone)
+for r in want-alone-small want-alone-128 want-library; do mkdir -p runs/$r; for f in runs/want-alone/kept-*.pt runs/want-alone/axes.pt; do ln -sf ../want-alone/$(basename $f) runs/$r/; done; done
+gpu want.py --out runs/want-alone-small --learn --cpu --steps 4000 --look 2000 --tries "words=0;numbers=128,words=32;numbers=64,words=16"
+gpu want.py --out runs/want-alone-128 --learn --cpu --numbers 128 --words 32 --steps 8000 --look 2000
+# the fetched places with all their numbers: how much does the line lose? And the rival: a search model picks sentences, Qwen reads them as text
+gpu glance.py --out runs/glance-practice-alone-exact --practice --test 64 --sketch 0 --want runs/want-alone/want.pt --even "" --ways exact:5,exact:10,exact:20
+gpu glance.py --out runs/glance-sentence --sketch 0 --want runs/want-alone/want.pt --even "" --ways MiniLM:1,MiniLM:2,BM25:1,bge:1
+# the line practises this exchange (1.8 hours); the request stays as it was learned
+gpu talk.py --out runs/talk-alone --want runs/want-alone/want.pt --want-lr 0 --glances 0 --shares 3,5,10,20 --closer 128,256 --told 1 --foreign 0 --db 6:30 --steps 2000 --look 250
+# one thought past a whole library: the places of many texts compete
+gpu want.py --out runs/want-library --learn --cpu --among 16 --start runs/want-alone/want.pt --steps 3000 --lr 5e-4
+gpu seek.py --cpu --out runs/seek-want --want runs/want-library/want.pt --squad --papers
+mkdir -p runs/want-library-2; for f in runs/want-alone/kept-*.pt runs/want-alone/axes.pt; do ln -sf ../want-alone/$(basename $f) runs/want-library-2/; done
+gpu want.py --out runs/want-library-2 --learn --cpu --among 16 --mates 8 --start runs/want-library/want.pt --steps 3000 --lr 5e-4 --look 750
+gpu seek.py --cpu --out runs/seek-want-2 --want runs/want-library-2/want.pt --squad --papers
+# the line that practised, how to split the numbers, and signal and words together (practice paragraphs)
+gpu glance.py --out runs/glance-practice-talk-alone-256 --practice --test 64 --sketch 0 --line runs/talk-alone/line.pt --want runs/want-alone-128/want.pt --even "" --ways asked:5,asked:10,asked:20,sure:70,sure:90
+split() { gpu glance.py --practice --test 64 --sketch 0 --want runs/want-alone-128/want.pt --even "" "$@"; }
+split --out runs/glance-practice-split-128 --closer 128 --ways asked:20,asked:30,asked:40
+split --out runs/glance-practice-split-256 --closer 256 --ways asked:10,asked:20,asked:30
+split --out runs/glance-practice-split-fixed-512 --line fixed --closer 512 --ways asked:10,asked:20
+split --out runs/glance-practice-split-fixed-1024 --line fixed --closer 1024 --ways asked:5,asked:10,asked:20
+for c in 128 256; do split --out runs/glance-practice-hybrid-$c --closer $c --ways "with words:20,vote with words:20"; done
+split --out runs/glance-practice-hybrid-words --closer 256 --ways "words only:10,words only:20,words only:30,vote with words:10,vote with words:30"
+# the 404 test questions, once, with the settings that practice chose
+gpu glance.py --out runs/glance-alone --sketch 0 --closer 128 --want runs/want-alone-128/want.pt --even "" --ways "asked:20,vote with words:20,vote with words:30,words only:20,words only:30,sentence:1,sentence:2,exact:10,exact:20"
+gpu glance.py --cpu --out runs/glance-sentence-colbert --sketch 0 --want runs/want-alone-128/want.pt --even "" --ways "ColBERT small:1,ColBERT small:2,ColBERT:1,ColBERT:2"
+# one thought through the ten papers, from the search to the answer
+gpu library.py --out runs/library-papers-small-thought --memory S:Q:runs/soup-book/maps-trained.pt --folder data/papers --sizes 10 --line runs/own-plain/line.pt:0 --closer 128 --share 30 --want runs/want-library-2/want.pt --with-words --ways "thought,thought: texts,ColBERT small: memories,ColBERT small,ColBERT,BM25: memories,BM25,given: memory"
+# a second thought: questions that need two steps (data/hotpot/make.py). First without spelling and pointing back
+two() { for step in "--gather" "--learn-first" "--think" "--learn $3" "--test $4"; do gpu second.py --out runs/$1 --first runs/$2/want.pt $step; done; }
+two second want-library-2 --no-back --search-only
+# then with a request that also spells (45 minutes on the processor), and the second thought points back
+mkdir -p runs/want-spell; for f in runs/want-alone/kept-*.pt runs/want-alone/axes.pt; do ln -sf ../want-alone/$(basename $f) runs/want-spell/; done
+gpu want.py --out runs/want-spell --learn --cpu --spell --among 16 --mates 8 --start runs/want-library-2/want.pt --steps 3000 --lr 5e-4 --look 500
+gpu seek.py --cpu --out runs/seek-spell --want runs/want-spell/want.pt --squad --papers
+two second-spell want-spell

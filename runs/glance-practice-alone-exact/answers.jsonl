@@ -1,0 +1,825 @@
+{"way": "exact:5", "id": "5727ae3e2ca10214002d9381", "said": "six or six", "right": false, "title": "Hindu_philosophy", "tracks": 331.1, "ll": -2.312}
+{"way": "exact:5", "id": "5727ae3e2ca10214002d9382", "said": "Vaishnavism", "right": false, "title": "Hindu_philosophy", "tracks": 331.1, "ll": -0.968}
+{"way": "exact:5", "id": "5727ae3e2ca10214002d9380", "said": "Brahma Sutras", "right": false, "title": "Hindu_philosophy", "tracks": 331.1, "ll": -0.583}
+{"way": "exact:5", "id": "5727ae3e2ca10214002d9383", "said": "five or six methods", "right": true, "title": "Hindu_philosophy", "tracks": 331.1, "ll": -2.188}
+{"way": "exact:5", "id": "5727ae3e2ca10214002d9384", "said": "the Upanishads", "right": false, "title": "Hindu_philosophy", "tracks": 331.1, "ll": -1.771}
+{"way": "exact:10", "id": "5727ae3e2ca10214002d9381", "said": "first millennium BCE", "right": true, "title": "Hindu_philosophy", "tracks": 625.4, "ll": -0.951}
+{"way": "exact:10", "id": "5727ae3e2ca10214002d9382", "said": "Vedantins", "right": false, "title": "Hindu_philosophy", "tracks": 625.4, "ll": -0.89}
+{"way": "exact:10", "id": "5727ae3e2ca10214002d9380", "said": "Brahma Sutras", "right": false, "title": "Hindu_philosophy", "tracks": 625.4, "ll": -0.343}
+{"way": "exact:10", "id": "5727ae3e2ca10214002d9383", "said": "five or six", "right": false, "title": "Hindu_philosophy", "tracks": 625.4, "ll": -1.005}
+{"way": "exact:10", "id": "5727ae3e2ca10214002d9384", "said": "pratyakṣa", "right": false, "title": "Hindu_philosophy", "tracks": 625.4, "ll": -1.121}
+{"way": "exact:20", "id": "5727ae3e2ca10214002d9381", "said": "first millennium BCE", "right": true, "title": "Hindu_philosophy", "tracks": 1250.9, "ll": -0.088}
+{"way": "exact:20", "id": "5727ae3e2ca10214002d9382", "said": "Vedantins", "right": false, "title": "Hindu_philosophy", "tracks": 1250.9, "ll": -0.787}
+{"way": "exact:20", "id": "5727ae3e2ca10214002d9380", "said": "the Upanishads and Brahma Sutras", "right": true, "title": "Hindu_philosophy", "tracks": 1250.9, "ll": -1.161}
+{"way": "exact:20", "id": "5727ae3e2ca10214002d9383", "said": "five or six methods", "right": true, "title": "Hindu_philosophy", "tracks": 1250.9, "ll": -1.679}
+{"way": "exact:20", "id": "5727ae3e2ca10214002d9384", "said": "conditionality", "right": false, "title": "Hindu_philosophy", "tracks": 1250.9, "ll": -0.584}
+{"way": "exact:5", "id": "56f97a649e9bad19000a0999", "said": "Bahrain", "right": false, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 344.5, "ll": -1.087}
+{"way": "exact:5", "id": "56f97a649e9bad19000a0997", "said": "Nicolas Sarkozy", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 344.5, "ll": -0.107}
+{"way": "exact:5", "id": "56f97a649e9bad19000a0996", "said": "David Cameron", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 344.5, "ll": -0.054}
+{"way": "exact:5", "id": "56f97a649e9bad19000a0998", "said": "UAE and Bahrain", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 344.5, "ll": -0.953}
+{"way": "exact:5", "id": "56f97a649e9bad19000a0995", "said": "defence diplomacy", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 344.5, "ll": -0.675}
+{"way": "exact:10", "id": "56f97a649e9bad19000a0999", "said": "the UAE and Bahrain", "right": false, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 631.6, "ll": -2.359}
+{"way": "exact:10", "id": "56f97a649e9bad19000a0997", "said": "Nicolas Sarkozy", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 631.6, "ll": -0.077}
+{"way": "exact:10", "id": "56f97a649e9bad19000a0996", "said": "David Cameron", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 631.6, "ll": -0.5}
+{"way": "exact:10", "id": "56f97a649e9bad19000a0998", "said": "UAE and Bahrain", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 631.6, "ll": -0.813}
+{"way": "exact:10", "id": "56f97a649e9bad19000a0995", "said": "defence diplomacy", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 631.6, "ll": -0.528}
+{"way": "exact:20", "id": "56f97a649e9bad19000a0999", "said": "Oman", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 1263.3, "ll": -0.753}
+{"way": "exact:20", "id": "56f97a649e9bad19000a0997", "said": "Nicolas Sarkozy", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 1263.3, "ll": -0.034}
+{"way": "exact:20", "id": "56f97a649e9bad19000a0996", "said": "David Cameron", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 1263.3, "ll": -0.179}
+{"way": "exact:20", "id": "56f97a649e9bad19000a0998", "said": "UAE and Bahrain. The UK is establishing air and naval bases in the Persian Gulf", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 1263.3, "ll": -9.56}
+{"way": "exact:20", "id": "56f97a649e9bad19000a0995", "said": "defence diplomacy", "right": true, "title": "Ministry_of_Defence_(United_Kingdom)", "tracks": 1263.3, "ll": -0.084}
+{"way": "exact:5", "id": "57278c6cdd62a815002ea006", "said": "Alexander Campbell", "right": true, "title": "A_cappella", "tracks": 321.3, "ll": -0.063}
+{"way": "exact:5", "id": "57278c6cdd62a815002ea007", "said": "Sir Walter Scott", "right": true, "title": "A_cappella", "tracks": 321.3, "ll": -0.098}
+{"way": "exact:5", "id": "57278c6cdd62a815002ea005", "said": "The Heart of Midlothian", "right": true, "title": "A_cappella", "tracks": 321.3, "ll": -0.263}
+{"way": "exact:10", "id": "57278c6cdd62a815002ea006", "said": "Alexander Campbell", "right": true, "title": "A_cappella", "tracks": 642.5, "ll": -0.228}
+{"way": "exact:10", "id": "57278c6cdd62a815002ea007", "said": "Sir Walter Scott", "right": true, "title": "A_cappella", "tracks": 642.5, "ll": -0.103}
+{"way": "exact:10", "id": "57278c6cdd62a815002ea005", "said": "The Heart of Midlothian", "right": true, "title": "A_cappella", "tracks": 642.5, "ll": -0.213}
+{"way": "exact:20", "id": "57278c6cdd62a815002ea006", "said": "Alexander Campbell", "right": true, "title": "A_cappella", "tracks": 1244.9, "ll": -0.298}
+{"way": "exact:20", "id": "57278c6cdd62a815002ea007", "said": "Sir Walter Scott", "right": true, "title": "A_cappella", "tracks": 1244.9, "ll": -0.054}
+{"way": "exact:20", "id": "57278c6cdd62a815002ea005", "said": "The Heart of Midlothian", "right": true, "title": "A_cappella", "tracks": 1244.9, "ll": -0.215}
+{"way": "exact:5", "id": "57261e1d89a1e219009ac29a", "said": "Automotive and special purpose lamps", "right": true, "title": "Incandescent_light_bulb", "tracks": 311.7, "ll": -0.797}
+{"way": "exact:5", "id": "57261e1d89a1e219009ac297", "said": "bayonet base", "right": true, "title": "Incandescent_light_bulb", "tracks": 311.7, "ll": -0.48}
+{"way": "exact:5", "id": "57261e1d89a1e219009ac296", "said": "bayonet base", "right": false, "title": "Incandescent_light_bulb", "tracks": 311.7, "ll": -0.63}
+{"way": "exact:10", "id": "57261e1d89a1e219009ac29a", "said": "Some automotive and special purpose lamps", "right": true, "title": "Incandescent_light_bulb", "tracks": 623.3, "ll": -1.426}
+{"way": "exact:10", "id": "57261e1d89a1e219009ac297", "said": "bayonet base", "right": true, "title": "Incandescent_light_bulb", "tracks": 623.3, "ll": -0.079}
+{"way": "exact:10", "id": "57261e1d89a1e219009ac296", "said": "screw base", "right": true, "title": "Incandescent_light_bulb", "tracks": 623.3, "ll": -0.877}
+{"way": "exact:20", "id": "57261e1d89a1e219009ac29a", "said": "Miniature lamps in automotive and special purpose lamps.", "right": true, "title": "Incandescent_light_bulb", "tracks": 1246.6, "ll": -3.225}
+{"way": "exact:20", "id": "57261e1d89a1e219009ac297", "said": "bayonet base", "right": true, "title": "Incandescent_light_bulb", "tracks": 1246.6, "ll": -0.333}
+{"way": "exact:20", "id": "57261e1d89a1e219009ac296", "said": "screw base", "right": true, "title": "Incandescent_light_bulb", "tracks": 1246.6, "ll": -0.179}
+{"way": "exact:5", "id": "572bab9334ae481900deaecf", "said": "similar to most other Latin European languages", "right": false, "title": "Czech_language", "tracks": 323.4, "ll": -3.109}
+{"way": "exact:5", "id": "572bab9334ae481900deaed1", "said": "first", "right": false, "title": "Czech_language", "tracks": 323.4, "ll": -1.587}
+{"way": "exact:5", "id": "572bab9334ae481900deaed0", "said": "Czech", "right": false, "title": "Czech_language", "tracks": 323.4, "ll": -1.35}
+{"way": "exact:5", "id": "572bab9334ae481900deaece", "said": "capitalized", "right": true, "title": "Czech_language", "tracks": 323.4, "ll": -0.602}
+{"way": "exact:10", "id": "572bab9334ae481900deaecf", "said": "Punctuation is typical of other Latin European languages.", "right": true, "title": "Czech_language", "tracks": 617.3, "ll": -2.281}
+{"way": "exact:10", "id": "572bab9334ae481900deaed1", "said": "Právo", "right": false, "title": "Czech_language", "tracks": 617.3, "ll": -2.752}
+{"way": "exact:10", "id": "572bab9334ae481900deaed0", "said": "English", "right": false, "title": "Czech_language", "tracks": 617.3, "ll": -1.148}
+{"way": "exact:10", "id": "572bab9334ae481900deaece", "said": "capitalized", "right": true, "title": "Czech_language", "tracks": 617.3, "ll": -0.577}
+{"way": "exact:20", "id": "572bab9334ae481900deaecf", "said": "punctuation", "right": true, "title": "Czech_language", "tracks": 1234.7, "ll": -1.111}
+{"way": "exact:20", "id": "572bab9334ae481900deaed1", "said": "first word", "right": false, "title": "Czech_language", "tracks": 1234.7, "ll": -1.562}
+{"way": "exact:20", "id": "572bab9334ae481900deaed0", "said": "English", "right": false, "title": "Czech_language", "tracks": 1234.7, "ll": -0.309}
+{"way": "exact:20", "id": "572bab9334ae481900deaece", "said": "capitalized", "right": true, "title": "Czech_language", "tracks": 1234.7, "ll": -0.484}
+{"way": "exact:5", "id": "56f964d89e9bad19000a08c5", "said": "28 April 2015", "right": true, "title": "Marshall_Islands", "tracks": 324.9, "ll": -0.106}
+{"way": "exact:5", "id": "56f964d89e9bad19000a08c7", "said": "Rickmers Ship Management", "right": true, "title": "Marshall_Islands", "tracks": 324.9, "ll": -0.447}
+{"way": "exact:5", "id": "56f964d89e9bad19000a08c9", "said": "Strait of Hormuz", "right": true, "title": "Marshall_Islands", "tracks": 324.9, "ll": -1.131}
+{"way": "exact:5", "id": "56f964d89e9bad19000a08c6", "said": "MV Maersk Tigris", "right": true, "title": "Marshall_Islands", "tracks": 324.9, "ll": -1.594}
+{"way": "exact:5", "id": "56f964d89e9bad19000a08c8", "said": "34", "right": true, "title": "Marshall_Islands", "tracks": 324.9, "ll": -0.157}
+{"way": "exact:10", "id": "56f964d89e9bad19000a08c5", "said": "28 April 2015", "right": true, "title": "Marshall_Islands", "tracks": 620.3, "ll": -0.021}
+{"way": "exact:10", "id": "56f964d89e9bad19000a08c7", "said": "Rickmers Ship Management", "right": true, "title": "Marshall_Islands", "tracks": 620.3, "ll": -0.331}
+{"way": "exact:10", "id": "56f964d89e9bad19000a08c9", "said": "the Strait of Hormuz", "right": true, "title": "Marshall_Islands", "tracks": 620.3, "ll": -0.911}
+{"way": "exact:10", "id": "56f964d89e9bad19000a08c6", "said": "MV Maersk Tigris", "right": true, "title": "Marshall_Islands", "tracks": 620.3, "ll": -0.994}
+{"way": "exact:10", "id": "56f964d89e9bad19000a08c8", "said": "34", "right": true, "title": "Marshall_Islands", "tracks": 620.3, "ll": -0.107}
+{"way": "exact:20", "id": "56f964d89e9bad19000a08c5", "said": "28 April 2015", "right": true, "title": "Marshall_Islands", "tracks": 1240.6, "ll": -0.024}
+{"way": "exact:20", "id": "56f964d89e9bad19000a08c7", "said": "Rickmers Ship Management", "right": true, "title": "Marshall_Islands", "tracks": 1240.6, "ll": -0.299}
+{"way": "exact:20", "id": "56f964d89e9bad19000a08c9", "said": "Strait of Hormuz", "right": true, "title": "Marshall_Islands", "tracks": 1240.6, "ll": -1.198}
+{"way": "exact:20", "id": "56f964d89e9bad19000a08c6", "said": "MV Maersk Tigris", "right": true, "title": "Marshall_Islands", "tracks": 1240.6, "ll": -1.124}
+{"way": "exact:20", "id": "56f964d89e9bad19000a08c8", "said": "34", "right": true, "title": "Marshall_Islands", "tracks": 1240.6, "ll": -0.099}
+{"way": "exact:5", "id": "5709e5ca6d058f1900182c06", "said": "Turks and Caicos Islands", "right": true, "title": "United_States_dollar", "tracks": 309.4, "ll": -0.554}
+{"way": "exact:5", "id": "5709e5ca6d058f1900182c05", "said": "In the United States, the dollar is the official currency of the United States.", "right": false, "title": "United_States_dollar", "tracks": 309.4, "ll": -8.493}
+{"way": "exact:5", "id": "5709e5ca6d058f1900182c07", "said": "paper money", "right": false, "title": "United_States_dollar", "tracks": 309.4, "ll": -1.458}
+{"way": "exact:5", "id": "5709e5ca6d058f1900182c04", "said": "fiat money", "right": true, "title": "United_States_dollar", "tracks": 309.4, "ll": -0.308}
+{"way": "exact:5", "id": "5709e5ca6d058f1900182c08", "said": "Susan B. Anthony dollar. The Susan B. Anthony dollar is a U.S. coin that can be", "right": true, "title": "United_States_dollar", "tracks": 309.4, "ll": -20.099}
+{"way": "exact:10", "id": "5709e5ca6d058f1900182c06", "said": "Turks and Caicos Islands", "right": true, "title": "United_States_dollar", "tracks": 618.8, "ll": -0.81}
+{"way": "exact:10", "id": "5709e5ca6d058f1900182c05", "said": "Besides it as their official currency, in addition to that, they also use it as", "right": false, "title": "United_States_dollar", "tracks": 618.8, "ll": -19.172}
+{"way": "exact:10", "id": "5709e5ca6d058f1900182c07", "said": "coins, or also also also also also also also also also also also also also also", "right": false, "title": "United_States_dollar", "tracks": 618.8, "ll": -8.68}
+{"way": "exact:10", "id": "5709e5ca6d058f1900182c04", "said": "fiat money", "right": true, "title": "United_States_dollar", "tracks": 618.8, "ll": -0.24}
+{"way": "exact:10", "id": "5709e5ca6d058f1900182c08", "said": "Susan B. Anthony dollar", "right": true, "title": "United_States_dollar", "tracks": 618.8, "ll": -0.368}
+{"way": "exact:20", "id": "5709e5ca6d058f1900182c06", "said": "Turks and Caicos Islands", "right": true, "title": "United_States_dollar", "tracks": 1237.6, "ll": -0.878}
+{"way": "exact:20", "id": "5709e5ca6d058f1900182c05", "said": "de facto currency", "right": true, "title": "United_States_dollar", "tracks": 1237.6, "ll": -2.168}
+{"way": "exact:20", "id": "5709e5ca6d058f1900182c07", "said": "coins", "right": false, "title": "United_States_dollar", "tracks": 1237.6, "ll": -1.649}
+{"way": "exact:20", "id": "5709e5ca6d058f1900182c04", "said": "fiat money", "right": true, "title": "United_States_dollar", "tracks": 1237.6, "ll": -0.486}
+{"way": "exact:20", "id": "5709e5ca6d058f1900182c08", "said": "Susan B. Anthony dollar", "right": true, "title": "United_States_dollar", "tracks": 1237.6, "ll": -0.226}
+{"way": "exact:5", "id": "56e7b32400c9c71400d7751c", "said": "Cultural events", "right": false, "title": "Nanjing", "tracks": 333.9, "ll": -3.554}
+{"way": "exact:5", "id": "56e7b32400c9c71400d7751d", "said": "Plum blossoms are not found in China.", "right": false, "title": "Nanjing", "tracks": 333.9, "ll": -7.344}
+{"way": "exact:5", "id": "56e7b32400c9c71400d7751b", "said": "Nanjing", "right": true, "title": "Nanjing", "tracks": 333.9, "ll": -0.363}
+{"way": "exact:5", "id": "56e7b32400c9c71400d7751e", "said": "China", "right": false, "title": "Nanjing", "tracks": 333.9, "ll": -0.614}
+{"way": "exact:10", "id": "56e7b32400c9c71400d7751c", "said": "International", "right": false, "title": "Nanjing", "tracks": 667.8, "ll": -0.856}
+{"way": "exact:10", "id": "56e7b32400c9c71400d7751d", "said": "Plum Blossom Hill", "right": true, "title": "Nanjing", "tracks": 667.8, "ll": -0.404}
+{"way": "exact:10", "id": "56e7b32400c9c71400d7751b", "said": "Nanjing", "right": true, "title": "Nanjing", "tracks": 667.8, "ll": -0.153}
+{"way": "exact:10", "id": "56e7b32400c9c71400d7751e", "said": "China", "right": false, "title": "Nanjing", "tracks": 667.8, "ll": -0.641}
+{"way": "exact:20", "id": "56e7b32400c9c71400d7751c", "said": "International Plum Blossom Festival", "right": false, "title": "Nanjing", "tracks": 1268.9, "ll": -0.501}
+{"way": "exact:20", "id": "56e7b32400c9c71400d7751d", "said": "Plum Blossom Hill", "right": true, "title": "Nanjing", "tracks": 1268.9, "ll": -0.267}
+{"way": "exact:20", "id": "56e7b32400c9c71400d7751b", "said": "Nanjing", "right": true, "title": "Nanjing", "tracks": 1268.9, "ll": -0.192}
+{"way": "exact:20", "id": "56e7b32400c9c71400d7751e", "said": "thousands and internationally", "right": false, "title": "Nanjing", "tracks": 1268.9, "ll": -1.671}
+{"way": "exact:5", "id": "570985f3200fba1400368139", "said": "catechins", "right": false, "title": "Grape", "tracks": 328.3, "ll": -1.089}
+{"way": "exact:5", "id": "570985f3200fba140036813c", "said": "Phenolic content", "right": true, "title": "Grape", "tracks": 328.3, "ll": -1.649}
+{"way": "exact:5", "id": "570985f3200fba140036813a", "said": "Anthocyanins", "right": false, "title": "Grape", "tracks": 328.3, "ll": -2.528}
+{"way": "exact:5", "id": "570985f3200fba140036813d", "said": "Purple grapes contain anthocyanins which are antioxidants.", "right": true, "title": "Grape", "tracks": 328.3, "ll": -8.052}
+{"way": "exact:5", "id": "570985f3200fba140036813b", "said": "antioxidant strength", "right": false, "title": "Grape", "tracks": 328.3, "ll": -1.909}
+{"way": "exact:10", "id": "570985f3200fba1400368139", "said": "catechins", "right": false, "title": "Grape", "tracks": 656.6, "ll": -0.901}
+{"way": "exact:10", "id": "570985f3200fba140036813c", "said": "Phenolic content", "right": true, "title": "Grape", "tracks": 656.6, "ll": -1.003}
+{"way": "exact:10", "id": "570985f3200fba140036813a", "said": "anthocyanins", "right": false, "title": "Grape", "tracks": 656.6, "ll": -2.214}
+{"way": "exact:10", "id": "570985f3200fba140036813d", "said": "anthocyanin density", "right": false, "title": "Grape", "tracks": 656.6, "ll": -1.54}
+{"way": "exact:10", "id": "570985f3200fba140036813b", "said": "Total phenolic content", "right": true, "title": "Grape", "tracks": 656.6, "ll": -0.37}
+{"way": "exact:20", "id": "570985f3200fba1400368139", "said": "anthocyanins", "right": true, "title": "Grape", "tracks": 1266.3, "ll": -0.57}
+{"way": "exact:20", "id": "570985f3200fba140036813c", "said": "Phenolic content", "right": true, "title": "Grape", "tracks": 1266.3, "ll": -0.919}
+{"way": "exact:20", "id": "570985f3200fba140036813a", "said": "anthocyanins", "right": false, "title": "Grape", "tracks": 1266.3, "ll": -0.667}
+{"way": "exact:20", "id": "570985f3200fba140036813d", "said": "anthocyanin density in purple grape skin", "right": false, "title": "Grape", "tracks": 1266.3, "ll": -2.474}
+{"way": "exact:20", "id": "570985f3200fba140036813b", "said": "Total phenolic content", "right": true, "title": "Grape", "tracks": 1266.3, "ll": -0.439}
+{"way": "exact:5", "id": "56e8dbaa99e8941900975ed9", "said": "Caen", "right": true, "title": "Westminster_Abbey", "tracks": 315.1, "ll": -0.618}
+{"way": "exact:5", "id": "56e8dbaa99e8941900975eda", "said": "Caen, in France.", "right": false, "title": "Westminster_Abbey", "tracks": 315.1, "ll": -2.655}
+{"way": "exact:5", "id": "56e8dbaa99e8941900975ed7", "said": "Henry VII", "right": true, "title": "Westminster_Abbey", "tracks": 315.1, "ll": -0.065}
+{"way": "exact:5", "id": "56e8dbaa99e8941900975ed8", "said": "Virgin Mary", "right": false, "title": "Westminster_Abbey", "tracks": 315.1, "ll": -1.293}
+{"way": "exact:5", "id": "56e8dbaa99e8941900975edb", "said": "1999", "right": false, "title": "Westminster_Abbey", "tracks": 315.1, "ll": -4.913}
+{"way": "exact:10", "id": "56e8dbaa99e8941900975ed9", "said": "Caen, in France", "right": true, "title": "Westminster_Abbey", "tracks": 630.2, "ll": -1.94}
+{"way": "exact:10", "id": "56e8dbaa99e8941900975eda", "said": "Caen, in France (Caen, in France)", "right": false, "title": "Westminster_Abbey", "tracks": 630.2, "ll": -2.638}
+{"way": "exact:10", "id": "56e8dbaa99e8941900975ed7", "said": "Henry VII", "right": true, "title": "Westminster_Abbey", "tracks": 630.2, "ll": -0.015}
+{"way": "exact:10", "id": "56e8dbaa99e8941900975ed8", "said": "Blessed Virgin Mary", "right": true, "title": "Westminster_Abbey", "tracks": 630.2, "ll": -0.253}
+{"way": "exact:10", "id": "56e8dbaa99e8941900975edb", "said": "1503", "right": true, "title": "Westminster_Abbey", "tracks": 630.2, "ll": -1.571}
+{"way": "exact:20", "id": "56e8dbaa99e8941900975ed9", "said": "Caen, in France (Caen stone)", "right": true, "title": "Westminster_Abbey", "tracks": 1260.3, "ll": -2.228}
+{"way": "exact:20", "id": "56e8dbaa99e8941900975eda", "said": "Caen, in France (Caen stone), (Caen stone)", "right": false, "title": "Westminster_Abbey", "tracks": 1260.3, "ll": -4.097}
+{"way": "exact:20", "id": "56e8dbaa99e8941900975ed7", "said": "Henry VII", "right": true, "title": "Westminster_Abbey", "tracks": 1260.3, "ll": -0.026}
+{"way": "exact:20", "id": "56e8dbaa99e8941900975ed8", "said": "Blessed Virgin Mary", "right": true, "title": "Westminster_Abbey", "tracks": 1260.3, "ll": -0.129}
+{"way": "exact:20", "id": "56e8dbaa99e8941900975edb", "said": "1503", "right": true, "title": "Westminster_Abbey", "tracks": 1260.3, "ll": -0.517}
+{"way": "exact:5", "id": "56f8366baef2371900625f13", "said": "The people established a settlement in what is now the St. Mary's area of South", "right": false, "title": "Southampton", "tracks": 307.2, "ll": -13.86}
+{"way": "exact:5", "id": "56f8366baef2371900625f14", "said": "Hamwic", "right": true, "title": "Southampton", "tracks": 307.2, "ll": -1.686}
+{"way": "exact:5", "id": "56f8366baef2371900625f16", "said": "Hampshire", "right": true, "title": "Southampton", "tracks": 307.2, "ll": -0.135}
+{"way": "exact:5", "id": "56f8366baef2371900625f17", "said": "Itchen", "right": true, "title": "Southampton", "tracks": 307.2, "ll": -0.78}
+{"way": "exact:5", "id": "56f8366baef2371900625f15", "said": "Hamwic", "right": false, "title": "Southampton", "tracks": 307.2, "ll": -2.027}
+{"way": "exact:10", "id": "56f8366baef2371900625f13", "said": "The Anglo-Saxons", "right": true, "title": "Southampton", "tracks": 614.4, "ll": -0.745}
+{"way": "exact:10", "id": "56f8366baef2371900625f14", "said": "Hamwic", "right": true, "title": "Southampton", "tracks": 614.4, "ll": -1.508}
+{"way": "exact:10", "id": "56f8366baef2371900625f16", "said": "Hampshire", "right": true, "title": "Southampton", "tracks": 614.4, "ll": -0.078}
+{"way": "exact:10", "id": "56f8366baef2371900625f17", "said": "The Itchen", "right": true, "title": "Southampton", "tracks": 614.4, "ll": -2.697}
+{"way": "exact:10", "id": "56f8366baef2371900625f15", "said": "Hamtun", "right": true, "title": "Southampton", "tracks": 614.4, "ll": -0.469}
+{"way": "exact:20", "id": "56f8366baef2371900625f13", "said": "The Anglo-Saxons", "right": true, "title": "Southampton", "tracks": 1228.8, "ll": -0.16}
+{"way": "exact:20", "id": "56f8366baef2371900625f14", "said": "Hamwc", "right": false, "title": "Southampton", "tracks": 1228.8, "ll": -2.915}
+{"way": "exact:20", "id": "56f8366baef2371900625f16", "said": "Hampshire", "right": true, "title": "Southampton", "tracks": 1228.8, "ll": -0.009}
+{"way": "exact:20", "id": "56f8366baef2371900625f17", "said": "Itchen", "right": true, "title": "Southampton", "tracks": 1228.8, "ll": -0.598}
+{"way": "exact:20", "id": "56f8366baef2371900625f15", "said": "Hamtun.", "right": true, "title": "Southampton", "tracks": 1228.8, "ll": -1.409}
+{"way": "exact:5", "id": "5725f4c338643c19005acf0d", "said": "West Side Grounds", "right": true, "title": "Chicago_Cubs", "tracks": 329.9, "ll": -0.136}
+{"way": "exact:5", "id": "5725f4c338643c19005acf0b", "said": "Chicago White Stockings", "right": true, "title": "Chicago_Cubs", "tracks": 329.9, "ll": -0.445}
+{"way": "exact:5", "id": "5725f4c338643c19005acf0c", "said": "William Hulbert", "right": true, "title": "Chicago_Cubs", "tracks": 329.9, "ll": -0.404}
+{"way": "exact:10", "id": "5725f4c338643c19005acf0d", "said": "West Side Grounds", "right": true, "title": "Chicago_Cubs", "tracks": 618.5, "ll": -0.112}
+{"way": "exact:10", "id": "5725f4c338643c19005acf0b", "said": "Chicago White Stockings", "right": true, "title": "Chicago_Cubs", "tracks": 618.5, "ll": -0.322}
+{"way": "exact:10", "id": "5725f4c338643c19005acf0c", "said": "William Hulbert", "right": true, "title": "Chicago_Cubs", "tracks": 618.5, "ll": -0.311}
+{"way": "exact:20", "id": "5725f4c338643c19005acf0d", "said": "West Side Grounds", "right": true, "title": "Chicago_Cubs", "tracks": 1237.0, "ll": -0.686}
+{"way": "exact:20", "id": "5725f4c338643c19005acf0b", "said": "the Chicago White Stockings", "right": true, "title": "Chicago_Cubs", "tracks": 1237.0, "ll": -0.524}
+{"way": "exact:20", "id": "5725f4c338643c19005acf0c", "said": "William Hulbert", "right": true, "title": "Chicago_Cubs", "tracks": 1237.0, "ll": -0.356}
+{"way": "exact:5", "id": "56de70364396321400ee28d7", "said": "heresy", "right": false, "title": "Heresy", "tracks": 361.4, "ll": -1.717}
+{"way": "exact:5", "id": "56de70364396321400ee28d8", "said": "Christianity", "right": false, "title": "Heresy", "tracks": 361.4, "ll": -0.921}
+{"way": "exact:5", "id": "56de70364396321400ee28d9", "said": "Tertullian", "right": true, "title": "Heresy", "tracks": 361.4, "ll": -0.282}
+{"way": "exact:10", "id": "56de70364396321400ee28d7", "said": "Orthodox Christianity", "right": false, "title": "Heresy", "tracks": 650.5, "ll": -2.09}
+{"way": "exact:10", "id": "56de70364396321400ee28d8", "said": "Orthodox Christianity", "right": true, "title": "Heresy", "tracks": 650.5, "ll": -0.987}
+{"way": "exact:10", "id": "56de70364396321400ee28d9", "said": "Tertullian", "right": true, "title": "Heresy", "tracks": 650.5, "ll": -0.212}
+{"way": "exact:20", "id": "56de70364396321400ee28d7", "said": "Judaism and Judaism with heresy.", "right": false, "title": "Heresy", "tracks": 1228.8, "ll": -3.396}
+{"way": "exact:20", "id": "56de70364396321400ee28d8", "said": "Orthodox Christianity", "right": true, "title": "Heresy", "tracks": 1228.8, "ll": -0.862}
+{"way": "exact:20", "id": "56de70364396321400ee28d9", "said": "Tertullian", "right": true, "title": "Heresy", "tracks": 1228.8, "ll": -0.435}
+{"way": "exact:5", "id": "573171d105b4da19006bd1a0", "said": "1973", "right": true, "title": "Muammar_Gaddafi", "tracks": 343.7, "ll": -0.023}
+{"way": "exact:5", "id": "573171d105b4da19006bd19d", "said": "trade unions", "right": true, "title": "Muammar_Gaddafi", "tracks": 343.7, "ll": -0.31}
+{"way": "exact:5", "id": "573171d105b4da19006bd19c", "said": "1970", "right": true, "title": "Muammar_Gaddafi", "tracks": 343.7, "ll": -0.014}
+{"way": "exact:5", "id": "573171d105b4da19006bd19f", "said": "1971", "right": false, "title": "Muammar_Gaddafi", "tracks": 343.7, "ll": -1.615}
+{"way": "exact:5", "id": "573171d105b4da19006bd19e", "said": "newspapers", "right": true, "title": "Muammar_Gaddafi", "tracks": 343.7, "ll": -0.377}
+{"way": "exact:10", "id": "573171d105b4da19006bd1a0", "said": "1973", "right": true, "title": "Muammar_Gaddafi", "tracks": 644.5, "ll": -0.069}
+{"way": "exact:10", "id": "573171d105b4da19006bd19d", "said": "trade unions", "right": true, "title": "Muammar_Gaddafi", "tracks": 644.5, "ll": -0.269}
+{"way": "exact:10", "id": "573171d105b4da19006bd19c", "said": "1970", "right": true, "title": "Muammar_Gaddafi", "tracks": 644.5, "ll": -0.021}
+{"way": "exact:10", "id": "573171d105b4da19006bd19f", "said": "September 1973", "right": false, "title": "Muammar_Gaddafi", "tracks": 644.5, "ll": -0.219}
+{"way": "exact:10", "id": "573171d105b4da19006bd19e", "said": "newspapers", "right": true, "title": "Muammar_Gaddafi", "tracks": 644.5, "ll": -0.744}
+{"way": "exact:20", "id": "573171d105b4da19006bd1a0", "said": "1973", "right": true, "title": "Muammar_Gaddafi", "tracks": 1246.0, "ll": -0.646}
+{"way": "exact:20", "id": "573171d105b4da19006bd19d", "said": "trade unions", "right": true, "title": "Muammar_Gaddafi", "tracks": 1246.0, "ll": -0.727}
+{"way": "exact:20", "id": "573171d105b4da19006bd19c", "said": "1970", "right": true, "title": "Muammar_Gaddafi", "tracks": 1246.0, "ll": -0.024}
+{"way": "exact:20", "id": "573171d105b4da19006bd19f", "said": "September 1971", "right": true, "title": "Muammar_Gaddafi", "tracks": 1246.0, "ll": -0.527}
+{"way": "exact:20", "id": "573171d105b4da19006bd19e", "said": "newspapers", "right": true, "title": "Muammar_Gaddafi", "tracks": 1246.0, "ll": -0.325}
+{"way": "exact:5", "id": "571a29364faf5e1900b8a8da", "said": "Democrats", "right": true, "title": "Seattle", "tracks": 319.6, "ll": -0.596}
+{"way": "exact:5", "id": "571a29364faf5e1900b8a8db", "said": "Bertha Knight Landes", "right": true, "title": "Seattle", "tracks": 319.6, "ll": -0.786}
+{"way": "exact:5", "id": "571a29364faf5e1900b8a8dc", "said": "female", "right": true, "title": "Seattle", "tracks": 319.6, "ll": -0.341}
+{"way": "exact:5", "id": "571a29364faf5e1900b8a8d8", "said": "80%", "right": false, "title": "Seattle", "tracks": 319.6, "ll": -0.578}
+{"way": "exact:5", "id": "571a29364faf5e1900b8a8d9", "said": "Barack Obama", "right": true, "title": "Seattle", "tracks": 319.6, "ll": -0.096}
+{"way": "exact:10", "id": "571a29364faf5e1900b8a8da", "said": "Democrats", "right": true, "title": "Seattle", "tracks": 639.3, "ll": -0.699}
+{"way": "exact:10", "id": "571a29364faf5e1900b8a8db", "said": "Bertha Knight Landes", "right": true, "title": "Seattle", "tracks": 639.3, "ll": -1.162}
+{"way": "exact:10", "id": "571a29364faf5e1900b8a8dc", "said": "female", "right": true, "title": "Seattle", "tracks": 639.3, "ll": -0.158}
+{"way": "exact:10", "id": "571a29364faf5e1900b8a8d8", "said": "80%", "right": false, "title": "Seattle", "tracks": 639.3, "ll": -0.477}
+{"way": "exact:10", "id": "571a29364faf5e1900b8a8d9", "said": "Barack Obama", "right": true, "title": "Seattle", "tracks": 639.3, "ll": -1.189}
+{"way": "exact:20", "id": "571a29364faf5e1900b8a8da", "said": "Democrats", "right": true, "title": "Seattle", "tracks": 1243.0, "ll": -0.78}
+{"way": "exact:20", "id": "571a29364faf5e1900b8a8db", "said": "Bertha Knight Landes", "right": true, "title": "Seattle", "tracks": 1243.0, "ll": -0.898}
+{"way": "exact:20", "id": "571a29364faf5e1900b8a8dc", "said": "female", "right": true, "title": "Seattle", "tracks": 1243.0, "ll": -0.084}
+{"way": "exact:20", "id": "571a29364faf5e1900b8a8d8", "said": "80% of the population", "right": false, "title": "Seattle", "tracks": 1243.0, "ll": -1.653}
+{"way": "exact:20", "id": "571a29364faf5e1900b8a8d9", "said": "Ed Murray", "right": false, "title": "Seattle", "tracks": 1243.0, "ll": -0.623}
+{"way": "exact:5", "id": "572f59d8b2c2fd1400568066", "said": "Operation Redundant", "right": false, "title": "Central_Intelligence_Agency", "tracks": 316.2, "ll": -4.269}
+{"way": "exact:5", "id": "572f59d8b2c2fd1400568063", "said": "Horatio Alger", "right": false, "title": "Central_Intelligence_Agency", "tracks": 316.2, "ll": -3.587}
+{"way": "exact:5", "id": "572f59d8b2c2fd1400568065", "said": "the Soviet forces in Eastern and Western Europe", "right": true, "title": "Central_Intelligence_Agency", "tracks": 316.2, "ll": -2.563}
+{"way": "exact:5", "id": "572f59d8b2c2fd1400568064", "said": "$15 million", "right": true, "title": "Central_Intelligence_Agency", "tracks": 316.2, "ll": -0.094}
+{"way": "exact:10", "id": "572f59d8b2c2fd1400568066", "said": "Office of Reports and Estimates (ORE).", "right": true, "title": "Central_Intelligence_Agency", "tracks": 632.5, "ll": -1.376}
+{"way": "exact:10", "id": "572f59d8b2c2fd1400568063", "said": "Hoyt Vandenberg", "right": true, "title": "Central_Intelligence_Agency", "tracks": 632.5, "ll": -0.352}
+{"way": "exact:10", "id": "572f59d8b2c2fd1400568065", "said": "the Soviet forces in Eastern and Western Europe", "right": true, "title": "Central_Intelligence_Agency", "tracks": 632.5, "ll": -2.295}
+{"way": "exact:10", "id": "572f59d8b2c2fd1400568064", "said": "$15 million", "right": true, "title": "Central_Intelligence_Agency", "tracks": 632.5, "ll": -0.073}
+{"way": "exact:20", "id": "572f59d8b2c2fd1400568066", "said": "Office of Reports and Estimates (ORE)", "right": true, "title": "Central_Intelligence_Agency", "tracks": 1264.9, "ll": -1.224}
+{"way": "exact:20", "id": "572f59d8b2c2fd1400568063", "said": "Hoyt Vandenberg", "right": true, "title": "Central_Intelligence_Agency", "tracks": 1264.9, "ll": -0.369}
+{"way": "exact:20", "id": "572f59d8b2c2fd1400568065", "said": "the Soviet forces in Eastern and Western Europe", "right": true, "title": "Central_Intelligence_Agency", "tracks": 1264.9, "ll": -1.321}
+{"way": "exact:20", "id": "572f59d8b2c2fd1400568064", "said": "$15 million", "right": true, "title": "Central_Intelligence_Agency", "tracks": 1264.9, "ll": -0.054}
+{"way": "exact:5", "id": "57298558af94a219006aa4e3", "said": "Robert and James Adam", "right": true, "title": "Neoclassical_architecture", "tracks": 317.1, "ll": -0.197}
+{"way": "exact:5", "id": "57298558af94a219006aa4e4", "said": "Italy and Dalmatia", "right": true, "title": "Neoclassical_architecture", "tracks": 317.1, "ll": -1.589}
+{"way": "exact:5", "id": "57298558af94a219006aa4e6", "said": "the rococo and baroque", "right": false, "title": "Neoclassical_architecture", "tracks": 317.1, "ll": -2.663}
+{"way": "exact:5", "id": "57298558af94a219006aa4e5", "said": "The Works in Architecture in the Works in Architecture in the Works in Architec", "right": true, "title": "Neoclassical_architecture", "tracks": 317.1, "ll": -30.29}
+{"way": "exact:5", "id": "57298558af94a219006aa4e7", "said": "Georgian houses", "right": false, "title": "Neoclassical_architecture", "tracks": 317.1, "ll": -0.722}
+{"way": "exact:10", "id": "57298558af94a219006aa4e3", "said": "Robert and James Adam", "right": true, "title": "Neoclassical_architecture", "tracks": 634.2, "ll": -0.049}
+{"way": "exact:10", "id": "57298558af94a219006aa4e4", "said": "Italy and Dalmatia", "right": true, "title": "Neoclassical_architecture", "tracks": 634.2, "ll": -1.417}
+{"way": "exact:10", "id": "57298558af94a219006aa4e6", "said": "the rococo and baroque", "right": false, "title": "Neoclassical_architecture", "tracks": 634.2, "ll": -1.934}
+{"way": "exact:10", "id": "57298558af94a219006aa4e5", "said": "The Works in Architecture", "right": true, "title": "Neoclassical_architecture", "tracks": 634.2, "ll": -0.584}
+{"way": "exact:10", "id": "57298558af94a219006aa4e7", "said": "lighter and more elegant", "right": false, "title": "Neoclassical_architecture", "tracks": 634.2, "ll": -1.538}
+{"way": "exact:20", "id": "57298558af94a219006aa4e3", "said": "Robert and James Adam", "right": true, "title": "Neoclassical_architecture", "tracks": 1228.8, "ll": -0.093}
+{"way": "exact:20", "id": "57298558af94a219006aa4e4", "said": "Italy and Dalmatia", "right": true, "title": "Neoclassical_architecture", "tracks": 1228.8, "ll": -1.172}
+{"way": "exact:20", "id": "57298558af94a219006aa4e6", "said": "rococo and baroque styles. The answer is \"rococo and baroque styles\". The text", "right": true, "title": "Neoclassical_architecture", "tracks": 1228.8, "ll": -29.491}
+{"way": "exact:20", "id": "57298558af94a219006aa4e5", "said": "The Works in Architecture", "right": true, "title": "Neoclassical_architecture", "tracks": 1228.8, "ll": -0.894}
+{"way": "exact:20", "id": "57298558af94a219006aa4e7", "said": "lighter and more elegant", "right": false, "title": "Neoclassical_architecture", "tracks": 1228.8, "ll": -1.085}
+{"way": "exact:5", "id": "5730f434497a881900248a99", "said": "1000 AD", "right": false, "title": "Russian_language", "tracks": 315.1, "ll": -0.735}
+{"way": "exact:5", "id": "5730f434497a881900248a9b", "said": "Ukraine and Belarus", "right": false, "title": "Russian_language", "tracks": 315.1, "ll": -0.804}
+{"way": "exact:5", "id": "5730f434497a881900248a9c", "said": "Byzantine Greek", "right": false, "title": "Russian_language", "tracks": 315.1, "ll": -0.872}
+{"way": "exact:5", "id": "5730f434497a881900248a9a", "said": "884", "right": false, "title": "Russian_language", "tracks": 315.1, "ll": -1.821}
+{"way": "exact:5", "id": "5730f434497a881900248a9d", "said": "988", "right": true, "title": "Russian_language", "tracks": 315.1, "ll": -0.099}
+{"way": "exact:10", "id": "5730f434497a881900248a99", "said": "1000 AD", "right": false, "title": "Russian_language", "tracks": 630.2, "ll": -0.944}
+{"way": "exact:10", "id": "5730f434497a881900248a9b", "said": "Russia, Ukraine and Belarus", "right": false, "title": "Russian_language", "tracks": 630.2, "ll": -0.772}
+{"way": "exact:10", "id": "5730f434497a881900248a9c", "said": "Byzantine Greek", "right": false, "title": "Russian_language", "tracks": 630.2, "ll": -1.23}
+{"way": "exact:10", "id": "5730f434497a881900248a9a", "said": "988", "right": false, "title": "Russian_language", "tracks": 630.2, "ll": -0.287}
+{"way": "exact:10", "id": "5730f434497a881900248a9d", "said": "988", "right": true, "title": "Russian_language", "tracks": 630.2, "ll": -0.087}
+{"way": "exact:20", "id": "5730f434497a881900248a99", "said": "988", "right": false, "title": "Russian_language", "tracks": 1260.3, "ll": -1.717}
+{"way": "exact:20", "id": "5730f434497a881900248a9b", "said": "Russia, Ukraine and Belarus.", "right": false, "title": "Russian_language", "tracks": 1260.3, "ll": -1.945}
+{"way": "exact:20", "id": "5730f434497a881900248a9c", "said": "Old East Slavic", "right": true, "title": "Russian_language", "tracks": 1260.3, "ll": -0.503}
+{"way": "exact:20", "id": "5730f434497a881900248a9a", "said": "988", "right": false, "title": "Russian_language", "tracks": 1260.3, "ll": -0.467}
+{"way": "exact:20", "id": "5730f434497a881900248a9d", "said": "988", "right": true, "title": "Russian_language", "tracks": 1260.3, "ll": -0.052}
+{"way": "exact:5", "id": "5727cc002ca10214002d9680", "said": "200", "right": false, "title": "Rule_of_law", "tracks": 334.4, "ll": -0.111}
+{"way": "exact:5", "id": "5727cc002ca10214002d9682", "said": "nomos (law)", "right": true, "title": "Rule_of_law", "tracks": 334.4, "ll": -0.825}
+{"way": "exact:5", "id": "5727cc002ca10214002d9684", "said": "The rule of law", "right": true, "title": "Rule_of_law", "tracks": 334.4, "ll": -2.596}
+{"way": "exact:5", "id": "5727cc002ca10214002d9683", "said": "kratos", "right": true, "title": "Rule_of_law", "tracks": 334.4, "ll": -1.737}
+{"way": "exact:5", "id": "5727cc002ca10214002d9681", "said": "democracy", "right": false, "title": "Rule_of_law", "tracks": 334.4, "ll": -0.859}
+{"way": "exact:10", "id": "5727cc002ca10214002d9680", "said": "200", "right": false, "title": "Rule_of_law", "tracks": 626.9, "ll": -0.454}
+{"way": "exact:10", "id": "5727cc002ca10214002d9682", "said": "nomos (law)", "right": true, "title": "Rule_of_law", "tracks": 626.9, "ll": -1.307}
+{"way": "exact:10", "id": "5727cc002ca10214002d9684", "said": "The rule of law", "right": true, "title": "Rule_of_law", "tracks": 626.9, "ll": -0.937}
+{"way": "exact:10", "id": "5727cc002ca10214002d9683", "said": "kratos", "right": true, "title": "Rule_of_law", "tracks": 626.9, "ll": -1.29}
+{"way": "exact:10", "id": "5727cc002ca10214002d9681", "said": "nomocracy", "right": true, "title": "Rule_of_law", "tracks": 626.9, "ll": -0.538}
+{"way": "exact:20", "id": "5727cc002ca10214002d9680", "said": "more than 200 countries", "right": true, "title": "Rule_of_law", "tracks": 1253.9, "ll": -0.956}
+{"way": "exact:20", "id": "5727cc002ca10214002d9682", "said": "nomos", "right": true, "title": "Rule_of_law", "tracks": 1253.9, "ll": -0.238}
+{"way": "exact:20", "id": "5727cc002ca10214002d9684", "said": "The rule of law", "right": true, "title": "Rule_of_law", "tracks": 1253.9, "ll": -1.455}
+{"way": "exact:20", "id": "5727cc002ca10214002d9683", "said": "kratos", "right": true, "title": "Rule_of_law", "tracks": 1253.9, "ll": -0.869}
+{"way": "exact:20", "id": "5727cc002ca10214002d9681", "said": "nomocracy", "right": true, "title": "Rule_of_law", "tracks": 1253.9, "ll": -0.187}
+{"way": "exact:5", "id": "56e42c8439bdeb1400347912", "said": "phonemic principles", "right": true, "title": "Estonian_language", "tracks": 321.3, "ll": -0.458}
+{"way": "exact:5", "id": "56e42c8439bdeb1400347913", "said": "one", "right": true, "title": "Estonian_language", "tracks": 321.3, "ll": -0.436}
+{"way": "exact:5", "id": "56e42c8439bdeb1400347916", "said": "sh", "right": false, "title": "Estonian_language", "tracks": 321.3, "ll": -1.271}
+{"way": "exact:5", "id": "56e42c8439bdeb1400347914", "said": "some historical and morphological deviations", "right": true, "title": "Estonian_language", "tracks": 321.3, "ll": -0.821}
+{"way": "exact:10", "id": "56e42c8439bdeb1400347912", "said": "phonemic principles", "right": true, "title": "Estonian_language", "tracks": 642.5, "ll": -0.151}
+{"way": "exact:10", "id": "56e42c8439bdeb1400347913", "said": "one", "right": true, "title": "Estonian_language", "tracks": 642.5, "ll": -0.077}
+{"way": "exact:10", "id": "56e42c8439bdeb1400347916", "said": "Pasha (pas-ha)", "right": true, "title": "Estonian_language", "tracks": 642.5, "ll": -2.126}
+{"way": "exact:10", "id": "56e42c8439bdeb1400347914", "said": "historical and morphological deviations", "right": false, "title": "Estonian_language", "tracks": 642.5, "ll": -0.72}
+{"way": "exact:20", "id": "56e42c8439bdeb1400347912", "said": "phonemic principles", "right": true, "title": "Estonian_language", "tracks": 1244.9, "ll": -0.115}
+{"way": "exact:20", "id": "56e42c8439bdeb1400347913", "said": "one", "right": true, "title": "Estonian_language", "tracks": 1244.9, "ll": -0.079}
+{"way": "exact:20", "id": "56e42c8439bdeb1400347916", "said": "Pasha (pas-ha)", "right": true, "title": "Estonian_language", "tracks": 1244.9, "ll": -1.777}
+{"way": "exact:20", "id": "56e42c8439bdeb1400347914", "said": "historical and morphological deviations", "right": false, "title": "Estonian_language", "tracks": 1244.9, "ll": -0.385}
+{"way": "exact:5", "id": "570b638b6b8089140040f910", "said": "electric blues", "right": true, "title": "Hard_rock", "tracks": 333.6, "ll": -0.18}
+{"way": "exact:5", "id": "570b638b6b8089140040f911", "said": "Willie Hill", "right": false, "title": "Hard_rock", "tracks": 333.6, "ll": -0.719}
+{"way": "exact:5", "id": "570b638b6b8089140040f914", "said": "Memphis", "right": true, "title": "Hard_rock", "tracks": 333.6, "ll": -0.162}
+{"way": "exact:5", "id": "570b638b6b8089140040f912", "said": "1958", "right": true, "title": "Hard_rock", "tracks": 333.6, "ll": -0.24}
+{"way": "exact:10", "id": "570b638b6b8089140040f910", "said": "electric blues", "right": true, "title": "Hard_rock", "tracks": 639.4, "ll": -0.317}
+{"way": "exact:10", "id": "570b638b6b8089140040f911", "said": "Link Wray", "right": true, "title": "Hard_rock", "tracks": 639.4, "ll": -0.363}
+{"way": "exact:10", "id": "570b638b6b8089140040f914", "said": "Memphis", "right": true, "title": "Hard_rock", "tracks": 639.4, "ll": -0.173}
+{"way": "exact:10", "id": "570b638b6b8089140040f912", "said": "1958", "right": true, "title": "Hard_rock", "tracks": 639.4, "ll": -0.689}
+{"way": "exact:20", "id": "570b638b6b8089140040f910", "said": "electric blues", "right": true, "title": "Hard_rock", "tracks": 1251.0, "ll": -0.698}
+{"way": "exact:20", "id": "570b638b6b8089140040f911", "said": "Link Wray", "right": true, "title": "Hard_rock", "tracks": 1251.0, "ll": -0.437}
+{"way": "exact:20", "id": "570b638b6b8089140040f914", "said": "Memphis", "right": true, "title": "Hard_rock", "tracks": 1251.0, "ll": -0.218}
+{"way": "exact:20", "id": "570b638b6b8089140040f912", "said": "1958", "right": true, "title": "Hard_rock", "tracks": 1251.0, "ll": -0.7}
+{"way": "exact:5", "id": "57318336a5e9cc1400cdc006", "said": "Inca", "right": false, "title": "Indigenous_peoples_of_the_Americas", "tracks": 357.9, "ll": -0.329}
+{"way": "exact:5", "id": "57318336a5e9cc1400cdc003", "said": "indigenous cultures", "right": false, "title": "Indigenous_peoples_of_the_Americas", "tracks": 357.9, "ll": -0.817}
+{"way": "exact:5", "id": "57318336a5e9cc1400cdc005", "said": "the Quitus", "right": false, "title": "Indigenous_peoples_of_the_Americas", "tracks": 357.9, "ll": -0.823}
+{"way": "exact:5", "id": "57318336a5e9cc1400cdc007", "said": "The Incas destroyed the city of Machu Picchu.", "right": false, "title": "Indigenous_peoples_of_the_Americas", "tracks": 357.9, "ll": -8.9}
+{"way": "exact:5", "id": "57318336a5e9cc1400cdc004", "said": "coastal region", "right": true, "title": "Indigenous_peoples_of_the_Americas", "tracks": 357.9, "ll": -2.094}
+{"way": "exact:10", "id": "57318336a5e9cc1400cdc006", "said": "Inca", "right": false, "title": "Indigenous_peoples_of_the_Americas", "tracks": 656.2, "ll": -0.561}
+{"way": "exact:10", "id": "57318336a5e9cc1400cdc003", "said": "many indigenous cultures", "right": true, "title": "Indigenous_peoples_of_the_Americas", "tracks": 656.2, "ll": -0.691}
+{"way": "exact:10", "id": "57318336a5e9cc1400cdc005", "said": "The Caras and the Quitus", "right": true, "title": "Indigenous_peoples_of_the_Americas", "tracks": 656.2, "ll": -1.113}
+{"way": "exact:10", "id": "57318336a5e9cc1400cdc007", "said": "Their architecture.", "right": false, "title": "Indigenous_peoples_of_the_Americas", "tracks": 656.2, "ll": -2.464}
+{"way": "exact:10", "id": "57318336a5e9cc1400cdc004", "said": "coastal region", "right": true, "title": "Indigenous_peoples_of_the_Americas", "tracks": 656.2, "ll": -0.526}
+{"way": "exact:20", "id": "57318336a5e9cc1400cdc006", "said": "Inca", "right": false, "title": "Indigenous_peoples_of_the_Americas", "tracks": 1252.7, "ll": -0.869}
+{"way": "exact:20", "id": "57318336a5e9cc1400cdc003", "said": "many indigenous cultures, and civilizations of different proportions. Ecuador w", "right": true, "title": "Indigenous_peoples_of_the_Americas", "tracks": 1252.7, "ll": -29.897}
+{"way": "exact:20", "id": "57318336a5e9cc1400cdc005", "said": "The Caras and the Quitus", "right": true, "title": "Indigenous_peoples_of_the_Americas", "tracks": 1252.7, "ll": -1.189}
+{"way": "exact:20", "id": "57318336a5e9cc1400cdc007", "said": "architecture remains were later destroyed by Spaniards and Incas.", "right": true, "title": "Indigenous_peoples_of_the_Americas", "tracks": 1252.7, "ll": -3.247}
+{"way": "exact:20", "id": "57318336a5e9cc1400cdc004", "said": "coastal region", "right": true, "title": "Indigenous_peoples_of_the_Americas", "tracks": 1252.7, "ll": -0.553}
+{"way": "exact:5", "id": "572830df2ca10214002da03e", "said": "Northern hardwood forests", "right": true, "title": "Annelid", "tracks": 346.8, "ll": -0.401}
+{"way": "exact:5", "id": "572830df2ca10214002da03c", "said": "North America", "right": false, "title": "Annelid", "tracks": 346.8, "ll": -0.418}
+{"way": "exact:5", "id": "572830df2ca10214002da03d", "said": "Europe", "right": true, "title": "Annelid", "tracks": 346.8, "ll": -0.71}
+{"way": "exact:10", "id": "572830df2ca10214002da03e", "said": "Northern hardwood forests", "right": true, "title": "Annelid", "tracks": 644.1, "ll": -0.36}
+{"way": "exact:10", "id": "572830df2ca10214002da03c", "said": "North America", "right": false, "title": "Annelid", "tracks": 644.1, "ll": -0.338}
+{"way": "exact:10", "id": "572830df2ca10214002da03d", "said": "Europe", "right": true, "title": "Annelid", "tracks": 644.1, "ll": -0.778}
+{"way": "exact:20", "id": "572830df2ca10214002da03e", "said": "Northern hardwood forests", "right": true, "title": "Annelid", "tracks": 1238.7, "ll": -0.395}
+{"way": "exact:20", "id": "572830df2ca10214002da03c", "said": "North America", "right": false, "title": "Annelid", "tracks": 1238.7, "ll": -0.114}
+{"way": "exact:20", "id": "572830df2ca10214002da03d", "said": "Europe, primarily from the glaciers and the worms currently introduced from oth", "right": true, "title": "Annelid", "tracks": 1238.7, "ll": -32.017}
+{"way": "exact:5", "id": "56d133d017492d1400aabc20", "said": "Wolf Link Ami Ami", "right": false, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 313.5, "ll": -2.824}
+{"way": "exact:5", "id": "56cda5a862d2951400fa67b6", "said": "Toon Link and Toad Link", "right": false, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 313.5, "ll": -4.1}
+{"way": "exact:5", "id": "56d133d017492d1400aabc23", "said": "Toon Link and Toon Link replenish.", "right": false, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 313.5, "ll": -3.887}
+{"way": "exact:5", "id": "56cda5a862d2951400fa67b4", "said": "Wolf Link Ami", "right": false, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 313.5, "ll": -1.716}
+{"way": "exact:5", "id": "56cda5a862d2951400fa67b7", "said": "Zelda", "right": false, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 313.5, "ll": -1.814}
+{"way": "exact:10", "id": "56d133d017492d1400aabc20", "said": "Wolf Link Amiibo", "right": true, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 626.9, "ll": -0.885}
+{"way": "exact:10", "id": "56cda5a862d2951400fa67b6", "said": "Zelda and Toon Link", "right": false, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 626.9, "ll": -2.036}
+{"way": "exact:10", "id": "56d133d017492d1400aabc23", "said": "Link and Toon Link and Toon", "right": false, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 626.9, "ll": -1.594}
+{"way": "exact:10", "id": "56cda5a862d2951400fa67b4", "said": "Wolf Link Amiibo figurine", "right": true, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 626.9, "ll": -0.889}
+{"way": "exact:10", "id": "56cda5a862d2951400fa67b7", "said": "Zelda", "right": false, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 626.9, "ll": -1.874}
+{"way": "exact:20", "id": "56d133d017492d1400aabc20", "said": "Wolf Link Amiibo figurine", "right": true, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 1253.9, "ll": -0.68}
+{"way": "exact:20", "id": "56cda5a862d2951400fa67b6", "said": "Zelda and Sheik", "right": true, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 1253.9, "ll": -0.971}
+{"way": "exact:20", "id": "56d133d017492d1400aabc23", "said": "Link and Zelda and Sheik restore Link's arrows, Zelda and Ganondorf restore Lin", "right": true, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 1253.9, "ll": -32.845}
+{"way": "exact:20", "id": "56cda5a862d2951400fa67b4", "said": "Wolf Link Amiibo figurine", "right": true, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 1253.9, "ll": -0.603}
+{"way": "exact:20", "id": "56cda5a862d2951400fa67b7", "said": "Ganondorf", "right": true, "title": "The_Legend_of_Zelda:_Twilight_Princess", "tracks": 1253.9, "ll": -1.192}
+{"way": "exact:5", "id": "572a637c7a1753140016af05", "said": "Quran", "right": true, "title": "Madrasa", "tracks": 333.4, "ll": -0.327}
+{"way": "exact:5", "id": "572a637c7a1753140016af07", "said": "Islam", "right": false, "title": "Madrasa", "tracks": 333.4, "ll": -0.832}
+{"way": "exact:5", "id": "572a637c7a1753140016af06", "said": "epistemological integration", "right": false, "title": "Madrasa", "tracks": 333.4, "ll": -1.321}
+{"way": "exact:10", "id": "572a637c7a1753140016af05", "said": "Quran", "right": true, "title": "Madrasa", "tracks": 619.2, "ll": -0.515}
+{"way": "exact:10", "id": "572a637c7a1753140016af07", "said": "Tawhid - Oneness or Unity", "right": false, "title": "Madrasa", "tracks": 619.2, "ll": -1.96}
+{"way": "exact:10", "id": "572a637c7a1753140016af06", "said": "Muslim education", "right": true, "title": "Madrasa", "tracks": 619.2, "ll": -0.461}
+{"way": "exact:20", "id": "572a637c7a1753140016af05", "said": "Quran - holy book of Muslims", "right": true, "title": "Madrasa", "tracks": 1238.3, "ll": -1.091}
+{"way": "exact:20", "id": "572a637c7a1753140016af07", "said": "Tawhid - Oneness or monotheism.", "right": true, "title": "Madrasa", "tracks": 1238.3, "ll": -1.565}
+{"way": "exact:20", "id": "572a637c7a1753140016af06", "said": "Muslim education", "right": true, "title": "Madrasa", "tracks": 1238.3, "ll": -0.365}
+{"way": "exact:5", "id": "570b9fa36b8089140040f9c1", "said": "high altitude", "right": false, "title": "Infrared", "tracks": 345.2, "ll": -0.343}
+{"way": "exact:5", "id": "570b9fa36b8089140040f9c0", "said": "water vapor in the atmosphere", "right": true, "title": "Infrared", "tracks": 345.2, "ll": -1.276}
+{"way": "exact:5", "id": "570b9fa36b8089140040f9c3", "said": "Space telescopes", "right": true, "title": "Infrared", "tracks": 345.2, "ll": -0.572}
+{"way": "exact:5", "id": "570b9fa36b8089140040f9c2", "said": "Balloon", "right": true, "title": "Infrared", "tracks": 345.2, "ll": -0.664}
+{"way": "exact:10", "id": "570b9fa36b8089140040f9c1", "said": "high altitude", "right": false, "title": "Infrared", "tracks": 621.3, "ll": -0.361}
+{"way": "exact:10", "id": "570b9fa36b8089140040f9c0", "said": "water vapor in the atmosphere", "right": true, "title": "Infrared", "tracks": 621.3, "ll": -1.31}
+{"way": "exact:10", "id": "570b9fa36b8089140040f9c3", "said": "Space telescopes", "right": true, "title": "Infrared", "tracks": 621.3, "ll": -0.436}
+{"way": "exact:10", "id": "570b9fa36b8089140040f9c2", "said": "balloon", "right": true, "title": "Infrared", "tracks": 621.3, "ll": -1.024}
+{"way": "exact:20", "id": "570b9fa36b8089140040f9c1", "said": "high altitude", "right": false, "title": "Infrared", "tracks": 1242.6, "ll": -0.373}
+{"way": "exact:20", "id": "570b9fa36b8089140040f9c0", "said": "water vapor in the atmosphere", "right": true, "title": "Infrared", "tracks": 1242.6, "ll": -0.621}
+{"way": "exact:20", "id": "570b9fa36b8089140040f9c3", "said": "Space telescopes", "right": true, "title": "Infrared", "tracks": 1242.6, "ll": -0.361}
+{"way": "exact:20", "id": "570b9fa36b8089140040f9c2", "said": "balloon", "right": true, "title": "Infrared", "tracks": 1242.6, "ll": -0.365}
+{"way": "exact:5", "id": "5731314305b4da19006bce74", "said": "five", "right": true, "title": "Red", "tracks": 344.5, "ll": -0.556}
+{"way": "exact:5", "id": "5731314305b4da19006bce75", "said": "fire.", "right": true, "title": "Red", "tracks": 344.5, "ll": -0.984}
+{"way": "exact:5", "id": "5731314305b4da19006bce77", "said": "Red", "right": true, "title": "Red", "tracks": 344.5, "ll": -0.71}
+{"way": "exact:5", "id": "5731314305b4da19006bce78", "said": "Earth, Water and Fire.", "right": false, "title": "Red", "tracks": 344.5, "ll": -3.315}
+{"way": "exact:5", "id": "5731314305b4da19006bce76", "said": "Zhou", "right": false, "title": "Red", "tracks": 344.5, "ll": -2.288}
+{"way": "exact:10", "id": "5731314305b4da19006bce74", "said": "five", "right": true, "title": "Red", "tracks": 631.6, "ll": -0.517}
+{"way": "exact:10", "id": "5731314305b4da19006bce75", "said": "fire.", "right": true, "title": "Red", "tracks": 631.6, "ll": -0.518}
+{"way": "exact:10", "id": "5731314305b4da19006bce77", "said": "Red", "right": true, "title": "Red", "tracks": 631.6, "ll": -0.346}
+{"way": "exact:10", "id": "5731314305b4da19006bce78", "said": "Water, wood and fire.", "right": false, "title": "Red", "tracks": 631.6, "ll": -2.773}
+{"way": "exact:10", "id": "5731314305b4da19006bce76", "said": "Zhou", "right": false, "title": "Red", "tracks": 631.6, "ll": -2.479}
+{"way": "exact:20", "id": "5731314305b4da19006bce74", "said": "five", "right": true, "title": "Red", "tracks": 1263.3, "ll": -0.195}
+{"way": "exact:20", "id": "5731314305b4da19006bce75", "said": "fire.", "right": true, "title": "Red", "tracks": 1263.3, "ll": -0.922}
+{"way": "exact:20", "id": "5731314305b4da19006bce77", "said": "Red", "right": true, "title": "Red", "tracks": 1263.3, "ll": -0.325}
+{"way": "exact:20", "id": "5731314305b4da19006bce78", "said": "metal, wood and water", "right": false, "title": "Red", "tracks": 1263.3, "ll": -1.747}
+{"way": "exact:20", "id": "5731314305b4da19006bce76", "said": "court ceremonies", "right": false, "title": "Red", "tracks": 1263.3, "ll": -0.768}
+{"way": "exact:5", "id": "5733df4f4776f419006613dd", "said": "Evolutionary biology and computational models", "right": false, "title": "Anthropology", "tracks": 326.8, "ll": -6.219}
+{"way": "exact:5", "id": "5733df4f4776f419006613de", "said": "Cognitive anthropology seeks to understand how people perceive and related to t", "right": false, "title": "Anthropology", "tracks": 326.8, "ll": -32.398}
+{"way": "exact:5", "id": "5733df4f4776f419006613db", "said": "Cognitive anthropology", "right": true, "title": "Anthropology", "tracks": 326.8, "ll": -0.931}
+{"way": "exact:5", "id": "5733df4f4776f419006613dc", "said": "Cognitive anthropologists use a variety of theories to explain cultural innovat", "right": false, "title": "Anthropology", "tracks": 326.8, "ll": -33.26}
+{"way": "exact:10", "id": "5733df4f4776f419006613dd", "said": "Experimental psychology and evolutionary biology", "right": true, "title": "Anthropology", "tracks": 653.6, "ll": -2.123}
+{"way": "exact:10", "id": "5733df4f4776f419006613de", "said": "Cognitive anthropology", "right": false, "title": "Anthropology", "tracks": 653.6, "ll": -0.736}
+{"way": "exact:10", "id": "5733df4f4776f419006613db", "said": "Cognitive anthropology", "right": true, "title": "Anthropology", "tracks": 653.6, "ll": -0.588}
+{"way": "exact:10", "id": "5733df4f4776f419006613dc", "said": "The cognitive sciences are used to explain cultural innovation.", "right": true, "title": "Anthropology", "tracks": 653.6, "ll": -7.585}
+{"way": "exact:20", "id": "5733df4f4776f419006613dd", "said": "Experimental psychology and evolutionary biology", "right": true, "title": "Anthropology", "tracks": 1241.9, "ll": -1.379}
+{"way": "exact:20", "id": "5733df4f4776f419006613de", "said": "shared knowledge", "right": false, "title": "Anthropology", "tracks": 1241.9, "ll": -1.675}
+{"way": "exact:20", "id": "5733df4f4776f419006613db", "said": "Cognitive anthropology. Answer: Cognitive anthropology.", "right": true, "title": "Anthropology", "tracks": 1241.9, "ll": -5.012}
+{"way": "exact:20", "id": "5733df4f4776f419006613dc", "said": "The cognitive sciences (especially the cognitive sciences of the cognitive scie", "right": true, "title": "Anthropology", "tracks": 1241.9, "ll": -35.68}
+{"way": "exact:5", "id": "5726b1655951b619008f7abc", "said": "News Cross", "right": false, "title": "The_Sun_(United_Kingdom)", "tracks": 315.1, "ll": -3.413}
+{"way": "exact:5", "id": "5726b1655951b619008f7abb", "said": "12 presses", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 315.1, "ll": -0.848}
+{"way": "exact:5", "id": "5726b1655951b619008f7abd", "said": "£600 million", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 315.1, "ll": -0.118}
+{"way": "exact:5", "id": "5726b1655951b619008f7ab9", "said": "2008", "right": false, "title": "The_Sun_(United_Kingdom)", "tracks": 315.1, "ll": -1.721}
+{"way": "exact:10", "id": "5726b1655951b619008f7abc", "said": "Knowsley on Merseyside", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 630.2, "ll": -1.348}
+{"way": "exact:10", "id": "5726b1655951b619008f7abb", "said": "12 presses", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 630.2, "ll": -0.795}
+{"way": "exact:10", "id": "5726b1655951b619008f7abd", "said": "£600 million", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 630.2, "ll": -0.129}
+{"way": "exact:10", "id": "5726b1655951b619008f7ab9", "said": "2008", "right": false, "title": "The_Sun_(United_Kingdom)", "tracks": 630.2, "ll": -0.627}
+{"way": "exact:20", "id": "5726b1655951b619008f7abc", "said": "Knowsley on Merseyside", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 1228.8, "ll": -0.832}
+{"way": "exact:20", "id": "5726b1655951b619008f7abb", "said": "12", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 1228.8, "ll": -0.602}
+{"way": "exact:20", "id": "5726b1655951b619008f7abd", "said": "£600 million", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 1228.8, "ll": -0.209}
+{"way": "exact:20", "id": "5726b1655951b619008f7ab9", "said": "January 2008", "right": true, "title": "The_Sun_(United_Kingdom)", "tracks": 1228.8, "ll": -0.297}
+{"way": "exact:5", "id": "56df55848bc80c19004e4ac4", "said": "diffuser panels hung like diffusers hung like diffusers hung like diffusers hun", "right": false, "title": "Lighting", "tracks": 307.2, "ll": -37.007}
+{"way": "exact:5", "id": "56df55848bc80c19004e4ac3", "said": "dark nightclub", "right": true, "title": "Lighting", "tracks": 307.2, "ll": -1.966}
+{"way": "exact:5", "id": "56df55848bc80c19004e4ac5", "said": "general lighting", "right": false, "title": "Lighting", "tracks": 307.2, "ll": -0.39}
+{"way": "exact:10", "id": "56df55848bc80c19004e4ac4", "said": "fluorescent lights", "right": false, "title": "Lighting", "tracks": 614.4, "ll": -0.306}
+{"way": "exact:10", "id": "56df55848bc80c19004e4ac3", "said": "dark nightclub", "right": true, "title": "Lighting", "tracks": 614.4, "ll": -1.092}
+{"way": "exact:10", "id": "56df55848bc80c19004e4ac5", "said": "accent lighting", "right": true, "title": "Lighting", "tracks": 614.4, "ll": -0.221}
+{"way": "exact:20", "id": "56df55848bc80c19004e4ac4", "said": "This uses diffuser panels hung like a suspended ceiling below fluorescent light", "right": false, "title": "Lighting", "tracks": 1228.8, "ll": -28.009}
+{"way": "exact:20", "id": "56df55848bc80c19004e4ac3", "said": "dark nightclub", "right": true, "title": "Lighting", "tracks": 1228.8, "ll": -1.57}
+{"way": "exact:20", "id": "56df55848bc80c19004e4ac5", "said": "accent lighting", "right": true, "title": "Lighting", "tracks": 1228.8, "ll": -0.176}
+{"way": "exact:5", "id": "56ddfe654396321400ee2532", "said": "Sistan and Baluchestan", "right": false, "title": "Iranian_languages", "tracks": 402.9, "ll": -3.627}
+{"way": "exact:5", "id": "56ddfe654396321400ee2533", "said": "consonant clusters * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *", "right": false, "title": "Iranian_languages", "tracks": 402.9, "ll": -19.989}
+{"way": "exact:5", "id": "56ddfe654396321400ee2534", "said": "consonant cluster", "right": false, "title": "Iranian_languages", "tracks": 402.9, "ll": -0.852}
+{"way": "exact:10", "id": "56ddfe654396321400ee2532", "said": "Nuristani languages", "right": true, "title": "Iranian_languages", "tracks": 705.0, "ll": -1.278}
+{"way": "exact:10", "id": "56ddfe654396321400ee2533", "said": "consonant clusters *ćw and *ćw", "right": false, "title": "Iranian_languages", "tracks": 705.0, "ll": -2.808}
+{"way": "exact:10", "id": "56ddfe654396321400ee2534", "said": "consonant cluster", "right": false, "title": "Iranian_languages", "tracks": 705.0, "ll": -0.672}
+{"way": "exact:20", "id": "56ddfe654396321400ee2532", "said": "Nuristani languages", "right": true, "title": "Iranian_languages", "tracks": 1309.4, "ll": -0.825}
+{"way": "exact:20", "id": "56ddfe654396321400ee2533", "said": "consonant clusters *ćw and *dźw", "right": true, "title": "Iranian_languages", "tracks": 1309.4, "ll": -2.102}
+{"way": "exact:20", "id": "56ddfe654396321400ee2534", "said": "consonant clusters", "right": true, "title": "Iranian_languages", "tracks": 1309.4, "ll": -0.504}
+{"way": "exact:5", "id": "56e106b3e3433e1400422af1", "said": "Earth orbit satellites", "right": false, "title": "BeiDou_Navigation_Satellite_System", "tracks": 312.4, "ll": -0.491}
+{"way": "exact:5", "id": "56e106b3e3433e1400422af0", "said": "medium Earth orbit satellites", "right": true, "title": "BeiDou_Navigation_Satellite_System", "tracks": 312.4, "ll": -0.797}
+{"way": "exact:5", "id": "56e106b3e3433e1400422af4", "said": "once every 18 months", "right": false, "title": "BeiDou_Navigation_Satellite_System", "tracks": 312.4, "ll": -5.0}
+{"way": "exact:10", "id": "56e106b3e3433e1400422af1", "said": "Medium Earth orbit satellites", "right": false, "title": "BeiDou_Navigation_Satellite_System", "tracks": 624.8, "ll": -1.06}
+{"way": "exact:10", "id": "56e106b3e3433e1400422af0", "said": "medium Earth orbit satellites", "right": true, "title": "BeiDou_Navigation_Satellite_System", "tracks": 624.8, "ll": -1.31}
+{"way": "exact:10", "id": "56e106b3e3433e1400422af4", "said": "2491.75 MHz", "right": true, "title": "BeiDou_Navigation_Satellite_System", "tracks": 624.8, "ll": -0.592}
+{"way": "exact:20", "id": "56e106b3e3433e1400422af1", "said": "geostationary orbit", "right": false, "title": "BeiDou_Navigation_Satellite_System", "tracks": 1249.6, "ll": -1.253}
+{"way": "exact:20", "id": "56e106b3e3433e1400422af0", "said": "medium Earth orbit satellites", "right": true, "title": "BeiDou_Navigation_Satellite_System", "tracks": 1249.6, "ll": -1.46}
+{"way": "exact:20", "id": "56e106b3e3433e1400422af4", "said": "2491.75 MHz", "right": true, "title": "BeiDou_Navigation_Satellite_System", "tracks": 1249.6, "ll": -0.168}
+{"way": "exact:5", "id": "56db3174e7c41114004b4f1b", "said": "January 7, 2014", "right": false, "title": "American_Idol", "tracks": 357.2, "ll": -1.233}
+{"way": "exact:5", "id": "56d3827a59d6e414001465c0", "said": "Jennifer Lopez", "right": false, "title": "American_Idol", "tracks": 357.2, "ll": -0.765}
+{"way": "exact:5", "id": "56d3827a59d6e414001465c1", "said": "Adam Lambert", "right": true, "title": "American_Idol", "tracks": 357.2, "ll": -0.038}
+{"way": "exact:5", "id": "56d3827a59d6e414001465bf", "said": "2015", "right": true, "title": "American_Idol", "tracks": 357.2, "ll": -0.469}
+{"way": "exact:5", "id": "56d3827a59d6e414001465c2", "said": "he was a judge", "right": false, "title": "American_Idol", "tracks": 357.2, "ll": -5.165}
+{"way": "exact:10", "id": "56db3174e7c41114004b4f1b", "said": "January 7, 2014", "right": false, "title": "American_Idol", "tracks": 643.0, "ll": -0.42}
+{"way": "exact:10", "id": "56d3827a59d6e414001465c0", "said": "Jennifer Lopez", "right": false, "title": "American_Idol", "tracks": 643.0, "ll": -0.821}
+{"way": "exact:10", "id": "56d3827a59d6e414001465c1", "said": "Adam Lambert", "right": true, "title": "American_Idol", "tracks": 643.0, "ll": -0.035}
+{"way": "exact:10", "id": "56d3827a59d6e414001465bf", "said": "2015", "right": true, "title": "American_Idol", "tracks": 643.0, "ll": -0.233}
+{"way": "exact:10", "id": "56d3827a59d6e414001465c2", "said": "Eighth season runner-up", "right": false, "title": "American_Idol", "tracks": 643.0, "ll": -0.762}
+{"way": "exact:20", "id": "56db3174e7c41114004b4f1b", "said": "January 7, 2015", "right": true, "title": "American_Idol", "tracks": 1286.0, "ll": -0.365}
+{"way": "exact:20", "id": "56d3827a59d6e414001465c0", "said": "Adam Lambert", "right": false, "title": "American_Idol", "tracks": 1286.0, "ll": -0.133}
+{"way": "exact:20", "id": "56d3827a59d6e414001465c1", "said": "Randy Lambert", "right": false, "title": "American_Idol", "tracks": 1286.0, "ll": -0.763}
+{"way": "exact:20", "id": "56d3827a59d6e414001465bf", "said": "2015", "right": true, "title": "American_Idol", "tracks": 1286.0, "ll": -0.146}
+{"way": "exact:20", "id": "56d3827a59d6e414001465c2", "said": "Eighth season runner-up", "right": false, "title": "American_Idol", "tracks": 1286.0, "ll": -0.637}
+{"way": "exact:5", "id": "572f93e604bcaa1900d76aa3", "said": "1914", "right": true, "title": "Armenia", "tracks": 352.5, "ll": -0.062}
+{"way": "exact:5", "id": "572f93e604bcaa1900d76aa1", "said": "April 1909", "right": true, "title": "Armenia", "tracks": 352.5, "ll": -0.403}
+{"way": "exact:5", "id": "572f93e604bcaa1900d76aa2", "said": "20,000–20,000", "right": false, "title": "Armenia", "tracks": 352.5, "ll": -1.717}
+{"way": "exact:5", "id": "572f93e604bcaa1900d76aa5", "said": "Young Turk Revolution", "right": true, "title": "Armenia", "tracks": 352.5, "ll": -0.351}
+{"way": "exact:5", "id": "572f93e604bcaa1900d76aa4", "said": "1908", "right": true, "title": "Armenia", "tracks": 352.5, "ll": -0.46}
+{"way": "exact:10", "id": "572f93e604bcaa1900d76aa3", "said": "1914", "right": true, "title": "Armenia", "tracks": 654.7, "ll": -0.089}
+{"way": "exact:10", "id": "572f93e604bcaa1900d76aa1", "said": "April 1909", "right": true, "title": "Armenia", "tracks": 654.7, "ll": -0.351}
+{"way": "exact:10", "id": "572f93e604bcaa1900d76aa2", "said": "30,000", "right": false, "title": "Armenia", "tracks": 654.7, "ll": -1.75}
+{"way": "exact:10", "id": "572f93e604bcaa1900d76aa5", "said": "Young Turk Revolution", "right": true, "title": "Armenia", "tracks": 654.7, "ll": -0.288}
+{"way": "exact:10", "id": "572f93e604bcaa1900d76aa4", "said": "1909", "right": false, "title": "Armenia", "tracks": 654.7, "ll": -0.363}
+{"way": "exact:20", "id": "572f93e604bcaa1900d76aa3", "said": "1914", "right": true, "title": "Armenia", "tracks": 1259.0, "ll": -0.188}
+{"way": "exact:20", "id": "572f93e604bcaa1900d76aa1", "said": "April 1909", "right": true, "title": "Armenia", "tracks": 1259.0, "ll": -0.432}
+{"way": "exact:20", "id": "572f93e604bcaa1900d76aa2", "said": "20,000–30,000", "right": true, "title": "Armenia", "tracks": 1259.0, "ll": -0.913}
+{"way": "exact:20", "id": "572f93e604bcaa1900d76aa5", "said": "Young Turk Revolution", "right": true, "title": "Armenia", "tracks": 1259.0, "ll": -0.641}
+{"way": "exact:20", "id": "572f93e604bcaa1900d76aa4", "said": "1914", "right": false, "title": "Armenia", "tracks": 1259.0, "ll": -1.128}
+{"way": "exact:5", "id": "56de53534396321400ee2807", "said": "English", "right": true, "title": "Southern_Europe", "tracks": 400.7, "ll": -0.691}
+{"way": "exact:5", "id": "56de53534396321400ee2809", "said": "Spanish", "right": true, "title": "Southern_Europe", "tracks": 400.7, "ll": -0.074}
+{"way": "exact:5", "id": "56de53534396321400ee280a", "said": "Spanish", "right": false, "title": "Southern_Europe", "tracks": 400.7, "ll": -0.096}
+{"way": "exact:10", "id": "56de53534396321400ee2807", "said": "English", "right": true, "title": "Southern_Europe", "tracks": 667.8, "ll": -0.417}
+{"way": "exact:10", "id": "56de53534396321400ee2809", "said": "Spanish", "right": true, "title": "Southern_Europe", "tracks": 667.8, "ll": -0.323}
+{"way": "exact:10", "id": "56de53534396321400ee280a", "said": "Spanish", "right": false, "title": "Southern_Europe", "tracks": 667.8, "ll": -0.389}
+{"way": "exact:20", "id": "56de53534396321400ee2807", "said": "English", "right": true, "title": "Southern_Europe", "tracks": 1335.7, "ll": -0.402}
+{"way": "exact:20", "id": "56de53534396321400ee2809", "said": "Spanish", "right": true, "title": "Southern_Europe", "tracks": 1335.7, "ll": -0.384}
+{"way": "exact:20", "id": "56de53534396321400ee280a", "said": "Maltese", "right": true, "title": "Southern_Europe", "tracks": 1335.7, "ll": -0.676}
+{"way": "exact:5", "id": "56e0ca827aa994140058e6f5", "said": "Netscape", "right": true, "title": "Web_browser", "tracks": 312.4, "ll": -0.108}
+{"way": "exact:5", "id": "56e0ca827aa994140058e6f3", "said": "Marc Andreessen", "right": true, "title": "Web_browser", "tracks": 312.4, "ll": -0.096}
+{"way": "exact:5", "id": "56e0ca827aa994140058e6f4", "said": "1994", "right": false, "title": "Web_browser", "tracks": 312.4, "ll": -0.186}
+{"way": "exact:5", "id": "56e0ca827aa994140058e6f6", "said": "Netscape Navigator", "right": true, "title": "Web_browser", "tracks": 312.4, "ll": -0.907}
+{"way": "exact:10", "id": "56e0ca827aa994140058e6f5", "said": "Netscape", "right": true, "title": "Web_browser", "tracks": 624.8, "ll": -0.116}
+{"way": "exact:10", "id": "56e0ca827aa994140058e6f3", "said": "Marc Andreessen", "right": true, "title": "Web_browser", "tracks": 624.8, "ll": -0.117}
+{"way": "exact:10", "id": "56e0ca827aa994140058e6f4", "said": "1994", "right": false, "title": "Web_browser", "tracks": 624.8, "ll": -0.082}
+{"way": "exact:10", "id": "56e0ca827aa994140058e6f6", "said": "Netscape Navigator", "right": true, "title": "Web_browser", "tracks": 624.8, "ll": -0.542}
+{"way": "exact:20", "id": "56e0ca827aa994140058e6f5", "said": "Netscape", "right": true, "title": "Web_browser", "tracks": 1249.6, "ll": -0.169}
+{"way": "exact:20", "id": "56e0ca827aa994140058e6f3", "said": "Marc Andreessen", "right": true, "title": "Web_browser", "tracks": 1249.6, "ll": -0.163}
+{"way": "exact:20", "id": "56e0ca827aa994140058e6f4", "said": "1993", "right": true, "title": "Web_browser", "tracks": 1249.6, "ll": -0.524}
+{"way": "exact:20", "id": "56e0ca827aa994140058e6f6", "said": "Netscape Navigator", "right": true, "title": "Web_browser", "tracks": 1249.6, "ll": -0.355}
+{"way": "exact:5", "id": "5727f480ff5b5019007d9925", "said": "Nuremberg", "right": true, "title": "Dominican_Order", "tracks": 330.8, "ll": -1.129}
+{"way": "exact:5", "id": "5727f480ff5b5019007d9926", "said": "St. Margaret", "right": false, "title": "Dominican_Order", "tracks": 330.8, "ll": -0.538}
+{"way": "exact:5", "id": "5727f480ff5b5019007d9923", "said": "reading and discussing correspondence and correspondence", "right": false, "title": "Dominican_Order", "tracks": 330.8, "ll": -3.55}
+{"way": "exact:5", "id": "5727f480ff5b5019007d9924", "said": "Margarette Reglerin", "right": true, "title": "Dominican_Order", "tracks": 330.8, "ll": -0.973}
+{"way": "exact:5", "id": "5727f480ff5b5019007d9922", "said": "study", "right": false, "title": "Dominican_Order", "tracks": 330.8, "ll": -2.521}
+{"way": "exact:10", "id": "5727f480ff5b5019007d9925", "said": "Nuremberg", "right": true, "title": "Dominican_Order", "tracks": 614.4, "ll": -0.812}
+{"way": "exact:10", "id": "5727f480ff5b5019007d9926", "said": "St. Margaret", "right": false, "title": "Dominican_Order", "tracks": 614.4, "ll": -1.019}
+{"way": "exact:10", "id": "5727f480ff5b5019007d9923", "said": "sewing and embroidery", "right": true, "title": "Dominican_Order", "tracks": 614.4, "ll": -0.173}
+{"way": "exact:10", "id": "5727f480ff5b5019007d9924", "said": "Margarette Reglerin", "right": true, "title": "Dominican_Order", "tracks": 614.4, "ll": -0.584}
+{"way": "exact:10", "id": "5727f480ff5b5019007d9922", "said": "not preach", "right": false, "title": "Dominican_Order", "tracks": 614.4, "ll": -1.991}
+{"way": "exact:20", "id": "5727f480ff5b5019007d9925", "said": "Nuremberg", "right": true, "title": "Dominican_Order", "tracks": 1228.8, "ll": -0.33}
+{"way": "exact:20", "id": "5727f480ff5b5019007d9926", "said": "St. Margaret of Strassburg", "right": false, "title": "Dominican_Order", "tracks": 1228.8, "ll": -2.179}
+{"way": "exact:20", "id": "5727f480ff5b5019007d9923", "said": "sewing and embroidery", "right": true, "title": "Dominican_Order", "tracks": 1228.8, "ll": -0.727}
+{"way": "exact:20", "id": "5727f480ff5b5019007d9924", "said": "Margarette Reglerin", "right": true, "title": "Dominican_Order", "tracks": 1228.8, "ll": -1.027}
+{"way": "exact:20", "id": "5727f480ff5b5019007d9922", "said": "not preach", "right": false, "title": "Dominican_Order", "tracks": 1228.8, "ll": -1.413}
+{"way": "exact:5", "id": "5726d6abdd62a815002e91ef", "said": "genus", "right": false, "title": "Avicenna", "tracks": 330.0, "ll": -1.126}
+{"way": "exact:5", "id": "5726d6abdd62a815002e91f0", "said": "الحالة", "right": false, "title": "Avicenna", "tracks": 330.0, "ll": -3.389}
+{"way": "exact:5", "id": "5726d6abdd62a815002e91f1", "said": "matter", "right": false, "title": "Avicenna", "tracks": 330.0, "ll": -1.442}
+{"way": "exact:5", "id": "5726d6abdd62a815002e91ee", "said": "The necessary exists due to the fact that the tower is self-sufficient.", "right": false, "title": "Avicenna", "tracks": 330.0, "ll": -8.774}
+{"way": "exact:10", "id": "5726d6abdd62a815002e91ef", "said": "genus", "right": false, "title": "Avicenna", "tracks": 634.7, "ll": -1.542}
+{"way": "exact:10", "id": "5726d6abdd62a815002e91f0", "said": "ayn", "right": false, "title": "Avicenna", "tracks": 634.7, "ll": -1.696}
+{"way": "exact:10", "id": "5726d6abdd62a815002e91f1", "said": "matter", "right": false, "title": "Avicenna", "tracks": 634.7, "ll": -0.805}
+{"way": "exact:10", "id": "5726d6abdd62a815002e91ee", "said": "The necessary exists due to the fact that the tower is self-sufficient.", "right": false, "title": "Avicenna", "tracks": 634.7, "ll": -9.678}
+{"way": "exact:20", "id": "5726d6abdd62a815002e91ef", "said": "a definition (hadd)", "right": true, "title": "Avicenna", "tracks": 1244.0, "ll": -2.862}
+{"way": "exact:20", "id": "5726d6abdd62a815002e91f0", "said": "wad", "right": true, "title": "Avicenna", "tracks": 1244.0, "ll": -1.5}
+{"way": "exact:20", "id": "5726d6abdd62a815002e91f1", "said": "matter", "right": false, "title": "Avicenna", "tracks": 1244.0, "ll": -1.012}
+{"way": "exact:20", "id": "5726d6abdd62a815002e91ee", "said": "Its- itself", "right": false, "title": "Avicenna", "tracks": 1244.0, "ll": -1.57}
+{"way": "exact:5", "id": "57312c4e497a881900248c07", "said": "200,000", "right": true, "title": "Qing_dynasty", "tracks": 318.8, "ll": -1.759}
+{"way": "exact:5", "id": "57312c4e497a881900248c09", "said": "Wu Sangui", "right": true, "title": "Qing_dynasty", "tracks": 318.8, "ll": -0.196}
+{"way": "exact:5", "id": "57312c4e497a881900248c0b", "said": "May 27, 1644", "right": true, "title": "Qing_dynasty", "tracks": 318.8, "ll": -0.714}
+{"way": "exact:5", "id": "57312c4e497a881900248c08", "said": "Wu Sangui", "right": true, "title": "Qing_dynasty", "tracks": 318.8, "ll": -0.887}
+{"way": "exact:5", "id": "57312c4e497a881900248c0a", "said": "Li Zicheng's rebel army", "right": false, "title": "Qing_dynasty", "tracks": 318.8, "ll": -2.177}
+{"way": "exact:10", "id": "57312c4e497a881900248c07", "said": "twice his size", "right": false, "title": "Qing_dynasty", "tracks": 637.6, "ll": -0.963}
+{"way": "exact:10", "id": "57312c4e497a881900248c09", "said": "Wu Sangui", "right": true, "title": "Qing_dynasty", "tracks": 637.6, "ll": -0.207}
+{"way": "exact:10", "id": "57312c4e497a881900248c0b", "said": "May 27, 1644", "right": true, "title": "Qing_dynasty", "tracks": 637.6, "ll": -0.572}
+{"way": "exact:10", "id": "57312c4e497a881900248c08", "said": "Ming garrison at Shanhai Pass", "right": false, "title": "Qing_dynasty", "tracks": 637.6, "ll": -2.42}
+{"way": "exact:10", "id": "57312c4e497a881900248c0a", "said": "Dorgon and Orgon allied in the allied in the allied in the allied in the allied", "right": false, "title": "Qing_dynasty", "tracks": 637.6, "ll": -9.418}
+{"way": "exact:20", "id": "57312c4e497a881900248c07", "said": "twice his size", "right": false, "title": "Qing_dynasty", "tracks": 1246.2, "ll": -0.529}
+{"way": "exact:20", "id": "57312c4e497a881900248c09", "said": "Wu Sangui", "right": true, "title": "Qing_dynasty", "tracks": 1246.2, "ll": -0.363}
+{"way": "exact:20", "id": "57312c4e497a881900248c0b", "said": "May 27, 1644", "right": true, "title": "Qing_dynasty", "tracks": 1246.2, "ll": -0.304}
+{"way": "exact:20", "id": "57312c4e497a881900248c08", "said": "the Chongzhen Emperor", "right": false, "title": "Qing_dynasty", "tracks": 1246.2, "ll": -1.821}
+{"way": "exact:20", "id": "57312c4e497a881900248c0a", "said": "Dorgon and Orgon allied in the conquest of Li Zicheng's rebel forces. The Chong", "right": false, "title": "Qing_dynasty", "tracks": 1246.2, "ll": -27.954}
+{"way": "exact:5", "id": "56e6cb55de9d371400068052", "said": "new wave and new wave revival", "right": false, "title": "Adult_contemporary_music", "tracks": 323.4, "ll": -4.169}
+{"way": "exact:5", "id": "56e6cb55de9d371400068054", "said": "1980s", "right": true, "title": "Adult_contemporary_music", "tracks": 323.4, "ll": -0.722}
+{"way": "exact:5", "id": "56e6cb55de9d371400068053", "said": "harder rock music", "right": false, "title": "Adult_contemporary_music", "tracks": 323.4, "ll": -1.602}
+{"way": "exact:10", "id": "56e6cb55de9d371400068052", "said": "disco or new wave", "right": true, "title": "Adult_contemporary_music", "tracks": 646.7, "ll": -0.695}
+{"way": "exact:10", "id": "56e6cb55de9d371400068054", "said": "1970s and 1980s", "right": true, "title": "Adult_contemporary_music", "tracks": 646.7, "ll": -1.498}
+{"way": "exact:10", "id": "56e6cb55de9d371400068053", "said": "harder rock music", "right": false, "title": "Adult_contemporary_music", "tracks": 646.7, "ll": -1.808}
+{"way": "exact:20", "id": "56e6cb55de9d371400068052", "said": "disco or new wave", "right": true, "title": "Adult_contemporary_music", "tracks": 1228.8, "ll": -0.596}
+{"way": "exact:20", "id": "56e6cb55de9d371400068054", "said": "1970s and early 1980s", "right": true, "title": "Adult_contemporary_music", "tracks": 1228.8, "ll": -1.413}
+{"way": "exact:20", "id": "56e6cb55de9d371400068053", "said": "disco, new wave, hard rock.", "right": false, "title": "Adult_contemporary_music", "tracks": 1228.8, "ll": -5.708}
+{"way": "exact:5", "id": "5727218cdd62a815002e9946", "said": "scurvy", "right": true, "title": "Nutrition", "tracks": 344.1, "ll": -0.112}
+{"way": "exact:5", "id": "5727218cdd62a815002e9945", "said": "thiamine", "right": true, "title": "Nutrition", "tracks": 344.1, "ll": -0.534}
+{"way": "exact:5", "id": "5727218cdd62a815002e9948", "said": "vitamin c", "right": true, "title": "Nutrition", "tracks": 344.1, "ll": -1.635}
+{"way": "exact:5", "id": "5727218cdd62a815002e9944", "said": "polished rice", "right": true, "title": "Nutrition", "tracks": 344.1, "ll": -1.539}
+{"way": "exact:5", "id": "5727218cdd62a815002e9947", "said": "heat-treated", "right": false, "title": "Nutrition", "tracks": 344.1, "ll": -0.831}
+{"way": "exact:10", "id": "5727218cdd62a815002e9946", "said": "scurvy", "right": true, "title": "Nutrition", "tracks": 639.0, "ll": -0.106}
+{"way": "exact:10", "id": "5727218cdd62a815002e9945", "said": "vitamin thiamine", "right": true, "title": "Nutrition", "tracks": 639.0, "ll": -1.159}
+{"way": "exact:10", "id": "5727218cdd62a815002e9948", "said": "vitamin C", "right": true, "title": "Nutrition", "tracks": 639.0, "ll": -0.542}
+{"way": "exact:10", "id": "5727218cdd62a815002e9944", "said": "polished rice", "right": true, "title": "Nutrition", "tracks": 639.0, "ll": -0.931}
+{"way": "exact:10", "id": "5727218cdd62a815002e9947", "said": "heat-treated (as suggested) suggested", "right": false, "title": "Nutrition", "tracks": 639.0, "ll": -3.591}
+{"way": "exact:20", "id": "5727218cdd62a815002e9946", "said": "scurvy", "right": true, "title": "Nutrition", "tracks": 1228.8, "ll": -0.099}
+{"way": "exact:20", "id": "5727218cdd62a815002e9945", "said": "thiamine", "right": true, "title": "Nutrition", "tracks": 1228.8, "ll": -0.164}
+{"way": "exact:20", "id": "5727218cdd62a815002e9948", "said": "vitamin C", "right": true, "title": "Nutrition", "tracks": 1228.8, "ll": -0.155}
+{"way": "exact:20", "id": "5727218cdd62a815002e9944", "said": "polished rice", "right": true, "title": "Nutrition", "tracks": 1228.8, "ll": -0.747}
+{"way": "exact:20", "id": "5727218cdd62a815002e9947", "said": "heat-treated (as suggested by Pasteur) to control bacterial disease.", "right": false, "title": "Nutrition", "tracks": 1228.8, "ll": -1.735}
+{"way": "exact:5", "id": "57266312f1498d1400e8dddd", "said": "Ray of Light", "right": false, "title": "Madonna_(entertainer)", "tracks": 318.3, "ll": -1.133}
+{"way": "exact:5", "id": "57266312f1498d1400e8ddde", "said": "\"Bad Romance\"", "right": false, "title": "Madonna_(entertainer)", "tracks": 318.3, "ll": -5.712}
+{"way": "exact:5", "id": "57266312f1498d1400e8ddda", "said": "Bay City, Michigan", "right": true, "title": "Madonna_(entertainer)", "tracks": 318.3, "ll": -0.309}
+{"way": "exact:5", "id": "57266312f1498d1400e8dddc", "said": "Sire Records", "right": true, "title": "Madonna_(entertainer)", "tracks": 318.3, "ll": -0.233}
+{"way": "exact:5", "id": "57266312f1498d1400e8dddb", "said": "1977", "right": true, "title": "Madonna_(entertainer)", "tracks": 318.3, "ll": -0.533}
+{"way": "exact:10", "id": "57266312f1498d1400e8dddd", "said": "Ray of Light", "right": false, "title": "Madonna_(entertainer)", "tracks": 636.7, "ll": -0.777}
+{"way": "exact:10", "id": "57266312f1498d1400e8ddde", "said": "\"Like a Virgin\"", "right": false, "title": "Madonna_(entertainer)", "tracks": 636.7, "ll": -5.313}
+{"way": "exact:10", "id": "57266312f1498d1400e8ddda", "said": "Bay City, Michigan", "right": true, "title": "Madonna_(entertainer)", "tracks": 636.7, "ll": -0.22}
+{"way": "exact:10", "id": "57266312f1498d1400e8dddc", "said": "Sire Records", "right": true, "title": "Madonna_(entertainer)", "tracks": 636.7, "ll": -0.472}
+{"way": "exact:10", "id": "57266312f1498d1400e8dddb", "said": "1977", "right": true, "title": "Madonna_(entertainer)", "tracks": 636.7, "ll": -0.658}
+{"way": "exact:20", "id": "57266312f1498d1400e8dddd", "said": "Ray of Light", "right": false, "title": "Madonna_(entertainer)", "tracks": 1241.5, "ll": -0.618}
+{"way": "exact:20", "id": "57266312f1498d1400e8ddde", "said": "Ray of Light", "right": true, "title": "Madonna_(entertainer)", "tracks": 1241.5, "ll": -0.685}
+{"way": "exact:20", "id": "57266312f1498d1400e8ddda", "said": "Bay City, Michigan", "right": true, "title": "Madonna_(entertainer)", "tracks": 1241.5, "ll": -0.191}
+{"way": "exact:20", "id": "57266312f1498d1400e8dddc", "said": "Sire Records", "right": true, "title": "Madonna_(entertainer)", "tracks": 1241.5, "ll": -0.221}
+{"way": "exact:20", "id": "57266312f1498d1400e8dddb", "said": "1977", "right": true, "title": "Madonna_(entertainer)", "tracks": 1241.5, "ll": -0.016}
+{"way": "exact:5", "id": "570b1cf5ec8fbc190045b831", "said": "1:500", "right": true, "title": "Videoconferencing", "tracks": 327.7, "ll": -0.282}
+{"way": "exact:5", "id": "570b1cf5ec8fbc190045b830", "said": "a codec (coder)", "right": false, "title": "Videoconferencing", "tracks": 327.7, "ll": -2.78}
+{"way": "exact:5", "id": "570b1cf5ec8fbc190045b832", "said": "ISDN", "right": false, "title": "Videoconferencing", "tracks": 327.7, "ll": -0.954}
+{"way": "exact:5", "id": "570b1cf5ec8fbc190045b833", "said": "Public Switched Telephone Network", "right": false, "title": "Videoconferencing", "tracks": 327.7, "ll": -2.158}
+{"way": "exact:10", "id": "570b1cf5ec8fbc190045b831", "said": "1:500", "right": true, "title": "Videoconferencing", "tracks": 614.4, "ll": -0.767}
+{"way": "exact:10", "id": "570b1cf5ec8fbc190045b830", "said": "a codec (coder) (coder)", "right": false, "title": "Videoconferencing", "tracks": 614.4, "ll": -2.397}
+{"way": "exact:10", "id": "570b1cf5ec8fbc190045b832", "said": "IP", "right": true, "title": "Videoconferencing", "tracks": 614.4, "ll": -0.568}
+{"way": "exact:10", "id": "570b1cf5ec8fbc190045b833", "said": "Public Switched Telephone Network", "right": false, "title": "Videoconferencing", "tracks": 614.4, "ll": -2.305}
+{"way": "exact:20", "id": "570b1cf5ec8fbc190045b831", "said": "1:500 can be achieved.", "right": true, "title": "Videoconferencing", "tracks": 1228.8, "ll": -1.47}
+{"way": "exact:20", "id": "570b1cf5ec8fbc190045b830", "said": "a codec (coder/decoder) (coder/decoder)", "right": true, "title": "Videoconferencing", "tracks": 1228.8, "ll": -2.725}
+{"way": "exact:20", "id": "570b1cf5ec8fbc190045b832", "said": "IP", "right": true, "title": "Videoconferencing", "tracks": 1228.8, "ll": -0.525}
+{"way": "exact:20", "id": "570b1cf5ec8fbc190045b833", "said": "Plain Old Telephone System", "right": true, "title": "Videoconferencing", "tracks": 1228.8, "ll": -0.149}
+{"way": "exact:5", "id": "5727df542ca10214002d9879", "said": "Common Agricultural Policy", "right": true, "title": "Eton_College", "tracks": 348.6, "ll": -0.854}
+{"way": "exact:5", "id": "5727df542ca10214002d9878", "said": "£6,652", "right": false, "title": "Eton_College", "tracks": 348.6, "ll": -1.783}
+{"way": "exact:5", "id": "5727df542ca10214002d987a", "said": "mystery", "right": false, "title": "Eton_College", "tracks": 348.6, "ll": -2.043}
+{"way": "exact:10", "id": "5727df542ca10214002d9879", "said": "Common Agricultural Policy", "right": true, "title": "Eton_College", "tracks": 653.6, "ll": -0.828}
+{"way": "exact:10", "id": "5727df542ca10214002d9878", "said": "£2,652", "right": true, "title": "Eton_College", "tracks": 653.6, "ll": -0.746}
+{"way": "exact:10", "id": "5727df542ca10214002d987a", "said": "environmental concerns", "right": false, "title": "Eton_College", "tracks": 653.6, "ll": -2.857}
+{"way": "exact:20", "id": "5727df542ca10214002d9879", "said": "Common Agricultural Policy.", "right": true, "title": "Eton_College", "tracks": 1263.7, "ll": -1.209}
+{"way": "exact:20", "id": "5727df542ca10214002d9878", "said": "£2,652", "right": true, "title": "Eton_College", "tracks": 1263.7, "ll": -1.059}
+{"way": "exact:20", "id": "5727df542ca10214002d987a", "said": "environmental improvements", "right": true, "title": "Eton_College", "tracks": 1263.7, "ll": -0.156}
+{"way": "exact:5", "id": "572697f0708984140094cb3a", "said": "238,372", "right": true, "title": "Presbyterianism", "tracks": 323.4, "ll": -0.291}
+{"way": "exact:5", "id": "572697f0708984140094cb3b", "said": "James Laidlaw Maxwell", "right": true, "title": "Presbyterianism", "tracks": 323.4, "ll": -0.716}
+{"way": "exact:5", "id": "572697f0708984140094cb3c", "said": "era of Guomindang", "right": true, "title": "Presbyterianism", "tracks": 323.4, "ll": -3.659}
+{"way": "exact:5", "id": "572697f0708984140094cb39", "said": "The Presbyterian Church in Taiwan (PCT) is by far the largest Presbyterian Chur", "right": true, "title": "Presbyterianism", "tracks": 323.4, "ll": -30.582}
+{"way": "exact:10", "id": "572697f0708984140094cb3a", "said": "238,372", "right": true, "title": "Presbyterianism", "tracks": 621.9, "ll": -1.561}
+{"way": "exact:10", "id": "572697f0708984140094cb3b", "said": "James Laidlaw Maxwell", "right": true, "title": "Presbyterianism", "tracks": 621.9, "ll": -0.567}
+{"way": "exact:10", "id": "572697f0708984140094cb3c", "said": "the era of Guomindang (1949–1945)", "right": true, "title": "Presbyterianism", "tracks": 621.9, "ll": -2.978}
+{"way": "exact:10", "id": "572697f0708984140094cb39", "said": "The Presbyterian Church in Taiwan (PCT) is by far the largest Presbyterian Chur", "right": true, "title": "Presbyterianism", "tracks": 621.9, "ll": -29.854}
+{"way": "exact:20", "id": "572697f0708984140094cb3a", "said": "238,372", "right": true, "title": "Presbyterianism", "tracks": 1243.7, "ll": -0.393}
+{"way": "exact:20", "id": "572697f0708984140094cb3b", "said": "James Laidlaw Maxwell", "right": true, "title": "Presbyterianism", "tracks": 1243.7, "ll": -0.456}
+{"way": "exact:20", "id": "572697f0708984140094cb3c", "said": "the era of Guomindang-imposed martial law (1949–1985)", "right": false, "title": "Presbyterianism", "tracks": 1243.7, "ll": -3.215}
+{"way": "exact:20", "id": "572697f0708984140094cb39", "said": "Presbyterian Church in Taiwan (PCT)", "right": true, "title": "Presbyterianism", "tracks": 1243.7, "ll": -1.592}
+{"way": "exact:5", "id": "5732481fb9d445190005e9a3", "said": "Manuel L. Quezon", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 335.7, "ll": -0.146}
+{"way": "exact:5", "id": "5732481fb9d445190005e9a5", "said": "He declined the offer.", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 335.7, "ll": -1.303}
+{"way": "exact:5", "id": "5732481fb9d445190005e9a1", "said": "permanent lieutenant colonel", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 335.7, "ll": -0.485}
+{"way": "exact:5", "id": "5732481fb9d445190005e9a4", "said": "Quezon City", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 335.7, "ll": -0.062}
+{"way": "exact:5", "id": "5732481fb9d445190005e9a2", "said": "private pilot's license", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 335.7, "ll": -0.619}
+{"way": "exact:10", "id": "5732481fb9d445190005e9a3", "said": "Manuel L. Quezon", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 637.9, "ll": -0.215}
+{"way": "exact:10", "id": "5732481fb9d445190005e9a5", "said": "declined", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 637.9, "ll": -1.146}
+{"way": "exact:10", "id": "5732481fb9d445190005e9a1", "said": "lieutenant colonel", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 637.9, "ll": -0.742}
+{"way": "exact:10", "id": "5732481fb9d445190005e9a4", "said": "Quezon City", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 637.9, "ll": -0.091}
+{"way": "exact:10", "id": "5732481fb9d445190005e9a2", "said": "private pilot's license", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 637.9, "ll": -0.629}
+{"way": "exact:20", "id": "5732481fb9d445190005e9a3", "said": "Manuel L. Quezon", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 1242.2, "ll": -0.243}
+{"way": "exact:20", "id": "5732481fb9d445190005e9a5", "said": "declined", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 1242.2, "ll": -0.405}
+{"way": "exact:20", "id": "5732481fb9d445190005e9a1", "said": "permanent lieutenant colonel", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 1242.2, "ll": -1.07}
+{"way": "exact:20", "id": "5732481fb9d445190005e9a4", "said": "Quezon City", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 1242.2, "ll": -0.042}
+{"way": "exact:20", "id": "5732481fb9d445190005e9a2", "said": "pilot's license", "right": true, "title": "Dwight_D._Eisenhower", "tracks": 1242.2, "ll": -1.467}
+{"way": "exact:5", "id": "572a18fc1d04691400779772", "said": "10 November 1444", "right": true, "title": "Ottoman_Empire", "tracks": 325.3, "ll": -0.091}
+{"way": "exact:5", "id": "572a18fc1d04691400779771", "said": "Murad II", "right": true, "title": "Ottoman_Empire", "tracks": 325.3, "ll": -0.111}
+{"way": "exact:5", "id": "572a18fc1d04691400779775", "said": "Second Battle of Kosovo", "right": true, "title": "Ottoman_Empire", "tracks": 325.3, "ll": -0.26}
+{"way": "exact:5", "id": "572a18fc1d04691400779774", "said": "Battle of Kosovo", "right": false, "title": "Ottoman_Empire", "tracks": 325.3, "ll": -0.309}
+{"way": "exact:5", "id": "572a18fc1d04691400779773", "said": "Hungary", "right": true, "title": "Ottoman_Empire", "tracks": 325.3, "ll": -0.064}
+{"way": "exact:10", "id": "572a18fc1d04691400779772", "said": "10 November 1444", "right": true, "title": "Ottoman_Empire", "tracks": 614.4, "ll": -0.471}
+{"way": "exact:10", "id": "572a18fc1d04691400779771", "said": "Murad II", "right": true, "title": "Ottoman_Empire", "tracks": 614.4, "ll": -0.129}
+{"way": "exact:10", "id": "572a18fc1d04691400779775", "said": "Second Battle of Kosovo", "right": true, "title": "Ottoman_Empire", "tracks": 614.4, "ll": -0.269}
+{"way": "exact:10", "id": "572a18fc1d04691400779774", "said": "Second Battle of Kosovo", "right": false, "title": "Ottoman_Empire", "tracks": 614.4, "ll": -0.2}
+{"way": "exact:10", "id": "572a18fc1d04691400779773", "said": "Hungary", "right": true, "title": "Ottoman_Empire", "tracks": 614.4, "ll": -0.045}
+{"way": "exact:20", "id": "572a18fc1d04691400779772", "said": "10 November 1444", "right": true, "title": "Ottoman_Empire", "tracks": 1228.8, "ll": -0.069}
+{"way": "exact:20", "id": "572a18fc1d04691400779771", "said": "Murad II", "right": true, "title": "Ottoman_Empire", "tracks": 1228.8, "ll": -0.059}
+{"way": "exact:20", "id": "572a18fc1d04691400779775", "said": "Second Battle of Kosovo", "right": true, "title": "Ottoman_Empire", "tracks": 1228.8, "ll": -0.134}
+{"way": "exact:20", "id": "572a18fc1d04691400779774", "said": "Second Battle of Kosovo", "right": false, "title": "Ottoman_Empire", "tracks": 1228.8, "ll": -0.188}
+{"way": "exact:20", "id": "572a18fc1d04691400779773", "said": "Hungary", "right": true, "title": "Ottoman_Empire", "tracks": 1228.8, "ll": -0.037}
+{"way": "exact:5", "id": "56de39a6cffd8e1900b4b698", "said": "1933", "right": false, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 343.7, "ll": -1.464}
+{"way": "exact:5", "id": "56de2d374396321400ee2638", "said": "1935", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 343.7, "ll": -0.655}
+{"way": "exact:5", "id": "56de2d374396321400ee2636", "said": "1930s", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 343.7, "ll": -2.336}
+{"way": "exact:5", "id": "56de2d374396321400ee2637", "said": "National Recovery Administration", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 343.7, "ll": -0.246}
+{"way": "exact:10", "id": "56de39a6cffd8e1900b4b698", "said": "1935", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 644.5, "ll": -0.451}
+{"way": "exact:10", "id": "56de2d374396321400ee2638", "said": "1935", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 644.5, "ll": -0.63}
+{"way": "exact:10", "id": "56de2d374396321400ee2636", "said": "1935", "right": false, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 644.5, "ll": -0.91}
+{"way": "exact:10", "id": "56de2d374396321400ee2637", "said": "National Recovery Administration", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 644.5, "ll": -0.128}
+{"way": "exact:20", "id": "56de39a6cffd8e1900b4b698", "said": "1935", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 1246.0, "ll": -0.062}
+{"way": "exact:20", "id": "56de2d374396321400ee2638", "said": "1935", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 1246.0, "ll": -0.332}
+{"way": "exact:20", "id": "56de2d374396321400ee2636", "said": "1935", "right": false, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 1246.0, "ll": -0.652}
+{"way": "exact:20", "id": "56de2d374396321400ee2637", "said": "National Recovery Administration", "right": true, "title": "Separation_of_powers_under_the_United_States_Constitution", "tracks": 1246.0, "ll": -0.105}
+{"way": "exact:5", "id": "56f7348f3d8e2e1400e37464", "said": "Tito", "right": true, "title": "Josip_Broz_Tito", "tracks": 348.6, "ll": -0.107}
+{"way": "exact:5", "id": "56f7348f3d8e2e1400e37460", "said": "Informbiro period", "right": true, "title": "Josip_Broz_Tito", "tracks": 348.6, "ll": -2.669}
+{"way": "exact:5", "id": "56f7348f3d8e2e1400e37461", "said": "Titoism", "right": true, "title": "Josip_Broz_Tito", "tracks": 348.6, "ll": -0.342}
+{"way": "exact:5", "id": "56f7348f3d8e2e1400e37463", "said": "Eastern bloc", "right": true, "title": "Josip_Broz_Tito", "tracks": 348.6, "ll": -0.491}
+{"way": "exact:5", "id": "56f7348f3d8e2e1400e37462", "said": "Moscow", "right": true, "title": "Josip_Broz_Tito", "tracks": 348.6, "ll": -0.03}
+{"way": "exact:10", "id": "56f7348f3d8e2e1400e37464", "said": "Tito", "right": true, "title": "Josip_Broz_Tito", "tracks": 653.6, "ll": -0.184}
+{"way": "exact:10", "id": "56f7348f3d8e2e1400e37460", "said": "Informbiro period", "right": true, "title": "Josip_Broz_Tito", "tracks": 653.6, "ll": -2.218}
+{"way": "exact:10", "id": "56f7348f3d8e2e1400e37461", "said": "Titoism", "right": true, "title": "Josip_Broz_Tito", "tracks": 653.6, "ll": -0.329}
+{"way": "exact:10", "id": "56f7348f3d8e2e1400e37463", "said": "Eastern bloc", "right": true, "title": "Josip_Broz_Tito", "tracks": 653.6, "ll": -0.27}
+{"way": "exact:10", "id": "56f7348f3d8e2e1400e37462", "said": "Moscow", "right": true, "title": "Josip_Broz_Tito", "tracks": 653.6, "ll": -0.02}
+{"way": "exact:20", "id": "56f7348f3d8e2e1400e37464", "said": "Tito", "right": true, "title": "Josip_Broz_Tito", "tracks": 1263.7, "ll": -0.121}
+{"way": "exact:20", "id": "56f7348f3d8e2e1400e37460", "said": "Informbiro period. Titoism was labeled by Moscow by Moscow. The period of insta", "right": true, "title": "Josip_Broz_Tito", "tracks": 1263.7, "ll": -39.811}
+{"way": "exact:20", "id": "56f7348f3d8e2e1400e37461", "said": "Titoism", "right": true, "title": "Josip_Broz_Tito", "tracks": 1263.7, "ll": -0.198}
+{"way": "exact:20", "id": "56f7348f3d8e2e1400e37463", "said": "Eastern bloc", "right": true, "title": "Josip_Broz_Tito", "tracks": 1263.7, "ll": -0.178}
+{"way": "exact:20", "id": "56f7348f3d8e2e1400e37462", "said": "Moscow", "right": true, "title": "Josip_Broz_Tito", "tracks": 1263.7, "ll": -0.008}
+{"way": "exact:5", "id": "56dde17c66d3e219004dad86", "said": "Amsterdam", "right": false, "title": "Dutch_Republic", "tracks": 339.0, "ll": -0.502}
+{"way": "exact:5", "id": "56dde17c66d3e219004dad88", "said": "Amsterdam", "right": true, "title": "Dutch_Republic", "tracks": 339.0, "ll": -0.101}
+{"way": "exact:5", "id": "56dde17c66d3e219004dad85", "said": "1602", "right": true, "title": "Dutch_Republic", "tracks": 339.0, "ll": -0.415}
+{"way": "exact:5", "id": "56dde17c66d3e219004dad87", "said": "six", "right": true, "title": "Dutch_Republic", "tracks": 339.0, "ll": -0.508}
+{"way": "exact:10", "id": "56dde17c66d3e219004dad86", "said": "Amsterdam", "right": false, "title": "Dutch_Republic", "tracks": 635.6, "ll": -0.064}
+{"way": "exact:10", "id": "56dde17c66d3e219004dad88", "said": "Amsterdam", "right": true, "title": "Dutch_Republic", "tracks": 635.6, "ll": -0.158}
+{"way": "exact:10", "id": "56dde17c66d3e219004dad85", "said": "1602", "right": true, "title": "Dutch_Republic", "tracks": 635.6, "ll": -0.061}
+{"way": "exact:10", "id": "56dde17c66d3e219004dad87", "said": "six", "right": true, "title": "Dutch_Republic", "tracks": 635.6, "ll": -0.632}
+{"way": "exact:20", "id": "56dde17c66d3e219004dad86", "said": "The Netherlands has the oldest stock market in the Low Countries.", "right": false, "title": "Dutch_Republic", "tracks": 1228.8, "ll": -2.256}
+{"way": "exact:20", "id": "56dde17c66d3e219004dad88", "said": "Amsterdam", "right": true, "title": "Dutch_Republic", "tracks": 1228.8, "ll": -0.137}
+{"way": "exact:20", "id": "56dde17c66d3e219004dad85", "said": "1602", "right": true, "title": "Dutch_Republic", "tracks": 1228.8, "ll": -0.01}
+{"way": "exact:20", "id": "56dde17c66d3e219004dad87", "said": "six", "right": true, "title": "Dutch_Republic", "tracks": 1228.8, "ll": -0.617}
+{"way": "exact:5", "id": "570ce418fed7b91900d45a90", "said": "Nadia Comăneci", "right": true, "title": "Gymnastics", "tracks": 314.3, "ll": -0.382}
+{"way": "exact:5", "id": "570ce418fed7b91900d45a8d", "said": "1954", "right": true, "title": "Gymnastics", "tracks": 314.3, "ll": -0.051}
+{"way": "exact:5", "id": "570ce418fed7b91900d45a8f", "said": "Katarina Károlyi", "right": false, "title": "Gymnastics", "tracks": 314.3, "ll": -6.933}
+{"way": "exact:10", "id": "570ce418fed7b91900d45a90", "said": "Nadia Comăneci", "right": true, "title": "Gymnastics", "tracks": 628.7, "ll": -0.497}
+{"way": "exact:10", "id": "570ce418fed7b91900d45a8d", "said": "1954", "right": true, "title": "Gymnastics", "tracks": 628.7, "ll": -0.011}
+{"way": "exact:10", "id": "570ce418fed7b91900d45a8f", "said": "Laughter", "right": false, "title": "Gymnastics", "tracks": 628.7, "ll": -4.513}
+{"way": "exact:20", "id": "570ce418fed7b91900d45a90", "said": "Nadia Comăneci", "right": true, "title": "Gymnastics", "tracks": 1228.8, "ll": -0.586}
+{"way": "exact:20", "id": "570ce418fed7b91900d45a8d", "said": "1954", "right": true, "title": "Gymnastics", "tracks": 1228.8, "ll": -0.052}
+{"way": "exact:20", "id": "570ce418fed7b91900d45a8f", "said": "Soviet gymnasts", "right": true, "title": "Gymnastics", "tracks": 1228.8, "ll": -0.609}
+{"way": "exact:5", "id": "5730211904bcaa1900d771d4", "said": "Mswati II", "right": true, "title": "Swaziland", "tracks": 327.7, "ll": -0.632}
+{"way": "exact:5", "id": "5730211904bcaa1900d771d3", "said": "king", "right": true, "title": "Swaziland", "tracks": 327.7, "ll": -0.438}
+{"way": "exact:5", "id": "5730211904bcaa1900d771d6", "said": "Some of the groups that Mswati attacked in the mid 19th century were the Kaffir", "right": false, "title": "Swaziland", "tracks": 327.7, "ll": -20.033}
+{"way": "exact:5", "id": "5730211904bcaa1900d771d7", "said": "from a later king named Mswati III", "right": false, "title": "Swaziland", "tracks": 327.7, "ll": -2.692}
+{"way": "exact:10", "id": "5730211904bcaa1900d771d4", "said": "Mswati II", "right": true, "title": "Swaziland", "tracks": 614.4, "ll": -0.411}
+{"way": "exact:10", "id": "5730211904bcaa1900d771d3", "said": "\"king\"", "right": true, "title": "Swaziland", "tracks": 614.4, "ll": -0.537}
+{"way": "exact:10", "id": "5730211904bcaa1900d771d6", "said": "Some of them were the Zulu tribes and the British forces.", "right": false, "title": "Swaziland", "tracks": 614.4, "ll": -17.552}
+{"way": "exact:10", "id": "5730211904bcaa1900d771d7", "said": "KaNgwane", "right": false, "title": "Swaziland", "tracks": 614.4, "ll": -1.276}
+{"way": "exact:20", "id": "5730211904bcaa1900d771d4", "said": "Mswati II", "right": true, "title": "Swaziland", "tracks": 1228.8, "ll": -0.695}
+{"way": "exact:20", "id": "5730211904bcaa1900d771d3", "said": "king", "right": true, "title": "Swaziland", "tracks": 1228.8, "ll": -0.483}
+{"way": "exact:20", "id": "5730211904bcaa1900d771d6", "said": "Emakhandambili clans", "right": false, "title": "Swaziland", "tracks": 1228.8, "ll": -2.112}
+{"way": "exact:20", "id": "5730211904bcaa1900d771d7", "said": "a later king named Mswati II", "right": false, "title": "Swaziland", "tracks": 1228.8, "ll": -1.74}
+{"way": "exact:5", "id": "572807672ca10214002d9bf1", "said": "Luigi Traglia", "right": true, "title": "Pope_John_XXIII", "tracks": 313.5, "ll": -0.365}
+{"way": "exact:5", "id": "572807672ca10214002d9bf0", "said": "81", "right": true, "title": "Pope_John_XXIII", "tracks": 313.5, "ll": -0.696}
+{"way": "exact:5", "id": "572807672ca10214002d9bf2", "said": "6 June", "right": true, "title": "Pope_John_XXIII", "tracks": 313.5, "ll": -0.159}
+{"way": "exact:5", "id": "572807672ca10214002d9bef", "said": "3 June 1963", "right": true, "title": "Pope_John_XXIII", "tracks": 313.5, "ll": -0.132}
+{"way": "exact:5", "id": "572807672ca10214002d9bee", "said": "Peritonitis", "right": true, "title": "Pope_John_XXIII", "tracks": 313.5, "ll": -0.67}
+{"way": "exact:10", "id": "572807672ca10214002d9bf1", "said": "Luigi Traglia", "right": true, "title": "Pope_John_XXIII", "tracks": 626.9, "ll": -0.515}
+{"way": "exact:10", "id": "572807672ca10214002d9bf0", "said": "81", "right": true, "title": "Pope_John_XXIII", "tracks": 626.9, "ll": -0.956}
+{"way": "exact:10", "id": "572807672ca10214002d9bf2", "said": "22 June", "right": false, "title": "Pope_John_XXIII", "tracks": 626.9, "ll": -1.017}
+{"way": "exact:10", "id": "572807672ca10214002d9bef", "said": "6 June", "right": false, "title": "Pope_John_XXIII", "tracks": 626.9, "ll": -0.748}
+{"way": "exact:10", "id": "572807672ca10214002d9bee", "said": "peritonitis", "right": true, "title": "Pope_John_XXIII", "tracks": 626.9, "ll": -0.153}
+{"way": "exact:20", "id": "572807672ca10214002d9bf1", "said": "Luigi Traglia. Answer: Luigi Traglia. Question: What was the reason for his dea", "right": true, "title": "Pope_John_XXIII", "tracks": 1253.9, "ll": -38.909}
+{"way": "exact:20", "id": "572807672ca10214002d9bf0", "said": "81", "right": true, "title": "Pope_John_XXIII", "tracks": 1253.9, "ll": -0.233}
+{"way": "exact:20", "id": "572807672ca10214002d9bf2", "said": "6 June 1963", "right": true, "title": "Pope_John_XXIII", "tracks": 1253.9, "ll": -1.26}
+{"way": "exact:20", "id": "572807672ca10214002d9bef", "said": "3 June 1963", "right": true, "title": "Pope_John_XXIII", "tracks": 1253.9, "ll": -0.312}
+{"way": "exact:20", "id": "572807672ca10214002d9bee", "said": "peritonitis", "right": true, "title": "Pope_John_XXIII", "tracks": 1253.9, "ll": -0.386}
+{"way": "exact:5", "id": "56dff2277aa994140058e29d", "said": "Guy Ritchie", "right": false, "title": "Pub", "tracks": 307.2, "ll": -0.881}
+{"way": "exact:5", "id": "56dff2277aa994140058e29c", "said": "It is a red lion.", "right": false, "title": "Pub", "tracks": 307.2, "ll": -6.764}
+{"way": "exact:5", "id": "56dff2277aa994140058e29f", "said": "The Colene public house", "right": false, "title": "Pub", "tracks": 307.2, "ll": -4.14}
+{"way": "exact:5", "id": "56dff2277aa994140058e29e", "said": "Earlsham", "right": false, "title": "Pub", "tracks": 307.2, "ll": -2.527}
+{"way": "exact:5", "id": "56dff2277aa994140058e29b", "said": "London", "right": false, "title": "Pub", "tracks": 307.2, "ll": -1.909}
+{"way": "exact:10", "id": "56dff2277aa994140058e29d", "said": "Madonna and Guy Ritchie.", "right": true, "title": "Pub", "tracks": 614.4, "ll": -2.667}
+{"way": "exact:10", "id": "56dff2277aa994140058e29c", "said": "Division bell", "right": true, "title": "Pub", "tracks": 614.4, "ll": -1.3}
+{"way": "exact:10", "id": "56dff2277aa994140058e29f", "said": "Coleneherne", "right": false, "title": "Pub", "tracks": 614.4, "ll": -3.482}
+{"way": "exact:10", "id": "56dff2277aa994140058e29e", "said": "Earlsham", "right": false, "title": "Pub", "tracks": 614.4, "ll": -2.143}
+{"way": "exact:10", "id": "56dff2277aa994140058e29b", "said": "Earl Street", "right": false, "title": "Pub", "tracks": 614.4, "ll": -2.367}
+{"way": "exact:20", "id": "56dff2277aa994140058e29d", "said": "Madonna and Guy Ritchie. The Punch Bowl is a public house in Mayfair, London. T", "right": true, "title": "Pub", "tracks": 1228.8, "ll": -36.512}
+{"way": "exact:20", "id": "56dff2277aa994140058e29c", "said": "Division bell", "right": true, "title": "Pub", "tracks": 1228.8, "ll": -1.513}
+{"way": "exact:20", "id": "56dff2277aa994140058e29f", "said": "The Colene public house in Earl Court.", "right": false, "title": "Pub", "tracks": 1228.8, "ll": -6.078}
+{"way": "exact:20", "id": "56dff2277aa994140058e29e", "said": "Earlsham Court", "right": false, "title": "Pub", "tracks": 1228.8, "ll": -1.81}
+{"way": "exact:20", "id": "56dff2277aa994140058e29b", "said": "Parliament Square", "right": true, "title": "Pub", "tracks": 1228.8, "ll": -0.247}
+{"way": "exact:5", "id": "570db26616d0071400510cf8", "said": "Al-Andalus", "right": false, "title": "Eritrea", "tracks": 312.4, "ll": -5.838}
+{"way": "exact:5", "id": "570db26616d0071400510cf5", "said": "Zoskales", "right": true, "title": "Eritrea", "tracks": 312.4, "ll": -0.459}
+{"way": "exact:5", "id": "570db26616d0071400510cf7", "said": "Kush and Kush", "right": false, "title": "Eritrea", "tracks": 312.4, "ll": -1.88}
+{"way": "exact:5", "id": "570db26616d0071400510cf9", "said": "Asia", "right": false, "title": "Eritrea", "tracks": 312.4, "ll": -2.431}
+{"way": "exact:10", "id": "570db26616d0071400510cf8", "said": "Kush", "right": false, "title": "Eritrea", "tracks": 624.8, "ll": -1.412}
+{"way": "exact:10", "id": "570db26616d0071400510cf5", "said": "Zoskales", "right": true, "title": "Eritrea", "tracks": 624.8, "ll": -0.24}
+{"way": "exact:10", "id": "570db26616d0071400510cf7", "said": "Kingdom of Kush and Kingdom of Kush", "right": false, "title": "Eritrea", "tracks": 624.8, "ll": -2.262}
+{"way": "exact:10", "id": "570db26616d0071400510cf9", "said": "Asia", "right": false, "title": "Eritrea", "tracks": 624.8, "ll": -2.152}
+{"way": "exact:20", "id": "570db26616d0071400510cf8", "said": "Kush", "right": false, "title": "Eritrea", "tracks": 1249.6, "ll": -1.31}
+{"way": "exact:20", "id": "570db26616d0071400510cf5", "said": "Zoskales", "right": true, "title": "Eritrea", "tracks": 1249.6, "ll": -0.141}
+{"way": "exact:20", "id": "570db26616d0071400510cf7", "said": "Kingdom of Kush", "right": false, "title": "Eritrea", "tracks": 1249.6, "ll": -1.651}
+{"way": "exact:20", "id": "570db26616d0071400510cf9", "said": "the ancient world", "right": false, "title": "Eritrea", "tracks": 1249.6, "ll": -1.602}
+{"way": "exact:5", "id": "56db7a68e7c41114004b5183", "said": "30", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 336.7, "ll": -0.186}
+{"way": "exact:5", "id": "56d98906dc89441400fdb503", "said": "August 2007", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 336.7, "ll": -0.28}
+{"way": "exact:5", "id": "56db7a68e7c41114004b5186", "said": "matching blue tracksuits", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 336.7, "ll": -0.859}
+{"way": "exact:5", "id": "56d98906dc89441400fdb506", "said": "Second Right Brother", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 336.7, "ll": -0.211}
+{"way": "exact:5", "id": "56d98906dc89441400fdb502", "said": "30", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 336.7, "ll": -0.212}
+{"way": "exact:10", "id": "56db7a68e7c41114004b5183", "said": "30", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 631.2, "ll": -0.037}
+{"way": "exact:10", "id": "56d98906dc89441400fdb503", "said": "August 2007", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 631.2, "ll": -0.479}
+{"way": "exact:10", "id": "56db7a68e7c41114004b5186", "said": "matching blue tracksuits", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 631.2, "ll": -1.483}
+{"way": "exact:10", "id": "56d98906dc89441400fdb506", "said": "Second Right Brother", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 631.2, "ll": -0.258}
+{"way": "exact:10", "id": "56d98906dc89441400fdb502", "said": "30", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 631.2, "ll": -0.224}
+{"way": "exact:20", "id": "56db7a68e7c41114004b5183", "said": "30", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 1262.5, "ll": -0.047}
+{"way": "exact:20", "id": "56d98906dc89441400fdb503", "said": "August 2007", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 1262.5, "ll": -0.216}
+{"way": "exact:20", "id": "56db7a68e7c41114004b5186", "said": "matching blue tracksuits", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 1262.5, "ll": -1.02}
+{"way": "exact:20", "id": "56d98906dc89441400fdb506", "said": "Second Right Brother", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 1262.5, "ll": -0.316}
+{"way": "exact:20", "id": "56d98906dc89441400fdb502", "said": "30", "right": true, "title": "2008_Summer_Olympics_torch_relay", "tracks": 1262.5, "ll": -0.038}
+{"way": "exact:5", "id": "5731b8a4e17f3d140042231d", "said": "Hannibal", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 332.1, "ll": -0.983}
+{"way": "exact:5", "id": "5731b8a4e17f3d140042231f", "said": "a bull", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 332.1, "ll": -0.528}
+{"way": "exact:5", "id": "5731b8a4e17f3d140042231e", "said": "The sacrifice was withheld.", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 332.1, "ll": -2.932}
+{"way": "exact:5", "id": "5731b8a4e17f3d140042231c", "said": "every animal born that spring.", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 332.1, "ll": -1.849}
+{"way": "exact:5", "id": "5731b8a4e17f3d140042231b", "said": "extraordinary circumstances", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 332.1, "ll": -0.921}
+{"way": "exact:10", "id": "5731b8a4e17f3d140042231d", "said": "Hannibal and his allies", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 631.0, "ll": -1.65}
+{"way": "exact:10", "id": "5731b8a4e17f3d140042231f", "said": "a bull", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 631.0, "ll": -0.814}
+{"way": "exact:10", "id": "5731b8a4e17f3d140042231e", "said": "The offered sacrifice would be withheld.", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 631.0, "ll": -2.14}
+{"way": "exact:10", "id": "5731b8a4e17f3d140042231c", "said": "every animal born that spring", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 631.0, "ll": -0.767}
+{"way": "exact:10", "id": "5731b8a4e17f3d140042231b", "said": "extraordinary circumstances", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 631.0, "ll": -0.626}
+{"way": "exact:20", "id": "5731b8a4e17f3d140042231d", "said": "Hannibal and his allies", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 1228.8, "ll": -1.24}
+{"way": "exact:20", "id": "5731b8a4e17f3d140042231f", "said": "a bull", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 1228.8, "ll": -0.579}
+{"way": "exact:20", "id": "5731b8a4e17f3d140042231e", "said": "Withheld", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 1228.8, "ll": -2.274}
+{"way": "exact:20", "id": "5731b8a4e17f3d140042231c", "said": "every animal born that spring", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 1228.8, "ll": -1.12}
+{"way": "exact:20", "id": "5731b8a4e17f3d140042231b", "said": "extraordinary circumstances", "right": true, "title": "Religion_in_ancient_Rome", "tracks": 1228.8, "ll": -1.074}
+{"way": "exact:5", "id": "5726a5daf1498d1400e8e609", "said": "London Missionary Society", "right": true, "title": "Samoa", "tracks": 311.7, "ll": -0.32}
+{"way": "exact:5", "id": "5726a5daf1498d1400e8e60c", "said": "1894", "right": true, "title": "Samoa", "tracks": 311.7, "ll": -0.043}
+{"way": "exact:5", "id": "5726a5daf1498d1400e8e60b", "said": "Robert Louis Stevenson", "right": true, "title": "Samoa", "tracks": 311.7, "ll": -0.112}
+{"way": "exact:5", "id": "5726a5daf1498d1400e8e608", "said": "John Williams", "right": true, "title": "Samoa", "tracks": 311.7, "ll": -0.388}
+{"way": "exact:5", "id": "5726a5daf1498d1400e8e60a", "said": "headhunting", "right": true, "title": "Samoa", "tracks": 311.7, "ll": -0.257}
+{"way": "exact:10", "id": "5726a5daf1498d1400e8e609", "said": "London Missionary Society", "right": true, "title": "Samoa", "tracks": 623.3, "ll": -0.431}
+{"way": "exact:10", "id": "5726a5daf1498d1400e8e60c", "said": "1894", "right": true, "title": "Samoa", "tracks": 623.3, "ll": -0.021}
+{"way": "exact:10", "id": "5726a5daf1498d1400e8e60b", "said": "Robert Louis Stevenson", "right": true, "title": "Samoa", "tracks": 623.3, "ll": -0.1}
+{"way": "exact:10", "id": "5726a5daf1498d1400e8e608", "said": "Robert Louis Stevenson", "right": false, "title": "Samoa", "tracks": 623.3, "ll": -0.818}
+{"way": "exact:10", "id": "5726a5daf1498d1400e8e60a", "said": "headhunting", "right": true, "title": "Samoa", "tracks": 623.3, "ll": -0.81}
+{"way": "exact:20", "id": "5726a5daf1498d1400e8e609", "said": "London Missionary Society", "right": true, "title": "Samoa", "tracks": 1246.6, "ll": -0.094}
+{"way": "exact:20", "id": "5726a5daf1498d1400e8e60c", "said": "1894", "right": true, "title": "Samoa", "tracks": 1246.6, "ll": -0.022}
+{"way": "exact:20", "id": "5726a5daf1498d1400e8e60b", "said": "Robert Louis Stevenson", "right": true, "title": "Samoa", "tracks": 1246.6, "ll": -0.161}
+{"way": "exact:20", "id": "5726a5daf1498d1400e8e608", "said": "John Williams", "right": true, "title": "Samoa", "tracks": 1246.6, "ll": -0.668}
+{"way": "exact:20", "id": "5726a5daf1498d1400e8e60a", "said": "headhunting", "right": true, "title": "Samoa", "tracks": 1246.6, "ll": -0.786}
+{"way": "exact:5", "id": "5709f8b96d058f1900182c41", "said": "Kleines Fest im Großen Grossen Großbaum", "right": false, "title": "Hanover", "tracks": 346.1, "ll": -10.196}
+{"way": "exact:5", "id": "5709f8b96d058f1900182c44", "said": "World's Fair", "right": false, "title": "Hanover", "tracks": 346.1, "ll": -1.41}
+{"way": "exact:5", "id": "5709f8b96d058f1900182c40", "said": "GOP Variety theatre", "right": true, "title": "Hanover", "tracks": 346.1, "ll": -0.437}
+{"way": "exact:5", "id": "5709f8b96d058f1900182c43", "said": "around the world", "right": true, "title": "Hanover", "tracks": 346.1, "ll": -0.942}
+{"way": "exact:10", "id": "5709f8b96d058f1900182c41", "said": "Kleines Fest im Großen Garten (Little Festival in the Great Garden)", "right": true, "title": "Hanover", "tracks": 649.0, "ll": -3.176}
+{"way": "exact:10", "id": "5709f8b96d058f1900182c44", "said": "World's Fair", "right": false, "title": "Hanover", "tracks": 649.0, "ll": -1.219}
+{"way": "exact:10", "id": "5709f8b96d058f1900182c40", "said": "GOP Variety theatre.", "right": true, "title": "Hanover", "tracks": 649.0, "ll": -1.434}
+{"way": "exact:10", "id": "5709f8b96d058f1900182c43", "said": "around the world.", "right": true, "title": "Hanover", "tracks": 649.0, "ll": -2.847}
+{"way": "exact:20", "id": "5709f8b96d058f1900182c41", "said": "Kleines Fest im Großen Garten (Little Festival in the Great Garden)", "right": true, "title": "Hanover", "tracks": 1254.8, "ll": -2.533}
+{"way": "exact:20", "id": "5709f8b96d058f1900182c44", "said": "the Wintervariety", "right": true, "title": "Hanover", "tracks": 1254.8, "ll": -1.355}
+{"way": "exact:20", "id": "5709f8b96d058f1900182c40", "said": "GOP Variety theatre", "right": true, "title": "Hanover", "tracks": 1254.8, "ll": -0.763}
+{"way": "exact:20", "id": "5709f8b96d058f1900182c43", "said": "around the world. The Kleines Cabaret Festival is the biggest and most importan", "right": true, "title": "Hanover", "tracks": 1254.8, "ll": -41.348}
+{"way": "exact:5", "id": "56cd5df262d2951400fa6546", "said": "Apple", "right": false, "title": "IPod", "tracks": 357.9, "ll": -1.474}
+{"way": "exact:5", "id": "56cfd4b6234ae51400d9bf68", "said": "FairPlay technology", "right": true, "title": "IPod", "tracks": 357.9, "ll": -1.003}
+{"way": "exact:5", "id": "56cfd4b6234ae51400d9bf67", "said": "Pat-rights", "right": false, "title": "IPod", "tracks": 357.9, "ll": -0.408}
+{"way": "exact:5", "id": "56cd5df262d2951400fa6542", "said": "2005", "right": true, "title": "IPod", "tracks": 357.9, "ll": -0.031}
+{"way": "exact:5", "id": "56cd5df262d2951400fa6545", "said": "Gustave Eiffel, Musicmatch, and Musicmatch", "right": false, "title": "IPod", "tracks": 357.9, "ll": -4.652}
+{"way": "exact:10", "id": "56cd5df262d2951400fa6546", "said": "Ho Keung Tse", "right": true, "title": "IPod", "tracks": 656.2, "ll": -0.893}
+{"way": "exact:10", "id": "56cfd4b6234ae51400d9bf68", "said": "FairPlay technology", "right": true, "title": "IPod", "tracks": 656.2, "ll": -0.951}
+{"way": "exact:10", "id": "56cfd4b6234ae51400d9bf67", "said": "Pat-rights", "right": false, "title": "IPod", "tracks": 656.2, "ll": -0.399}
+{"way": "exact:10", "id": "56cd5df262d2951400fa6542", "said": "2005", "right": true, "title": "IPod", "tracks": 656.2, "ll": -0.025}
+{"way": "exact:10", "id": "56cd5df262d2951400fa6545", "said": "Napster, Napster, Napster, Napster, Napster, Napster, Napster, Napster, Napster", "right": false, "title": "IPod", "tracks": 656.2, "ll": -9.817}
+{"way": "exact:20", "id": "56cd5df262d2951400fa6546", "said": "Sony", "right": false, "title": "IPod", "tracks": 1252.7, "ll": -0.845}
+{"way": "exact:20", "id": "56cfd4b6234ae51400d9bf68", "said": "FairPlay technology", "right": true, "title": "IPod", "tracks": 1252.7, "ll": -0.415}
+{"way": "exact:20", "id": "56cfd4b6234ae51400d9bf67", "said": "Advanced Audio Devices", "right": true, "title": "IPod", "tracks": 1252.7, "ll": -0.742}
+{"way": "exact:20", "id": "56cd5df262d2951400fa6542", "said": "2005", "right": true, "title": "IPod", "tracks": 1252.7, "ll": -0.017}
+{"way": "exact:20", "id": "56cd5df262d2951400fa6545", "said": "Sony, RealNetWorks, Napster, and Musicmatch", "right": true, "title": "IPod", "tracks": 1252.7, "ll": -1.748}
+{"way": "exact:5", "id": "573444c0879d6814001ca44a", "said": "Avra Valley", "right": false, "title": "Tucson,_Arizona", "tracks": 309.1, "ll": -0.288}
+{"way": "exact:5", "id": "573444c0879d6814001ca449", "said": "Colorado River", "right": true, "title": "Tucson,_Arizona", "tracks": 309.1, "ll": -0.097}
+{"way": "exact:5", "id": "573444c0879d6814001ca44b", "said": "over 80", "right": true, "title": "Tucson,_Arizona", "tracks": 309.1, "ll": -1.426}
+{"way": "exact:5", "id": "573444c0879d6814001ca447", "said": "CAP is the Arizona Project Aqueduct (CAP), a major water project in the southwe", "right": false, "title": "Tucson,_Arizona", "tracks": 309.1, "ll": -42.435}
+{"way": "exact:10", "id": "573444c0879d6814001ca44a", "said": "Avra Valley", "right": false, "title": "Tucson,_Arizona", "tracks": 618.3, "ll": -0.726}
+{"way": "exact:10", "id": "573444c0879d6814001ca449", "said": "Colorado River", "right": true, "title": "Tucson,_Arizona", "tracks": 618.3, "ll": -0.185}
+{"way": "exact:10", "id": "573444c0879d6814001ca44b", "said": "over 80", "right": true, "title": "Tucson,_Arizona", "tracks": 618.3, "ll": -1.174}
+{"way": "exact:10", "id": "573444c0879d6814001ca447", "said": "Central Arizona Project Aqueduct", "right": true, "title": "Tucson,_Arizona", "tracks": 618.3, "ll": -0.672}
+{"way": "exact:20", "id": "573444c0879d6814001ca44a", "said": "Avra Valley", "right": false, "title": "Tucson,_Arizona", "tracks": 1236.5, "ll": -0.694}
+{"way": "exact:20", "id": "573444c0879d6814001ca449", "said": "Colorado River", "right": true, "title": "Tucson,_Arizona", "tracks": 1236.5, "ll": -0.192}
+{"way": "exact:20", "id": "573444c0879d6814001ca44b", "said": "over 80", "right": true, "title": "Tucson,_Arizona", "tracks": 1236.5, "ll": -0.919}
+{"way": "exact:20", "id": "573444c0879d6814001ca447", "said": "Central Arizona Project Aqueduct", "right": true, "title": "Tucson,_Arizona", "tracks": 1236.5, "ll": -0.475}
+{"way": "exact:5", "id": "570a85944103511400d59804", "said": "the Norman Conquest", "right": true, "title": "Old_English", "tracks": 315.1, "ll": -0.827}
+{"way": "exact:5", "id": "570a85944103511400d59802", "said": "10th", "right": true, "title": "Old_English", "tracks": 315.1, "ll": -0.856}
+{"way": "exact:5", "id": "570a85944103511400d59800", "said": "Elflet Shamam (\"the Grammarian\") (\"the Grammarian\") (\"the Grammarian\") (\"the Gr", "right": false, "title": "Old_English", "tracks": 315.1, "ll": -29.832}
+{"way": "exact:5", "id": "570a85944103511400d59801", "said": "Bishop Æthelwold", "right": false, "title": "Old_English", "tracks": 315.1, "ll": -1.804}
+{"way": "exact:5", "id": "570a85944103511400d59803", "said": "Standard of the Westminster School", "right": false, "title": "Old_English", "tracks": 315.1, "ll": -12.396}
+{"way": "exact:10", "id": "570a85944103511400d59804", "said": "the Norman Conquest", "right": true, "title": "Old_English", "tracks": 630.2, "ll": -0.913}
+{"way": "exact:10", "id": "570a85944103511400d59802", "said": "10th", "right": true, "title": "Old_English", "tracks": 630.2, "ll": -0.701}
+{"way": "exact:10", "id": "570a85944103511400d59800", "said": "Ælfric of Eynsham", "right": true, "title": "Old_English", "tracks": 630.2, "ll": -1.309}
+{"way": "exact:10", "id": "570a85944103511400d59801", "said": "Bishop Æthelwold of Winchester", "right": true, "title": "Old_English", "tracks": 630.2, "ll": -1.479}
+{"way": "exact:10", "id": "570a85944103511400d59803", "said": "Late West Saxon", "right": true, "title": "Old_English", "tracks": 630.2, "ll": -0.553}
+{"way": "exact:20", "id": "570a85944103511400d59804", "said": "the Norman Conquest", "right": true, "title": "Old_English", "tracks": 1260.3, "ll": -0.247}
+{"way": "exact:20", "id": "570a85944103511400d59802", "said": "10th century", "right": true, "title": "Old_English", "tracks": 1260.3, "ll": -0.745}
+{"way": "exact:20", "id": "570a85944103511400d59800", "said": "Ælfric of Eynsham", "right": true, "title": "Old_English", "tracks": 1260.3, "ll": -0.999}
+{"way": "exact:20", "id": "570a85944103511400d59801", "said": "Ælfric of Eynsham", "right": false, "title": "Old_English", "tracks": 1260.3, "ll": -1.972}
+{"way": "exact:20", "id": "570a85944103511400d59803", "said": "Late West Saxon", "right": true, "title": "Old_English", "tracks": 1260.3, "ll": -1.217}
+{"way": "exact:5", "id": "5726240738643c19005ad079", "said": "William Middle", "right": false, "title": "East_India_Company", "tracks": 319.6, "ll": -2.016}
+{"way": "exact:5", "id": "5726240738643c19005ad075", "said": "A Royal Charter", "right": true, "title": "East_India_Company", "tracks": 319.6, "ll": -1.332}
+{"way": "exact:5", "id": "572651775951b619008f6fc1", "said": "captain", "right": false, "title": "East_India_Company", "tracks": 319.6, "ll": -0.098}
+{"way": "exact:5", "id": "572651775951b619008f6fc3", "said": "fifteen years", "right": true, "title": "East_India_Company", "tracks": 319.6, "ll": -1.55}
+{"way": "exact:5", "id": "572651775951b619008f6fc2", "said": "Mercantile Company of London trading with the East India Company.", "right": false, "title": "East_India_Company", "tracks": 319.6, "ll": -7.98}
+{"way": "exact:10", "id": "5726240738643c19005ad079", "said": "General William Keeling", "right": true, "title": "East_India_Company", "tracks": 639.3, "ll": -1.021}
+{"way": "exact:10", "id": "5726240738643c19005ad075", "said": "Royal Charter", "right": true, "title": "East_India_Company", "tracks": 639.3, "ll": -0.893}
+{"way": "exact:10", "id": "572651775951b619008f6fc1", "said": "captain", "right": false, "title": "East_India_Company", "tracks": 639.3, "ll": -0.135}
+{"way": "exact:10", "id": "572651775951b619008f6fc3", "said": "fifteen years", "right": true, "title": "East_India_Company", "tracks": 639.3, "ll": -0.741}
+{"way": "exact:10", "id": "572651775951b619008f6fc2", "said": "Merchants of London trading with the East Indies. For a time, the company was c", "right": true, "title": "East_India_Company", "tracks": 639.3, "ll": -37.373}
+{"way": "exact:20", "id": "5726240738643c19005ad079", "said": "General William Keeling, a captain during the second voyage. The third voyage w", "right": true, "title": "East_India_Company", "tracks": 1243.0, "ll": -32.481}
+{"way": "exact:20", "id": "5726240738643c19005ad075", "said": "Royal Charter", "right": true, "title": "East_India_Company", "tracks": 1243.0, "ll": -0.859}
+{"way": "exact:20", "id": "572651775951b619008f6fc1", "said": "General William Keeling", "right": true, "title": "East_India_Company", "tracks": 1243.0, "ll": -0.785}
+{"way": "exact:20", "id": "572651775951b619008f6fc3", "said": "fifteen years.", "right": true, "title": "East_India_Company", "tracks": 1243.0, "ll": -1.503}
+{"way": "exact:20", "id": "572651775951b619008f6fc2", "said": "East India Company. For a period of time, the East India Company was the larges", "right": false, "title": "East_India_Company", "tracks": 1243.0, "ll": -36.77}
+{"way": "exact:5", "id": "5730c30bf6cb411900e24460", "said": "19th", "right": false, "title": "Tuvalu", "tracks": 316.2, "ll": -0.601}
+{"way": "exact:5", "id": "5730c30bf6cb411900e24461", "said": "palagi traders", "right": true, "title": "Tuvalu", "tracks": 316.2, "ll": -1.726}
+{"way": "exact:5", "id": "5730c30bf6cb411900e24464", "said": "Louis Becke", "right": true, "title": "Tuvalu", "tracks": 316.2, "ll": -1.159}
+{"way": "exact:5", "id": "5730c30bf6cb411900e24463", "said": "Salai", "right": true, "title": "Tuvalu", "tracks": 316.2, "ll": -0.173}
+{"way": "exact:10", "id": "5730c30bf6cb411900e24460", "said": "19th", "right": false, "title": "Tuvalu", "tracks": 632.5, "ll": -1.14}
+{"way": "exact:10", "id": "5730c30bf6cb411900e24461", "said": "palagi traders", "right": true, "title": "Tuvalu", "tracks": 632.5, "ll": -1.102}
+{"way": "exact:10", "id": "5730c30bf6cb411900e24464", "said": "Louis Beke", "right": false, "title": "Tuvalu", "tracks": 632.5, "ll": -1.257}
+{"way": "exact:10", "id": "5730c30bf6cb411900e24463", "said": "Salai", "right": true, "title": "Tuvalu", "tracks": 632.5, "ll": -0.79}
+{"way": "exact:20", "id": "5730c30bf6cb411900e24460", "said": "19th century", "right": false, "title": "Tuvalu", "tracks": 1264.9, "ll": -1.076}
+{"way": "exact:20", "id": "5730c30bf6cb411900e24461", "said": "palagi traders", "right": true, "title": "Tuvalu", "tracks": 1264.9, "ll": -0.918}
+{"way": "exact:20", "id": "5730c30bf6cb411900e24464", "said": "John (also known as Jack) O'Brien", "right": false, "title": "Tuvalu", "tracks": 1264.9, "ll": -1.002}
+{"way": "exact:20", "id": "5730c30bf6cb411900e24463", "said": "Salai, the daughter of the paramount chief of Funafuti.", "right": true, "title": "Tuvalu", "tracks": 1264.9, "ll": -1.576}

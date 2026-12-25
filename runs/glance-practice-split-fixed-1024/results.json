@@ -1,0 +1,17 @@
+{
+ "asked:5": {
+  "right": 0.5490909090909091,
+  "questions": 275,
+  "tracks per piece": 58.82
+ },
+ "asked:10": {
+  "right": 0.6363636363636364,
+  "questions": 275,
+  "tracks per piece": 109.57381818181818
+ },
+ "asked:20": {
+  "right": 0.730909090909091,
+  "questions": 275,
+  "tracks per piece": 211.84581818181817
+ }
+}

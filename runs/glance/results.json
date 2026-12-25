@@ -1,0 +1,137 @@
+{
+ "even:64": {
+  "right": 0.5297029702970297,
+  "questions": 404,
+  "tracks per piece": 64.0
+ },
+ "even:80": {
+  "right": 0.6188118811881188,
+  "questions": 404,
+  "tracks per piece": 80.0
+ },
+ "even:96": {
+  "right": 0.6584158415841584,
+  "questions": 404,
+  "tracks per piece": 96.0
+ },
+ "even:128": {
+  "right": 0.7227722772277227,
+  "questions": 404,
+  "tracks per piece": 128.0
+ },
+ "even:256": {
+  "right": 0.7326732673267327,
+  "questions": 404,
+  "tracks per piece": 256.0
+ },
+ "asked:5": {
+  "right": 0.6905940594059405,
+  "questions": 404,
+  "tracks per piece": 74.16584158415841
+ },
+ "asked:10": {
+  "right": 0.7252475247524752,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ },
+ "asked:20": {
+  "right": 0.7351485148514851,
+  "questions": 404,
+  "tracks per piece": 102.95
+ },
+ "asked:30": {
+  "right": 0.7425742574257426,
+  "questions": 404,
+  "tracks per piece": 122.20272277227723
+ },
+ "twice:10": {
+  "right": 0.7326732673267327,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ },
+ "twice:20": {
+  "right": 0.7376237623762376,
+  "questions": 404,
+  "tracks per piece": 102.95
+ },
+ "exact:5": {
+  "right": 0.6856435643564357,
+  "questions": 404,
+  "tracks per piece": 389.4648514851485
+ },
+ "exact:10": {
+  "right": 0.6831683168316832,
+  "questions": 404,
+  "tracks per piece": 698.2561881188119
+ },
+ "exact:20": {
+  "right": 0.7103960396039604,
+  "questions": 404,
+  "tracks per piece": 1310.3304455445545
+ },
+ "lot:10": {
+  "right": 0.4900990099009901,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ },
+ "lot:20": {
+  "right": 0.4603960396039604,
+  "questions": 404,
+  "tracks per piece": 102.95
+ },
+ "surprise:10": {
+  "right": 0.48267326732673266,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ },
+ "surprise:20": {
+  "right": 0.5198019801980198,
+  "questions": 404,
+  "tracks per piece": 102.95
+ },
+ "blur:10": {
+  "right": 0.5222772277227723,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ },
+ "blur:20": {
+  "right": 0.5445544554455446,
+  "questions": 404,
+  "tracks per piece": 102.95
+ },
+ "told:10": {
+  "right": 0.8638613861386139,
+  "questions": 404,
+  "tracks per piece": 83.82178217821782
+ },
+ "words:5": {
+  "right": 0.5123762376237624,
+  "questions": 404,
+  "tracks per piece": 64.84554455445544
+ },
+ "words:10": {
+  "right": 0.5074257425742574,
+  "questions": 404,
+  "tracks per piece": 65.65173267326733
+ },
+ "words:20": {
+  "right": 0.5321782178217822,
+  "questions": 404,
+  "tracks per piece": 67.2371287128713
+ },
+ "words only:5": {
+  "right": 0.5495049504950495,
+  "questions": 404,
+  "tracks per piece": 64.84554455445544
+ },
+ "words only:10": {
+  "right": 0.6163366336633663,
+  "questions": 404,
+  "tracks per piece": 65.65173267326733
+ },
+ "words only:20": {
+  "right": 0.7004950495049505,
+  "questions": 404,
+  "tracks per piece": 67.2371287128713
+ }
+}

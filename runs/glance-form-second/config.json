@@ -1,0 +1,16 @@
+{
+ "out": "runs/glance-form-second",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 64,
+ "closer": 256,
+ "form": "second",
+ "rules": false,
+ "heads": 5,
+ "around": "three behind",
+ "practice": true,
+ "even": "64",
+ "ways": "words:10,words:20,words only:10,words only:20,words only:40,asked:10",
+ "db": null,
+ "test": 48
+}

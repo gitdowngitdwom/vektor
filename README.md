@@ -51,6 +51,15 @@ So a memory is as good as the text for finding, ahead of a quick search for answ
 file, even with hiss on it or after the compression of a voice message ([the page](page/thought-page.html): listen to it). A third model can use the same tracks without practice, with
 some loss. On technical papers a line this thin loses more: names and numbers blur.
 
+**Can they ask each other?** Yes, and this is the newest part. Qwen's question goes out as a thought, about 500 numbers and not a word. SmolLM2 holds it against its memory of the text and sends back only the places that fit.
+Qwen, which has seen nothing else, gets 68.8% right from the signal of a fifth of the places, with 30 numbers per text piece instead of 6,144. When the words of these places come along, and 30% of them, it is 80.4%, no less than from the
+whole text (77.5%). ([The page](page/glance-page.html): pick a question, see what it asks for.) Such a thought can also go past the memories of a whole library at once: among the 715 passages of the ten papers it puts a right one first in 57 to 67%
+of the 60 questions (three versions), word search in 43%, a specialised search model (ColBERT) in 55 to 62%.
+
+**And ask again?** Yes. "The actor playing Father Gabriel Stokes was born when?" cannot be asked in one go: one text names the actor, another one has the date. Qwen's first thought goes for the name, and with what came back in front of it,
+it thinks a second time and points back at the name: "when was this one born?" Not a word goes out. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, a single thought in 23%, a search with text
+in two steps in 31%. Right answers: 34%, against 15% and 19%. (Qwen's thoughts had practised on such questions, the search had not.)
+
 **What does not work?** Several memories in one view: they mix up who has what, so each question has to go to one memory. Long texts: a memory
 fades faster than reading does, and on the ten papers of the review the bigger Qwen gets 78% from memory and 94% from the text (measured after
 we had seen that review, so not a clean test). Thinking without words. And the small models are tiny: from the text, too, the small Qwen gets

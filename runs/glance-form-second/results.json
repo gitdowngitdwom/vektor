@@ -1,0 +1,37 @@
+{
+ "even:64": {
+  "right": 0.4630541871921182,
+  "questions": 203,
+  "tracks per piece": 64.0
+ },
+ "words:10": {
+  "right": 0.4482758620689655,
+  "questions": 203,
+  "tracks per piece": 65.65073891625617
+ },
+ "words:20": {
+  "right": 0.47783251231527096,
+  "questions": 203,
+  "tracks per piece": 67.24532019704434
+ },
+ "words only:10": {
+  "right": 0.5960591133004927,
+  "questions": 203,
+  "tracks per piece": 65.65073891625617
+ },
+ "words only:20": {
+  "right": 0.6403940886699507,
+  "questions": 203,
+  "tracks per piece": 67.24532019704434
+ },
+ "words only:40": {
+  "right": 0.6403940886699507,
+  "questions": 203,
+  "tracks per piece": 70.4527093596059
+ },
+ "asked:10": {
+  "right": 0.6847290640394089,
+  "questions": 203,
+  "tracks per piece": 83.84137931034485
+ }
+}

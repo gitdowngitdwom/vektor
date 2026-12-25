@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glance and ask back</title>
+<meta name="claude:search" content="An interactive explainer of two small language models that exchange signals instead of words. One has read a Wikipedia paragraph, the other has to answer questions about it. Pick a question and watch which places it asks for, with or without a blurred glance at the text first, and what it answers. Bars below show the test results against search engines and reading the text. Also: attention demo, vector communication between AI models, Vektor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#ffb9a3,#2a1030);--ink:light-dark(#2a1030,#ffe6dd);--pane:light-dark(#fff,#401f48);--deep:light-dark(#2a1030,#1b0820);--on-deep:#ffe6dd;
+--mark:light-dark(#2f2bd6,#ffb9a3);--on-mark:light-dark(#fff,#2a1030);--haze:light-dark(rgba(42,16,48,.5),rgba(255,230,221,.55));--line:light-dark(#2a103033,#ffe6dd33);--bar:light-dark(#2a1030,#ffe6dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(27px,4vw,40px)}
+p{margin:0}a{color:inherit}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1160px;margin-inline:auto}
+.lead{margin-block:14px 24px}.lead span{display:block;max-width:66ch}
+.how{display:grid;gap:10px;margin-bottom:24px}.how p{max-width:66ch}
+.switch{display:flex;gap:4px;padding:4px;border-radius:14px;background:light-dark(#ffffff80,#ffe6dd14);width:fit-content;max-width:100%}
+.switch button{padding:0 18px}.switch button[aria-pressed=true]{background:var(--ink);color:var(--pane);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-areas:"asks text" "said text";grid-template-rows:auto 1fr;gap:18px 28px;align-items:start}
+.asks{grid-area:asks}.text{grid-area:text}.said{grid-area:said}
+.which{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.which b{flex:1;font:600 21px/1.15 "Zilla Slab",Rockwell,serif;text-align:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.which button{width:44px;background:var(--pane);font-size:22px;line-height:1}
+#qs{display:grid;gap:6px}
+#qs button{text-align:left;padding:9px 14px;background:light-dark(#ffffff80,#ffe6dd14);line-height:1.3}
+#qs button[aria-pressed=true]{background:var(--mark);color:var(--on-mark);font-weight:600}
+.text{background:var(--pane);border-radius:16px;padding:clamp(18px,3vw,32px)}
+#text{font-size:clamp(17px,1.9vw,20px);line-height:1.62}
+#text span{color:transparent;text-shadow:0 0 .42em var(--haze);user-select:none}
+#text.unseen span{text-shadow:none;background:linear-gradient(var(--line),var(--line)) 0 58%/100% .5em no-repeat}
+#text span.s,#text.unseen span.s{color:var(--ink);text-shadow:none;font-weight:600;background:none}
+#text.all span{color:var(--ink);text-shadow:none;background:none}
+.asked{font:600 clamp(20px,2.4vw,25px)/1.25 "Zilla Slab",Rockwell,serif;margin-block:14px 18px;text-align:center;text-wrap:balance}
+.turns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-bottom:18px}
+.turns .text{grid-area:auto}.turns h3{font:600 19px/1.2 "Zilla Slab",Rockwell,serif;margin:2px 0 10px}.turns small{font-size:15px}
+.turns p{font-size:16px;line-height:1.55}
+.turns .w span{color:transparent;user-select:none;background:linear-gradient(var(--line),var(--line)) 0 58%/100% .5em no-repeat}
+.turns .w span.s{color:var(--ink);font-weight:600;background:none}
+.found{margin-top:clamp(28px,4vw,48px)}.found h3{font:700 clamp(21px,2.6vw,27px)/1.15 "Zilla Slab",Rockwell,serif;margin:0}
+#whole{margin-top:14px;padding:0 16px;border:1.5px solid var(--line)}
+#whole[aria-pressed=true]{background:var(--ink);color:var(--pane)}
+.said{display:grid;gap:8px;margin:0}
+.said div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:end;border-top:1.5px solid var(--line);padding-top:8px}
+.said dt{grid-column:1/-1;font-size:15px}
+.said dd{margin:0;font:600 clamp(20px,2.4vw,25px)/1.2 "Zilla Slab",Rockwell,serif;overflow-wrap:anywhere}
+.said i{font:600 15px/1.6 "Source Sans 3",sans-serif}
+.note{font-size:15px;margin-top:20px}.note span{display:block;max-width:80ch}
+.pane{background:var(--pane)}
+.bars{margin:22px 0 0;padding:0;display:grid;gap:14px}
+.bars li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:baseline}
+.bars b{font:700 22px/1 "Zilla Slab",Rockwell,serif}
+.bars small{font-size:15px;opacity:.8}
+.bars u{grid-column:1/-1;height:16px;border-radius:0 8px 8px 0;background:var(--bar);opacity:.32;text-decoration:none}
+.bars .key u{background:var(--mark);opacity:1}.bars .key{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.two p{margin-top:12px;max-width:60ch}
+.deep{background:var(--deep);color:var(--on-deep);--bar:#ffe6dd;--mark:#ffb9a3}
+.two .big{font:700 clamp(44px,8vw,84px)/1 "Zilla Slab",Rockwell,serif;margin-top:18px}
+footer{font-size:15px}footer p{max-width:90ch}
+@media(max-width:760px){.stage,.two,.turns{grid-template-columns:minmax(0,1fr)}.stage{grid-template-areas:"asks" "text" "said";grid-template-rows:none;gap:14px}.lead{margin-block:10px 18px}#text{font-size:16px;line-height:1.55}
+#qs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin-inline:min(-5vw,-16px);padding:3px max(5vw,16px) 6px;scrollbar-width:none}#qs button{flex:0 0 min(78%,320px);scroll-snap-align:start}}
+</style>
+</head>
+<body>
+<main>
+<section class="band">
+<h1>One model asks, the other one remembers</h1>
+<p class="lead"><span>SmolLM2 has read this paragraph, Qwen has to answer questions about it. Choose how the two talk, then pick a question.</span></p>
+<div class="how"><div class="switch" role="group" aria-label="How they talk" id="switch"></div><p id="how"></p></div>
+<div class="stage">
+<div class="asks">
+<div class="which"><button id="prev" aria-label="Previous paragraph">‹</button><b id="name"></b><button id="next" aria-label="Next paragraph">›</button></div>
+<div id="qs" role="group" aria-label="Questions about this paragraph"></div>
+</div>
+<div class="text"><p id="text"></p><button id="whole" aria-pressed="false">Read the whole text</button></div>
+<dl class="said" aria-live="polite" id="said"></dl>
+</div>
+<p class="note"><span id="note"></span></p>
+</section>
+<section class="band pane">
+<h2 id="claim"></h2>
+<ul class="bars" id="main"></ul>
+</section>
+<section class="band" id="two">
+<h2 id="two_title"></h2>
+<p class="lead"><span id="two_text"></span></p>
+<div class="which"><button id="back" aria-label="Previous question">‹</button><b id="nth"></b><button id="on" aria-label="Next question">›</button></div>
+<p class="asked" id="asked"></p>
+<div class="turns" id="turns"></div>
+<dl class="said" aria-live="polite" id="said2"></dl>
+<div class="found"><h3 id="find_title"></h3><ul class="bars" id="find"></ul></div>
+</section>
+<section class="band deep">
+<div class="two">
+<div><h2 id="why_title"></h2><p id="why_text"></p><ul class="bars" id="why"></ul></div>
+<div><h2 id="union_title"></h2><p class="big" id="union"></p><p id="catch"></p></div>
+</div>
+</section>
+<footer class="band"><p id="foot"></p></footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent), $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let at = D.open[0], q = D.open[1], way = D.ways[0], timers = [];
+const verdict = r => `<i>${r ? 'right' : 'wrong'}</i>`;
+function sharpen() {
+  timers.forEach(clearTimeout); timers = [];
+  const w = $('text').children, on = D.texts[at].qs[q][way.key].at;
+  on.forEach((i, n) => still ? w[i].className = 's' : timers.push(setTimeout(() => w[i].className = 's', 250 + 45 * n)));
+}
+function show() {
+  const t = D.texts[at], x = t.qs[q], y = x[way.key];
+  $('switch').innerHTML = D.ways.map(v => `<button data-k="${v.key}" aria-pressed="${v === way}">${esc(v.name)}</button>`).join('');
+  $('how').textContent = way.how;
+  $('text').classList.toggle('unseen', !y.first);
+  $('name').textContent = t.title;
+  $('qs').innerHTML = t.qs.map((y, i) => `<button data-i="${i}" aria-pressed="${i === q}">${esc(y.q)}</button>`).join('');
+  $('text').innerHTML = t.words.map(v => `<span>${esc(v)}</span>`).join(' ');
+  $('said').innerHTML = (y.first ? `<div><dt>From the glance alone</dt><dd>${esc(y.first[0])}</dd>${verdict(y.first[1])}</div>` : '')
+    + `<div><dt>${esc(way.then)}</dt><dd>${esc(y.said[0])}</dd>${verdict(y.said[1])}</div>` + (y.said[1] ? '' : `<div><dt>Accepted answer</dt><dd>${esc(x.gold)}</dd></div>`);
+  $('qs').children[q].scrollIntoView({block: 'nearest', inline: 'start'});
+  sharpen();
+}
+const turn = d => { at = (at + d + D.texts.length) % D.texts.length; q = 0; show(); };
+$('prev').onclick = () => turn(-1);
+$('next').onclick = () => turn(1);
+$('qs').onclick = e => { const b = e.target.closest('button'); if (b) { q = +b.dataset.i; show(); $('qs').children[q].focus({preventScroll: true}); } };
+$('switch').onclick = e => { const b = e.target.closest('button'); if (b) { way = D.ways.find(v => v.key === b.dataset.k); show(); $('switch').querySelector('[aria-pressed=true]').focus({preventScroll: true}); } };
+$('whole').onclick = () => { const on = $('text').classList.toggle('all'); $('whole').setAttribute('aria-pressed', on); $('whole').textContent = on ? 'Hide it again' : 'Read the whole text'; };
+const bars = (id, rows) => $(id).innerHTML = rows.map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}${r.tracks ? ` <small>${esc(r.tracks)}</small>` : ''}</span><b>${r.right.toFixed(1)}%</b><u style="width:${r.right}%"></u></li>`).join('');
+bars('main', D.main); bars('why', D.why); bars('find', D.find);
+for (const k of ['note', 'claim', 'why_title', 'why_text', 'union_title', 'union', 'catch', 'two_title', 'two_text', 'find_title']) $(k).textContent = D[k];
+let n = D.two_open || 0, later = [];
+function turns() {
+  const x = D.two[n], card = (t, name) => `<article class="text"><small>${name}</small><h3>${esc(t.title)}</h3><p class="w">${t.words.map(v => `<span>${esc(v)}</span>`).join(' ')}</p></article>`;
+  $('nth').textContent = `Question ${n + 1} of ${D.two.length}`;
+  $('asked').textContent = x.q;
+  $('turns').innerHTML = card(x.first, 'What the first thought brings back') + card(x.second, 'What the second one brings back');
+  $('said2').innerHTML = `<div><dt>Qwen’s answer</dt><dd>${esc(x.said)}</dd>${verdict(x.right)}</div>` + (x.right ? '' : `<div><dt>Accepted answer</dt><dd>${esc(x.gold)}</dd></div>`);
+  later.forEach(clearTimeout); later = [];
+  [x.first, x.second].forEach((t, k) => { const w = $('turns').children[k].querySelector('.w').children; t.at.forEach((i, j) => still ? w[i].className = 's' : later.push(setTimeout(() => w[i].className = 's', 250 + 1400 * k + 30 * j))); });
+}
+const step = d => { n = (n + d + D.two.length) % D.two.length; turns(); };
+$('back').onclick = () => step(-1);
+$('on').onclick = () => step(1);
+turns();
+$('foot').innerHTML = D.foot;
+show();
+}
+</script>
+</body>
+</html>

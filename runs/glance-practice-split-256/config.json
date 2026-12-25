@@ -1,0 +1,19 @@
+{
+ "out": "runs/glance-practice-split-256",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 0,
+ "closer": 256,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "thought": false,
+ "want": "runs/want-alone-128/want.pt",
+ "around": "three behind",
+ "practice": true,
+ "even": "",
+ "ways": "asked:10,asked:20,asked:30",
+ "db": null,
+ "test": 64,
+ "time": false,
+ "cpu": false
+}

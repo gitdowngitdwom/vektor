@@ -1,0 +1,47 @@
+{
+ "asked:20": {
+  "right": 0.6881188118811881,
+  "questions": 404,
+  "tracks per piece": 29.61955445544555
+ },
+ "vote with words:20": {
+  "right": 0.7673267326732673,
+  "questions": 404,
+  "tracks per piece": 32.86658415841584
+ },
+ "vote with words:30": {
+  "right": 0.8044554455445545,
+  "questions": 404,
+  "tracks per piece": 47.310396039603965
+ },
+ "words only:20": {
+  "right": 0.6707920792079208,
+  "questions": 404,
+  "tracks per piece": 3.2371287128712876
+ },
+ "words only:30": {
+  "right": 0.6856435643564357,
+  "questions": 404,
+  "tracks per piece": 4.852722772277227
+ },
+ "sentence:1": {
+  "right": 0.75,
+  "questions": 404,
+  "tracks per piece": 8.222029702970296
+ },
+ "sentence:2": {
+  "right": 0.7920792079207921,
+  "questions": 404,
+  "tracks per piece": 12.059653465346534
+ },
+ "exact:10": {
+  "right": 0.6707920792079208,
+  "questions": 404,
+  "tracks per piece": 634.256188118812
+ },
+ "exact:20": {
+  "right": 0.7202970297029703,
+  "questions": 404,
+  "tracks per piece": 1246.3304455445545
+ }
+}

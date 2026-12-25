@@ -1,0 +1,17 @@
+{
+ "exact:5": {
+  "right": 0.5745454545454546,
+  "questions": 275,
+  "tracks per piece": 329.8610909090909
+ },
+ "exact:10": {
+  "right": 0.6836363636363636,
+  "questions": 275,
+  "tracks per piece": 634.362909090909
+ },
+ "exact:20": {
+  "right": 0.7890909090909091,
+  "questions": 275,
+  "tracks per piece": 1248.024
+ }
+}

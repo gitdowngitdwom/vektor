@@ -1,0 +1,19 @@
+{
+ "out": "runs/glance-practice-hybrid-words",
+ "memory": "S:Q:runs/soup-book/maps-trained.pt",
+ "line": "runs/own-plain/line.pt",
+ "sketch": 0,
+ "closer": 256,
+ "rules": false,
+ "heads": "runs/glance/heads.json:5",
+ "thought": false,
+ "want": "runs/want-alone-128/want.pt",
+ "around": "three behind",
+ "practice": true,
+ "even": "",
+ "ways": "words only:10,words only:20,words only:30,vote with words:10,vote with words:30",
+ "db": null,
+ "test": 64,
+ "time": false,
+ "cpu": false
+}

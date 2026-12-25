@@ -1,0 +1,22 @@
+{
+ "ColBERT small:1": {
+  "right": 0.7277227722772277,
+  "questions": 404,
+  "tracks per piece": 4.579207920792079
+ },
+ "ColBERT small:2": {
+  "right": 0.7623762376237624,
+  "questions": 404,
+  "tracks per piece": 8.557920792079207
+ },
+ "ColBERT:1": {
+  "right": 0.7376237623762376,
+  "questions": 404,
+  "tracks per piece": 4.601732673267327
+ },
+ "ColBERT:2": {
+  "right": 0.7524752475247525,
+  "questions": 404,
+  "tracks per piece": 8.582920792079207
+ }
+}
