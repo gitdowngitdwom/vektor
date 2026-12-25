@@ -129,6 +129,33 @@ class Pair:
         return np.sort(best(widen(s, "three behind"), math.ceil(share * len(s)))), back
 
 
+def home(thought):
+    """A request on the processor."""
+    return thought[0].cpu(), tuple(x.cpu() for x in thought[1])
+
+
+def together(some):
+    """Requests from several batches as one: (ends, (pieces, which there are))."""
+    import torch
+    ends, words = zip(*some)
+    w = max(x.shape[1] for x, _ in words)
+    return torch.cat(ends), tuple(torch.cat([torch.nn.functional.pad(x[i], (0, 0) * (x[i].dim() - 2) + (0, w - x[i].shape[1])) for x in words]) for i in (0, 1))
+
+
+def past(want, keys, thought, also=None):
+    """Requests past a whole library [requests, texts]: how well the best place of every text fits. The library's keys are on the GPU only for this long: beside them there is no room for a
+    second reading."""
+    import torch
+    dev, (m, words), got = want.q.device, thought, []
+    free = torch.mps.empty_cache if dev.type == "mps" else (lambda: None)
+    with torch.no_grad():
+        shelf = want.shelf(keys, dev)
+        for c in range(0, len(m), 8):
+            got.append(want.fits(m[c:c + 8].to(dev), tuple(x[c:c + 8].to(dev) for x in words), shelf, None if also is None else tuple(x[c:c + 8].to(dev) for x in also)).cpu())
+            free()   # what the GPU set aside for this
+    return torch.cat(got).numpy()
+
+
 def named(text, title):
     """The places' text where a paragraph names the subject of another one: "Belle de Jour (film)" is Belle de Jour, in whatever letters."""
     name = re.sub(r"\s*\(.*?\)\s*$", "", title)
@@ -182,7 +209,9 @@ def think(args, out):
         asks, at = [e["ask"] for e in some], [e["start"] for e in some]
         one = pair.first.think(pair.R, asks)
         seen, back = zip(*[pair.places(pair.first, one, j, keys[i], args.share) for j, i in enumerate(at)])
-        some_of += [any(set(x) <= set(s.tolist()) for x in e["via"]) for s, e in zip(seen, some)]
+        for s, e in zip(seen, some):
+            e["came"] = any(set(x) <= set(s.tolist()) for x in e["via"])
+        some_of += [e["came"] for e in some]
         m, (w, _) = pair.first.made(*pair.behind([kept["texts"][i] for i in at], seen, asks), asks)
         for j, e in enumerate(some):
             e["m"], e["w"], e["back"] = m[j].half().cpu(), w[j, :len(asks[j]), :MIND].half().cpu(), back[j]
@@ -201,6 +230,7 @@ def learn(args, out, turn=2):
     dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
     kept, items, rng = torch.load(out / "texts.pt"), torch.load(out / ("questions.pt" if turn == 1 else "questions-second.pt")), random.Random(0)
     aim, goals = ("start", "via") if turn == 1 else ("end", "at")   # in which of its texts, and at which places
+    items = [x for x in items if turn == 1 or x.get("kind", 2) == 2]   # (turns.py's pile also holds questions that need no second turn)
     watch, items = items[:args.watch], items[args.watch:]
     seen = {x[k] for x in watch for k in ("start", "end")}
     items = [x for x in items if x["end"] not in seen and x["start"] not in seen]   # nothing that is watched is learned from
@@ -289,6 +319,14 @@ def learn_first(args, out):
     learn(args, out, 1)
 
 
+def chosen(pair, many):
+    """The test: so many two-step questions, and all texts that belong to them."""
+    short = lambda t: len(pieces(pair.m.S.tok, t)[0]) <= LONGEST
+    pool = json.load(open("data/hotpot/steps-dev.json"))
+    items = [e for e in random.Random(62).sample(pool, len(pool)) if short(e["texts"][e["start"]]) and short(e["texts"][e["end"]]) and len(pair.ask(e["q"])) <= 64][:many]
+    return items, list(dict.fromkeys(t for e in items for t in e["texts"].values() if short(t)))
+
+
 def test(args, out):
     import torch
     from glance import Closer
@@ -296,10 +334,7 @@ def test(args, out):
     from vote import write
     pair = Pair(args)
     pair.first, second, R, key = Want(pair.R.device, out / "first.pt"), Want(pair.R.device, out / "want.pt"), pair.R, args.memory.split(":")[1]
-    short = lambda t: len(pieces(pair.m.S.tok, t)[0]) <= LONGEST
-    pool = json.load(open("data/hotpot/steps-dev.json"))
-    items = [e for e in random.Random(62).sample(pool, len(pool)) if short(e["texts"][e["start"]]) and short(e["texts"][e["end"]]) and len(pair.ask(e["q"])) <= 64][:args.test_questions]
-    texts = list(dict.fromkeys(t for e in items for t in e["texts"].values() if short(t)))
+    items, texts = chosen(pair, args.test_questions)
     where, qs = {t: i for i, t in enumerate(texts)}, [e["q"] for e in items]
     start, end = (np.array([where[e["texts"][e[k]]] for e in items]) for k in ("start", "end"))
     print(len(items), "questions,", len(texts), "texts in the library", flush=True)
@@ -313,23 +348,9 @@ def test(args, out):
     # the first thought past the library, then a second one behind the places that came back from each of the best texts
     straight_on = Want(R.device, args.first)
 
-    def past(seeker, m, words, also=None):
-        """Requests past the whole library [requests, texts]. Its keys are on the GPU only for this long: beside them there is no room for a second reading."""
-        shelf, got, dev = pair.first.shelf(keys, R.device), [], R.device   # both thoughts look at the same keys
-        for c in range(0, len(m), 8):
-            got.append(seeker.fits(m[c:c + 8].to(dev), tuple(x[c:c + 8].to(dev) for x in words), shelf, None if also is None else tuple(x[c:c + 8].to(dev) for x in also)).cpu())
-            free()   # what the GPU set aside for this
-        return torch.cat(got).numpy()
-
-    def side_by_side(some):
-        """Requests from several batches: (ends, (pieces, which there are))."""
-        ends, words = zip(*some)
-        w = max(x.shape[1] for x, _ in words)
-        return torch.cat(ends), tuple(torch.cat([torch.nn.functional.pad(x[i], (0, 0) * (x[i].dim() - 2) + (0, w - x[i].shape[1])) for x in words]) for i in (0, 1))
-    home = lambda thought: (thought[0].cpu(), tuple(x.cpu() for x in thought[1]))
     with torch.no_grad():
-        alone = side_by_side([home(pair.first.think(R, asks[c:c + 8])) for c in range(0, len(asks), 8)])
-        one, straight = past(pair.first, *alone), past(straight_on, *alone)
+        alone = together([home(pair.first.think(R, asks[c:c + 8])) for c in range(0, len(asks), 8)])
+        one, straight = past(pair.first, keys, alone), past(straight_on, keys, alone)
         firsts, found = np.argsort(-one, axis=1, kind="stable")[:, :args.beam], {}
         for b in range(args.beam):
             thoughts, backs = [], []
@@ -340,7 +361,7 @@ def test(args, out):
                 thoughts.append(home(second.made(*pair.behind([texts[i] for i in at], seen, some), some)))
                 backs += back
                 free()
-            found[b] = past(second, *side_by_side(thoughts), tuple(torch.stack(x) for x in zip(*backs)))
+            found[b] = past(second, keys, together(thoughts), tuple(torch.stack(x) for x in zip(*backs)))
             found[b][rows, firsts[:, b]] = -np.inf
     sure = lambda x: x - np.logaddexp.reduce(x, 1, keepdims=True)
     along = np.stack([sure(one)[rows, firsts[:, b]][:, None] + sure(found[b]) for b in range(args.beam)])   # how likely the way over each of the first texts is

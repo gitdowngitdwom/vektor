@@ -3213,12 +3213,18 @@ fitted, and looks for their words elsewhere by itself, near a place and anywhere
 | **the same, following up the best three first texts** | **57.3%** | **70.0%** | **83.7%** |
 | with text: word search (BM25), one step / two steps / two with the best sentence only | 14.3 / 31.0 / 27.7% | 29.7 / 45.0 / 46.3% | 61.0 / 66.7 / 65.7% |
 | ColBERT's small sibling, the same | 14.0 / 29.0 / 27.7% | 57.0 / 46.7 / 45.3% | 83.3 / 67.7 / 67.3% |
+| ColBERTv2, the same | 11.3 / 11.7 / 19.3% | 43.3 / 22.7 / 32.7% | 74.3 / 39.7 / 52.7% |
+| one vector per text: MiniLM, one step / two steps (second-rivals) | 9.3 / 31.3% | 31.7 / 47.3% | 60.3 / 70.3% |
+| bge | 14.7 / 46.3% | 53.7 / 66.7% | 82.7 / 81.0% |
+| **Qwen3-Embedding-0.6B, the strongest rival** | 6.7 / 48.0% | 40.7 / 67.0% | 68.7 / 85.0% |
 
 (Two steps with text: the search gets the question, then the question together with the text it found first, or with the best sentence of it.)
 
-- **Two thoughts find what one cannot:** 34.7 points more than one (28.3 to 41.3), 26.3 more than word search in two steps (19.3 to 33.3), 28.3 more than ColBERT's small sibling (21.0 to 35.7). In fairness: Qwen's two requests have practised on 5,507 questions of this kind, the
-  search methods have not; and following a question with a whole text is a crude second step for them.
-- **Spelling and pointing back make 20.3 points of it** (13.0 to 27.7). Pointing back worked before anything was learned for it: behind the right first text the answer's text came first in 61.2% of the practice questions right away, in 80.8% after 500 steps (without both: 51.2%
+- **Two thoughts find what one cannot:** 34.7 points more than one (28.3 to 41.3).
+- **Against the best search with text the lead is smaller than it first looked.** The first comparison had word search and ColBERT's small sibling (26.3 and 28.3 points behind), and that is what went out on the afternoon of the 25th. Search models with one vector per text take a question with a whole
+  text behind it much better: Qwen3-Embedding-0.6B, as large as the reader itself, is 9.3 points behind at first place (2.0 to 17.0) and level among three (-3.0, -9.7 to 4.0) and ten (+1.3, -4.3 to 7.0), bge 11.0 behind (3.3 to 18.7). In fairness the other way: Qwen's two requests have
+  practised on 5,507 questions of this kind, the search models have not.
+- **Spelling and pointing back make 20.3 points of the step from one thought to two** (13.0 to 27.7). Pointing back worked before anything was learned for it: behind the right first text the answer's text came first in 61.2% of the practice questions right away, in 80.8% after 500 steps (without both: 51.2%
   after 3,000).
 - The first thought finds the text to start from in 71.7% (one that goes straight for the answer in 25.3%). Then the second one is right in 71.6%, otherwise in 17.6%.
 
@@ -3234,10 +3240,11 @@ fitted, and looks for their words elsewhere by itself, near a place and anywhere
 | BM25 / ColBERT's small sibling, one step, Qwen reads the text | 10.7 / 9.3% |
 | the same in two steps | 18.7 / 19.0% |
 | the same in two steps with the best sentence only | 15.7 / 16.0% |
+| bge / Qwen3-Embedding-0.6B in two steps | 29.0 / 27.7% |
 | the right text handed over: the second thought's places, signal only / signal and words | 55.3 / 58.7% |
 | the right text handed over, read by Qwen | 59.0% |
 
-- **Two thoughts answer more than twice as many as one** (+19.3, 13.7 to 25.0) and 15.0 points more than the best search in two steps with text (9.3 to 20.7); without any word coming back it is still 13.7 (7.7 to 19.7).
+- **Two thoughts answer more than twice as many as one** (+19.3, 13.7 to 25.0). Text found by the strongest search in two steps and read by Qwen brings 29.0% (bge), two thoughts 34.0% with the words of the places (+5.0, -1.3 to 11.3: likely, not certain) and 32.7% without a word (+3.7, -2.7 to 10.0).
 - Where the right text was found (57.3%), 57.0% are right, elsewhere 3.1%. With the right text in hand the second thought's places bring as much as reading all of it (-0.3, -4.7 to 4.0). What is left to gain lies in finding, and in a reader of half a billion parameters.
 - An example: "Elle Royal's video 'What Can I Say' went viral after she was featured as 'Female Artist of the Week' by a video blog founded in what year?" The first thought brings places from "Elle Royal", the second one goes from there to "WorldStarHipHop". 2005, right.
 

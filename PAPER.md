@@ -20,7 +20,7 @@ Small language models can pass on what they have read without writing text. One 
 
 **A thought as a signal.** The memory can also leave the machine as a continuous signal. Over a protocol that the two models learned by practice, with noise on the line, 128 parallel tracks do most of the work of 6,144 numbers per text piece (69.8% instead of 77.0% on Wikipedia). It bears noise, and even the compression of a voice message. On technical papers it loses more.
 
-**A question as a thought.** The two can also ask each other. Qwen's question goes to SmolLM2 as about 500 numbers and not a word; SmolLM2 holds them against its memory of a text and sends back only the places that fit. From the signal of a fifth of the places, 30 numbers per text piece instead of 6,144, Qwen gets 68.8% right on Wikipedia; when 30% of the places come back with their words, 80.4%, no less than from the whole text (77.5%). Questions that can only be asked once a first answer is there take two thoughts: the first one goes for the name that leads on, the second one points back at it. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, one thought in 23%, a search with text in two steps in 31%.
+**A question as a thought.** The two can also ask each other. Qwen's question goes to SmolLM2 as about 500 numbers and not a word; SmolLM2 holds them against its memory of a text and sends back only the places that fit. From the signal of a fifth of the places, 30 numbers per text piece instead of 6,144, Qwen gets 68.8% right on Wikipedia; when 30% of the places come back with their words, 80.4%, no less than from the whole text (77.5%). Questions that can only be asked once a first answer is there take two thoughts: the first one goes for the name that leads on, the second one points back at it. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, one thought in 23%, the strongest of five search methods with text in two steps in 48%.
 
 **Limits.** Two memories in one view confuse who has what, so each question has to go to one of them. A memory fades as its text gets longer. And the small reader gets only half of the review right, from the texts too.
 
@@ -523,9 +523,10 @@ Two things had to be found on the way:
 | Two thoughts, without spelling and pointing back | 37.0% | 54.7% |
 | **Two thoughts** | **57.3%** | **70.0%** |
 | Word search with text, one step / two steps | 14.3 / 31.0% | 29.7 / 45.0% |
+| Search models with one vector per text, two steps: bge / Qwen3-Embedding-0.6B | 46.3 / 48.0% | 66.7 / 67.0% |
 | ColBERT (small) with text, one step / two steps | 14.0 / 29.0% | 57.0 / 46.7% |
 
-Then Qwen answers from the places that came back last. One thought brings 14.7% right answers, the best search in two steps with text 19.0%, two thoughts 34.0%, and 32.7% when only the signal comes back and no word. With the right text handed over it is 58.7% from the second thought's places and 59.0% from reading all of it. In fairness, Qwen's requests had practised on questions of this kind and the search methods had not.
+Then Qwen answers from the places that came back last. One thought brings 14.7% right answers, the best search in two steps with text 29.0%, two thoughts 34.0%, and 32.7% when only the signal comes back and no word. In finding the right text first the two thoughts are 9.3 points ahead of the strongest search model (2.0 to 17.0), among the first three they are level; in answers they are 5.0 points ahead (−1.3 to 11.3), which is not certain. With the right text handed over it is 58.7% from the second thought's places and 59.0% from reading all of it. In fairness, Qwen's requests had practised on questions of this kind and the search methods had not.
 
 ## 9. What did not work
 
@@ -653,6 +654,7 @@ Contact: open an issue at https://github.com/gitdowngitdwom/vektor/issues.
 25 December 2026:
 
 - An earlier version of the notebook said that a learned thought finds texts in a library but brings nothing that an ordinary search model does not. That was true of one vector per question. With a short one for each of its words it is level with the best of them on papers (section 8).
+- For some hours a version of this day compared two thoughts only with word search and a small ColBERT, and called 19.0% right answers the best that a search in two steps with text can do. Two stronger search models bring 29.0 and 27.7% (section 8).
 
 23 December 2026:
 

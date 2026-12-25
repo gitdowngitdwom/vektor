@@ -108,7 +108,7 @@
  "two_open": 3,
  "two_title": "Some questions take two thoughts",
  "two_text": "SmolLM2 has read 2,934 texts, Qwen none of them. These questions do not say whom or what to look for. So Qwen asks twice: its first thought goes for the name that leads on, the second one points back at what came and asks about that. Not a word goes out, not even the name. Below are the first twelve questions of the test, as they came; five of them end well.",
- "find_title": "How often the text with the answer is among the best three of 2,934",
+ "find_title": "How often the text with the answer comes first among 2,934",
  "find": [
   {
    "name": "One thought",
@@ -126,10 +126,16 @@
    "way": "ColBERT small, two steps"
   },
   {
+   "name": "Qwen3-Embedding, a large search model, in two steps with text",
+   "run": "second-rivals",
+   "way": "Qwen3, two steps, read"
+  },
+  {
    "name": "Two thoughts",
    "run": "second-spell",
    "way": "two thoughts, over the best 3 first texts",
    "key": true
   }
- ]
+ ],
+ "find_what": "the text with the answer first"
 }

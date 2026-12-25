@@ -80,3 +80,5 @@ mkdir -p runs/want-spell; for f in runs/want-alone/kept-*.pt runs/want-alone/axe
 gpu want.py --out runs/want-spell --learn --cpu --spell --among 16 --mates 8 --start runs/want-library-2/want.pt --steps 3000 --lr 5e-4 --look 500
 gpu seek.py --cpu --out runs/seek-spell --want runs/want-spell/want.pt --squad --papers
 two second-spell want-spell
+# stronger rivals for the two steps with text, and Qwen reading what they find (runs/second-rivals; this gives the same numbers, but reads every text several times)
+gpu second.py --out runs/second-spell --first runs/want-spell/want.pt --test --rivals MiniLM,bge,Qwen3

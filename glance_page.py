@@ -57,7 +57,9 @@ def main():
         words = [(w.start() + 1, w.end() + 1, w[0]) for w in re.finditer(r"\S+", text)]
         return {"title": name, "words": [w for *_, w in words], "at": [n for n, (a, b, _) in enumerate(words) if any(s < b and t > a for s, t in spans)]}
     two = [{"q": r["q"], "gold": r["a"], "said": r["said"], "right": r["right"], "first": shown(r["first text"], r["first places"]), "second": shown(r["text"], r["places"])} for r in asked]
-    finds = lambda r: {"name": r["name"], "tracks": "", "right": round(100 * json.loads((here / "runs" / r["run"] / "results.json").read_text())["finds"][r["way"]]["among three"], 1), "key": r.get("key", False)}
+    def finds(r):
+        z = json.loads((here / "runs" / r["run"] / "results.json").read_text())
+        return {"name": r["name"], "tracks": "", "right": round(100 * z.get("finds", z)[r["way"]][about["find_what"]], 1), "key": r.get("key", False)}
     data = {**about, "ways": tell, "texts": texts, "main": [bar(r) for r in about["main"]], "why": [bar(r) for r in about["why"]], "two": two, "find": [finds(r) for r in about["find"]]}
     page = (here / "page" / "glance.html").read_text().replace("/*DATA*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     Path(args.out).write_text(page)

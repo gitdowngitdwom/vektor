@@ -57,8 +57,8 @@ whole text (77.5%). ([The page](page/glance-page.html): pick a question, see wha
 of the 60 questions (three versions), word search in 43%, a specialised search model (ColBERT) in 55 to 62%.
 
 **And ask again?** Yes. "The actor playing Father Gabriel Stokes was born when?" cannot be asked in one go: one text names the actor, another one has the date. Qwen's first thought goes for the name, and with what came back in front of it,
-it thinks a second time and points back at the name: "when was this one born?" Not a word goes out. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, a single thought in 23%, a search with text
-in two steps in 31%. Right answers: 34%, against 15% and 19%. (Qwen's thoughts had practised on such questions, the search had not.)
+it thinks a second time and points back at the name: "when was this one born?" Not a word goes out. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, a single thought in 23%, the strongest of
+five search methods with text in two steps in 48%. Right answers: 34%, against 15% and 29%. (Qwen's thoughts had practised on such questions, the search had not.)
 
 **What does not work?** Several memories in one view: they mix up who has what, so each question has to go to one memory. Long texts: a memory
 fades faster than reading does, and on the ten papers of the review the bigger Qwen gets 78% from memory and 94% from the text (measured after
