@@ -1,60 +1,74 @@
-"""What a small model knows and does not say, to look at: page/language.html filled with real questions, the text that Qwen has read with the words its state points at, the search that it writes when asked, what either finds,
-and the 256 signs for what is wanted (libraries.py --compare).
+"""What two small models have to say to each other, to look at: page/language.html filled with real questions, the text that Qwen has read, the message that it sends (a name, the words its state points at, eight signs), what
+SmolLM2 finds with it, and the 256 signs (libraries.py --compare and --test, writer.py).
 
-The questions are the watched practice questions in the order in which they come, right or wrong; no number stands in the page's text file.
+The questions are the watched practice questions in the order in which they come, right or wrong; the bars on finding come from 300 other questions. No number stands in the page's text file.
 
     python3 -I language_page.py --out page/language-page.html
 """
-import argparse, json
+import argparse, json, re
 from pathlib import Path
 
 import numpy as np
 
 here = Path(__file__).resolve().parent
+BGE, BOTH = "bge and the words: ", "the practised pen's names, the pointed words, and "
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True)
     p.add_argument("--questions", type=int, default=24)
-    p.add_argument("--start", type=int, default=-1, help="the question that the page opens with (from 0); -1: the first one where the written search goes wrong and the pointed words do not")
+    p.add_argument("--start", type=int, default=-1, help="the question that the page opens with (from 0); -1: the first one where the search from before the practice goes wrong and the message does not")
     args = p.parse_args()
     run = here / "runs" / "libraries"
-    z, res, ranks = (json.loads((run / f"{f}.json").read_text()) for f in ("sentences", "results", "ranks"))
-    every, told = z["sentences"], res["who names the right thing"]
-    written, pointed = "a search that the small Qwen writes", "the name"
-    some = [{"q": x["q"].rstrip(" ?"), "from": x["from"], "to": x["to"], "text": x["text"], "name": x["name"], "writes": x["writes"], "written": x[written], "pointed": x[pointed], "wanted": x["wanted"], "said": x["said"]}
-            for x in every if x["from"] and x["to"]][:args.questions]
-    rng = np.random.default_rng(0)
+    z, res, test = (json.loads((run / f"{f}.json").read_text()) for f in ("sentences", "results", "test"))
+    answers, searches = [json.loads(x) for x in open(run / "test-answers.jsonl")], json.loads((run / "test-searches.json").read_text())
+    every, ways, rng = z["sentences"], test["ways"], np.random.default_rng(0)
+    plain = lambda t: re.sub(r"\W+", " ", re.sub(r"\s*\(.*?\)\s*$", "", t).lower()).split()
+    named = lambda said, title: np.mean([w in plain(said) for w in plain(title)] or [0]) >= 0.5   # at least half of the words of the right name
+    whom = {"before": [x["the small Qwen"] for x in searches], "after": [x["the practised Qwen"] for x in searches], "state": [x["name"] for x in answers]}
+    whom["both"] = [f"{a} {b}" for a, b in zip(whom["after"], whom["state"])]
+    told = {k: np.array([named(a, x["should find"]) for a, x in zip(v, searches)]) for k, v in whom.items()}
+    some = [{"q": x["q"].rstrip(" ?"), "from": x["from"], "to": x["to"], "text": x["text"], "name": x["name"], "pen": x["writes after practice"], "writes": x["writes"], "written": x["a search that the small Qwen writes"], "whole": x["the whole message"],
+             "wanted": x["wanted"], "said": x["said"]} for x in every if x["from"] and x["to"]][:args.questions]
+    names = BGE + "the practised pen's names and the pointed words"
+    signs, few, words, everything = BOTH + "thought: 7 signs of 4096", BOTH + "thought: 8 signs of 256", BGE + BOTH + "the same six pieces as words", "practised and the words: the question and the whole first text"
 
-    def ahead(a, b):
-        """By how many points one message is ahead of another, and between which bounds that lies in 95 of 100 other samples of such questions."""
-        d = 100 * ((np.array(ranks[a]) == 1).astype(float) - (np.array(ranks[b]) == 1))
-        x = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(10000)]
-        return f"{d.mean():.1f} points ({np.percentile(x, 2.5):.1f} to {np.percentile(x, 97.5):.1f})".replace("-", "−")
-    bge = "bge and the words: "
+    def ahead(a, b, what=0):
+        """By how many points one message is ahead of another in the test, and between which bounds that lies in 95 of 100 other samples of such questions. what: 0 finds the right text, 2 gives the right answer."""
+        hit = lambda x, w: x["ways"][w][0] == x["goal"] if what == 0 else x["ways"][w][2]
+        d = 100 * np.array([float(hit(x, a)) - float(hit(x, b)) for x in answers])
+        s = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(10000)]
+        return f"{d.mean():+.1f} points ({np.percentile(s, 2.5):.1f} to {np.percentile(s, 97.5):.1f})".replace("-", "−")
 
     def bar(name, way, key=False):
-        return {"name": name, "sent": res[way]["cost"], "right": round(100 * res[way]["first"], 1), "key": key}
-    share = lambda x: f"{round(100 * x)}%"
-    differ = [i for i, x in enumerate(some) if x["written"]["place of the right one"] > 1 and x["pointed"]["place of the right one"] == 1]
+        return {"name": name, "sent": f"{ways[way]['cost']}; Qwen then answers {100 * ways[way]['right']:.0f}% right", "right": round(100 * ways[way]["finds the text"], 1), "key": key}
+
+    def knows(name, who, sent, key=False):
+        return {"name": name, "sent": sent, "right": round(100 * told[who].mean(), 1), "key": key}
+    share, cost = lambda x: f"{round(100 * x)}%", lambda way: ways[way]["cost"]
+    differ = [i for i, x in enumerate(some) if x["written"]["place of the right one"] > 1 and x["whole"]["place of the right one"] == 1]
     data = {"start": args.start if args.start >= 0 else differ[0], "signs": z["symbols"], "kinds": z["kinds"], "sentences": some,
-            "lead": f"Qwen, a small language model, has read one text and needs another one for its answer. What should it look for next? When it writes that down, it names the right thing in {share(told['the small Qwen']['at least half of it'])} of the cases, "
-                    f"a Qwen three times its size in {share(told['a Qwen three times its size']['at least half of it'])}. But its inner state knows better: a straight pointer in it hits the right name in {share(told['the pointer']['at least half of it'])}.",
-            "setting": f"The next text stands in the library of another model, SmolLM2, which knows neither the question nor what Qwen has read. So everything has to be said. How often does it find the right one among 6,825 texts?",
-            "bars": [bar("Qwen writes a search", bge + written), bar("A Qwen three times its size writes it", bge + "a search that a Qwen three times its size writes"), bar("The words that Qwen’s state points at", bge + pointed, True),
-                     bar("The question, and the whole text that Qwen has read", bge + "the question and the whole first text"), bar("The question, and the search that Qwen writes", bge + "the question and a search that the small Qwen writes"),
-                     bar("The question, and the words that its state points at", bge + "the question and the name", True), bar("The question and the whole text, for a search model that has practised on 5,800 such questions", "practised and the words: the question and the whole first text")],
-            "wants": f"Names have to be spelled. What is wanted need not be: here the thoughts of 4,000 practice questions were sorted into 256 signs of eight dots, one byte each, by how SmolLM2’s memory hears them. Nobody gave them a meaning, and many have one. "
-                     f"This is the question above in eight signs. As a language they are not better than English yet: the name and the same six pieces as English words find {share(res[bge + 'the name and the same six pieces as words']['first'])}, the name and eight signs {share(res['the name and 8 symbols']['first'])}.",
-            "foot": [f"{len(every)} practice questions that nothing was learned from. A message names the right thing if it holds at least half of the words of the right name. The pointer is the more generous one: it says {res[bge + pointed]['cost']} on average, often two or three candidates, the written search {res[bge + written]['cost']}. Question and pointed words are ahead of question and written search by {ahead(bge + 'the question and the name', bge + 'the question and a search that the small Qwen writes')}. "
-                     "Searches use bge-small and counted words.",
-                     "Models: Qwen2.5-0.5B and SmolLM2-360M, both unchanged. Questions and texts: HotpotQA (CC BY-SA 4.0). Code, notebook and paper: <a href=\"https://github.com/gitdowngitdwom/vektor\">github.com/gitdowngitdwom/vektor</a>, by Claude and Leo Kuhn."]}
+            "lead": f"Qwen, a small language model, has read one text and needs another one for its answer. That one stands in the library of SmolLM2, which knows neither the question nor what Qwen has read. What do the two have to say to each other? A name and a few signs of their own are enough: {ways[signs]['cost']} find as much as the question and everything that Qwen has read, {ways[everything]['cost']}.",
+            "setting": f"300 new questions, {test['texts']:,} texts in SmolLM2’s library. How often does it find the right one, depending on what Qwen sends?",
+            "bars": [bar("A search that Qwen writes before it has practised", BGE + "a search that the small Qwen writes"), bar("One to three names that it writes after practice", BGE + "a search that the practised Qwen writes"),
+                     bar("These names, and the words that its state points at", BGE + "the practised pen's names and the pointed words"), bar("Both, and eight signs of 256, as shown above", few), bar("Both, and seven signs of 4,096", signs, True), bar("Both, and the same in six English words", words),
+                     bar("Both, and the whole question", BGE + "the question, the practised pen's names and the pointed words"), bar("The question and the whole text that Qwen has read, for a search model that has practised as well", everything)],
+            "more": f"An earlier version of this page said yes, and that was unfair: a pointer into its state had practised, its writing had not. After the same practice, and with up to three names, Qwen writes the right one in {share(told['after'].mean())} of the questions. But the two go wrong in different places. "
+                    f"Where it writes only wrong ones, its state still points at the right one in {share(told['state'][~told['after']].mean())} of the cases. That is why it sends both.",
+            "know": [knows("Qwen writes, after five examples", "before", cost(BGE + "a search that the small Qwen writes")), knows("Qwen writes, after practice on 5,519 questions", "after", cost(BGE + "a search that the practised Qwen writes")),
+                     knows("A pointer into its state, after the same practice", "state", cost(BGE + "the name")), knows("Both together", "both", cost(names), True)],
+            "wants": "Names have to be spelled. What is wanted need not be: here the thoughts of 4,000 practice questions were sorted into 256 signs of eight dots, one byte each, by how SmolLM2’s memory hears them. Nobody gave them a meaning, and many have one. This is the question above in eight signs. (4,096 signs say it better, in seven, but nobody could look through them.)",
+            "foot": [f"Finding, in the test: with signs against the same in English words {ahead(signs, words)}, against both names alone {ahead(signs, names)}, against question and whole text {ahead(signs, everything)}. So their signs are as good as English and shorter, not better; written as numbers, the English words would be hardly longer. "
+                     "Where signs were sent, places of SmolLM2’s memory with their words come back, otherwise the text.",
+                     f"All numbers: the 300 new questions. A name counts if at least half of its words are there. The questions to step through are the first {len(some)} of {len(every)} practice questions that nothing was learned from, right or wrong. Searches use bge-small and counted words.",
+                     "Models: Qwen2.5-0.5B and SmolLM2-360M. SmolLM2 is unchanged; for writing names Qwen gets a small learned addition. Questions and texts: HotpotQA (CC BY-SA 4.0). Code, notebook and paper: <a href=\"https://github.com/gitdowngitdwom/vektor\">github.com/gitdowngitdwom/vektor</a>, by Claude and Leo Kuhn."]}
     page = (here / "page" / "language.html").read_text().replace("/*DATA*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     Path(args.out).write_text(page)
-    print(f"{len(page) // 1024} kB; of the {len(some)} questions shown the written search finds {sum(x['written']['place of the right one'] == 1 for x in some)}, the pointed words {sum(x['pointed']['place of the right one'] == 1 for x in some)}")
-    print({b["name"][:46]: (b["right"], b["sent"]) for b in data["bars"]})
-    print(data["lead"], "\n", data["foot"][0])
+    print(f"{len(page) // 1024} kB; opens with question {data['start'] + 1}; of the {len(some)} questions shown the search from before the practice finds {sum(x['written']['place of the right one'] == 1 for x in some)}, the whole message {sum(x['whole']['place of the right one'] == 1 for x in some)}")
+    for k in ("bars", "know"):
+        print({b["name"][:60]: (b["right"], b["sent"]) for b in data[k]})
+    print(data["lead"], "\n", data["more"], "\n", "\n ".join(data["foot"][:2]))
 
 
 if __name__ == "__main__":

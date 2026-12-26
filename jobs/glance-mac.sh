@@ -115,6 +115,33 @@ for step in test medicine papers; do gpu turns.py --out runs/turns-both --both -
 gpu symbols.py --out runs/symbols --turn 2
 gpu symbols.py --out runs/symbols --turn 1
 gpu symbols.py --out runs/symbols --turn 2 --meaning
-python3 -I language_page.py --out page/language-page.html
 # the rival practises on the same questions
 gpu rival.py --out runs/rival-bge
+# and the whole search with it: everything that the thoughts have, too (a Mac's GPU may run out of room in the longest answers; --go-on then starts with the looks that are saved)
+for step in look enough practice test medicine papers; do gpu turns.py --out runs/turns-both --both --text practised --sentences 0 --sure 0.9 --go-on --$step; done
+# how much of the test rests on texts that the practice had, too?
+python3 -I check_overlap.py runs/turns-both/answers.jsonl
+# both at once: the thought, the counted words, and the practised search model for the words that the sender has anyway (questions, texts and requests are those of runs/turns-both; its beliefs: a copy of enough.pt)
+for step in practice test medicine papers; do gpu turns.py --out runs/turns-all --both --also practised --sure 0.9 --go-on --$step; done
+
+# two libraries: each of the two knows what the other has never seen
+mkdir -p runs/libraries; for f in texts.pt first.pt; do ln -sf ../turns/$f runs/libraries/$f; done
+gpu libraries.py --out runs/libraries --gather
+gpu libraries.py --out runs/libraries --point
+# (runs/libraries-states: the first pointer, from the states alone. The request below had learned with its names)
+gpu second.py --out runs/libraries --first runs/want-spell/want.pt --start runs/turns-2/want.pt --learn --no-back --counted --hard 4
+# the reader practises to write what to look for next, and writes it: its best name, then up to three
+gpu writer.py --out runs/writer --learn
+gpu writer.py --out runs/writer --write --best 1
+gpu writer.py --out runs/writer --write
+gpu libraries.py --out runs/libraries --compare
+# 300 other questions: what the reader writes before and after practice (one call each), then everything up to the answer
+gpu libraries.py --out runs/libraries --say
+gpu libraries.py --out runs/libraries --say
+gpu libraries.py --out runs/libraries --test
+python3 -I language_page.py --out page/language-page.html
+# practising the signs brings nothing, but less harm against a crowd (84.0 to 81.8%)
+gpu second.py --out runs/libraries --first runs/want-spell/want.pt --start runs/libraries/want.pt --learn --no-back --counted --known bge --hard 4 --crowd 27000 --symbols 4096 --most 6 --steps 600 --look 200 --save want-signs-4096-6.pt
+# the sender learns to read the signs behind its own texts
+gpu reads.py --out runs/reads --pick --cpu
+gpu reads.py --out runs/reads --learn

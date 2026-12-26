@@ -156,6 +156,7 @@ class Want:
                 self.v, self.f, self.g = some(MIND, words), some(WIDE, words), torch.zeros(MIND, device=device, requires_grad=True)   # a piece's vector, a place's, how much a piece counts
                 self.loud = torch.tensor([0.0, 0.0, -3.0], device=device, requires_grad=True)                                         # and how much its being near does, for every AROUND, and anywhere in the text
                 self.mean, self.axes = (x.to(device) for x in axes)
+        self.heat = 0.5
         self.words = self.v.shape[1] if hasattr(self, "v") else 0
         self.spells, self.table = hasattr(self, "a"), {}
 
@@ -177,37 +178,45 @@ class Want:
 
     def said(self, aim, say, count):
         """A request as symbols: what is wanted (aims) and the few pieces that say most (signs), each as the entry of its vocabulary that fits the sender's keys most like it; in several levels, each says what the
-        ones before left out. Returns the same three, rounded so (without a vocabulary only the few pieces, as they are); which entries: self.spoken. While it is being learned the rounding is passed over backwards."""
+        ones before left out. Returns the same three, rounded so (without a vocabulary only the few pieces, as they are); which entries: self.spoken. While it is being learned every entry nearby is taken a little,
+        so that thought and vocabulary both feel which one would have been better (self.heat: how far around), and self.dull says how few different ones are in use."""
         import torch
-        keep = lambda exact, rounded: rounded + exact - exact.detach()
+        learning, dull = torch.is_grad_enabled(), []
 
-        def rounded(x, books, ear):
-            out, which = torch.zeros_like(x), []
-            with torch.no_grad():
-                heard, there = x @ ear, books @ ear   # an error counts as much as it changes a fit
-                for level in range(len(books)):
-                    d = heard.flatten(0, -2) if heard.dim() > 2 else heard
-                    i = torch.cdist(d.float(), there[level].float()).argmin(1).view(heard.shape[:-1])
-                    heard = heard - there[level][i]
-                    which.append(i)
-            for level, i in enumerate(which):
-                out = out + books[level][i]
-            return out, torch.stack(which, -1)
+        def rounded(x, books, ear, much):
+            """x: [..., numbers]; much: how much each of them counts (for what is in use)."""
+            shape, rest, out, which = x.shape, x.flatten(0, -2), 0, []
+            for book in books:
+                far = torch.cdist((rest @ ear).float(), (book @ ear).float()).pow(2)
+                i = far.argmin(1)
+                part = book[i]
+                if learning:
+                    near = (-far / (self.heat * far.detach().amin(1).mean().clamp(min=1e-6))).softmax(1)
+                    soft = near @ book
+                    part = part.detach() + soft - soft.detach()
+                    use = (near * much.flatten()[:, None]).sum(0) / much.sum().clamp(min=1e-6)
+                    dull.append(1 + (use * (use + 1e-9).log()).sum() / math.log(min(len(book), max(2, int((much > 0).sum())))))   # 0: all in use alike, 1: only one
+                out, rest = out + part, rest - part
+                which.append(i)
+            return out.view(shape), torch.stack(which, -1).view(*shape[:-1], -1)
         u = say * count[..., None]
         loud, n = (u @ self.hark).norm(dim=-1).masked_fill(count == 0, -1.0), min(int(self.most) or u.shape[1], u.shape[1])
         least = loud.topk(n, 1).values[:, -1:].detach()
         hard = ((loud >= least) & (count > 0)).float()
-        if torch.is_grad_enabled():   # a piece that is nearly said should know what it would have been worth
+        if learning:   # a piece that is nearly said should know what it would have been worth
             soft = torch.sigmoid((loud - least) / (0.2 * least.clamp(min=1e-3)))
             hard = hard + soft - soft.detach()
         if not hasattr(self, "signs"):
             return aim, u, hard * (count > 0)
-        a, which_a = rounded(aim, self.aims, self.heed)
-        b, which_b = rounded(u, self.signs, self.hark)
-        self.spoken = which_a, which_b, hard.detach() > 0.5
-        far = lambda x, y, ear, much: (((x - y) @ ear).pow(2).sum(-1) * much).sum() / ((x @ ear).pow(2).sum(-1) * much).sum().detach().clamp(min=1e-6)
-        self.off = far(aim, a.detach(), self.heed, 1), far(u, b.detach(), self.hark, hard.detach())   # how much of either is lost
-        return keep(aim, a), keep(u, b), hard * (count > 0)
+        a, which_a = rounded(aim, self.aims, self.heed, torch.ones(len(aim), device=aim.device))
+        first = loud.topk(n, 1).indices   # only what is said has to be looked up
+        at = first[..., None].expand(-1, -1, u.shape[2])
+        some, which = rounded(u.gather(1, at), self.signs, self.hark, (count > 0).float().gather(1, first))
+        b, which_b = u.scatter(1, at, some), torch.zeros(*u.shape[:2], which.shape[-1], dtype=which.dtype, device=u.device).scatter(1, first[..., None].expand(-1, -1, which.shape[-1]), which)
+        self.spoken, self.dull = (which_a, which_b, hard.detach() > 0.5), sum(dull) / max(1, len(dull))
+        far = lambda x, y, ear, much: (((x - y) @ ear).pow(2).sum(-1) * much).sum() / ((x @ ear).pow(2).sum(-1) * much).sum().clamp(min=1e-6)
+        self.off = far(aim.detach(), a.detach(), self.heed, 1), far(u.detach(), b.detach(), self.hark, hard.detach())   # how much of either is lost
+        return a, b, hard * (count > 0)
 
     def cost(self, ask):
         """How many numbers a question's request is."""

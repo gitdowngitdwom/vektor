@@ -1,0 +1,38 @@
+{
+ "gather": {
+  "out": "runs/libraries-2",
+  "gather": true,
+  "point": false,
+  "compare": false,
+  "turns": "runs/turns-2",
+  "memory": "S:Q:runs/soup-book/maps-trained.pt",
+  "line": "fixed:1024",
+  "first": "runs/want-spell/want.pt",
+  "twice": true,
+  "want": "",
+  "written": "runs/names/searches.json",
+  "searches": "bge,practised",
+  "share_name": 0.2,
+  "steps": 1000,
+  "watch": 400,
+  "cpu": true
+ },
+ "point": {
+  "out": "runs/libraries-2",
+  "gather": false,
+  "point": true,
+  "compare": false,
+  "turns": "runs/turns-2",
+  "memory": "S:Q:runs/soup-book/maps-trained.pt",
+  "line": "fixed:1024",
+  "first": "runs/want-spell/want.pt",
+  "twice": false,
+  "want": "",
+  "written": "runs/names/searches.json",
+  "searches": "bge,practised",
+  "share_name": 0.2,
+  "steps": 1000,
+  "watch": 400,
+  "cpu": true
+ }
+}

@@ -260,6 +260,7 @@ def ears(want, keys, many=1500):
 
 def written(args, out, items, kept, turn, want, device):
     """How well the words that go along with every request, as they are written, fit every text [questions, texts], as in turns.py: the question's, and in the second turn those of the places that came back."""
+    import torch
     from types import SimpleNamespace
     from transformers import AutoTokenizer
     from library import Counted
@@ -269,7 +270,6 @@ def written(args, out, items, kept, turn, want, device):
     if "say" in items[0]:   # libraries.py: the sender knows neither the question nor the first text, only what is named
         look_for = [x["say"] for x in items]
     elif turn == 2:   # which places the first thought asked for: no model has to run for that, its states are kept
-        import torch
         first = {tuple(x["ask"]): x for x in torch.load(out / "questions.pt") if x.get("kind", 2) == 2}
         keys, there = Kept(kept["keys"], kept["texts"], want.spells), SimpleNamespace(R=SimpleNamespace(device=device))
         for i, x in enumerate(items):
@@ -281,7 +281,24 @@ def written(args, out, items, kept, turn, want, device):
             seen = np.union1d(np.arange(min(args.intro, len(kept["keys"][x["start"]]))), Pair.places(there, want, thought, 0, keys[x["start"]], args.share)[0])
             text = kept["texts"][x["start"]]
             look_for[i] += " " + excerpts(text, pieces(s, text)[1], seen)
-    return Counted(kept["texts"])(look_for).astype(np.float32)
+    known = Counted(kept["texts"])(look_for).astype(np.float32)
+    if args.known:   # and what a search model finds with the same words (libraries.py); together as they count for the watched questions
+        from names import embedder
+        from turns import worth
+        f = out / f"known-{args.known}.pt"
+        have = torch.load(f) if f.exists() else {}
+        if isinstance(have, tuple):   # an older file: it does not say which words it was made of
+            have = {"there": have[1]}
+        if have.get("said") != look_for:   # the texts stay as they are, the words may have changed
+            embed = embedder(args.known, device)
+            have = {"said": look_for, "ask": embed(look_for, True).half(), "there": have["there"] if "there" in have else embed(kept["texts"]).half()}
+            torch.save(have, f)
+        meant = (have["ask"].float() @ have["there"].float().T).numpy()
+        some, gold, but = range(min(args.watch, len(items))), *(np.array([x[k] for x in items[:args.watch]]) for k in ("end", "start"))
+        a, b = worth(np.stack([meant[some], known[some]]), gold, but)
+        print(f"the words that go along: {a:.1f} times what {args.known} says and {b:.3f} times what they count", flush=True)
+        known = a * meant + b * known
+    return known.astype(np.float32)
 
 
 def symbols(args, want, thoughts, items, many=4000, rounds=30, seed=0):
@@ -297,7 +314,11 @@ def symbols(args, want, thoughts, items, many=4000, rounds=30, seed=0):
             if want.spells:
                 v, count = v + want.letters("b", w[..., MIND].long()), count + want.letters("h", w[..., MIND].long())
             aim.append(m @ want.q)
-            say.append((v * torch.sigmoid(count)[..., None])[on > 0])
+            u = v * torch.sigmoid(count)[..., None]
+            if n := int(want.most):   # only what is ever said needs a symbol: the few pieces of each question that say most
+                loud = (u @ want.hark).norm(dim=-1).masked_fill(on == 0, -1.0)
+                on = on * (loud >= loud.topk(min(n, loud.shape[1]), 1).values[:, -1:])
+            say.append(u[on > 0])
 
         def books(x, ear, levels, old):
             rest, out, g = x @ ear, [], torch.Generator().manual_seed(seed)
@@ -350,11 +371,13 @@ def learn(args, out, turn=2):
         """What they point back at."""
         return tuple(torch.stack([x["back"][i] for x in some]).to(dev) for i in (0, 1)) if points else None
 
-    if args.symbols:   # a language of their own: what is wanted, and the few pieces that say most, each as a symbol of a small vocabulary
+    if args.symbols or args.most:   # only the few pieces that say most are said; or a language of their own: these and what is wanted, each as a symbol of a small vocabulary
         with torch.no_grad():
             ears(second, keys)
         second.most = torch.tensor(args.most)
-        symbols(args, second, thoughts, items)
+        if args.symbols:
+            symbols(args, second, thoughts, items)
+            wide += [second.aims, second.signs]
     for x in wide + small:
         x.requires_grad_()
 
@@ -369,9 +392,19 @@ def learn(args, out, turn=2):
         with torch.no_grad():
             return *second.keys(k, there), there
 
+    shown = list(dict.fromkeys([x[k] for x in watch for k in ("start", "end", "other")] + [i for some in lures[:len(watch)] for i in some]))
+    if args.counted:   # begins with what the words are worth beside the thought as it is now
+        from turns import worth
+        with torch.no_grad():
+            made, at = second.shelf([keys[i] for i in shown], dev), {i: j for j, i in enumerate(shown)}
+            fits = torch.cat([second.fits(*thoughts(watch[c:c + 50]), made, before(watch[c:c + 50])) for c in range(0, len(watch), 50)]).cpu().numpy()
+            a, b = worth(np.stack([fits, also_words[:len(watch)][:, shown]]), np.array([at[x[aim]] for x in watch]), np.array([at[x["start"]] for x in watch]) if turn == 2 else None)
+            second.counts.fill_(math.log(max(b, 1e-3) / max(a, 1e-3)))
+        del made
+
     def look():
         """How often the text it should find is the best one, among all texts of the watched questions (in the second turn but the one that was found first)."""
-        texts = list(dict.fromkeys([x[k] for x in watch for k in ("start", "end", "other")] + [i for some in lures[:len(watch)] for i in some]))
+        texts = shown
         at, first, got = {i: j for j, i in enumerate(texts)}, Want(dev, args.first), {}
         with torch.no_grad():
             made = second.shelf([keys[i] for i in texts], dev)
@@ -403,9 +436,16 @@ def learn(args, out, turn=2):
                     out[-1] = out[-1] + second.counts.exp() * torch.tensor([also_words[row[id(x)], t] for x, t in zip(some, at[r:] + at[:r])], device=dev)[:, None]
             return out
         for kind in (aim, *({"end", "start"} - {aim}), "other"):   # the text it should find, the one of the other turn, one that only looks right; and those of the next questions
-            parts += against([x[kind] for x in some], range(int(turn == 2 and kind == "start"), args.among))   # (the second turn does not look again at the text it has: its own words fit that best)
+            turns = range(int(turn == 2 and kind == "start"), args.among)   # (the second turn does not look again at the text it has: its own words fit that best)
+            more = against([x[kind] for x in some], turns)
+            if args.crowd:   # the texts of other questions stand for a whole library: each counts as many times as it takes to be one
+                more = [p + math.log(args.crowd / (3 * (args.among - 1))) * (r > 0) for r, p in zip(turns, more)]
+            parts += more
         for _ in range(args.hard):
-            parts += against([rng.choice(lures[row[id(x)]]) for x in some], (0,))
+            at = [rng.choice(lures[row[id(x)]]) for x in some]
+            parts += against(at, (0,))
+            if args.crowd:   # and so do those that the words wrongly like: a few are drawn from all of them. Without this it looks as if the words were mostly wrong, and they count for less and less
+                parts[-1] = parts[-1] + torch.tensor([math.log(len(lures[row[id(x)]]) / args.hard) for x in some], device=dev)[:, None]
         logp = torch.cat(parts, 1).log_softmax(-1)
         many = max(1, *(len(x[goals]) for x in some))
         goal = torch.zeros(len(some), many, parts[0].shape[1])
@@ -414,20 +454,20 @@ def learn(args, out, turn=2):
                 goal[i, j, places] = 1 / len(places)
         goal = goal.to(dev)
         loss = -(goal * logp[:, None, :goal.shape[2]].clamp(min=-50)).sum(-1).masked_fill(goal.sum(-1) == 0, -torch.inf).logsumexp(1).mean()
-        if args.symbols:   # a thought should stay near what it is rounded to; and every now and then the vocabulary is sorted again, after what the thoughts say by now
-            loss, apart = loss + args.settle * sum(second.off), [x.item() for x in second.off] if step % args.look == 0 else None
+        if args.symbols:   # different thoughts should use different symbols
+            loss, apart = loss + args.settle * second.dull, [x.item() for x in second.off] if step % args.look == 0 else None
+            spoken = f"{len(second.spoken[1][second.spoken[2]].unique())} different symbols among the {int(second.spoken[2].sum())} that {len(some)} thoughts say"
+            second.heat = max(0.1, 0.5 * (1 - step / args.steps))   # at first a symbol stands for many thoughts around it, in the end for itself
         opt.zero_grad()
         loss.backward()
         opt.step()
         sched.step()
         mean = loss.detach() if mean is None else 0.98 * mean + 0.02 * loss.detach()
-        if args.symbols and step % 20 == 0 and step < 0.9 * args.steps:
-            symbols(args, second, thoughts, items, 1000, 3, step)
         if step % 25 == 0 and dev.type == "mps":
             torch.mps.empty_cache()
         if step % args.look == 0 or step == args.steps:
             print(f"step {step}: loss {mean.item():.3f}; {look()}; {(time.time() - t0) / step * 1000:.0f} ms per step" + (f"; the words count {second.counts.exp().item():.2f}" if args.counted else "")
-                  + (f"; rounding loses {' and '.join(f'{x:.0%}' for x in apart)}; {len(second.spoken[1][second.spoken[2]].unique())} different symbols in {len(some)} thoughts" if args.symbols and apart else ""), flush=True)
+                  + (f"; rounding loses {' and '.join(f'{x:.0%}' for x in apart)}; {spoken}" if args.symbols and apart else ""), flush=True)
             second.save(out / (args.save or ("first.pt" if turn == 1 else "want.pt")))
     print("done", flush=True)
 
@@ -578,12 +618,14 @@ def main():
     p.add_argument("--watch", type=int, default=400)
     p.add_argument("--start", default="", help="with --learn: a request to go on from, instead of --first")
     p.add_argument("--counted", action="store_true", help="with --learn: the words that go along with a request, as they are written, count, too (as in turns.py): the thought learns what they do not say")
+    p.add_argument("--known", default="", help="with --counted: a search model that looks for the same words, too (bge)")
+    p.add_argument("--crowd", type=int, default=0, help="with --learn: the other questions' texts count as if they were a library of so many (0: each once, as in all runs before 26 December)")
     p.add_argument("--hard", type=int, default=0, help="with --counted: so many more texts compete for every question, which share words with it and are wrong")
     p.add_argument("--symbols", type=int, default=0, help="with --learn: the request is said in a language of the models' own, with so many symbols (0: in vectors)")
-    p.add_argument("--most", type=int, default=6, help="with --symbols: so many pieces of a question are said (0: all)")
+    p.add_argument("--most", type=int, default=0, help="with --learn: only so many pieces of a question are said, those that say most (0: all)")
     p.add_argument("--levels", type=int, default=1, help="with --symbols: so many symbols for each of them")
     p.add_argument("--levels-aim", type=int, default=2, help="with --symbols: and so many for what is wanted")
-    p.add_argument("--settle", type=float, default=0.25, help="with --symbols: how strongly a thought is held near what it is rounded to")
+    p.add_argument("--settle", type=float, default=0.5, help="with --symbols: how much it counts that different symbols are used")
     p.add_argument("--save", default="", help="with --learn: the file for what was learned (want.pt, or first.pt for the first turn)")
     p.add_argument("--steps", type=int, default=2000)
     p.add_argument("--look", type=int, default=500)

@@ -1,0 +1,369 @@
+{
+ "questions": 60,
+ "texts": 715,
+ "ways": {
+  "the right text given": {
+   "right": 0.65,
+   "found": 1.0,
+   "looks": 1.0,
+   "F1": {
+    "all": 0.6420634920634921
+   },
+   "either": {
+    "all": 0.65
+   }
+  },
+  "one thought, straight for the answer": {
+   "right": 0.4666666666666667,
+   "found": 0.6166666666666667,
+   "looks": 1.0,
+   "F1": {
+    "all": 0.4662698412698412
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 1 looks at most, sure 0.3": {
+   "right": 0.4,
+   "found": 0.5666666666666667,
+   "looks": 1.0,
+   "says it knows": 0.6666666666666666,
+   "right when it says so": 0.525,
+   "right when it does not": 0.15,
+   "F1": {
+    "all": 0.40595238095238095
+   },
+   "either": {
+    "all": 0.4166666666666667
+   }
+  },
+  "until it knows, 1 looks at most, sure 0.5": {
+   "right": 0.4,
+   "found": 0.5666666666666667,
+   "looks": 1.0,
+   "says it knows": 0.5833333333333334,
+   "right when it says so": 0.5714285714285714,
+   "right when it does not": 0.16,
+   "F1": {
+    "all": 0.40595238095238095
+   },
+   "either": {
+    "all": 0.4166666666666667
+   }
+  },
+  "until it knows, 1 looks at most, sure 0.7": {
+   "right": 0.4,
+   "found": 0.5666666666666667,
+   "looks": 1.0,
+   "says it knows": 0.4666666666666667,
+   "right when it says so": 0.6428571428571429,
+   "right when it does not": 0.1875,
+   "F1": {
+    "all": 0.40595238095238095
+   },
+   "either": {
+    "all": 0.4166666666666667
+   }
+  },
+  "until it knows, 1 looks at most, sure 0.9": {
+   "right": 0.4,
+   "found": 0.5666666666666667,
+   "looks": 1.0,
+   "says it knows": 0.31666666666666665,
+   "right when it says so": 0.631578947368421,
+   "right when it does not": 0.2926829268292683,
+   "F1": {
+    "all": 0.40595238095238095
+   },
+   "either": {
+    "all": 0.4166666666666667
+   }
+  },
+  "until it knows, 2 looks at most, sure 0.3": {
+   "right": 0.4,
+   "found": 0.6,
+   "looks": 1.3333333333333333,
+   "says it knows": 0.7666666666666667,
+   "right when it says so": 0.45652173913043476,
+   "right when it does not": 0.21428571428571427,
+   "F1": {
+    "all": 0.4142857142857143
+   },
+   "either": {
+    "all": 0.4166666666666667
+   }
+  },
+  "until it knows, 2 looks at most, sure 0.5": {
+   "right": 0.4166666666666667,
+   "found": 0.6166666666666667,
+   "looks": 1.4166666666666667,
+   "says it knows": 0.65,
+   "right when it says so": 0.5384615384615384,
+   "right when it does not": 0.19047619047619047,
+   "F1": {
+    "all": 0.430952380952381
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 2 looks at most, sure 0.7": {
+   "right": 0.4166666666666667,
+   "found": 0.6166666666666667,
+   "looks": 1.5333333333333334,
+   "says it knows": 0.5,
+   "right when it says so": 0.6,
+   "right when it does not": 0.23333333333333334,
+   "F1": {
+    "all": 0.430952380952381
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 2 looks at most, sure 0.9": {
+   "right": 0.4166666666666667,
+   "found": 0.6166666666666667,
+   "looks": 1.6833333333333333,
+   "says it knows": 0.35,
+   "right when it says so": 0.5714285714285714,
+   "right when it does not": 0.3333333333333333,
+   "F1": {
+    "all": 0.430952380952381
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 3 looks at most, sure 0.3": {
+   "right": 0.4,
+   "found": 0.6333333333333333,
+   "looks": 1.5666666666666667,
+   "says it knows": 0.8,
+   "right when it says so": 0.4583333333333333,
+   "right when it does not": 0.16666666666666666,
+   "F1": {
+    "all": 0.4142857142857143
+   },
+   "either": {
+    "all": 0.4166666666666667
+   }
+  },
+  "until it knows, 3 looks at most, sure 0.5": {
+   "right": 0.4166666666666667,
+   "found": 0.65,
+   "looks": 1.7666666666666666,
+   "says it knows": 0.6833333333333333,
+   "right when it says so": 0.5365853658536586,
+   "right when it does not": 0.15789473684210525,
+   "F1": {
+    "all": 0.4376190476190477
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 3 looks at most, sure 0.7": {
+   "right": 0.4166666666666667,
+   "found": 0.65,
+   "looks": 2.033333333333333,
+   "says it knows": 0.5333333333333333,
+   "right when it says so": 0.59375,
+   "right when it does not": 0.21428571428571427,
+   "F1": {
+    "all": 0.4376190476190477
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 3 looks at most, sure 0.9": {
+   "right": 0.4166666666666667,
+   "found": 0.65,
+   "looks": 2.3333333333333335,
+   "says it knows": 0.38333333333333336,
+   "right when it says so": 0.5652173913043478,
+   "right when it does not": 0.32432432432432434,
+   "F1": {
+    "all": 0.4376190476190477
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 4 looks at most, sure 0.3": {
+   "right": 0.4166666666666667,
+   "found": 0.6333333333333333,
+   "looks": 1.7666666666666666,
+   "says it knows": 0.8166666666666667,
+   "right when it says so": 0.46938775510204084,
+   "right when it does not": 0.18181818181818182,
+   "F1": {
+    "all": 0.430952380952381
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 4 looks at most, sure 0.5": {
+   "right": 0.45,
+   "found": 0.6666666666666666,
+   "looks": 2.0833333333333335,
+   "says it knows": 0.7166666666666667,
+   "right when it says so": 0.5581395348837209,
+   "right when it does not": 0.17647058823529413,
+   "F1": {
+    "all": 0.470952380952381
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 4 looks at most, sure 0.7": {
+   "right": 0.45,
+   "found": 0.65,
+   "looks": 2.5,
+   "says it knows": 0.5666666666666667,
+   "right when it says so": 0.5882352941176471,
+   "right when it does not": 0.2692307692307692,
+   "F1": {
+    "all": 0.470952380952381
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 4 looks at most, sure 0.9": {
+   "right": 0.45,
+   "found": 0.65,
+   "looks": 2.95,
+   "says it knows": 0.4,
+   "right when it says so": 0.5833333333333334,
+   "right when it does not": 0.3611111111111111,
+   "F1": {
+    "all": 0.470952380952381
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 5 looks at most, sure 0.3": {
+   "right": 0.4166666666666667,
+   "found": 0.6333333333333333,
+   "looks": 1.95,
+   "says it knows": 0.8333333333333334,
+   "right when it says so": 0.46,
+   "right when it does not": 0.2,
+   "F1": {
+    "all": 0.430952380952381
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 5 looks at most, sure 0.5": {
+   "right": 0.45,
+   "found": 0.6666666666666666,
+   "looks": 2.3666666666666667,
+   "says it knows": 0.7333333333333333,
+   "right when it says so": 0.5454545454545454,
+   "right when it does not": 0.1875,
+   "F1": {
+    "all": 0.470952380952381
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 5 looks at most, sure 0.7": {
+   "right": 0.45,
+   "found": 0.65,
+   "looks": 2.933333333333333,
+   "says it knows": 0.5833333333333334,
+   "right when it says so": 0.5714285714285714,
+   "right when it does not": 0.28,
+   "F1": {
+    "all": 0.470952380952381
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 5 looks at most, sure 0.9": {
+   "right": 0.45,
+   "found": 0.65,
+   "looks": 3.55,
+   "says it knows": 0.4166666666666667,
+   "right when it says so": 0.56,
+   "right when it does not": 0.37142857142857144,
+   "F1": {
+    "all": 0.470952380952381
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 6 looks at most, sure 0.3": {
+   "right": 0.4166666666666667,
+   "found": 0.6333333333333333,
+   "looks": 2.1166666666666667,
+   "says it knows": 0.8666666666666667,
+   "right when it says so": 0.4423076923076923,
+   "right when it does not": 0.25,
+   "F1": {
+    "all": 0.42817460317460315
+   },
+   "either": {
+    "all": 0.43333333333333335
+   }
+  },
+  "until it knows, 6 looks at most, sure 0.5": {
+   "right": 0.45,
+   "found": 0.6666666666666666,
+   "looks": 2.6333333333333333,
+   "says it knows": 0.7666666666666667,
+   "right when it says so": 0.5217391304347826,
+   "right when it does not": 0.21428571428571427,
+   "F1": {
+    "all": 0.4681746031746032
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 6 looks at most, sure 0.7": {
+   "right": 0.45,
+   "found": 0.65,
+   "looks": 3.35,
+   "says it knows": 0.5833333333333334,
+   "right when it says so": 0.5714285714285714,
+   "right when it does not": 0.28,
+   "F1": {
+    "all": 0.4681746031746032
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  },
+  "until it knows, 6 looks at most, sure 0.9": {
+   "right": 0.45,
+   "found": 0.65,
+   "looks": 4.133333333333334,
+   "says it knows": 0.4166666666666667,
+   "right when it says so": 0.56,
+   "right when it does not": 0.37142857142857144,
+   "F1": {
+    "all": 0.4681746031746032
+   },
+   "either": {
+    "all": 0.4666666666666667
+   }
+  }
+ },
+ "among the first": {
+  "1": 0.5666666666666667,
+  "3": 0.6833333333333333,
+  "6": 0.7833333333333333
+ }
+}

@@ -1,0 +1,5 @@
+{"step": 150, "loss": 0.22900150922472004, "watched": "the whole name in 75.0%, at least half of it in 78.0%, 15 bytes"}
+{"step": 300, "loss": 0.20707873762164022, "watched": "the whole name in 78.5%, at least half of it in 81.5%, 14 bytes"}
+{"step": 450, "loss": 0.11601901554558845, "watched": "the whole name in 77.5%, at least half of it in 80.5%, 14 bytes"}
+{"step": 600, "loss": 0.10806587725015639, "watched": "the whole name in 78.5%, at least half of it in 81.0%, 14 bytes"}
+{"step": 689, "loss": 0.0899622603851957, "watched": "the whole name in 79.0%, at least half of it in 81.0%, 14 bytes"}

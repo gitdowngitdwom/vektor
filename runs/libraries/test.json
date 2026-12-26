@@ -1,0 +1,153 @@
+{
+ "questions": 300,
+ "texts": 3842,
+ "ways": {
+  "name and thought: 7 signs of 4096": {
+   "finds the text": 0.8366666666666667,
+   "right": 0.5133333333333333,
+   "F1": 0.5971084710496475,
+   "either": 0.6433333333333333,
+   "cost": "45 bytes"
+  },
+  "the practised pen's names and thought: 7 signs of 4096": {
+   "finds the text": 0.8866666666666667,
+   "right": 0.5433333333333333,
+   "F1": 0.636037000037,
+   "either": 0.6866666666666666,
+   "cost": "29 bytes"
+  },
+  "the practised pen's names, the pointed words, and thought: 7 signs of 4096": {
+   "finds the text": 0.9166666666666666,
+   "right": 0.5566666666666666,
+   "F1": 0.642989380989381,
+   "either": 0.6966666666666667,
+   "cost": "64 bytes"
+  },
+  "the right text given, name and thought: 7 signs of 4096": {
+   "finds the text": 1.0,
+   "right": 0.6033333333333334,
+   "F1": 0.6964814444814444,
+   "either": 0.76,
+   "cost": ""
+  },
+  "the practised pen's names, the pointed words, and thought: six pieces as vectors": {
+   "finds the text": 0.9066666666666666,
+   "right": 0.5633333333333334,
+   "F1": 0.653331962384594,
+   "either": 0.71,
+   "cost": "54 bytes and 704 numbers"
+  },
+  "the practised pen's names, the pointed words, and thought: 8 signs of 256": {
+   "finds the text": 0.89,
+   "right": 0.5233333333333333,
+   "F1": 0.6038398453398454,
+   "either": 0.6566666666666666,
+   "cost": "62 bytes"
+  },
+  "bge and the words: a search that the small Qwen writes": {
+   "finds the text": 0.54,
+   "right": 0.31333333333333335,
+   "F1": 0.3972895677307442,
+   "either": 0.42333333333333334,
+   "cost": "31 bytes"
+  },
+  "bge and the words: the question and a search that the small Qwen writes": {
+   "finds the text": 0.6533333333333333,
+   "right": 0.39666666666666667,
+   "F1": 0.4771813001813001,
+   "either": 0.5133333333333333,
+   "cost": "128 bytes"
+  },
+  "bge and the words: the name": {
+   "finds the text": 0.8,
+   "right": 0.4766666666666667,
+   "F1": 0.5626542882069199,
+   "either": 0.6033333333333334,
+   "cost": "34 bytes"
+  },
+  "bge and the words: the question and the name": {
+   "finds the text": 0.82,
+   "right": 0.47333333333333333,
+   "F1": 0.568906813459445,
+   "either": 0.6166666666666667,
+   "cost": "132 bytes"
+  },
+  "bge and the words: the question and the whole first text": {
+   "finds the text": 0.6366666666666667,
+   "right": 0.38666666666666666,
+   "F1": 0.4693714599240915,
+   "either": 0.5066666666666667,
+   "cost": "513 bytes"
+  },
+  "bge and the words: a search that the practised Qwen writes": {
+   "finds the text": 0.8533333333333334,
+   "right": 0.52,
+   "F1": 0.6128591944118259,
+   "either": 0.6633333333333333,
+   "cost": "19 bytes"
+  },
+  "bge and the words: the question and a search that the practised Qwen writes": {
+   "finds the text": 0.83,
+   "right": 0.51,
+   "F1": 0.5991884762411077,
+   "either": 0.6533333333333333,
+   "cost": "116 bytes"
+  },
+  "bge and the words: the practised pen's names and the pointed words": {
+   "finds the text": 0.87,
+   "right": 0.52,
+   "F1": 0.6150814166340483,
+   "either": 0.6633333333333333,
+   "cost": "54 bytes"
+  },
+  "bge and the words: the question, the practised pen's names and the pointed words": {
+   "finds the text": 0.8666666666666667,
+   "right": 0.51,
+   "F1": 0.6033512579038894,
+   "either": 0.66,
+   "cost": "151 bytes"
+  },
+  "bge and the words: the name and the same six pieces as words": {
+   "finds the text": 0.86,
+   "right": 0.5166666666666667,
+   "F1": 0.6084464959991275,
+   "either": 0.6566666666666666,
+   "cost": "72 bytes"
+  },
+  "bge and the words: the practised pen's names and the same six pieces as words": {
+   "finds the text": 0.8833333333333333,
+   "right": 0.53,
+   "F1": 0.6300203665729981,
+   "either": 0.6833333333333333,
+   "cost": "56 bytes"
+  },
+  "bge and the words: the practised pen's names, the pointed words, and the same six pieces as words": {
+   "finds the text": 0.9166666666666666,
+   "right": 0.5566666666666666,
+   "F1": 0.6457957023483338,
+   "either": 0.7,
+   "cost": "91 bytes"
+  },
+  "practised and the words: the question and the whole first text": {
+   "finds the text": 0.9066666666666666,
+   "right": 0.5433333333333333,
+   "F1": 0.6443223978750294,
+   "either": 0.6966666666666667,
+   "cost": "513 bytes"
+  },
+  "practised and the words: the practised pen's names, the pointed words, and the same six pieces as words": {
+   "finds the text": 0.92,
+   "right": 0.5466666666666666,
+   "F1": 0.6422589058115374,
+   "either": 0.6933333333333334,
+   "cost": "91 bytes"
+  },
+  "the right text given, read": {
+   "finds the text": 1.0,
+   "right": 0.59,
+   "F1": 0.6892084007610323,
+   "either": 0.75,
+   "cost": ""
+  }
+ }
+}

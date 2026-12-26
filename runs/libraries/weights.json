@@ -1,0 +1,210 @@
+{
+ "a thought straight from the start, as it was": [
+  0.8699424064538075,
+  0.746263345806114
+ ],
+ "the name alone, counted": [
+  0.7959434098255077
+ ],
+ "a thought alone, vectors": [
+  0.7902504780532795
+ ],
+ "a thought alone, 8 symbols": [
+  0.7068305458263698
+ ],
+ "the name and 8 symbols": [
+  0.7822749827501907,
+  0.8081493791209653
+ ],
+ "the name and a thought in vectors": [
+  0.8495955033526075,
+  0.7468342035589517
+ ],
+ "name and thought: six pieces as vectors": [
+  0.792287812376706,
+  28.414463114671488,
+  0.4262074380880644
+ ],
+ "name and thought: 8 signs of 256": [
+  0.66496293264274,
+  34.45979229601919,
+  0.4043003948954659
+ ],
+ "bge and the words: the name": [
+  41.379802751894445,
+  0.30763497353260133
+ ],
+ "bge and the words: the name and the same six pieces as words": [
+  54.14610270666548,
+  0.25762526500428423
+ ],
+ "bge and the words: the question and the name": [
+  56.28819666844812,
+  0.09512026844806257
+ ],
+ "bge and the words: the question and the whole first text": [
+  46.21510537347369,
+  0.06156235044107081
+ ],
+ "bge and the words: a search that the small Qwen writes": [
+  36.949672603350116,
+  0.11609157529838014
+ ],
+ "bge and the words: a search that a Qwen three times its size writes": [
+  35.325232278303766,
+  0.17933496355851297
+ ],
+ "bge and the words: a search that the practised Qwen writes": [
+  38.72585850816144,
+  0.1652730410052004
+ ],
+ "bge and the words: the question and a search that the small Qwen writes": [
+  51.56560993476162,
+  0.11023149359362189
+ ],
+ "bge and the words: the question and a search that the practised Qwen writes": [
+  58.21732150827951,
+  0.08629591672520437
+ ],
+ "practised and the words: the name": [
+  32.93566534615317,
+  0.2808261488472466
+ ],
+ "practised and the words: the name and the same six pieces as words": [
+  37.08662879628634,
+  0.28222045151186037
+ ],
+ "practised and the words: the question and the name": [
+  40.132531022707006,
+  0.17213548619068664
+ ],
+ "practised and the words: the question and the whole first text": [
+  63.38241456632587,
+  0.05996912918938651
+ ],
+ "practised and the words: a search that the small Qwen writes": [
+  27.09838131358729,
+  0.15333349763669782
+ ],
+ "practised and the words: a search that a Qwen three times its size writes": [
+  25.721772883670013,
+  0.2170338561228814
+ ],
+ "practised and the words: a search that the practised Qwen writes": [
+  27.57914352201235,
+  0.14838633478518898
+ ],
+ "practised and the words: the question and a search that the small Qwen writes": [
+  33.637581200100776,
+  0.1814151411666127
+ ],
+ "practised and the words: the question and a search that the practised Qwen writes": [
+  36.1587393254862,
+  0.16429122212831165
+ ],
+ "the practised pen's names and thought: 8 signs of 256": [
+  0.7114142476985841,
+  33.67881412111001,
+  0.23183610933817966
+ ],
+ "the practised pen's names, the pointed words, and thought: 8 signs of 256": [
+  0.6633908832820316,
+  44.19646797557484,
+  0.2588487295866869
+ ],
+ "the practised pen's names and thought: six pieces as vectors": [
+  0.8717632359272115,
+  33.08805105496748,
+  0.2717728311682836
+ ],
+ "the practised pen's names, the pointed words, and thought: six pieces as vectors": [
+  0.8094653883866408,
+  42.85094547565875,
+  0.26761587771513135
+ ],
+ "bge and the words: the practised pen's names and the pointed words": [
+  48.569493130926276,
+  0.25102307392317114
+ ],
+ "bge and the words: the practised pen's names and the same six pieces as words": [
+  42.954267765141694,
+  0.23007131828058752
+ ],
+ "bge and the words: the practised pen's names, the pointed words, and the same six pieces as words": [
+  56.80050721021609,
+  0.1787322920216856
+ ],
+ "bge and the words: the question, the practised pen's names and the pointed words": [
+  61.81969947691722,
+  0.0679910599744832
+ ],
+ "name and thought, practised: want-signs-4096-6.pt": [
+  0.5495125054696272,
+  32.86222474233574,
+  0.365928354443051
+ ],
+ "the practised pen's names and thought, practised: want-signs-4096-6.pt": [
+  0.5616892316951059,
+  31.9419890606457,
+  0.22898957719306035
+ ],
+ "the practised pen's names, the pointed words, and thought, practised: want-signs-4096-6.pt": [
+  0.5354038005549762,
+  41.186076053515116,
+  0.25227612118893394
+ ],
+ "bge and the words: a search that the practised Qwen, one name writes": [
+  33.01333007689441,
+  0.26763270980264897
+ ],
+ "practised and the words: a search that the practised Qwen, one name writes": [
+  22.66156363107025,
+  0.27268846775988986
+ ],
+ "practised and the words: the practised pen's names, the pointed words, and the same six pieces as words": [
+  43.484140742314736,
+  0.19728450465893108
+ ],
+ "practised and the words: the question, the practised pen's names and the pointed words": [
+  41.66204552517084,
+  0.14719640754329677
+ ],
+ "practised and the words: the practised pen's names and the same six pieces as words": [
+  29.22761817392049,
+  0.259311411347589
+ ],
+ "practised and the words: the practised pen's names and the pointed words": [
+  39.00103055103043,
+  0.2223180371049193
+ ],
+ "name and thought: 7 signs of 4096": [
+  0.7233487010938161,
+  33.08300017606264,
+  0.3971320714769907
+ ],
+ "the practised pen's names and thought: 7 signs of 4096": [
+  0.7628377956795074,
+  32.549059908750024,
+  0.251541201339379
+ ],
+ "the practised pen's names, the pointed words, and thought: 7 signs of 4096": [
+  0.7269929768939657,
+  44.726669153473956,
+  0.23348323211956454
+ ],
+ "name and thought: 5 signs of 4096": [
+  0.6682166215728894,
+  33.36281559935097,
+  0.3895522242245653
+ ],
+ "the practised pen's names and thought: 5 signs of 4096": [
+  0.7306072858725133,
+  32.42751068853838,
+  0.2480108679598266
+ ],
+ "the practised pen's names, the pointed words, and thought: 5 signs of 4096": [
+  0.6895885105692422,
+  43.120656404790374,
+  0.24584032972436112
+ ]
+}

@@ -3437,7 +3437,10 @@ and any of those that the experts named counts. The maps had practised on other 
 | the same, answering at a belief of 70% | 58.1% | 85.6% | 2.3 |
 | the right passage given | 62.3% | | |
 
-It holds: 7.4 points over one thought (1.9 to 13.0), and nearly what the right passage would bring. If one of answer and accepted answer has to contain the other, it is 67.0 against 70.7%. The rival's run on the same library follows.
+It holds: 7.4 points over one thought (1.9 to 13.0), and nearly what the right passage would bring. If one of answer and accepted answer has to contain the other, it is 67.0 against 70.7%. The rival that has practised, too (below), gets 60.0% here in the same way, and settles on a right passage in 90.7%: level (-1.4, -7.9 to 5.1). These questions need one text only, and there the
+usual way is as good as all of this: the best five passages of its search at once give 59.1%.
+
+On the sixty questions about ten papers in full the same search gives 45.0% (38.3% the night before), one thought with the words 46.7%, the right passage given 65.0%. Asking on brings nothing there: the first look finds a right passage in 57 to 62%, six in 65%.
 
 **The rival practises, too, and is ahead again (`rival.py`; runs/rival-bge).** One thing in these comparisons was not fair. The thoughts have learned from 12,000 questions of just these kinds, bge had not. So it learned from the same ones: 800 steps, all of its 33 million numbers, the question alone for the first look, the question with the whole first
 text for the second (as in multi-hop dense retrieval, https://arxiv.org/abs/2009.12756). Among the same 6,825 texts, with the counted words:
@@ -3450,6 +3453,21 @@ text for the second (as in multi-hop dense retrieval, https://arxiv.org/abs/2009
 | **bge and the words, after the same practice** | **89.2%** | **95.9%** |
 
 Most of what looked like the thought's lead on the second look was its practice. So "a thought finds the next text better than any search with text", which the notebook suggests in several places above, holds against ready-made search models only.
+
+*The whole search, with the same practice for the rival.* It gets everything that the thoughts have: the counted words, SmolLM2's opinion about every text beside Qwen's, and the practice (its second search takes the question and the whole first text, as it has practised it). The same 600 questions:
+
+| | right | one step | two steps | settled on the right text | looks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| thoughts and spelled words, until it knows | 61.5% | 73.3% | 49.7% | 80.2% | 3.4 |
+| **text, until it knows, the search has practised** | **63.2%** | 72.3% | 54.0% | **88.7%** | 3.4 |
+| text, one or two steps, told which | 59.2% | 69.7% | 48.7% | 83.3% | 1.5 |
+| text, the three best at once | 39.5% | 60.7% | 18.3% | 46.5% | 1 |
+| the right texts given: places of them / read | 71.5 / 68.8% | 79.0 / 78.7% | 64.0 / 59.0% | | |
+
+- **The lead is gone.** Thoughts minus text: -1.7 points (-5.5 to 2.2), level within chance. In settling on the right text the practised search is ahead for certain (8.5 points, 5.2 to 11.8).
+- **What comes back is worth more as places of a memory than as text.** Where both have settled on the right text (452 questions), Qwen answers 73.9% from the places and 70.1% from the texts (+3.8, 0.0 to 7.5); where two texts are needed, it is 6.8 points (1.9 to 11.7). With the right texts given it is the same picture (+5.0 on two steps, 0.7 to 9.3). Two whole texts
+  in view confuse the small reader more than the places that its own question picks from them.
+- **HotpotQA uses the same paragraphs twice.** 155 of the 3,842 texts stood in the practice pile, too, with other questions; 56 of the 600 questions need one of them. Without those it is 61.9 against 63.8%, so nothing hangs on it (`check_overlap.py`).
 
 And a deeper flaw showed. In all of these runs the sender knows everything: every text, the question's words, and which places it has sent. It could search alone, and nothing would have to be said; pointing back at what it sent, which costs nothing, finds the second text in 80.8%. Talking is worth something where knowledge is divided.
 
@@ -3471,7 +3489,7 @@ between Qwen's state at the end of the question and its states at the pieces of 
 
 (Where nothing else is said, a search model, bge, and the counted words look for what is sent.)
 
-**A small model knows more than it can say.** Which name does Qwen go for?
+**A small model knows more than it can say.** *(This is wrong as it stands. The pointer had practised, the pen had not. The correction is the next section but one; the section stays because the paper and a page said so for a morning.)* Which name does Qwen go for?
 
 | | the whole name | at least half of its words |
 | --- | ---: | ---: |
@@ -3485,7 +3503,75 @@ front of the text it is no better.
 
 - **Divided knowledge turns the picture around.** The symbols that looked so good above lived on what the sender already knew. Where everything has to be said, a name with eight symbols finds less than the name with the same six pieces in English (76.2 against 87.0%). The search model has learned English from millions of texts, our symbols are read off and nobody has practised them.
 - **The names carry most of it,** and they are spelled. What is worth sending is the question and what the state points at: 141 bytes, 91.7%, against 499 bytes for everything (94.3% after practice).
-- **Nobody writes a word in this system** until the answer: what to look for, whom to name, whether it is enough (both of them) are read off the models' states. Where we could compare it, reading beats letting the model write: a search by 56 to 80%, or 83 to 92% with the question.
+- **Nobody writes a word in this system** (before the pen practised) until the answer: what to look for, whom to name, whether it is enough (both of them) are read off the models' states. Where we could compare it, reading beats letting the model write: a search by 56 to 80%, or 83 to 92% with the question.
+
+**The pen practises, too: a correction (`writer.py`; runs/writer, runs/libraries).** "A small model knows more than it can say" stood here for a morning. The comparison was not fair: the pointer had learned from 5,519 questions, the pen had seen five examples. So the pen learned from the same questions: small additions to the attention matrices of every layer (LoRA, rank 16,
+2.2 million numbers), twice through all of them, an hour. (The pointer takes a minute once the states are there, and leaves the model as it is.) And like the pointer, which may name two or three candidates, the pen may say its three best names; often they are one and the same. The pointer has become better, too: besides the states it now listens to what the attention heads of layers
+8 to 23 look at from the end of the question. Its strongest piece belongs to the right name in 69 instead of 64%, and it says less, 34 instead of 43 bytes (the states alone: runs/libraries-states). The same 193 questions, from which neither has learned:
+
+| who names it | bytes | the whole name | at least half of its words |
+| --- | ---: | ---: | ---: |
+| the small Qwen writes, after five examples | 30 | 46.1% | 51.3% |
+| the pointer into its state | 34 | 70.5% | 90.2% |
+| the small Qwen writes after practice, one name | 14 | 79.8% | 81.9% |
+| **up to three names** | **17** | **86.5%** | 88.1% |
+| **the pen's names and the pointed words** | 52 | **92.7%** | **95.9%** |
+
+- **What a model knows it can learn to say,** exactly and in half the bytes. Without any practice the two are level as well: the best single attention head looks at the right name in 48% of the questions, the pen writes it in 46%. So the sentence above was wrong, and so was its explanation (that a pen has to choose, and that a bigger one does not help).
+- **A little is left over.** Where even the pen's three names miss (23 questions), the state still points at the right one in 65%. Said together they find more than either: with a few signs behind them 94.8% against 89.6% for the pen alone (+5.2, 1.6 to 8.8) and 90.2% for the pointer.
+
+**What two models have to say to each other.** Qwen has read a text and a question, SmolLM2 has the next text among 6,825 and has seen neither. How often does it find it? With every kind of name, and every way to say the rest (what is wanted, and the six pieces of the question that say most):
+
+| | nothing else | eight signs of 256 | seven signs of 4,096 | the six pieces in English | the thought as vectors | the whole question |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| (what that adds) | | 8 bytes | 11 bytes | 37 bytes | 704 numbers | 99 bytes |
+| the pen, one name | 82.4% | 85.5% | 86.0% | 88.1% | 89.6% | 91.7% |
+| the pen, up to three | 86.5% | 89.6% | 89.6% | 89.6% | 92.2% | 93.8% |
+| the pointer | 81.3% | 85.5% | 90.2% | 90.7% | 92.7% | 90.7% |
+| **both** | 89.1% | **93.8%** | **94.8%** | 92.2% | **96.9%** | 93.3% |
+
+(For comparison: a search model that has practised on such questions finds it with the question and the whole first text, 499 bytes, in 94.3%.)
+
+- **Their signs are level with English now.** Behind the same names the signs do what the same six pieces do as English words (+2.6, -0.5 to 5.7; with the practised search model for the English ones, 94.3%, it is +0.5, -2.1 to 3.1), in a third of the bytes. What had been missing were better names and a search model that looks for them; the first signs were tried with 43 bytes of pointed words and counting alone. (As numbers from a dictionary the six
+  English words would need hardly more than the signs do. What is short here is the code, not the thought.)
+- **The whole thought seems to say a little more than either** (the test below does not bear it out): 4.7 points more than the English words (1.6 to 8.3), 2.6 with the practised search model for those (0.0 to 5.2). That is what is lost when it is cut into signs.
+- (256 signs: two for what is wanted, six for the pieces. Of 4,096 one is enough for what is wanted; a second one turned out to be always the same.)
+
+*The test: 300 new questions, up to the answer (`libraries.py --say`, `--test`).* SmolLM2's library holds 3,842 texts; how much every part of a message counts was fixed on the 193 questions above. Where signs or vectors were sent, places of SmolLM2's memory come back with their words, otherwise the text.
+
+| what is sent | bytes | finds the right text | right answers |
+| --- | ---: | ---: | ---: |
+| a search that Qwen writes, after five examples | 31 | 54.0% | 31.3% |
+| the names that it writes after practice | 19 | 85.3% | 52.0% |
+| these names, and the words that its state points at | 54 | 87.0% | 52.0% |
+| both, and eight signs of 256 | 62 | 89.0% | 52.3% |
+| **both, and seven signs of 4,096** | **64** | **91.7%** | **55.7%** |
+| both, and the thought as vectors (704 numbers) | 54 | 90.7% | 56.3% |
+| both, and the same six pieces in English: bge ready made / after practice | 91 | 91.7 / 92.0% | 55.7 / 54.7% |
+| both, and the whole question | 151 | 86.7% | 51.0% |
+| the question and the whole first text: bge ready made / after practice | 513 | 63.7 / 90.7% | 38.7 / 54.3% |
+| the right text given: places of it / read | | | 60.3 / 59.0% |
+
+- **64 bytes do what 513 do.** Names and seven signs find as much as the question and everything that Qwen has read do with a search model that has practised on just that (+1.0, -3.3 to 5.3), and Qwen's answers are as good (+1.3, -3.7 to 6.0).
+- **Signs and English are level to the decimal:** 91.7 and 91.7% (-2.3 to 2.3). 256 signs are a little too few (2.7 points behind the English words, 0.0 to 5.7).
+- **The vectors' lead was luck.** On the practice questions the thought as vectors had been ahead of the signs and of English, 96.9 against 94.8 and 92.2%. Here it is not (90.7%). That is what a test is for.
+- **More is not better.** The whole question behind the names does worse than six pieces of it (86.7 against 91.7%): it drowns them.
+- **The correction holds on new questions.** Qwen names the right thing (at least half of its words) in 46% after five examples and in 86% after practice, the pointer in 88%, both together in 94%. Where all names of the practised pen are wrong (42 questions), the state points at the right one in 60%. With the pointed words beside them the pen's names find 3.0 points more (0.0 to 6.3).
+- 56 of the 300 questions need a text that stood in the practice pile, too. Without them the order is the same (signs 90.6, English 91.0, everything 89.3%).
+
+**Why practising their language had done harm (`second.py --crowd`, `libraries.py --point --folds`).** Every attempt to let the two practise their signs, or the vectors with wrong texts that share words, had made them worse. Two of the causes were in the way they practised:
+
+- *The names were too good.* In practice they came from the pointer, and the pointer had learned from the same questions: there it says the whole name in 93%, on new questions in 71%. Whoever practises with such names learns that nothing else has to be said. Now every practice question gets its names from a pointer that has not learned from it (five parts, each left out once): 65%.
+- *The crowd was missing.* In every step a question's text competes with 22 texts of other questions and with four that the words wrongly like. In the library there are 27,000 others, and keeping those away is what a name is for. Here they hardly counted, while the four made it look as if the words were mostly wrong: their weight fell to 0.71. Now the 22 count for 27,000, and the four for all
+  of their kind; the words stay at 1.07.
+
+| the right text first, of 6,035 (400 watched questions) | before | after 600 steps |
+| --- | ---: | ---: |
+| names from a pointer that knows the questions | 84.0% | 82.0% |
+| names as good as on new questions | 84.0% | 78.8% (stopped after 200) |
+| the same, and against a crowd | 84.0% | 81.8% |
+
+Less harm, and still no gain. The requests had learned from these 5,519 questions before; what is left there is learning them by heart. The signs that are read off a finished thought stay the best. More questions would be the next thing to try.
 
 Known within one model: heads that point at the answer decide which part of a long context is kept (CompressKV, https://arxiv.org/abs/2508.02401), a coarse pass first and a selection later (RocketKV, https://arxiv.org/abs/2502.14051), coarse bits first and
 finer ones after them for all of the memory (Lynx, https://www.alphaxiv.org/abs/2607.01831). Where models hand each other memories, the sender decides what to send (KVComm, https://arxiv.org/abs/2510.03346; SelectKV, https://arxiv.org/abs/2610.37779) or all of it

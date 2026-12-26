@@ -1,0 +1,17 @@
+{
+ "out": "runs/writer",
+ "learn": false,
+ "write": true,
+ "libraries": "runs/libraries",
+ "turns": "runs/turns-2",
+ "searches": "runs/names/searches.json",
+ "best": 3,
+ "rank": 16,
+ "rounds": 2,
+ "batch": 4,
+ "gather": 4,
+ "lr": 0.0003,
+ "look": 150,
+ "watch": 400,
+ "cpu": false
+}

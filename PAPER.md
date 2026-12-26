@@ -20,9 +20,9 @@ Small language models can pass on what they have read without writing text. One 
 
 **A thought as a signal.** The memory can also leave the machine as a continuous signal. Over a protocol that the two models learned by practice, with noise on the line, 128 parallel tracks do most of the work of 6,144 numbers per text piece (69.8% instead of 77.0% on Wikipedia). It bears noise, and even the compression of a voice message. On technical papers it loses more.
 
-**A question as a thought.** The two can also ask each other. Qwen's question goes to SmolLM2 as about 500 numbers and not a word; SmolLM2 holds them against its memory of a text and sends back only the places that fit. From the signal of a fifth of the places, 30 numbers per text piece instead of 6,144, Qwen gets 68.8% right on Wikipedia; when 30% of the places come back with their words, 80.4%, no less than from the whole text (77.5%). Questions that can only be asked once a first answer is there take two thoughts: the first one goes for the name that leads on, the second one points back at it. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, one thought in 23%, the strongest of six ready-made search methods with text in 48%; a search model that has practised on such questions does better. Qwen can also notice by itself when it knows enough. On a pile of one-step and two-step questions it then gets 52% right, against 42% with the three best texts of a search model in view, and 61.5% once names go along as they are written and SmolLM2, which has read the texts, has a say in whether one is enough.
+**A question as a thought.** The two can also ask each other. Qwen's question goes to SmolLM2 as about 500 numbers and not a word; SmolLM2 holds them against its memory of a text and sends back only the places that fit. From the signal of a fifth of the places, 30 numbers per text piece instead of 6,144, Qwen gets 68.8% right on Wikipedia; when 30% of the places come back with their words, 80.4%, no less than from the whole text (77.5%). Questions that can only be asked once a first answer is there take two thoughts: the first one goes for the name that leads on, the second one points back at it. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, one thought in 23%, the strongest of six ready-made search methods with text in 48%; a search model that has practised on such questions does better. Qwen can also notice by itself when it knows enough. On a pile of one-step and two-step questions it then gets 52% right, against 42% with the three best texts of a search model in view, and 61.5% once names go along as they are written and SmolLM2, which has read the texts, has a say in whether one is enough. A text search with the same practice and the same help gets 63.2%, level within chance: it finds the right text more often, and from places of a memory Qwen answers better than from the texts.
 
-**A small model knows more than it can say.** What should be looked up next? When Qwen writes that down, it names the right thing in 51% of the cases, a Qwen three times its size in 52%. A straight pointer into the small one's inner state hits it in 90%. Where each model has a library that the other has never seen, the question with the words that Qwen's state points at finds the next text in 92%, with the search that it writes in 82%.
+**What two models have to say to each other.** When each has a library that the other has never seen, something has to be said. Qwen sends the name of what it needs next, which it has learned to write, the words of its own text that its inner state points at, and seven signs of a vocabulary that nobody gave a meaning: 64 bytes. On 300 new questions SmolLM2 finds the right text with them in 92%, exactly as often as with the same in English words, and as often as a search model that has practised on it does with the question and everything that Qwen has read (513 bytes, 91%).
 
 **Limits.** Two memories in one view confuse who has what, so each question has to go to one of them. A memory fades as its text gets longer. And the small reader gets only half of the review right, from the texts too.
 
@@ -583,22 +583,44 @@ That is 9.3 points more (6.5 to 12.3), and 4.7 more than the text rival above (0
 
 It holds outside Wikipedia, where requests and beliefs come from. On 215 questions by biomedical experts about 1,490 abstracts from PubMed ([BioASQ](http://bioasq.org), 2,605 passages in one library) one thought brings 51.2% right answers, the search until it knows 58.6% (7.4 (1.9 to 13.0) over one thought), the right passage given 62.3%.
 
-**The rival practises, too.** The thoughts have learned from 12,000 such questions, bge had not. After the same practice, all of its 33 million numbers, it finds the text to start from in 89.2% of 400 practice questions and the second one in 95.9% of 193, thought and words 85.8 and 92.7%. Most of the thoughts' lead in finding was practice. And in these runs the sender knows everything, every text and the question's words. It could search alone. Talking is worth something where knowledge is divided.
+**The rival practises, too.** The thoughts have learned from 12,000 such questions, bge had not. So it learned from the same ones, with all of its 33 million numbers, and got everything else that the thoughts have: the counted words, and SmolLM2's opinion beside Qwen's.
 
-**Two libraries.** So now Qwen has read the first text itself, in a library of its own; SmolLM2 has never seen it, nor the question. Everything that helps to find the second text, among SmolLM2's 6,825, has to be said. For names we learn a straight pointer from Qwen's state at the end of the question to the words of its own text.
+| The same test, 600 questions | Right | One step | Two steps | Settled on the right text |
+| --- | --- | --- | --- | --- |
+| Thoughts and spelled words, until it knows | 61.5% | 73.3% | 49.7% | 80.2% |
+| **Text, until it knows, after the same practice** | **63.2%** | 72.3% | 54.0% | **88.7%** |
+| Text, the three best at once | 39.5% | 60.7% | 18.3% | 46.5% |
 
-| What is sent | Bytes | The right text first |
-| --- | --- | --- |
-| A search that Qwen writes, after five examples | 30 | 56.0% |
-| A search that a Qwen three times its size writes | 32 | 64.2% |
-| **The words that Qwen's state points at** | 43 | **79.8%** |
-| The question, and the search that Qwen writes | 129 | 81.9% |
-| **The question, and the words that its state points at** | 141 | **91.7%** |
-| The question and the whole first text: bge as it is / after practice | 499 | 75.1 / 94.3% |
+So the lead above was practice: now it is −1.7 points (−5.5 to 2.2), level within chance, and on the biomedical questions −1.4 (−7.9 to 5.1; there the five best passages at once are as good as either, 59.1%). In finding, the practised search is ahead for certain. What comes back is worth more as places of a memory than as text: where both have settled on the right text, Qwen answers 73.9% from the places and 70.1% from the texts (+3.8, 0.0 to 7.5), and where it takes two texts the difference is 6.8 points (1.9 to 11.7). Two whole texts in view confuse the small reader more than the places that its own question picks from them.
 
-**A small model knows more than it can say.** The search that Qwen writes holds at least half of the right name in 51.3% of the questions, one by the larger Qwen in 52.3%. The words that the small one's state points at hold it in 90.2%. They are more generous, often two or three candidates; but that is what a state can do and a pen cannot, it holds all of them with their weights. ([The page](page/language-page.html): the text, what the state points at, and what the model writes.)
+In all these runs the sender knows everything, every text and the question's words. It could search alone. Talking is worth something where knowledge is divided.
 
-**A vocabulary of their own.** What is wanted need not be spelled. Sorted into 256 kinds, the vectors of a thought become symbols of one byte. Many can be read: one gathers *father, husband, mother*, one *city, town, village*, and the one for the kind of answer tells the nationality of an actor from that of a director. Where the sender knows the question's words and its own places, eight such symbols find the second text in 87.6%, against 80.8% without them and 92.7% for the vectors. Where it knows nothing they are worse than English: the name with eight symbols finds 76.2%, with the same six pieces as words 87.0%. Nobody has practised that language yet.
+**Two libraries.** So now Qwen has read the first text itself, in a library of its own; SmolLM2 has never seen it, nor the question. Everything that helps to find the second text, in SmolLM2's library, has to be said:
+
+- *Names.* Qwen learns to write down what to look for next (a small addition to its attention, learned from 5,519 questions), up to three names. And a straight pointer, learned from the same questions, leads from its state at the end of the question to words of the text that it has read.
+- *Signs.* What is wanted, and the six pieces of the question that say most, each as an entry of a vocabulary: the vectors of 4,000 practice questions, sorted into 256 or 4,096 kinds by how SmolLM2's memory hears them.
+- *For comparison* the same pieces as English words, the whole question, or everything: the question and the whole first text, for the search model that has practised on just that.
+
+| 300 new questions, 3,842 texts: what is sent | Bytes | The right text first | Right answers |
+| --- | --- | --- | --- |
+| A search that Qwen writes, after five examples | 31 | 54.0% | 31.3% |
+| The names that it writes after practice | 19 | 85.3% | 52.0% |
+| These names, and the words that its state points at | 54 | 87.0% | 52.0% |
+| Both, and eight signs of 256 | 62 | 89.0% | 52.3% |
+| **Both, and seven signs of 4,096** | 64 | **91.7%** | **55.7%** |
+| Both, and the thought as vectors (704 numbers) | 54 | 90.7% | 56.3% |
+| Both, and the same six pieces as English words: bge as it is / after practice | 91 | 91.7 / 92.0% | 55.7 / 54.7% |
+| Both, and the whole question | 151 | 86.7% | 51.0% |
+| The question and the whole first text: bge as it is / after practice | 513 | 63.7 / 90.7% | 38.7 / 54.3% |
+| The right text given: places of it / read |  |  | 60.3 / 59.0% |
+
+- **64 bytes do what 513 do.** Names and seven signs find as much as the question and everything that Qwen has read do with a search model that has practised on just that (+1.0 points, −3.3 to 5.3), and the answers are as good (+1.3, −3.7 to 6.0).
+- **Signs and English are level:** 91.7 and 91.7% (−2.3 to 2.3). A vocabulary of 256 is a little too small (2.7 points behind the English words, 0.0 to 5.7). On practice questions the thought as vectors had been ahead of both; the test does not bear that out.
+- **More is not better.** The whole question behind the names does worse than six pieces of it: it drowns them.
+
+**What a model knows it can learn to say.** An earlier version of this section said that a small model knows more than it can say: its written search, after five examples, holds at least half of the right name in 46% of these 300 questions, the words that its state points at in 88%. But the pointer had practised and the writing had not. After practice on the same questions Qwen writes it in 86%, in 19 bytes instead of 34. A little is left over: where all of its names are wrong (42 questions), the state still points at the right one in 60%, and with the pointed words beside them its names find 3.0 points more (0.0 to 6.3).
+
+**A vocabulary of their own.** Many signs can be read: one gathers *father, husband, mother*, one *city, town, village*, and the one for the kind of answer tells the nationality of an actor from that of a director. ([The page](page/language-page.html): the text, the message, what it finds, and all 256 signs.) As a code the signs are short, three times shorter than the English words they stand for; as numbers from a dictionary those would be hardly longer. Practising the signs has not made them better so far. Two mistakes in how they practised are found (the names in practice were too good, and a crowd of 27,000 other texts was missing); without them practice does less harm, and still no good. More questions to practise on would be next.
 
 ## 9. What did not work
 
@@ -638,7 +660,9 @@ Most of what failed failed for one of two reasons: the receiver's states were ma
 | The fetched signal and its words in one view | 59.3%, in two views 72.0% (practice questions) | Two kinds of memory in one view disturb each other |
 | Thoughts that also practise the known words' part, against other texts drawn at random | 90.8% instead of 93.8% (second look, among 1,194 texts) | Easy opponents unlearn what is needed. Texts that share words with the question are better ones |
 | Practising the 256 symbols | 86.0% instead of 91.2% (the same) | Thoughts run away from their vocabulary, and the opponents were too easy |
-| A name and eight symbols, where the sender knows nothing else | 76.2%, with the same six pieces in English 87.0% | A language that nobody has practised is no match for English |
+| A name and eight signs, with the first pointer and nothing but counting for the name | 76.2%, with the same six pieces in English 87.0% | What was missing were better names and a search model that looks for them; then the two are level (section 8) |
+| Practising the signs once more, with names as good as on new questions, and against a crowd | 81.8% instead of 84.0%; without the crowd 78.8% | The 5,519 questions are used up. The signs that are read off a finished thought stay the best |
+| The thought as vectors instead of signs | ahead on 193 practice questions (96.9 against 94.8%), not on 300 new ones (90.7 against 91.7%) | A lead found by comparing many variants needs new questions |
 | The question before the text as well, so that Qwen reads with it in mind | the strongest pointed piece belongs to the right name in 64% either way | Qwen's state, not the order, is the limit |
 
 ## 10. Related work
@@ -734,6 +758,8 @@ Contact: open an issue at https://github.com/gitdowngitdwom/vektor/issues.
 
 26 December 2026:
 
+- For a morning this paper said that a small model knows more than it can say. The pointer into its state had practised, its writing had seen five examples. After the same practice it writes nearly all that the pointer finds (section 8).
+- Earlier versions put the thoughts 4.7 points ahead of a text search with the same ability to notice when it knows enough. That search had not practised, and had neither the counted words nor SmolLM2's opinion. With all three it is level (section 8).
 - Earlier versions said that two thoughts find the second text better than every search with text that we tried. None of those search models had practised on such questions, the thoughts had. After the same practice a search model is ahead (section 8).
 
 25 December 2026:

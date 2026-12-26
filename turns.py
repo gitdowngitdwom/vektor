@@ -115,13 +115,18 @@ def worth(fits, gold, but=None):
 
 class Library:
     """The two models, the requests, and a library that the sender has read. A look is {"turn": which request (0 straight for the answer, 1 for what leads on, 2 on from there), "request", "before":
-    what came before it [(text, what came from it)], "text": the text to look at}. A request is (what is wanted, the question's pieces, what it points back at, the words to look for)."""
+    what came before it [(text, what came from it)], "text": the text to look at}. A request is (what is wanted, the question's pieces, what it points back at, the words to look for; behind a text also the question with that whole text, which the sender knows: for a search model, --also)."""
 
     def __init__(self, args, out, pair, texts, keys):
         self.pair, self.R, self.args, self.texts, self.talk = pair, pair.R, args, texts, None
         self.wants = [Want(self.R.device, p) for p in (args.first, out / "first.pt", out / "want.pt")]
         self.keys, self.file = Kept(keys, texts, self.wants[1].spells), out / f"sharp{'-' * bool(args.text)}{args.text}.json"
         self.counted = None if args.thought_only else Counted(texts)
+        self.also = None
+        if getattr(args, "also", "") and not args.text:   # the sender has the words of a request and the texts that it sent: it may look for them with a search model as well
+            from names import embedder
+            self.also = embedder(args.also, self.R.device)
+            self.meanings = self.also(texts).T
         kept = json.loads(self.file.read_text()) if self.file.exists() else [[1.0, 1.0]] * 3
         self.sharp = [[1 / x] if isinstance(x, float) else x for x in kept]   # how much each search counts for every request (one number: a fit was divided by it, when there was only the thought)
 
@@ -175,14 +180,15 @@ class Library:
         import torch
         also = None if requests[0][2] is None else tuple(torch.stack(z) for z in zip(*(x[2] for x in requests)))
         s = past(self.wants[turn], self.keys, together([(m[None], tuple(z[None] for z in words)) for m, words, *_ in requests]), also)
-        return np.stack([s] + [self.counted([x[3] for x in requests])] * bool(self.counted))
+        more = [(self.also([x[-1] for x in requests], True) @ self.meanings).numpy()] if self.also else []
+        return np.stack([s] + more + ([self.counted([x[3] for x in requests])] if self.counted else []))
 
     def rank(self, turn, requests, but=None):
         return ranking(np.tensordot(self.sharp[turn], self.fits(turn, requests), 1), but)
 
     def places(self, x, share):
         """The places that a look asks for, and what a next request would point back at."""
-        (m, words, also, _), dev = x["request"], self.R.device
+        (m, words, also, *_), dev = x["request"], self.R.device
         return self.pair.places(self.wants[x["turn"]], (m[None].to(dev), tuple(z[None].to(dev) for z in words)), 0, self.keys[x["text"]], share, also and tuple(z[None].to(dev) for z in also))
 
     def reading(self, texts, asks):
@@ -191,9 +197,9 @@ class Library:
         from own import angles, layers
         R, model = self.R, self.R.model.model
         ids, out = [R.bos + R.ids(self.pair.head) + R.ids(" " + t) + a for t, a in zip(texts, asks)], [None] * len(texts)
-        order = sorted(range(len(ids)), key=lambda i: len(ids[i]))
-        for c in range(0, len(order), 8):
-            part = order[c:c + 8]
+        order, c = sorted(range(len(ids)), key=lambda i: len(ids[i])), 0
+        while c < len(order):
+            part = order[c:c + (8 if len(ids[order[min(c + 7, len(order) - 1)]]) <= 512 else 4)]   # several whole texts at once take room
             w, kept = max(len(ids[i]) for i in part), {}
             w += -w % 64
             last = torch.tensor([len(ids[i]) - 1 for i in part], device=R.device)
@@ -206,7 +212,8 @@ class Library:
                        *angles(model.rotary_emb.inv_freq.float(), torch.arange(w, device=R.device)[None]), look=see)
             for i, m in zip(part, states(kept).cpu()):
                 out[i] = m
-            if c % 80 == 0:
+            c += len(part)
+            if c % 80 < len(part) or w > 512:
                 self.free()
         self.free()
         return torch.stack(out)
@@ -216,20 +223,25 @@ class Library:
         import torch
         S, texts, out = self.pair.m.S, ["\n".join(self.texts[t] for t in (*(t for t, _ in x["before"]), x["text"])) for x in some], [None] * len(some)
         ids = [S.tok(f"{self.pair.head} {t}{self.R.tok.decode(a)}", add_special_tokens=False)["input_ids"] for t, a in zip(texts, asks)]
-        order = sorted(range(len(ids)), key=lambda i: len(ids[i]))
-        for c in range(0, len(order), 8):
-            part = order[c:c + 8]
+        order, c, kept = sorted(range(len(ids)), key=lambda i: len(ids[i])), 0, {}
+        ends = {d: S.model.model.layers[d].register_forward_pre_hook(lambda _, a, k, d=d: kept.__setitem__(d, (a[0] if a else k["hidden_states"])[kept["rows"], kept["last"]]), with_kwargs=True) for d in HEARD if d < len(S.model.model.layers)}
+        while c < len(order):
+            part = order[c:c + (8 if len(ids[order[min(c + 7, len(order) - 1)]]) <= 448 else 4)]
             w = max(len(ids[i]) for i in part)
             w += -w % 64
-            rows, last = torch.arange(len(part), device=self.R.device), torch.tensor([len(ids[i]) - 1 for i in part], device=self.R.device)
-            with torch.no_grad():
-                h = S.model.model(input_ids=torch.tensor([ids[i] + [S.tok.eos_token_id] * (w - len(ids[i])) for i in part], device=self.R.device), output_hidden_states=True, use_cache=False).hidden_states
-                x = torch.cat([torch.nn.functional.layer_norm(h[d][rows, last].float(), (h[d].shape[-1],)) for d in HEARD], -1).cpu()
+            kept["rows"], kept["last"] = torch.arange(len(part), device=self.R.device), torch.tensor([len(ids[i]) - 1 for i in part], device=self.R.device)
+            with torch.no_grad():   # only what stands at the end of every question is kept, the state before some of the layers and the one behind all of them
+                h = S.model.model(input_ids=torch.tensor([ids[i] + [S.tok.eos_token_id] * (w - len(ids[i])) for i in part], device=self.R.device), use_cache=False).last_hidden_state
+                kept[len(S.model.model.layers)] = h[kept["rows"], kept["last"]]
+                x = torch.cat([torch.nn.functional.layer_norm(kept[d].float(), (kept[d].shape[-1],)) for d in HEARD], -1).cpu()
             del h
             for i, m in zip(part, x):
                 out[i] = m
-            if c % 80 == 0:
+            c += len(part)
+            if c % 80 < len(part) or w > 512:
                 self.free()
+        for x in ends.values():
+            x.remove()
         self.free()
         return out
 
@@ -256,7 +268,7 @@ class Library:
                 start, words = home(self.wants[2].made(*self.pair.behind([[b] for b in bare], mine), mine))
             for j, x in enumerate(part):
                 x["m"], x["came"], x["places"] = m[j], came[j], seen[j]
-                x["next"] = (start if learned else m)[j], tuple(z[j] for z in words), backs[j], f"{self.question(mine[j])} {self.words(x['text'], seen[j])}"
+                x["next"] = (start if learned else m)[j], tuple(z[j] for z in words), backs[j], f"{self.question(mine[j])} {self.words(x['text'], seen[j])}", f"{self.question(mine[j])} {self.texts[x['text']]}"
             if c % 80 == 0:
                 self.free()
         self.free()
@@ -308,7 +320,7 @@ class Texts(Library):
         return [self.question(a) for a in asks]
 
     def fits(self, turn, requests):
-        return np.stack([(self.embed(requests, self.prompt) @ self.vectors.T).numpy()] + [self.counted(requests)] * bool(self.counted))
+        return np.stack([(self.embed(requests, self.prompt) @ self.vectors.T).numpy()] + ([self.counted(requests)] if self.counted else []))
 
     def onward(self, asks, texts):
         """What to search for next: the question, and what the text says about it."""
@@ -385,13 +397,19 @@ def look(args, out):
         n = np.bincount([v for v, t in zip(rows["says"], rows["turn"]) if v is not None and t == turn], minlength=3)
         print(f"turn {turn}: {len(some)} looks, {(time.time() - t0) / 60:.1f} minutes; enough {n[0]}, it leads on {n[1]}, neither {n[2]}", flush=True)
         torch.save(rows, out / named(args, "looks.pt"))
-    alone = lib.alone(asks)
+    alone, there = lib.alone(asks), out / named(args, "looks.pt")
     order, p = lib.rank(1, alone)
     print(f"the text to start from is the best one in {np.mean([o[0] == x['start'] for o, x in zip(order, items)]):.1%}", flush=True)
     some = [{"i": i, "turn": 1, "request": alone[i], "before": [], "text": t, "natural": t in order[i, :2], "share": float(p[i][order[i] == t].sum())}
             for i, x in enumerate(items) for t in dict.fromkeys([*order[i, :2].tolist(), x["start"]])]
-    lib.look(some, [asks[x["i"]] for x in some])
-    keep(some, 1)
+    if args.text and args.go_on:   # what a rival searches for next is made of words alone: the looks of a first turn that is already there need not be repeated
+        rows |= torch.load(there)
+        assert set(rows["turn"]) == {1} and [(x["i"], x["text"]) for x in some] == list(zip(rows["question"], rows["text"])), "the first turn that is there is another one"
+        for x, then in zip(some, lib.onward([asks[x["i"]] for x in some], [x["text"] for x in some])):
+            x |= {"next": then, "came": None}
+    else:
+        lib.look(some, [asks[x["i"]] for x in some])
+        keep(some, 1)
     # on from the text that leads on, and from the best one that is wrong
     on = [x for x in some if x["text"] == items[x["i"]]["start"] and items[x["i"]]["kind"] == 2] + list({x["i"]: x for x in reversed(some) if x["text"] != items[x["i"]]["start"]}.values())
     order, p = lib.rank(2, [x["next"] for x in on], [x["text"] for x in on])
@@ -566,17 +584,19 @@ def answered(lib, items, ways, judge):
     import torch
     from vote import write
     look_of, done, reader = {id(x): (x, items[i]) for way in ways.values() for i, (x, _) in enumerate(way)}, {}, lib.pair.reader
-    order, t0 = sorted(look_of, key=lambda k: len(lib.texts[look_of[k][0]["text"]])), time.time()
+    long = lambda k: sum(len(lib.texts[t]) for t in look_of[k][0].get("texts", [look_of[k][0]["text"]]))
+    order, t0, c = sorted(look_of, key=long), time.time(), 0
     with torch.no_grad():
-        for c in range(0, len(order), 16):
-            part = order[c:c + 16]
+        while c < len(order):
+            part = order[c:c + next(n for n, most in ((16, 2000), (4, 4500), (2, 9000), (1, float("inf"))) if long(order[min(c + n - 1, len(order) - 1)]) <= most)]   # several whole texts at once take room
             views = lib.views([look_of[k][0] for k in part])
             said = write([{"q": look_of[k][1]["q"], "gold": look_of[k][1]["gold"], "rule": "product" if len(views) > 1 else "solo", "team": [(reader, ("Q", v, k)) for v in range(len(views))]} for k in part],
                          {("Q", v, k): x for v, some in enumerate(views) for k, x in zip(part, some)}, {}, 80, 400)
             done |= {k: (j["said"], judge(j["said"], j["gold"])) for k, j in zip(part, said)}
             lib.free()
-            if c % 320 == 0:
-                print(f"  {c + len(part)} of {len(order)} answers, {(time.time() - t0) / 60:.1f} minutes", flush=True)
+            c += len(part)
+            if c % 320 < len(part):
+                print(f"  {c} of {len(order)} answers, {(time.time() - t0) / 60:.1f} minutes", flush=True)
     return done
 
 
@@ -623,7 +643,11 @@ def test(args, out):
     lib = opened(args, out, texts, [old[t] for t in texts], pair)
     print(len(items), "questions,", len(texts), "texts in the library", flush=True)
     with torch.no_grad():
-        seen, alone, first = roam(lib, asks, gate, args.most), lib.alone(asks, 0), lib.alone(asks)
+        f = out / named(args, "test-looks.pt")   # the looks of the whole search: they need not be repeated if the answers break off
+        seen = torch.load(f, weights_only=False) if args.go_on and f.exists() else roam(lib, asks, gate, args.most)
+        torch.save(seen, f)
+        lib.free()
+        alone, first = lib.alone(asks, 0), lib.alone(asks)
         best = lambda turn, requests, but=None: lib.rank(turn, requests, but)[0][:, 0].tolist()
         straight = [{"turn": 0, "request": r, "before": [], "text": t} for r, t in zip(alone, best(0, alone))]
         ones = [s[0] for s in seen]
@@ -691,7 +715,11 @@ def wild(args, out, name, texts, items, mark):
     lib, asks, gold = opened(args, out, texts, torch.load(f), pair), [pair.ask(e["q"]) for e in items], [set(e["in"]) for e in items]
     print(f"{len(items)} questions, {len(texts)} texts in the library", flush=True)
     with torch.no_grad():
-        seen, first, alone = roam(lib, asks, gate, args.most), lib.alone(asks), lib.alone(asks, 0)
+        f = out / named(args, f"{name}-looks.pt")   # as in the test: the looks need not be repeated if the answers break off
+        seen = torch.load(f, weights_only=False) if args.go_on and f.exists() else roam(lib, asks, gate, args.most)
+        torch.save(seen, f)
+        lib.free()
+        first, alone = lib.alone(asks), lib.alone(asks, 0)
         order, straight = lib.rank(1, first)[0], lib.rank(0, alone)[0]
     ways = {"the right text given": [({"turn": 1, "request": r, "before": [], "text": min(g)}, 1) for r, g in zip(first, gold)],
             "one thought, straight for the answer": [({"turn": 0, "request": r, "before": [], "text": int(o[0])}, 1) for r, o in zip(alone, straight)]}
@@ -737,10 +765,12 @@ def main():
     p.add_argument("--last", type=float, default=0.3, help="and so much of it for the answer")
     p.add_argument("--mute", action="store_true", help="the words of the places do not come along for the looks, only the signal (for the answer they always do)")
     p.add_argument("--intro", type=int, default=12, help="so many places from the beginning of a text always come along")
+    p.add_argument("--go-on", action="store_true", help="with --look and --text: the first turn is already in the file of this run; with --test, --medicine and --papers: so are the looks")
     p.add_argument("--both", action="store_true", help="what the sender has in mind behind its own text decides, too, whether it is enough")
     p.add_argument("--thought-only", action="store_true", help="texts are found by the thought alone (or by the search model alone), not by their words, too")
     p.add_argument("--sentences", type=int, default=3, help="with --text: so many sentences of a text that was found go into the next search, besides the question (0: all of it)")
     p.add_argument("--text", default="", choices=("", "bge", "practised", "Qwen3", "MiniLM"), help="the rival: this search model instead of thoughts, whole texts instead of a signal (practised: bge after rival.py, with --sentences 0)")
+    p.add_argument("--also", default="", choices=("", "bge", "practised"), help="besides the thought and the counted words the sender searches with this model, for the words that it has anyway")
     p.add_argument("--watch", type=int, default=400)
     p.add_argument("--most", type=int, default=6, help="with --practice and --test: so many looks at most")
     p.add_argument("--sure", type=float, default=0.5, help="with --test: the reader answers when it believes this much that it knows")

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>More than it can say</title>
-<meta name="claude:search" content="An interactive explainer of what a small language model knows but does not say. Step through real questions: the text it has read with the words its inner state points at, next to the search it writes when asked. Bars compare what is worth sending to another model, and a dictionary shows 256 dot signs that the two models use for what is wanted. Red ground, white tiles like dominoes. Also: emergent communication, probing hidden states, model-to-model messages, Vektor.">
+<title>A name and a few signs</title>
+<meta name="claude:search" content="An interactive explainer of what two small language models have to say to each other. Step through real questions: the text that Qwen has read, the short message it sends to SmolLM2 (a name, the words its inner state points at, eight dot signs) and what SmolLM2 finds with it. Bars compare messages in signs and in English, and a dictionary shows 256 signs that nobody gave a meaning. Red ground, white tiles like dominoes. Also: emergent communication, probing hidden states, model-to-model messages, Vektor.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@600;700&display=swap">
@@ -27,13 +27,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .read h3{font-size:20px;font-weight:600;margin-bottom:10px}
 #text{color:color-mix(in srgb,var(--ink) 62%,transparent)}
 #text mark{border-radius:5px;padding:1px 4px;margin-inline:-2px;background:color-mix(in srgb,var(--mark) calc(var(--s)*100%),transparent);color:var(--ink);font-weight:600}#text mark.x{color:var(--on-mark)}
-.two{display:grid;gap:16px}.two div{border-radius:20px;padding:clamp(18px,2.6vw,26px);background:var(--soft);display:grid;gap:8px;align-content:start}
-.two div+div{background:var(--dark);color:var(--on-dark)}
+.two{display:grid;gap:16px;grid-template-rows:1fr auto}.two div{border-radius:20px;padding:clamp(18px,2.6vw,26px);background:var(--soft);display:grid;gap:8px;align-content:start}
+.two .sent{background:var(--dark);color:var(--on-dark)}.two .row{padding:0;border-radius:0;background:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;max-width:380px;margin-block:6px}.row .t{max-width:44px}
 .two b{font:600 clamp(20px,2.4vw,27px)/1.2 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}.two small{font-size:16px}
 .pane{background:var(--pane);color:var(--ink)}
-#bars{margin:24px 0 0;padding:0;display:grid;gap:18px}#bars li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
-#bars b{font:700 26px/1 Outfit,system-ui,sans-serif}#bars small{display:block;font-size:15px;opacity:.8}#bars s{grid-column:1/-1;height:18px;border-radius:0 9px 9px 0;background:var(--ink);opacity:.26;text-decoration:none}
-#bars .key s{background:var(--mark);opacity:1}#bars .key{font-weight:600}
+.bars{margin:24px 0 0;padding:0;display:grid;gap:18px}.bars li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.bars b{font:700 26px/1 Outfit,system-ui,sans-serif}.bars small{display:block;font-size:15px;opacity:.8}.bars s{grid-column:1/-1;height:18px;border-radius:0 9px 9px 0;background:var(--ink);opacity:.26;text-decoration:none}
+.bars .key s{background:var(--mark);opacity:1}#know s{background:var(--on)}#know .key s{background:var(--on)}.bars .key{font-weight:600}
 .deep{background:var(--dark);color:var(--on-dark)}
 .t{display:grid;grid-template-columns:1fr 1fr;gap:9%;aspect-ratio:1/2;width:100%;max-width:84px;padding:13%;border-radius:18% / 9%;background:#fff}.t i{border-radius:50%;background:#21070322;aspect-ratio:1}.t i.o{background:#210703}
 .k .t{background:#c9321b}.k .t i{background:#ffffff33}.k .t i.o{background:#fff}
@@ -52,7 +52,7 @@ footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 <body>
 <main>
 <section class="band">
-<h1>It knows more than it can say</h1>
+<h1>A name and a few signs</h1>
 <p class="lead"><span id="lead"></span></p>
 <div class="which"><button id="back" aria-label="Previous question">‹</button><span id="nth"></span><button id="on" aria-label="Next question">›</button></div>
 <p class="q" id="q"></p>
@@ -64,10 +64,15 @@ footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 <section class="band pane">
 <h2>What is worth sending?</h2>
 <p class="lead"><span id="setting"></span></p>
-<ul id="bars"></ul>
+<ul class="bars" id="bars"></ul>
+</section>
+<section class="band">
+<h2>Does it know more than it says?</h2>
+<p class="lead"><span id="more"></span></p>
+<ul class="bars" id="know"></ul>
 </section>
 <section class="band deep">
-<h2>And what does it want? In 256 signs</h2>
+<h2>What does it want? In 256 signs</h2>
 <p class="lead"><span id="wants"></span></p>
 <div id="signs" role="group" aria-label="The question above in signs"></div>
 <div class="book">
@@ -91,7 +96,7 @@ function show() {
   $('q').innerHTML = `<span>${esc(x.q)}?</span>`;
   $('from').textContent = `Qwen has read: ${x.from}`;
   $('text').innerHTML = x.text.map(([w, s]) => s >= .08 ? `<mark style="--s:${Math.min(1, s)}"${s > .55 ? ' class="x"' : ''}>${esc(w)}</mark>` : esc(w)).join(' ');
-  $('two').innerHTML = `<div><span>Asked what to look for next, it writes</span><b>${esc(x.writes)}</b><small>and ${found(x.written, x.to)}.</small></div><div><span>Its state points at</span><b>${esc(x.name.replace(/[\s,.;:]+$/, ''))}</b><small>and ${found(x.pointed, x.to)}.</small></div>`;
+  $('two').innerHTML = `<div class="sent"><span>It sends the ${x.pen.includes(', ') ? 'names' : 'name'} that it writes</span><b>${esc(x.pen)}</b><span>the words that its state points at</span><b>${esc(x.name.replace(/[\s,.;:]+$/, ''))}</b><span>and eight signs</span><div class="row">${x.wanted.map(k => `<span class="k">${tile(k)}</span>`).join('') + x.said.map(([, k]) => tile(k)).join('')}</div><small>SmolLM2 ${found(x.whole, x.to)}.</small></div><div><span>Before it had practised, it wrote</span><b>${esc(x.writes)}</b><small>SmolLM2 ${found(x.written, x.to)}.</small></div>`;
   $('signs').innerHTML = x.wanted.map((k, i) => `<button class="k" data-i="${i}" aria-label="Sign ${k} for the kind of answer">${tile(k)}<span>${i ? 'more on that' : 'kind of answer'}</span></button>`).join('')
     + x.said.map(([w, k], i) => `<button data-i="${i + 2}" aria-label="Sign ${k} for ${esc(w)}">${tile(k)}<b>${esc(w)}</b></button>`).join('');
   pick(0);
@@ -119,9 +124,9 @@ $('word').oninput = () => {
   [...$('all').children].forEach((b, k) => { const all = D.signs[k]?.words || [], hit = w && (all.find(x => x[0].toLowerCase() === w) || w.length > 2 && all.find(x => x[0].toLowerCase().startsWith(w))); b.classList.toggle('no', !!w && !hit); if (hit && hit[1] > much) { much = hit[1]; best = k; } });
   if (best >= 0) look(best);
 };
-for (const k of ['lead', 'setting', 'wants']) $(k).textContent = D[k];
+for (const k of ['lead', 'setting', 'more', 'wants']) $(k).textContent = D[k];
 $('foot').innerHTML = D.foot.map(p => `<p>${p}</p>`).join('');
-$('bars').innerHTML = D.bars.map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
+for (const k of ['bars', 'know']) $(k).innerHTML = D[k].map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
 show();
 }
 </script>

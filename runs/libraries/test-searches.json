@@ -1,0 +1,1802 @@
+[
+ {
+  "q": "When was the first stud book created for the breed of horse that came from Rotrou introducing Arabian horses to Perche?",
+  "should find": "Percheron",
+  "the small Qwen": "Arabian horse introduced to Perche",
+  "the practised Qwen": "Percheron"
+ },
+ {
+  "q": "How many Golden Globe Awards did the artist who published the photo book \"In Mexico\" win?",
+  "should find": "Jessica Lange",
+  "the small Qwen": "Jessica Lange number of awards",
+  "the practised Qwen": "Jessica Lange"
+ },
+ {
+  "q": "The History of Ranching is a mural that was originally located at an American brewery that in 1999 began trasfering its production to who?",
+  "should find": "Pearl Brewing Company",
+  "the small Qwen": "Pearl Brewery location",
+  "the practised Qwen": "San Antonio, Texas, Pearl Brewery"
+ },
+ {
+  "q": "Elle Royal's video \"What Can I Say\" went viral after she was featured as “Female Artist of the Week” by a video blog founded in what year?",
+  "should find": "WorldStarHipHop",
+  "the small Qwen": "Video blog founded in year Elle Royal was featured as Female Artist of the Week",
+  "the practised Qwen": "WorldStarHipHop"
+ },
+ {
+  "q": "What city did the author of \"Portraits and Prayers\" choose to live in after moving to France?",
+  "should find": "Gertrude Stein",
+  "the small Qwen": "Picasso's home city",
+  "the practised Qwen": "Gertrude Stein"
+ },
+ {
+  "q": "When was the singer of Miss Emily's Picture born?",
+  "should find": "John Conlee",
+  "the small Qwen": "John Conlee birth year",
+  "the practised Qwen": "John Conlee"
+ },
+ {
+  "q": "The Kilby International Awards were named after the inventor who discovered what electronics phenomenon?",
+  "should find": "Jack Kilby",
+  "the small Qwen": "Jack Kilby electronic phenomenon",
+  "the practised Qwen": "Jack Kilby"
+ },
+ {
+  "q": "What was the creator of the Moshulu Parkway known as?",
+  "should find": "Robert Moses",
+  "the small Qwen": "Robert Moses creator of Moshulu Parkway",
+  "the practised Qwen": "Robert Moses"
+ },
+ {
+  "q": "In what year was the director of the 2016 American-British biographical drama film which stars Rebecca Hall as Christine Chubbuck born?",
+  "should find": "Antonio Campos (director)",
+  "the small Qwen": "Antonio Campos director of 2016 biographical drama film",
+  "the practised Qwen": "Antonio Campos"
+ },
+ {
+  "q": "What Chinese company helped develop the aircraft that preceded the Chengdu J-7?",
+  "should find": "CAC/PAC JF-17 Thunder",
+  "the small Qwen": "People's Liberation Army Air Force manufacturer",
+  "the practised Qwen": "Mikoyan-Gurevich MiG-21, MiG-21"
+ },
+ {
+  "q": "The Red Queen's Race is a science fiction short story that uses the Red Queen's race from a novel by Lewis Carroll that is the sequel to what?",
+  "should find": "Through the Looking-Glass",
+  "the small Qwen": "Lewis Carroll sequel to science fiction short story",
+  "the practised Qwen": "Through the Looking-Glass"
+ },
+ {
+  "q": "In what year was the novel that Lourenço Mutarelli based \"Nina\" on based first published?",
+  "should find": "Crime and Punishment",
+  "the small Qwen": "Crime and Punishment book first published year",
+  "the practised Qwen": "Crime and Punishment"
+ },
+ {
+  "q": "Which episode of season nine of The Simpsons was the last speaking role for Lionel Hutz?",
+  "should find": "Realty Bites",
+  "the small Qwen": "Phil Hartman voice actor season nine",
+  "the practised Qwen": "Realty Bites"
+ },
+ {
+  "q": "What was unique about the attraction that was replaced by Monsters, Inc. Laughing Floor on April 2,2007?",
+  "should find": "The Timekeeper",
+  "the small Qwen": "Tomorrowland section of Magic Kingdom",
+  "the practised Qwen": "The Timekeeper"
+ },
+ {
+  "q": "Gleanntáin Ghlas' Ghaoth Dobhair is a song that can be heard in pubs licensed to serve what?",
+  "should find": "Irish pub",
+  "the small Qwen": "Gweedore glen",
+  "the practised Qwen": "Irish pubs"
+ },
+ {
+  "q": "The structure in Wyoming in which Bořeň is similar to has a summit that is how many feet above sea level?",
+  "should find": "Devils Tower",
+  "the small Qwen": "Bořeň height",
+  "the practised Qwen": "Devils Tower"
+ },
+ {
+  "q": "The Waterloo Vase has been used as a garden ornament at whose residence and administrative headquarters?",
+  "should find": "Buckingham Palace",
+  "the small Qwen": "Buckingham Palace residence",
+  "the practised Qwen": "Buckingham Palace"
+ },
+ {
+  "q": "What is the electric racing series British race car driver Alex Lynn drives for and is owned by Virgin Group?",
+  "should find": "DS Virgin Racing",
+  "the small Qwen": "Virgin Group owned by company",
+  "the practised Qwen": "Formula E"
+ },
+ {
+  "q": "From which phrase the name of the place where Hazina Towers is under construction?",
+  "should find": "Nairobi",
+  "the small Qwen": "Nairobi, Kenya location",
+  "the practised Qwen": "Nairobi"
+ },
+ {
+  "q": "The Prodigal Daughter, though a book about an American, is by a novelist of what nationality?",
+  "should find": "Jeffrey Archer",
+  "the small Qwen": "Jeffrey Archer nationality",
+  "the practised Qwen": "Jeffrey Archer"
+ },
+ {
+  "q": "How long is the bridge in the Öresund Region that connect Copenhagen, Denmark and Malmo, Sweden?",
+  "should find": "Øresund Bridge",
+  "the small Qwen": "Øresund bridge length",
+  "the practised Qwen": "Øresund Bridge"
+ },
+ {
+  "q": "Postal 2 has scenes that are used in a song that was released in what year?",
+  "should find": "Where Is the Love?",
+  "the small Qwen": "The Black Eyed Peas single Where Is the Love release year",
+  "the practised Qwen": "Where Is the Love?"
+ },
+ {
+  "q": "Which President did the American model who posed nude for Penthouse and whose story is recounted in the book 'Their Lives' gain notoriety after revealing a sexual encounter with him?",
+  "should find": "Gennifer Flowers",
+  "the small Qwen": "Clinton machine president",
+  "the practised Qwen": "Paula Jones"
+ },
+ {
+  "q": "Which Olympic game featured Boules and happened right before medals started to be awarded?",
+  "should find": "Summer Olympic Games",
+  "the small Qwen": "Summer Olympic games feature",
+  "the practised Qwen": "Summer Olympic Games"
+ },
+ {
+  "q": "Jamell Anderson plays for the basketball team from what city?",
+  "should find": "Cheshire Phoenix",
+  "the small Qwen": "British club where Jamell Anderson plays basketball",
+  "the practised Qwen": "Cheshire Phoenix"
+ },
+ {
+  "q": "Approximately what percent male is the student body of the University for which the Ouachita Baptist Tigers football program is the intercollegiate American football team?",
+  "should find": "Ouachita Baptist University",
+  "the small Qwen": "Ouachita Baptist University student body percentage male",
+  "the practised Qwen": "Ouachita Baptist University"
+ },
+ {
+  "q": "The birthplace of George McCall Theal is a port city of what bay?",
+  "should find": "Saint John, New Brunswick",
+  "the small Qwen": "Cape Town bay",
+  "the practised Qwen": "Saint John, New Brunswick"
+ },
+ {
+  "q": "Australian National Airways was founded by the person who made the first what in 1928?",
+  "should find": "Charles Kingsford Smith",
+  "the small Qwen": "Charles Ulm first made what",
+  "the practised Qwen": "Charles Ulm, Charles Kingsford Smith"
+ },
+ {
+  "q": "How many albums have been sold by the band who was supported by Iron Maiden on their World Wide Blitz Tour?",
+  "should find": "Judas Priest",
+  "the small Qwen": "Iron Maiden support World Wide Blitz Tour albums sold",
+  "the practised Qwen": "Judas Priest"
+ },
+ {
+  "q": "Which star of Zork was also the voice of Pac-Man?",
+  "should find": "Marty Ingels",
+  "the small Qwen": "Rip Taylor voice of Pac-Man",
+  "the practised Qwen": "Michael McKean, Erik Avari"
+ },
+ {
+  "q": "VEU, the American television channel owned by Golden West Broadcasting was similar to a defunct television servied owned by who?",
+  "should find": "ONTV (pay TV)",
+  "the small Qwen": "Golden West Broadcasting owned by company",
+  "the practised Qwen": "ONTV"
+ },
+ {
+  "q": "One Raffles Place is one of the tallest skyscrapers in the city of Singapore and tallest in the wolrd outside North America until it was succeeded by a Building in city?",
+  "should find": "Bank of China Tower (Hong Kong)",
+  "the small Qwen": "Raffles Place height",
+  "the practised Qwen": "Bank of China Tower"
+ },
+ {
+  "q": "At what theater is the composer and lyricist for the musical Big Fish a residential artist?",
+  "should find": "Andrew Lippa",
+  "the small Qwen": "Andrew Lippa singer",
+  "the practised Qwen": "Andrew Lippa"
+ },
+ {
+  "q": "In what european city is a location of the college from which the woman known as Comic Book Girl 19 received her degree?",
+  "should find": "Savannah College of Art and Design",
+  "the small Qwen": "Savannah College of Art and Design university",
+  "the practised Qwen": "Savannah College of Art and Design"
+ },
+ {
+  "q": "Which player for the Chicago American Gears held the record which George Harry Yardley III broke",
+  "should find": "George Mikan",
+  "the small Qwen": "George Harry Yardley III record holder",
+  "the practised Qwen": "George Mikan"
+ },
+ {
+  "q": "Who owns and operates the location where ROH 13th Anniversary Show took place?",
+  "should find": "The Orleans",
+  "the small Qwen": "Paradise, Nevada location",
+  "the practised Qwen": "The Orleans"
+ },
+ {
+  "q": "Who did a new permanent member on the fourteenth season of So You Think You Can Dance play in High School Musical?",
+  "should find": "Vanessa Hudgens",
+  "the small Qwen": "Vanessa Hudgens high school musical",
+  "the practised Qwen": "Vanessa Hudgens"
+ },
+ {
+  "q": "In what year was the coach who led the 2007 South Carolina Gamecocks football team in his third season as USC head coach born?",
+  "should find": "Steve Spurrier",
+  "the small Qwen": "Steve Spurrier coached in 2007",
+  "the practised Qwen": "Steve Spurrier"
+ },
+ {
+  "q": "Georges-Henri Bousquet translated the work of a historian who is of what heritage?",
+  "should find": "Ibn Khaldun",
+  "the small Qwen": "Algerian heritage",
+  "the practised Qwen": "Tunisian historian, Ibn Khaldun"
+ },
+ {
+  "q": "Which American pro basketball player who won gold at the 2008 Summer Olympics was signed by the Utah Jazz during the 2005-05 offseason?",
+  "should find": "Carlos Boozer",
+  "the small Qwen": "Utah Jazz signing",
+  "the practised Qwen": "Mehmet Okur"
+ },
+ {
+  "q": "Panna a netvor is a re-telling of a classic tale by what novelist?",
+  "should find": "Beauty and the Beast",
+  "the small Qwen": "Juraj Herz novelist",
+  "the practised Qwen": "Beauty and the Beast"
+ },
+ {
+  "q": "Princess Marie-Clementine Bagration was the illegitimate daughter of the Austrian Empire's Foreign Minister whose resignation was forced by what?",
+  "should find": "Klemens von Metternich",
+  "the small Qwen": "Austrian Empire Foreign Minister resigned",
+  "the practised Qwen": "Klemens von Metternich"
+ },
+ {
+  "q": "What was the author of Freeway Warrior's original occupation?",
+  "should find": "Joe Dever",
+  "the small Qwen": "Joe Dever occupation",
+  "the practised Qwen": "Joe Dever"
+ },
+ {
+  "q": "Qazi is a Kashmiri singer that won \"Fame Gurukul\" along with a singer born where?",
+  "should find": "Ruprekha Banerjee",
+  "the small Qwen": "Kashmiri singer born in India",
+  "the practised Qwen": "Ruprekha Banerjee"
+ },
+ {
+  "q": "Since what historic period has the area known for its Crottin de Chavignol goat cheese been inhabited?",
+  "should find": "Loire Valley",
+  "the small Qwen": "Loire Valley historic period",
+  "the practised Qwen": "Loire Valley"
+ },
+ {
+  "q": "Lost Someone was written by James Brown and an American R&B/soul singer who began his career in 1952 as a member of what gospel group?",
+  "should find": "Bobby Byrd",
+  "the small Qwen": "Famous Flames members gospel group",
+  "the practised Qwen": "Bobby Byrd"
+ },
+ {
+  "q": "When was the German actress born who is best known for her role as the Borg Seven of Nine and who has role in \"Body of Proof\" as Dr. Kate Murphy?",
+  "should find": "Jeri Ryan",
+  "the small Qwen": "Megan Hunt season 2 actor",
+  "the practised Qwen": "Samantha Baker"
+ },
+ {
+  "q": "When Copsi was made earl of Northumbria he went back to reside in a town at the confluence of which two rivers?",
+  "should find": "York",
+  "the small Qwen": "Earl of Northumbria location",
+  "the practised Qwen": "York"
+ },
+ {
+  "q": "The winner of the 1984 United States Senate election in Maine took on what political role from 1997-2001?",
+  "should find": "William Cohen",
+  "the small Qwen": "Maine 1984 senate election politician role",
+  "the practised Qwen": "William Cohen"
+ },
+ {
+  "q": "Scott Sandelin grew up in a town in what Minnesota county?",
+  "should find": "Hibbing, Minnesota",
+  "the small Qwen": "Minnesota Duluth Bulldogs coach",
+  "the practised Qwen": "Hibbing, Minnesota"
+ },
+ {
+  "q": "What football club was owned by the singer of \"Grow Some Funk of Your Own\"?",
+  "should find": "Elton John",
+  "the small Qwen": "Elton John singer football team",
+  "the practised Qwen": "Elton John"
+ },
+ {
+  "q": "How many Grands Prix wins did the Formula One driver from Brazil that holds the record for the most races contested score?",
+  "should find": "Rubens Barrichello",
+  "the small Qwen": "Brazilian driver record for most races contested",
+  "the practised Qwen": "Rubens Barrichello"
+ },
+ {
+  "q": "Kenneth Anderson served under the General who was which President of the United States?",
+  "should find": "Dwight D. Eisenhower",
+  "the small Qwen": "General Eisenhower president",
+  "the practised Qwen": "Dwight D. Eisenhower"
+ },
+ {
+  "q": "This British television series was adapted from one of the better-known novels of a 19th-century writer and was first published in what magazine?",
+  "should find": "Cranford (novel)",
+  "the small Qwen": "Elizabeth Gaskell novel first published in magazine",
+  "the practised Qwen": "Mr Harrison's Confessions, Elizabeth Gaskell"
+ },
+ {
+  "q": "What is the birthplace of the Senator who represents the first of 62 districts in the State Senate?",
+  "should find": "Kenneth LaValle",
+  "the small Qwen": "Senator Kenneth LaValle birthplace",
+  "the practised Qwen": "Kenneth LaValle"
+ },
+ {
+  "q": "Syracuse Orange men's basketball team was part of a conference that participated in how many total sports?",
+  "should find": "Big East Conference (1979–2013)",
+  "the small Qwen": "Big East Conference total number of sports",
+  "the practised Qwen": "Big East Conference"
+ },
+ {
+  "q": "What continents are the Moneuptychia found in?",
+  "should find": "Neotropical realm",
+  "the small Qwen": "Neotropical continent",
+  "the practised Qwen": "Neotropical, Neotropical realm"
+ },
+ {
+  "q": "When did the author of the book One More River is based on win the Nobel Prize?",
+  "should find": "John Galsworthy",
+  "the small Qwen": "John Galsworthy Nobel prize winner",
+  "the practised Qwen": "John Galsworthy"
+ },
+ {
+  "q": "How many rooms does that largest single hotel within the United States that is owned by MGM Resorts International?",
+  "should find": "MGM Grand Las Vegas",
+  "the small Qwen": "MGM Resorts International largest hotel room count",
+  "the practised Qwen": "New York-New York Hotel and Casino, The Mirage"
+ },
+ {
+  "q": "Stories USA starred which actor and comedian from \"The Office\"?",
+  "should find": "Steve Carell",
+  "the small Qwen": "Josh Hartnett director",
+  "the practised Qwen": "Scott Caan, Josh Hartnett"
+ },
+ {
+  "q": "What is the birthdate of this Uruguayan former footballer, who management team consists of Charlie Oatway?",
+  "should find": "Gus Poyet",
+  "the small Qwen": "Charlie Oatway birth date",
+  "the practised Qwen": "Gus Poyet"
+ },
+ {
+  "q": "Who were the stars of the 2008 South Korean movie that was later remade as Hindi movie entitled \"Murder 2\" in 2011?",
+  "should find": "The Chaser (film)",
+  "the small Qwen": "\"Murder 2\" remake Hindi movie star",
+  "the practised Qwen": "The Chaser"
+ },
+ {
+  "q": "Romans stars which Tamil and Telugu actress?",
+  "should find": "Niveda Thomas",
+  "the small Qwen": "Tamil actress",
+  "the practised Qwen": "Biju Menon, Kalabhavan Shaju"
+ },
+ {
+  "q": "Caprice No. 5 was composed by what Italian violinist, guitarist, and composer, who was the most celebrated violin virtuoso of his time?",
+  "should find": "Niccolò Paganini",
+  "the small Qwen": "Niccolò Paganini composer",
+  "the practised Qwen": "Niccolò Paganini"
+ },
+ {
+  "q": "What was the event where Jacob Minah had his personal best also known as?",
+  "should find": "2007 Summer Universiade",
+  "the small Qwen": "2007 Summer Universiade event",
+  "the practised Qwen": "2007 Summer Universiade"
+ },
+ {
+  "q": "What surrounding river in a Canadian province was Erin Wall born near?",
+  "should find": "Calgary",
+  "the small Qwen": "Calgary, Alberta province",
+  "the practised Qwen": "Alberta"
+ },
+ {
+  "q": "When was the Argentine former footballer which Dutch manager Ronald Koeman replaced in 2014–15 Southampton F.C. season born",
+  "should find": "Mauricio Pochettino",
+  "the small Qwen": "Ronald Koeman manager season born",
+  "the practised Qwen": "Mauricio Pochettino"
+ },
+ {
+  "q": "The alcoholic drink that shares a name with Quintessentially Unreal's 1996 album is commonly reffered to in historical literature as what?",
+  "should find": "Absinthe",
+  "the small Qwen": "Quintessentially Unreal alcohol name",
+  "the practised Qwen": "Absinthe"
+ },
+ {
+  "q": "Sean Frazier served as deputy athletic director at the University of Wisconsin–Madison under an athletic director that stepped down after what season?",
+  "should find": "Barry Alvarez",
+  "the small Qwen": "Barry Alvarez step down season",
+  "the practised Qwen": "Barry Alvarez"
+ },
+ {
+  "q": "When did the the Antonine who was known as the third of the five good emperors live?",
+  "should find": "Hadrian",
+  "the small Qwen": "Antonine emperor lived when",
+  "the practised Qwen": "Hadrian"
+ },
+ {
+  "q": "The CNN-News18 Indian of the Year award was created by Sagarika Ghose and a news anchor born in what year?",
+  "should find": "Rajdeep Sardesai",
+  "the small Qwen": "Padmashri Rajdeep Sardesai born in year",
+  "the practised Qwen": "Padmashri Rajdeep Sardesai, Rajdeep Sardesai"
+ },
+ {
+  "q": "On what day of the week did the eleventh season's finale of American Dad air?",
+  "should find": "Animation Domination",
+  "the small Qwen": "Fox animation domination season finale date",
+  "the practised Qwen": "September 21, 2014, American Dad!"
+ },
+ {
+  "q": "Where was the opera, which was the subject of After Aida, first performed?",
+  "should find": "Otello",
+  "the small Qwen": "1887 premiere of opera After Aida",
+  "the practised Qwen": "Otello"
+ },
+ {
+  "q": "The role of \"Celene\" in the film \"Walk All over Me\" was played by an actress that voices what role in the \"Starcraft 2\" triolgy?",
+  "should find": "Tricia Helfer",
+  "the small Qwen": "Tricia Helfer voice role in Starcraft 2",
+  "the practised Qwen": "Tricia Helfer"
+ },
+ {
+  "q": "Alex da Kid worked on an a track with Eminem released in what year?",
+  "should find": "Love the Way You Lie",
+  "the small Qwen": "Eminem release year",
+  "the practised Qwen": "Radioactive, Love the Way You Lie"
+ },
+ {
+  "q": "Australian Associated Press was established by a journalist born in which year ?",
+  "should find": "Keith Murdoch",
+  "the small Qwen": "Keith Murdoch birth year",
+  "the practised Qwen": "Keith Murdoch"
+ },
+ {
+  "q": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+  "should find": "Front Row (software)",
+  "the small Qwen": "Apple Remote original design",
+  "the practised Qwen": "Front Row"
+ },
+ {
+  "q": "What was the significance of the lions, about whom a fictionalized account provided the basis of the film, The Ghost and the Darkness?",
+  "should find": "Tsavo Man-Eaters",
+  "the small Qwen": "Tsavo Man-Eaters lion",
+  "the practised Qwen": "Tsavo Man-Eaters"
+ },
+ {
+  "q": "Bure Family Wines is named after former ice hockey player?",
+  "should find": "Valeri Bure",
+  "the small Qwen": "Valeri Bure winery owner",
+  "the practised Qwen": "Valeri Bure"
+ },
+ {
+  "q": "When was the company that produced rectangular crackers that have 18 holes in a 3x6 pattern founded?",
+  "should find": "Keebler Company",
+  "the small Qwen": "Club Crackers company founded date",
+  "the practised Qwen": "Keebler, Keebler Company"
+ },
+ {
+  "q": "Scott Workman was an American stuntman and actor credited with a successful show on what smaller TV Network?",
+  "should find": "Buffy the Vampire Slayer",
+  "the small Qwen": "Marvel Cinematic Universe network",
+  "the practised Qwen": "Sons of Anarchy"
+ },
+ {
+  "q": "Which utility holding company did Alfred A. Marcus work as a consultant?",
+  "should find": "Xcel Energy",
+  "the small Qwen": "IBM consulting company",
+  "the practised Qwen": "Corning Inc., 3M"
+ },
+ {
+  "q": "What director worked with Vikram Bhatt on a film starring actors Rajneesh Duggal and Adah Sharma?",
+  "should find": "1920 (film series)",
+  "the small Qwen": "Vikram Bhatt film starring actors",
+  "the practised Qwen": "Indraneil Sengupta"
+ },
+ {
+  "q": "The 1998–99 Los Angeles Lakers season included the signing of the rebounding specialist who had what nickname?",
+  "should find": "Dennis Rodman",
+  "the small Qwen": "Dennis Rodman nickname",
+  "the practised Qwen": "Dennis Rodman"
+ },
+ {
+  "q": "The Lady Craved Excitement was a film that featured the British character actor originally of what nationality?",
+  "should find": "Sid James",
+  "the small Qwen": "British character actor nationality",
+  "the practised Qwen": "Michael Medwin"
+ },
+ {
+  "q": "Elizabeth Wordsworth's father was bishop in what church?",
+  "should find": "Christopher Wordsworth",
+  "the small Qwen": "Bishop of Lincoln church",
+  "the practised Qwen": "Christopher Wordsworth, Christopher Wordsworth, Bishop of Lincoln"
+ },
+ {
+  "q": "What russian Marxist revolutionary born in 1875 was part of the Vpered organization?",
+  "should find": "Anatoly Lunacharsky",
+  "the small Qwen": "Alexander Bogdanov birth year",
+  "the practised Qwen": "Maxim Gorky"
+ },
+ {
+  "q": "How many termini does the train that runs on the C&M subdivision and runs between Chicago and the Pacific Northwest serve?",
+  "should find": "Empire Builder",
+  "the small Qwen": "Union Pacific railroad number of termini",
+  "the practised Qwen": "Hiawatha Service"
+ },
+ {
+  "q": "The Sanders-Brown Center on Aging was funded by a grant from a businessman known for what restaurant chain?",
+  "should find": "John Y. Brown Jr.",
+  "the small Qwen": "Eleanor and John Y. Brown Jr. foundation",
+  "the practised Qwen": "Eleanor and John Y. Brown Jr., Eleanor and John Y. Brown Jr., Foundation"
+ },
+ {
+  "q": "The Minister for Defence Industry is currently the member of the Australian House of Representatives from what city?",
+  "should find": "Christopher Pyne",
+  "the small Qwen": "City where Christopher Pyne resides",
+  "the practised Qwen": "Christopher Pyne"
+ },
+ {
+  "q": "What is the nationality of a famous photograher who worked as a set photographer in Hollywood film productions?",
+  "should find": "Astrid Kirchherr",
+  "the small Qwen": "John Lennon nationality",
+  "the practised Qwen": "John Lennon"
+ },
+ {
+  "q": "What was the position in the United States Army of the Lieutenant general that Confederate General Robert E. Lee surrendered to?",
+  "should find": "Ulysses S. Grant",
+  "the small Qwen": "Ulysses S. Grant position in US Army",
+  "the practised Qwen": "Ulysses S. Grant, Lt. Gen. Ulysses S. Grant, Lt. Ulysses S. Grant"
+ },
+ {
+  "q": "Faces is a mixtape that features guest appearances from an American rapper who released one album with Souf Folk called what?",
+  "should find": "Mike Jones (rapper)",
+  "the small Qwen": "Mac Miller album",
+  "the practised Qwen": "Mike Jones"
+ },
+ {
+  "q": "Which Member of Parliament for Macclesfield was married to Jane Ann Winterton?",
+  "should find": "Nicholas Winterton",
+  "the small Qwen": "Jane Ann Winterton marriage partner",
+  "the practised Qwen": "Nicholas Winterton"
+ },
+ {
+  "q": "what was the birth date of the poker player that wrote \"Super/System\"?",
+  "should find": "Doyle Brunson",
+  "the small Qwen": "Doyle Brunson poker player",
+  "the practised Qwen": "Doyle Brunson"
+ },
+ {
+  "q": "What kind of game is The Park a spin-off of?",
+  "should find": "The Secret World",
+  "the small Qwen": "Funcom game type",
+  "the practised Qwen": "The Secret World"
+ },
+ {
+  "q": "Akademik Lomonosov was named after a Russian polymath, scientist, and writer, who discovered the atmosphere of what planet?",
+  "should find": "Mikhail Lomonosov",
+  "the small Qwen": "Mikhail Lomonosov discover planet",
+  "the practised Qwen": "Mikhail Lomonosov"
+ },
+ {
+  "q": "The creator of the Lisa Simpson character was born in what year?",
+  "should find": "Matt Groening",
+  "the small Qwen": "Lisa Simpson birth year",
+  "the practised Qwen": "Matt Groening"
+ },
+ {
+  "q": "Cagliostro-Walzer op.370 was composed by a man born in what year?",
+  "should find": "Johann Strauss II",
+  "the small Qwen": "Johann Strauss II composer born in year",
+  "the practised Qwen": "Johann Strauss II"
+ },
+ {
+  "q": "Which American BMX rider hosted a show that spun off from \"Real World\" and \"Road Rules\"?",
+  "should find": "The Challenge (TV series)",
+  "the small Qwen": "MTV challenge host",
+  "the practised Qwen": "MTV's The Challenge, The Challenge"
+ },
+ {
+  "q": "In which theater did Heidi Brunner, a Swiss opera singer, play the role as Annio?",
+  "should find": "La clemenza di Tito",
+  "the small Qwen": "Vienna State Opera theater",
+  "the practised Qwen": "La cenerentola"
+ },
+ {
+  "q": "Which number-one single is Michael Steele responsible for?",
+  "should find": "The Bangles",
+  "the small Qwen": "Michael Steele single number one",
+  "the practised Qwen": "The Bangles"
+ },
+ {
+  "q": "What is this fictional scientifically and technologically advanced militaristic alien race, from which Sequoia descends, is called?",
+  "should find": "Kree",
+  "the small Qwen": "Sequoia character name",
+  "the practised Qwen": "Kree"
+ },
+ {
+  "q": "Of which band was the singer who released the record I Get Weak once a member ?",
+  "should find": "Belinda Carlisle",
+  "the small Qwen": "Belinda Carlisle member of band",
+  "the practised Qwen": "Belinda Carlisle"
+ },
+ {
+  "q": "Rosemary Willis was seen in the grass in what Texas town, where John F. Kennedy was assassinated?",
+  "should find": "Dealey Plaza",
+  "the small Qwen": "Dealey Plaza, Texas town",
+  "the practised Qwen": "Dealey Plaza"
+ },
+ {
+  "q": "The 2011 Tennessee Tech Golden Eagles football team competed in a conference with how many members competing in football?",
+  "should find": "Ohio Valley Conference",
+  "the small Qwen": "Ohio Valley Conference member number",
+  "the practised Qwen": "Ohio Valley Conference"
+ },
+ {
+  "q": "Hugh Milburn Stone stared ina tv series created by what writer?",
+  "should find": "Gunsmoke",
+  "the small Qwen": "Gunsmoke TV writer",
+  "the practised Qwen": "Gunsmoke"
+ },
+ {
+  "q": "Robert Earl Holding owned an oil company that was originally founded by who?",
+  "should find": "Sinclair Oil Corporation",
+  "the small Qwen": "Who founded oil company",
+  "the practised Qwen": "Sinclair Oil Corporation"
+ },
+ {
+  "q": "What album did R.Kelly release the same year as producing \"These Are Special Times\" for Celine Dion.",
+  "should find": "R. Kelly",
+  "the small Qwen": "R. Kelly producer of \"These Are Special Times\"",
+  "the practised Qwen": "Bryan Adams, R. Kelly"
+ },
+ {
+  "q": "Procter & Gamble Co. was founded by a British-born American candlemaker who died in what year?",
+  "should find": "William Procter (candlemaker)",
+  "the small Qwen": "William Procter death year",
+  "the practised Qwen": "William Procter"
+ },
+ {
+  "q": "In what league does the team play that has Marko Dmitrović as a player ?",
+  "should find": "SD Eibar",
+  "the small Qwen": "Marko Dmitrović league",
+  "the practised Qwen": "SD Eibar"
+ },
+ {
+  "q": "What did Felix Salten originally title his most famous work?",
+  "should find": "Bambi, a Life in the Woods",
+  "the small Qwen": "Bambi, a Life in the Woods title",
+  "the practised Qwen": "Bambi, a Life in the Woods, Bambi"
+ },
+ {
+  "q": "a cabinet-making firm was found which year, from Lancaster?",
+  "should find": "Gillows of Lancaster and London",
+  "the small Qwen": "Lancaster, England year",
+  "the practised Qwen": "Gillows of Lancaster"
+ },
+ {
+  "q": "Henricus Antonius \"Han\" van Meegeren sold a forged painting to a military leader who was the recipient of what?",
+  "should find": "Hermann Göring",
+  "the small Qwen": "Reichsmarschall Göring recipient of what",
+  "the practised Qwen": "Hermann Göring"
+ },
+ {
+  "q": "Season 2 of Rick and Morty began with the episode directed by whom?",
+  "should find": "A Rickle in Time",
+  "the small Qwen": "Adult Swim director of season 2",
+  "the practised Qwen": "A Rickle in Time"
+ },
+ {
+  "q": "Ralf Popken had a role in a musical that is a satire on corruption in the administration of criminal justice, bringing what concept to light?",
+  "should find": "Chicago (musical)",
+  "the small Qwen": "Chicago satirical music show",
+  "the practised Qwen": "Chicago"
+ },
+ {
+  "q": "Glad to Be Unhappy is a song composed by what American?",
+  "should find": "Richard Rodgers",
+  "the small Qwen": "Richard Rodgers song composer",
+  "the practised Qwen": "Richard Rodgers"
+ },
+ {
+  "q": "Grammy winner for song of the year, also put out a 1971 album by the Carpenters, but what song did he win an Academy Award for Best Original Songs?",
+  "should find": "Paul Williams (songwriter)",
+  "the small Qwen": "\"Let Me Be the One\" song winner",
+  "the practised Qwen": "Roger Nichols, Paul Williams"
+ },
+ {
+  "q": "The vynil collectible Vinylmation are all shaped with the body of a cartoon character created by who ?",
+  "should find": "Mickey Mouse",
+  "the small Qwen": "Mickey Mouse shape",
+  "the practised Qwen": "Mickey Mouse"
+ },
+ {
+  "q": "What is the birth name of Nadeem Siddique's favorite boxer?",
+  "should find": "Sugar Ray Robinson",
+  "the small Qwen": "Bradford, Yorkshire, United Kingdom birth name",
+  "the practised Qwen": "Sugar Ray Robinson"
+ },
+ {
+  "q": "Who produced a song, written and performed by Paul McCartney and Michael Jackson, which was included on an album titled \"Pipes of Peace\"?",
+  "should find": "Say Say Say",
+  "the small Qwen": "Pipes of Peace album producer",
+  "the practised Qwen": "Say Say Say"
+ },
+ {
+  "q": "John MacGregor, Baron MacGregor of Pulham Market was educated at the University of St Andrews and another university established by what monach?",
+  "should find": "King's College London",
+  "the small Qwen": "University of St Andrews established by",
+  "the practised Qwen": "King's College London"
+ },
+ {
+  "q": "Who were the producers of the show for which Chris McKay made his feature film directorial debut?",
+  "should find": "The Lego Batman Movie",
+  "the small Qwen": "Chris Taylor producer of feature film",
+  "the practised Qwen": "The Lego Batman Movie"
+ },
+ {
+  "q": "The Old Ones are more powerful than which of the mightiest Gods?",
+  "should find": "Alien Intelligence (Palladium Books)",
+  "the small Qwen": "Ordinary God owned by company",
+  "the practised Qwen": "Alien Intelligences, Alien Intelligence"
+ },
+ {
+  "q": "The Bragg–Gray cavity theory was developed by Louis Harold Gray, William Lawrence Bragg, and a man that was knighrted in what year?",
+  "should find": "William Henry Bragg",
+  "the small Qwen": "William Lawrence Bragg knighting date",
+  "the practised Qwen": "William Henry Bragg"
+ },
+ {
+  "q": "Which team does the player named 2015 Diamond Head Classic's MVP play for?",
+  "should find": "Buddy Hield",
+  "the small Qwen": "No. 3-ranked Oklahoma team",
+  "the practised Qwen": "Buddy Hield"
+ },
+ {
+  "q": "An American physicist coined the term \"soft energy path\" in 1976. Today he is chairman and chief scientist of what?",
+  "should find": "Amory Lovins",
+  "the small Qwen": "Amory Lovins chairmanship",
+  "the practised Qwen": "Amory Lovins"
+ },
+ {
+  "q": "What was the previous name of the Italian town that is about 15 kilometres from a former Cistercian monastery?",
+  "should find": "Fidenza",
+  "the small Qwen": "Fontevivo Abbey name",
+  "the practised Qwen": "Parma, Fontevivo"
+ },
+ {
+  "q": "Of which painting was this German dancer, actress, and writer who lived during the Weimar period and appeared in the 1918 German silent drama film \"The Story of Dida Ibsen\" the subject?",
+  "should find": "Anita Berber",
+  "the small Qwen": "Anita Berber nationality",
+  "the practised Qwen": "Anita Berber"
+ },
+ {
+  "q": "From what island has Chryseobacterium frigidum isolated?",
+  "should find": "Ny-Ålesund",
+  "the small Qwen": "Norway island",
+  "the practised Qwen": "Ny-Ålesund"
+ },
+ {
+  "q": "What party does the House of Commons representative for Congleton belong to?",
+  "should find": "Fiona Bruce (politician)",
+  "the small Qwen": "Conservative Party member for Congleton",
+  "the practised Qwen": "Fiona Bruce"
+ },
+ {
+  "q": "Matilda of Chester, Countess of Huntingdon's father was the son of which woman?",
+  "should find": "Hugh de Kevelioc, 5th Earl of Chester",
+  "the small Qwen": "David of Scotland paternal grandmother",
+  "the practised Qwen": "Hugh de Kevelioc, 5th Earl of Chester, Hugh de Kevelioc"
+ },
+ {
+  "q": "In which year was the coach of the 1917 Pittsburgh Panthers football team inducted into the College Football Hall of Fame?",
+  "should find": "Pop Warner",
+  "the small Qwen": "Jock Sutherland college football coach",
+  "the practised Qwen": "Pop Warner"
+ },
+ {
+  "q": "H Pistorius & Co is part of the reason for the wealth of the family that includes which South African sprinter?",
+  "should find": "Oscar Pistorius",
+  "the small Qwen": "Pistorius family member",
+  "the practised Qwen": "Oscar Pistorius"
+ },
+ {
+  "q": "What is Gary Cole's character based on?",
+  "should find": "Harvey Birdman",
+  "the small Qwen": "Gary Michael Cole character based on",
+  "the practised Qwen": "Harvey Birdman, Attorney at Law"
+ },
+ {
+  "q": "When did the HBO series that Alice Wetterlund star in premier?",
+  "should find": "Silicon Valley (TV series)",
+  "the small Qwen": "Silicon Valley premiere date",
+  "the practised Qwen": "Silicon Valley"
+ },
+ {
+  "q": "Belle Gold is a fictional character portrayed by an actress of what nationality?",
+  "should find": "Emilie de Ravin",
+  "the small Qwen": "Emilie de Ravin nationality",
+  "the practised Qwen": "Emilie de Ravin"
+ },
+ {
+  "q": "Where was the device that is similar to Princess max released?",
+  "should find": "Tamagotchi",
+  "the small Qwen": "Tamagotchi release location",
+  "the practised Qwen": "Tamagotchi"
+ },
+ {
+  "q": "How many members were in the South Korean boy group whose first official sub-unit is Bastarz?",
+  "should find": "Block B",
+  "the small Qwen": "Block B member number",
+  "the practised Qwen": "Block B"
+ },
+ {
+  "q": "Hostel: Part III is the first film in the series to be neither written nor directed by a director born in which year ?",
+  "should find": "Eli Roth",
+  "the small Qwen": "Michael D. Weiss birth year",
+  "the practised Qwen": "Eli Roth"
+ },
+ {
+  "q": "The song \"Medicine\" by The 1975 appears in a film directed by what Danish filmmaker?",
+  "should find": "Drive (2011 film)",
+  "the small Qwen": "Danish filmmaker director",
+  "the practised Qwen": "Drive"
+ },
+ {
+  "q": "What date was the person born that Samuel Flores Borrego was the right hand man of?",
+  "should find": "Jorge Eduardo Costilla Sánchez",
+  "the small Qwen": "Jorge Eduardo Costilla Sánchez owner of drug cartels",
+  "the practised Qwen": "Jorge Eduardo Costilla Sánchez"
+ },
+ {
+  "q": "Who stars in the title role of a Netflix show co-created by Robert Carlock?",
+  "should find": "Unbreakable Kimmy Schmidt",
+  "the small Qwen": "Robert Carlock Netflix show co-creator",
+  "the practised Qwen": "Unbreakable Kimmy Schmidt"
+ },
+ {
+  "q": "What position did the former Major League Baseball player play who worked on the same broadcast team as Kim Kelch?",
+  "should find": "Sean Casey (baseball)",
+  "the small Qwen": "Bradley University graduate",
+  "the practised Qwen": "Thom Brennaman"
+ },
+ {
+  "q": "Alexander Young, also known as George Alexander, is the uncle to which Scottish musician who replaced Malcolm Young in the band AC/DC in 2014?",
+  "should find": "Stevie Young",
+  "the small Qwen": "AC/DC replacement",
+  "the practised Qwen": "Stephen Young"
+ },
+ {
+  "q": "Who directed the film in which Catherine Ann \"Kate\" Bosworth made her debut?",
+  "should find": "The Horse Whisperer (film)",
+  "the small Qwen": "Kate Bosworth film director",
+  "the practised Qwen": "The Horse Whisperer"
+ },
+ {
+  "q": "Charice is the first international studio album of a singer who rose to popularity through what?",
+  "should find": "Jake Zyrus",
+  "the small Qwen": "Filipino singer rise to popularity through",
+  "the practised Qwen": "Jake Zyrus"
+ },
+ {
+  "q": "Riom Trial was headed by the French general who reached what distinction?",
+  "should find": "Philippe Pétain",
+  "the small Qwen": "Marshal Philippe Pétain head of Riom Trial",
+  "the practised Qwen": "Philippe Pétain"
+ },
+ {
+  "q": "Dr. Saleha Mahmood Abedin's daughter was born in what year ?",
+  "should find": "Huma Abedin",
+  "the small Qwen": "Dr. Saleha Mahmood Abedin daughter year of birth",
+  "the practised Qwen": "Hillary Clinton aide Huma Abedin, Huma Abedin"
+ },
+ {
+  "q": "What was the rank of the leader of the army defeated by West Saxon forces?",
+  "should find": "Ubba",
+  "the small Qwen": "Viking army defeated by West Saxons",
+  "the practised Qwen": "Ubba, Ubba, brother of the Viking chiefs Ivar the Boneless and Halfdan Ragnarsson"
+ },
+ {
+  "q": "The composer of the album \"Nightbook\" received his training at what school?",
+  "should find": "Ludovico Einaudi",
+  "the small Qwen": "Ludovico Einaudi school",
+  "the practised Qwen": "Ludovico Einaudi"
+ },
+ {
+  "q": "Co-Dependents' Day is an episode of a tv show season which began when?",
+  "should find": "The Simpsons (season 15)",
+  "the small Qwen": "Fox television season",
+  "the practised Qwen": "The Simpsons"
+ },
+ {
+  "q": "In what year was the university where Sergei Aleksandrovich Tokarev was a professor founded?",
+  "should find": "Moscow State University",
+  "the small Qwen": "Moscow State University founded in year",
+  "the practised Qwen": "Moscow State University"
+ },
+ {
+  "q": "When was the English rock band formed that's first recording remained unreleased for three years?",
+  "should find": "Motörhead",
+  "the small Qwen": "Motörhead first recording date",
+  "the practised Qwen": "Motörhead"
+ },
+ {
+  "q": "What is the nickname of the city where Darling's Waterfront Pavilion is located?",
+  "should find": "Bangor, Maine",
+  "the small Qwen": "Bangor, Maine city nickname",
+  "the practised Qwen": "Bangor, Maine"
+ },
+ {
+  "q": "Where was the NBA Draft held in which Harrison Bryce Jordan Barnes was selected by the Golden State Warriors in the first round of the draft with the seventh overall pick?",
+  "should find": "2012 NBA draft",
+  "the small Qwen": "Golden State Warriors draft Pick",
+  "the practised Qwen": "2012 NBA draft"
+ },
+ {
+  "q": "What kind of song did Alexander Grant produce for Eminem?",
+  "should find": "Love the Way You Lie",
+  "the small Qwen": "Eminem song produced",
+  "the practised Qwen": "Love the Way You Lie"
+ },
+ {
+  "q": "Mamie Gummer played the role of Nancy Crozier on the TV series airing on what network?",
+  "should find": "The Good Wife",
+  "the small Qwen": "The Good Wife network",
+  "the practised Qwen": "The Good Wife"
+ },
+ {
+  "q": "Where are the main administrative offices of the institute located where K. S. Babu earned his PhD in 1986?",
+  "should find": "University of Hawaii",
+  "the small Qwen": "Oklahoma State University location",
+  "the practised Qwen": "University of Hawaii"
+ },
+ {
+  "q": "Who manufactured the scooter upon which the Bajaj Priya was based off of?",
+  "should find": "Vespa",
+  "the small Qwen": "Bajaj Auto Limited manufacturer of scooter",
+  "the practised Qwen": "Vespa 150, Vespa"
+ },
+ {
+  "q": "Who was the probably maternal grandfather of Edmund II?",
+  "should find": "Ælfgifu of York",
+  "the small Qwen": "Ælfgifu of York mother",
+  "the practised Qwen": "Ælfgifu of York, Æthelred the Unready"
+ },
+ {
+  "q": "How many Major League Baseball teams usually attend the meeting where the John H. Johnson President's Award is awarded?",
+  "should find": "Winter Meetings",
+  "the small Qwen": "John H. Johnson president's award annual date",
+  "the practised Qwen": "Winter Meetings"
+ },
+ {
+  "q": "In what movie did the male star of a movie about a widowed 37-year-old woman also star in in the year 1993?",
+  "should find": "Nicolas Cage",
+  "the small Qwen": "Vincent Gardenia movie year 1993",
+  "the practised Qwen": "Danny Aiello"
+ },
+ {
+  "q": "The fictional private detective that appears in \"The Adventure of the Seven Clocks\" what written by whom?",
+  "should find": "Sherlock Holmes",
+  "the small Qwen": "John Dickson Carr writer of \"The Adventure of the Seven Clocks\"",
+  "the practised Qwen": "Sherlock Holmes"
+ },
+ {
+  "q": "What airline was a monopoly with a hub at Sheremetyevo International Airport?",
+  "should find": "Aeroflot",
+  "the small Qwen": "Aeroflot hub airport",
+  "the practised Qwen": "Aeroflot"
+ },
+ {
+  "q": "Which professional footballer played for Kadji Sports Academy as a youth and went on to be the most decorated African player of all time?",
+  "should find": "Samuel Eto'o",
+  "the small Qwen": "Cameroon national football team captain",
+  "the practised Qwen": "Samuel Eto'o"
+ },
+ {
+  "q": "The rifle cartridge created by the Swedish was also shared by which other nation?",
+  "should find": "6.5×55mm",
+  "the small Qwen": "Sweden country",
+  "the practised Qwen": "6.5×55mm"
+ },
+ {
+  "q": "How many cards can a player choose from to be part of their hand in the card game that was the culmination game of the United States Poker Championship?",
+  "should find": "Texas hold 'em",
+  "the small Qwen": "USPC poker handcards number",
+  "the practised Qwen": "no-limit Texas hold 'em"
+ },
+ {
+  "q": "In which year was the choreographer for \"Best Foot Forward\" born?",
+  "should find": "Gene Kelly",
+  "the small Qwen": "Gene Kelly choreographer year of birth",
+  "the practised Qwen": "Gene Kelly"
+ },
+ {
+  "q": "A pakistani photogropher was the personal photographer of a Pakistani politician who served as Prime Minister of Pakistan from 1973 to 1977,and who also served in what political office prior to that?",
+  "should find": "Zulfikar Ali Bhutto",
+  "the small Qwen": "Prime Minister of Pakistan political office",
+  "the practised Qwen": "Zulfikar Ali Bhutto"
+ },
+ {
+  "q": "In 1967, there were how many active members in the organization whose first Grand Wizard was convicted for the 1966 murder of Vernon Dahmer?",
+  "should find": "White Knights of the Ku Klux Klan",
+  "the small Qwen": "Vernon Dahmer death date",
+  "the practised Qwen": "White Knights of the Ku Klux Klan"
+ },
+ {
+  "q": "During the 2012-13 Blackppol F.C. season, their top scorer was what English professional footballer who plays as wither an attacking midfielder, winger, or forward for Premier League club Huddersfield Town?",
+  "should find": "Tom Ince",
+  "the small Qwen": "English professional footballer who plays as wither an attacking midfielder, winger, or forward for Huddersfield Town",
+  "the practised Qwen": "Tom Ince"
+ },
+ {
+  "q": "Lost in Time includes the theme song for a French/Japanese anime series that was created by who?",
+  "should find": "Ōban Star-Racers",
+  "the small Qwen": "\"Ōban Star-Racers\" anime creator",
+  "the practised Qwen": "Oban Star-Racers, Œban Star-Racers"
+ },
+ {
+  "q": "The music magazine launched by Rob Stone and Jon Cohen that interviewed CupcakKe about her album Audacious in September was the first print publication to be released where?",
+  "should find": "The Fader",
+  "the small Qwen": "The Fader magazine location",
+  "the practised Qwen": "The Fader"
+ },
+ {
+  "q": "How long is the tidal estuary in which Branford is a shoreline town?",
+  "should find": "Long Island Sound",
+  "the small Qwen": "Long Island Sound length",
+  "the practised Qwen": "Long Island Sound"
+ },
+ {
+  "q": "What was the birthdate of the actor who starred in the movie Voodoo?",
+  "should find": "Corey Feldman",
+  "the small Qwen": "Corey Feldman birth date",
+  "the practised Qwen": "Corey Feldman"
+ },
+ {
+  "q": "Ferrari 360 was replaced by the sports car that debuted at what event?",
+  "should find": "Ferrari F430",
+  "the small Qwen": "Ferrari F430 debut event",
+  "the practised Qwen": "Ferrari F430"
+ },
+ {
+  "q": "Where did the punter for the Dallas Cowboys in the 1980s play college football?",
+  "should find": "Danny White",
+  "the small Qwen": "Dallas Cowboys team mascot",
+  "the practised Qwen": "Danny White"
+ },
+ {
+  "q": "What was the most famous post of the man who commanded American and French troops against German positions during the Battle of Saint-Mihiel?",
+  "should find": "John J. Pershing",
+  "the small Qwen": "American and French troops against German positions",
+  "the practised Qwen": "John J. Pershing"
+ },
+ {
+  "q": "Carl von Donop was a colonel of which German auxiliaries?",
+  "should find": "Hessian (soldier)",
+  "the small Qwen": "Count Carl Emil Ulrich von Donop colonel of German auxiliaries",
+  "the practised Qwen": "Hessian"
+ },
+ {
+  "q": "How did the name of Peter Gifford's rock band (1980-1987) come to be chosen?",
+  "should find": "Midnight Oil",
+  "the small Qwen": "Midnight Oil name choice",
+  "the practised Qwen": "Midnight Oil"
+ },
+ {
+  "q": "Which university Founded as a college in 1881 is Janet Beer the Vice-Chancellor of",
+  "should find": "University of Liverpool",
+  "the small Qwen": "University of Liverpool founded date",
+  "the practised Qwen": "Oxford Brookes University, University of Liverpool"
+ },
+ {
+  "q": "Who directed the film that Mads Mikkelsen won the award for Best Actor for his performance in at the 58th Bodil Awards?",
+  "should find": "Pusher II",
+  "the small Qwen": "Mads Mikkelsen actor Bodil Awards",
+  "the practised Qwen": "Pusher II"
+ },
+ {
+  "q": "Who designed the hotel that held the IFBB professional bodybuilding competition in September 1991?",
+  "should find": "Walt Disney World Dolphin",
+  "the small Qwen": "Walt Disney World Dolphin Hotel location",
+  "the practised Qwen": "Walt Disney World Dolphin Hotel"
+ },
+ {
+  "q": "A Therapy was written and directed by what French-Polish film director who was born in Paris?",
+  "should find": "Roman Polanski",
+  "the small Qwen": "Roman Polanski French-Polish film director",
+  "the practised Qwen": "Roman Polanski"
+ },
+ {
+  "q": "How many miles does the train, which passes through the Amtrak Jacksonville station and shares the track with the Silver Meteor, run?",
+  "should find": "Silver Star (Amtrak train)",
+  "the small Qwen": "Jacksonville station distance",
+  "the practised Qwen": "Silver Star"
+ },
+ {
+  "q": "In what year was the writer of \"The Bet\" born?",
+  "should find": "Gavin O'Connor (director)",
+  "the small Qwen": "Ted Demme year of birth",
+  "the practised Qwen": "Gavin O'Connor"
+ },
+ {
+  "q": "How many Academy Awards did the film, in which Jimmy Bryant provided the singing voice for the character Tony, win ?",
+  "should find": "West Side Story (film)",
+  "the small Qwen": "Richard Beymer actor in movie",
+  "the practised Qwen": "West Side Story"
+ },
+ {
+  "q": "Over how many centuries were the \"dwelling place of the dead\" built?",
+  "should find": "Montezuma Castle National Monument",
+  "the small Qwen": "Navajo tribe member",
+  "the practised Qwen": "Montezuma Castle National Monument, Yavapai Indians"
+ },
+ {
+  "q": "In what city is the company that Fastjet Tanzania was originally founded as a part of prior to rebranding based?",
+  "should find": "Fly540",
+  "the small Qwen": "Fastjet Tanzania city",
+  "the practised Qwen": "Fly540"
+ },
+ {
+  "q": "How many total staff (including part-time, flexible, and fixed contract staff) does the broadcaster, who released HyperNormalisation, employ?",
+  "should find": "BBC",
+  "the small Qwen": "BBC staff number",
+  "the practised Qwen": "BBC, BBC iPlayer"
+ },
+ {
+  "q": "Jared Has Aides was about the spokesperson for which company?",
+  "should find": "Jared Fogle",
+  "the small Qwen": "Jared Fogle show company",
+  "the practised Qwen": "Jared Fogle"
+ },
+ {
+  "q": "What is the middle name of the Silicon Valley entrepreneur disussed in the non-fiction book The Unwinding?",
+  "should find": "Peter Thiel",
+  "the small Qwen": "Peter Thiel entrepreneur",
+  "the practised Qwen": "Peter Thiel"
+ },
+ {
+  "q": "What role in the TV show \"Death in Paradise\" was played by the man who performed with Alexander Armstrong in the podcast \"Timeghost\"?",
+  "should find": "Ben Miller",
+  "the small Qwen": "Alexander Armstrong performer in podcast",
+  "the practised Qwen": "Ben Miller"
+ },
+ {
+  "q": "Which Russian professional ice hockey player, known as the Magic Man, was the final recipient of the NHL Plus-Minus Award?",
+  "should find": "Pavel Datsyuk",
+  "the small Qwen": "NHL Plus-Minus Award recipient",
+  "the practised Qwen": "Pavel Datsyuk"
+ },
+ {
+  "q": "Is the Pakistan fast bowler who joined the Kent County Cricket Club in June, 2011 a left-hand or right-hand batsmans?",
+  "should find": "Wahab Riaz",
+  "the small Qwen": "Pakistan cricket team captain",
+  "the practised Qwen": "Wahab Riaz"
+ },
+ {
+  "q": "What Province in Sicily, founded in the eighth century B.C., was the birthplace of the famous historical mathematician Archimedes?",
+  "should find": "Province of Syracuse",
+  "the small Qwen": "Syracuse birthplace province",
+  "the practised Qwen": "Syracuse"
+ },
+ {
+  "q": "What position did the current Leader of Fine Gael hold from 2016 until 2017?",
+  "should find": "Leo Varadkar",
+  "the small Qwen": "Fine Gael leader position",
+  "the practised Qwen": "Leo Varadkar, Enda Kenny"
+ },
+ {
+  "q": "Who wrote the book that inspired the name of the CD/DVD \"Here at the End of All Things\"?",
+  "should find": "The Return of the King",
+  "the small Qwen": "The Number Twelve Looks Like You author",
+  "the practised Qwen": "The Lord of the Rings: The Return of the King, The Lord of the Rings"
+ },
+ {
+  "q": "What type of diet does the author of Eat to Live: The Amazing Nutrient-Rich Program for Fast and Sustained Weight Loss advocate?",
+  "should find": "Joel Fuhrman",
+  "the small Qwen": "Dr. Joel Fuhrman diet type",
+  "the practised Qwen": "Joel Fuhrman"
+ },
+ {
+  "q": "A writer for The Kenyon Review won a Pulitzer Prize in what year?",
+  "should find": "Robert Penn Warren",
+  "the small Qwen": "Pulitzer Prize year",
+  "the practised Qwen": "Peter Taylor, Mark Van Doren, Dylan Thomas"
+ },
+ {
+  "q": "What is the start date of this tour that was the third concert tour by an American singer-songwriter and was completed in support of the album Red?",
+  "should find": "The Red Tour",
+  "the small Qwen": "Taylor Swift tour dates",
+  "the practised Qwen": "The Red Tour"
+ },
+ {
+  "q": "How many employees does the company that unveiled a deal to acquire IGATE have?",
+  "should find": "Capgemini",
+  "the small Qwen": "IGATE employee count",
+  "the practised Qwen": "Capgemini"
+ },
+ {
+  "q": "For which University did the quarterback featured on the cover of Madden NFL 06 play basketball ?",
+  "should find": "Donovan McNabb",
+  "the small Qwen": "Donovan McNabb university",
+  "the practised Qwen": "Donovan McNabb"
+ },
+ {
+  "q": "Until when did this region exist as an organized incorporated territory of the United States, for which Samuel Thurston served as its first delegate?",
+  "should find": "Oregon Territory",
+  "the small Qwen": "Oregon Territory first delegate",
+  "the practised Qwen": "Oregon Territory"
+ },
+ {
+  "q": "Killing You is a song by a band that consists of lead vocalist Danny Worsnop, guitarists Ben Bruce and Cameron Liddell, drummer James Cassells and what bassist?",
+  "should find": "Asking Alexandria",
+  "the small Qwen": "English metalcore band bassist",
+  "the practised Qwen": "Asking Alexandria"
+ },
+ {
+  "q": "In the 1962 German Grand Prix, a racer came second. What did this racer found?",
+  "should find": "John Surtees",
+  "the small Qwen": "Brm driver second place",
+  "the practised Qwen": "John Surtees"
+ },
+ {
+  "q": "Who is the album \"Look What You Made Me Do\" is on being released through?",
+  "should find": "Reputation (Taylor Swift album)",
+  "the small Qwen": "Taylor Swift release date",
+  "the practised Qwen": "Reputation"
+ },
+ {
+  "q": "Harry Emerson Fosdick was called to serve as pastor at a church that opened its doors on what date?",
+  "should find": "Riverside Church",
+  "the small Qwen": "First Presbyterian Church in Manhattan's West Village date",
+  "the practised Qwen": "Riverside Church"
+ },
+ {
+  "q": "The teaching method that Maggie Gripenberg was the first to introduce to Finland is used to teach what?",
+  "should find": "Dalcroze Eurhythmics",
+  "the small Qwen": "Dalcroze Eurhythmics taught what",
+  "the practised Qwen": "Dalcroze Eurhythmics"
+ },
+ {
+  "q": "This One's for the Children had lead vocals by the singer and songwriter of what nationality?",
+  "should find": "Donnie Wahlberg",
+  "the small Qwen": "New Kids on the Block nationality",
+  "the practised Qwen": "Jordan Knight, Donnie Wahlberg"
+ },
+ {
+  "q": "Which guitarist that played on the LP Street Survivors and was a member of an American Southern Rock band from May 1976 until his death Oct 1977?",
+  "should find": "Steve Gaines",
+  "the small Qwen": "Steve Gaines guitarist",
+  "the practised Qwen": "Lynyrd Skynyrd"
+ },
+ {
+  "q": "What is the estimated population of the city in which the suburb of Beaumont is located ?",
+  "should find": "City of Burnside",
+  "the small Qwen": "Adelaide suburb population estimate",
+  "the practised Qwen": "City of Burnside"
+ },
+ {
+  "q": "James Spedding was chiefly known as the editor of the works of an author who served both as Attorney General and as what?",
+  "should find": "Francis Bacon",
+  "the small Qwen": "Francis Bacon author",
+  "the practised Qwen": "Francis Bacon"
+ },
+ {
+  "q": "The Airport located next to the A13 handled how many passengers in 2016 ?",
+  "should find": "Rotterdam The Hague Airport",
+  "the small Qwen": "number of passengers handled by airport in 2016",
+  "the practised Qwen": "Rotterdam The Hague Airport"
+ },
+ {
+  "q": "Who were the guns stolen from the HMS ship \"Marlin\" originally produced for?",
+  "should find": "Vickers machine gun",
+  "the small Qwen": "HMS Marlin gun stolen",
+  "the practised Qwen": "Vickers machine guns, Vickers machine gun"
+ },
+ {
+  "q": "The 2006 NCAA Wrestling Championships crowned Jake Rosholt and another athlete known for powerful punches from what hand?",
+  "should find": "Johny Hendricks",
+  "the small Qwen": "Jake Rosholt punch hand",
+  "the practised Qwen": "Johny Hendricks"
+ },
+ {
+  "q": "Who was one of the stars who played the two oldest children in a TV series which had a 2010 movie based on it?",
+  "should find": "Life with Derek",
+  "the small Qwen": "Derek McDonald star",
+  "the practised Qwen": "Life with Derek"
+ },
+ {
+  "q": "When was the game, in which Drew Gehling voices Gord, released for PlayStation 2?",
+  "should find": "Bully (video game)",
+  "the small Qwen": "2006 video game Bully release date",
+  "the practised Qwen": "Bully"
+ },
+ {
+  "q": "What is the genre of the 1991 film that featured the song \"Breakin' the Rules\" ?",
+  "should find": "Until the End of the World",
+  "the small Qwen": "Wim Wenders soundtrack genre",
+  "the practised Qwen": "Until the End of the World"
+ },
+ {
+  "q": "In what year was the drummer from the album \"Angel of Retribution\" born?",
+  "should find": "Scott Travis",
+  "the small Qwen": "Rob Halford album release date",
+  "the practised Qwen": "Scott Travis"
+ },
+ {
+  "q": "Which publisher released the prequel to the 2012 novel Boneland in 1960?",
+  "should find": "The Weirdstone of Brisingamen",
+  "the small Qwen": "Alan Garner publisher",
+  "the practised Qwen": "The Weirdstone of Brisingamen"
+ },
+ {
+  "q": "A Big Daddy is a fictional character in a series that has sold more than how many copies?",
+  "should find": "BioShock (series)",
+  "the small Qwen": "BioShock video game sales",
+  "the practised Qwen": "BioShock"
+ },
+ {
+  "q": "AnnoZero had a collaborator who is a member of which ancient aristocratic house?",
+  "should find": "Beatrice Borromeo",
+  "the small Qwen": "Beatrice Borromeo member of ancient aristocratic house",
+  "the practised Qwen": "Beatrice Borromeo"
+ },
+ {
+  "q": "How did the chairman of the Luthuanian Union of Actors discribe the star of the film Redirected?",
+  "should find": "Vytautas Šapranauskas",
+  "the small Qwen": "Redirected director",
+  "the practised Qwen": "Vytautas Šapranauskas, Vinnie Jones"
+ },
+ {
+  "q": "When was the American singer-songwriter born who recorded “Spirit In The Sky”?",
+  "should find": "Norman Greenbaum",
+  "the small Qwen": "Norman Greenbaum producer",
+  "the practised Qwen": "Norman Greenbaum"
+ },
+ {
+  "q": "To where did the war criminal who is the fictional defendant in the film After the Truth flee in real life ?",
+  "should find": "Josef Mengele",
+  "the small Qwen": "Dr. Josef Mengele's place of death",
+  "the practised Qwen": "Josef Mengele"
+ },
+ {
+  "q": "What bird of prey can be found around Brackendale?",
+  "should find": "Bald eagle",
+  "the small Qwen": "Bald eagle habitat",
+  "the practised Qwen": "Bald eagle"
+ },
+ {
+  "q": "Theme Park Inc is a video game that created what sequel in North America in 1999?",
+  "should find": "Theme Park World",
+  "the small Qwen": "Theme Park Inc sequel 1999",
+  "the practised Qwen": "Theme Park World"
+ },
+ {
+  "q": "What was the nationality and profession of the person responsible for the concept of a dimensionless number in physics and engineering?",
+  "should find": "Joseph Fourier",
+  "the small Qwen": "Joseph Fourier inventor",
+  "the practised Qwen": "Joseph Fourier"
+ },
+ {
+  "q": "Grimsby Minster is located in which English Province?",
+  "should find": "Diocese of Lincoln",
+  "the small Qwen": "North East Lincolnshire province",
+  "the practised Qwen": "North East Lincolnshire, Church of England"
+ },
+ {
+  "q": "What is the nationality of the most praised player in the 2002–03 Olympique de Marseille season?",
+  "should find": "Daniel Van Buyten",
+  "the small Qwen": "Didier Drogba nationality",
+  "the practised Qwen": "Daniel Van Buyten"
+ },
+ {
+  "q": "What is the home town of a woman who guest-starred on Thug Mentality 1999?",
+  "should find": "Gangsta Boo",
+  "the small Qwen": "Thug Mentality 1999 home town",
+  "the practised Qwen": "Mariah Carey"
+ },
+ {
+  "q": "The pilot and author of Highest Duty: My Search for What Really Matters was hired by which news station in 2011?",
+  "should find": "Chesley Sullenberger",
+  "the small Qwen": "Jeffrey Zaslow news station hire date",
+  "the practised Qwen": "Chesley Sullenberger, Jeffrey Zaslow"
+ },
+ {
+  "q": "Nostie lies a short distance from one of Scotland's popular tourist attractions a small tidal island dominated by a picturesque castle that frequently apperas in what?",
+  "should find": "Eilean Donan",
+  "the small Qwen": "Eilean Donan Castle location",
+  "the practised Qwen": "Eilean Donan Castle"
+ },
+ {
+  "q": "The brother of Ferdinand Alfred Friedrich Jodl served as what position in World War II?",
+  "should find": "Alfred Jodl",
+  "the small Qwen": "Alfred Jodl position in war",
+  "the practised Qwen": "Alfred Jodl, Alfred Jodl, Chief of the Operations Staff of the OKW"
+ },
+ {
+  "q": "What did the NBA player who visited Tlacote el Bajo win during his rookie season?",
+  "should find": "Magic Johnson",
+  "the small Qwen": "Magic Johnson rookie season win",
+  "the practised Qwen": "Magic Johnson"
+ },
+ {
+  "q": "The Soul of a Butterfly is an autobiography of a professional boxer that was born in what year?",
+  "should find": "Muhammad Ali",
+  "the small Qwen": "Muhammad Ali birth year",
+  "the practised Qwen": "Cassius Marcellus Clay Jr., Muhammad Ali"
+ },
+ {
+  "q": "Ellie Goulding worked with what other writers on her third studio album, Delirium?",
+  "should find": "On My Mind (Ellie Goulding song)",
+  "the small Qwen": "Ellie Goulding writer",
+  "the practised Qwen": "Ellie Goulding"
+ },
+ {
+  "q": "What is the name of the largest shipping facility in the Northeastern United States, where the Boston Red Socks play?",
+  "should find": "Boston Harbor",
+  "the small Qwen": "Boston Red Sox stadium location",
+  "the practised Qwen": "Fort Point Channel"
+ },
+ {
+  "q": "What was the given name of the singer who is most closely associated with The Dakotas ?",
+  "should find": "Billy J. Kramer",
+  "the small Qwen": "Billy J. Kramer name",
+  "the practised Qwen": "Billy J. Kramer"
+ },
+ {
+  "q": "What is the official English name of the country in which Ain Timguenai is located?",
+  "should find": "Morocco",
+  "the small Qwen": "Sefrou province official english name",
+  "the practised Qwen": "Morocco"
+ },
+ {
+  "q": "In what city did the 1959 William & Mary Indians football team lose against the #13 Naval Academy?",
+  "should find": "Navy–Marine Corps Memorial Stadium",
+  "the small Qwen": "Navy–Marine Corps Memorial Stadium location",
+  "the practised Qwen": "Naval Academy"
+ },
+ {
+  "q": "What is the English translation of the social group which Baran Khan Kudezai was a part of?",
+  "should find": "Loya jirga",
+  "the small Qwen": "Malak Baran Khan Kudezai tribe name",
+  "the practised Qwen": "Marmakhel Tribe"
+ },
+ {
+  "q": "What is the population of the town that gets it's water supply from Canobie Lake?",
+  "should find": "Salem, New Hampshire",
+  "the small Qwen": "Salem, New Hampshire population",
+  "the practised Qwen": "Salem, New Hampshire"
+ },
+ {
+  "q": "On what street was the hotel located where the fire happened that ranked one above the MGM Grand fire in severity?",
+  "should find": "Winecoff Hotel fire",
+  "the small Qwen": "MGM Grand hotel location",
+  "the practised Qwen": "Bally's Las Vegas"
+ },
+ {
+  "q": "John Stark Regional High School serves the community in which New Hampshire county?",
+  "should find": "Henniker, New Hampshire",
+  "the small Qwen": "New Hampshire county",
+  "the practised Qwen": "Henniker, New Hampshire, Weare, New Hampshire"
+ },
+ {
+  "q": "What Dances with the Wolves star had a role in Powwow Highway?",
+  "should find": "Wes Studi",
+  "the small Qwen": "David Seals actor role in Powwow Highway",
+  "the practised Qwen": "Wes Studi, Graham Greene"
+ },
+ {
+  "q": "The nightclub Playboy Club was located at this hotel and casino located near the Las Vegas Strip that has how many rooms?",
+  "should find": "Palms Casino Resort",
+  "the small Qwen": "Fantasy Tower hotel casino location",
+  "the practised Qwen": "Fantasy Tower, Palms Casino Resort"
+ },
+ {
+  "q": "What actor from \"Willow\" also starred in \"The Usual Suspects\"?",
+  "should find": "Kevin Pollak",
+  "the small Qwen": "Stephen Baldwin actor",
+  "the practised Qwen": "Benicio del Toro, Kevin Pollak, Christopher McQuarrie"
+ },
+ {
+  "q": "When was the duo formed who's English language song is the \"Freaky Like Me\"?",
+  "should find": "Madcon",
+  "the small Qwen": "Norwegian song formed",
+  "the practised Qwen": "Madcon"
+ },
+ {
+  "q": "Which ground force of the Austro-Hungarian Dual Monarchy did Jan Romer joined",
+  "should find": "Austro-Hungarian Army",
+  "the small Qwen": "Polish army ground force",
+  "the practised Qwen": "Austro-Hungarian Army"
+ },
+ {
+  "q": "Jacques Coghen is a direct ancestor to the spouse of which Belgian Queen?",
+  "should find": "Philippe of Belgium",
+  "the small Qwen": "Philippe of Belgium spouse",
+  "the practised Qwen": "Philippe of Belgium"
+ },
+ {
+  "q": "The Luther seal was designed for the professor of theology of what nationalty at the behest of John Frederick of Saxony?",
+  "should find": "Martin Luther",
+  "the small Qwen": "John Frederick of Saxony nationality",
+  "the practised Qwen": "Martin Luther"
+ },
+ {
+  "q": "What city is home to the private research university Jung Seul-ki swam for?",
+  "should find": "Yonsei University",
+  "the small Qwen": "Yonsei University location",
+  "the practised Qwen": "Yonsei University"
+ },
+ {
+  "q": "During the 2004-05 Atlanta Hawks season, the team acquired a former professional basketball player, who is the current head coach of what team?",
+  "should find": "Tyronn Lue",
+  "the small Qwen": "Mike Woodson head coach team",
+  "the practised Qwen": "Tyronn Lue"
+ },
+ {
+  "q": "Shadi Attieh is often referred to as the Lebanese version of a footballer who plays for what Major League Soccer team?",
+  "should find": "Ashley Cole",
+  "the small Qwen": "Lebanese soccer team",
+  "the practised Qwen": "Ashley Cole"
+ },
+ {
+  "q": "In 135 BC, a second campaign was sent to intervene in a war between Minyue and another ancient kingdom established at the collapse of whom?",
+  "should find": "Nanyue",
+  "the small Qwen": "Han empire collapse",
+  "the practised Qwen": "Nanyue"
+ },
+ {
+  "q": "Dan Balan co-wrote the song from what T.I. album?",
+  "should find": "Live Your Life (T.I. song)",
+  "the small Qwen": "T.I. song co-writer",
+  "the practised Qwen": "Live Your Life"
+ },
+ {
+  "q": "Is It Just Me? was a single by the English rock band from what Suffolk city?",
+  "should find": "The Darkness (band)",
+  "the small Qwen": "Suffolk city where The Darkness is from",
+  "the practised Qwen": "The Darkness"
+ },
+ {
+  "q": "What year was the player the Los Angeles Clippers aquired from the Atlanta Hawks born?",
+  "should find": "Doc Rivers",
+  "the small Qwen": "Doc Rivers born year",
+  "the practised Qwen": "Doc Rivers"
+ },
+ {
+  "q": "What year was the bank famously opposed by Brendan Bracken for co-operation with Adolf Hitler originally established?",
+  "should find": "Bank of England",
+  "the small Qwen": "Bank of England co-operation with Adolf Hitler founded",
+  "the practised Qwen": "Bank of England"
+ },
+ {
+  "q": "What award won by only twelve people has a man who Ted Kooshian has performed with won?",
+  "should find": "Marvin Hamlisch",
+  "the small Qwen": "Ted Kooshian performance with whom",
+  "the practised Qwen": "Chuck Berry"
+ },
+ {
+  "q": "In what year was the American country rock band who's number one song was done as a cover on the album \"What If?\" founded?",
+  "should find": "Nitty Gritty Dirt Band",
+  "the small Qwen": "Emerson Drive founding year",
+  "the practised Qwen": "Nitty Gritty Dirt Band"
+ },
+ {
+  "q": "Ho Iat Seng is a member of a legislative assembly that has how many members ?",
+  "should find": "Legislative Assembly of Macau",
+  "the small Qwen": "Legislative Assembly of Macau number of members",
+  "the practised Qwen": "Legislative Assembly of Macau"
+ },
+ {
+  "q": "How many operas are among the artist who composed The Prelude for Clarinet in B-flat major best known works?",
+  "should find": "Krzysztof Penderecki",
+  "the small Qwen": "Krzysztof Penderecki opera number",
+  "the practised Qwen": "Krzysztof Penderecki"
+ },
+ {
+  "q": "The Walkley Heights suburb is located on land that was the home of a prison built in what year?",
+  "should find": "Yatala Labour Prison",
+  "the small Qwen": "Yatala Labour Prison home location year",
+  "the practised Qwen": "Yatala Labour Prison"
+ },
+ {
+  "q": "What is the translation of the name of the river on which Widnes is located ?",
+  "should find": "River Mersey",
+  "the small Qwen": "Widnes river name",
+  "the practised Qwen": "River Mersey"
+ },
+ {
+  "q": "Which sports station was the host of The Late Show, prior to Damien Fahey, an anchor for?",
+  "should find": "Craig Kilborn",
+  "the small Qwen": "The Late Show host prior to Damien Fahey",
+  "the practised Qwen": "Craig Kilborn"
+ },
+ {
+  "q": "What is the nationality of the illustrator of Chaos Marauders?",
+  "should find": "John Blanche",
+  "the small Qwen": "John Blanche illustrator of Chaos Marauders",
+  "the practised Qwen": "John Blanche"
+ },
+ {
+  "q": "What sport is featured in the film in which Kwon Yu-ri made her film debut ?",
+  "should find": "No Breathing",
+  "the small Qwen": "Girls' Generation debut movie",
+  "the practised Qwen": "No Breathing"
+ },
+ {
+  "q": "Which South African anti-apartheid archbishop was part of the actions against the ruling National Party government?",
+  "should find": "Desmond Tutu",
+  "the small Qwen": "Nelson Mandela anti-apartheid group",
+  "the practised Qwen": "Steve Biko"
+ },
+ {
+  "q": "The youngest male model ever to participate in Seoul Fashion Week stars with Park Hae-jin and Kang So-ra ina tv series that last aired on what date?",
+  "should find": "Doctor Stranger",
+  "the small Qwen": "Seoul Fashion Week date",
+  "the practised Qwen": "I Can Hear Your Voice, School 2013"
+ },
+ {
+  "q": "Where is the school that Tyler Kalinoski went to located?",
+  "should find": "Olathe East High School",
+  "the small Qwen": "Olathe East High School location",
+  "the practised Qwen": "Olathe East High School"
+ },
+ {
+  "q": "Humanzee is a hypothetical hybrid of humans with what great ape?",
+  "should find": "Chimpanzee",
+  "the small Qwen": "Ilya Ivanov attempt to breed human-chimpanzee hybrid",
+  "the practised Qwen": "Pan, chimpanzee"
+ },
+ {
+  "q": "Who starred in her final film role in the 1964 film directed by the man who also did Vera Cruz and Kiss Me Deadly?",
+  "should find": "Hush… Hush, Sweet Charlotte",
+  "the small Qwen": "Vera Cruz director",
+  "the practised Qwen": "What Ever Happened to Baby Jane?"
+ },
+ {
+  "q": "The 2000 ICC KnockOut Trophy was the debut of a Jamaican cricketer who is a right-handed what?",
+  "should find": "Marlon Samuels",
+  "the small Qwen": "Zaheer Khan right handed",
+  "the practised Qwen": "Yuvraj Singh, Zaheer Khan"
+ },
+ {
+  "q": "The was the album with the song Unbelievable by American rapper The Notorious B.I.G released?",
+  "should find": "Ready to Die",
+  "the small Qwen": "Ready to die album Unbelievable",
+  "the practised Qwen": "Ready to Die"
+ },
+ {
+  "q": "What American composer born in 1937 pioneered minimal music?",
+  "should find": "Philip Glass",
+  "the small Qwen": "Stephen Michael Reich birth year",
+  "the practised Qwen": "Philip Glass"
+ },
+ {
+  "q": "The 2000–01 A.S. Roma season had several important signings, one of which was a player that Javier Zanetti referred to him as being what kind of player?",
+  "should find": "Walter Samuel",
+  "the small Qwen": "Gabby Batistuta player type",
+  "the practised Qwen": "Gabriel Batistuta, Gabby Batistuta"
+ },
+ {
+  "q": "What was the nickname of Judy Lewis's father?",
+  "should find": "Clark Gable",
+  "the small Qwen": "Judy Lewis parent nickname",
+  "the practised Qwen": "Clark Gable"
+ },
+ {
+  "q": "Where is the usual main ingredient of Hákarl normally found?",
+  "should find": "Greenland shark",
+  "the small Qwen": "Greenland shark location",
+  "the practised Qwen": "Somniosus microcephalus"
+ },
+ {
+  "q": "The company that Park Joo-mi made her entertainment debut as a model for has its headquarters in what building in Seoul?",
+  "should find": "Asiana Airlines",
+  "the small Qwen": "Park Joo-mi model office building in Seoul",
+  "the practised Qwen": "Asiana Airlines"
+ },
+ {
+  "q": "When was the producer of Michel'le born?",
+  "should find": "Dr. Dre",
+  "the small Qwen": "Dr. Dre producer of album",
+  "the practised Qwen": "Dr. Dre"
+ },
+ {
+  "q": "Jim Betts ran against the first American to orbit what?",
+  "should find": "John Glenn",
+  "the small Qwen": "Lieutenant Governor first American to orbit",
+  "the practised Qwen": "John Glenn"
+ },
+ {
+  "q": "How big is the campus of the University that Ben Bahan is a professor at ?",
+  "should find": "Gallaudet University",
+  "the small Qwen": "Gallaudet University campus size",
+  "the practised Qwen": "Gallaudet University"
+ },
+ {
+  "q": "What is the current capital of the district that Michael \"Mike\" Campbell is from?",
+  "should find": "Rhodesia",
+  "the small Qwen": "Zimbabwe district capital",
+  "the practised Qwen": "Chegutu"
+ },
+ {
+  "q": "The star of \"Under the Silver Lake\" made his debut in what film?",
+  "should find": "Andrew Garfield",
+  "the small Qwen": "Andrew Garfield actor debut film",
+  "the practised Qwen": "Andrew Garfield"
+ },
+ {
+  "q": "How to Irritate People was a broadcast written by an English actor who got his start on what television program?",
+  "should find": "John Cleese",
+  "the small Qwen": "Monty Python television show",
+  "the practised Qwen": "John Cleese"
+ },
+ {
+  "q": "Mehdi Hashemi was thought to be guilty of opposition to the Iranian regime's dealings during what President's administration?",
+  "should find": "Iran–Contra affair",
+  "the small Qwen": "Iran's first president",
+  "the practised Qwen": "Iran–Contra affair"
+ },
+ {
+  "q": "Jal Pari, which translated in another language refers to which legendary creature which are sometimes associated with perilous events such as floods, storm,s shipwrecks, and drownings?",
+  "should find": "Mermaid",
+  "the small Qwen": "Atif Aslam legend",
+  "the practised Qwen": "Mermaid, mermaid"
+ },
+ {
+  "q": "Which organization has been led by the overseer of the Renewable Heat Incentive Scandal since 2003?",
+  "should find": "Arlene Foster",
+  "the small Qwen": "Arlene Foster leader of organization",
+  "the practised Qwen": "Arlene Foster"
+ },
+ {
+  "q": "Bordan Tkachuk was the CEO of a company that provides what sort of products?",
+  "should find": "Viglen",
+  "the small Qwen": "Viglen product type",
+  "the practised Qwen": "Viglen"
+ },
+ {
+  "q": "Maxeda has been owned since 2004 by which American multinational equity firm?",
+  "should find": "Kohlberg Kravis Roberts",
+  "the small Qwen": "Kohlberg Kravis Roberts American multinational equity firm",
+  "the practised Qwen": "Kohlberg Kravis Roberts"
+ },
+ {
+  "q": "In what year did the playwright who wrote \"The City Heiress\" die?",
+  "should find": "Aphra Behn",
+  "the small Qwen": "Aphra Behn died year",
+  "the practised Qwen": "Aphra Behn"
+ },
+ {
+  "q": "The major benefactor who donated money to build Archbold Gymnasium sold his oil company to whom?",
+  "should find": "John Dustin Archbold",
+  "the small Qwen": "John Dustin Archbold oil company owned by company",
+  "the practised Qwen": "John Dustin Archbold"
+ },
+ {
+  "q": "Who did an actress from The Secret of NIMH play in A Patch of Blue?",
+  "should find": "Elizabeth Hartman",
+  "the small Qwen": "Mrs. Frisby and the Rats of NIMH actress",
+  "the practised Qwen": "Elizabeth Hartman"
+ },
+ {
+  "q": "The project that Jeder Rappen zählt is inspired by began in what year?",
+  "should find": "Serious Request",
+  "the small Qwen": "Serious Request year started",
+  "the practised Qwen": "Serious Request"
+ },
+ {
+  "q": "In which movie the Stephanie Kay Panabaker was alongside with her elder sister Danielle Nicole Panabaker?",
+  "should find": "Danielle Panabaker",
+  "the small Qwen": "Danielle Panabaker sibling",
+  "the practised Qwen": "Danielle Panabaker, Nikki Westerly"
+ },
+ {
+  "q": "what city was the chapel that Princess Anne got married in located?",
+  "should find": "St James's Palace",
+  "the small Qwen": "French Chapel location",
+  "the practised Qwen": "St James's Palace, French Chapel"
+ }
+]
