@@ -1,0 +1,11 @@
+{
+ "out": "runs/rival-bge",
+ "turns": "runs/turns",
+ "model": "bge",
+ "watch": 400,
+ "steps": 800,
+ "batch": 16,
+ "lr": 2e-05,
+ "heat": 0.02,
+ "look": 200
+}

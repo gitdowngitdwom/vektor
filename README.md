@@ -51,18 +51,24 @@ So a memory is as good as the text for finding, ahead of a quick search for answ
 file, even with hiss on it or after the compression of a voice message ([the page](page/thought-page.html): listen to it). A third model can use the same tracks without practice, with
 some loss. On technical papers a line this thin loses more: names and numbers blur.
 
-**Can they ask each other?** Yes, and this is the newest part. Qwen's question goes out as a thought, about 500 numbers and not a word. SmolLM2 holds it against its memory of the text and sends back only the places that fit.
+**Can they ask each other?** Yes. Qwen's question goes out as a thought, about 500 numbers and not a word. SmolLM2 holds it against its memory of the text and sends back only the places that fit.
 Qwen, which has seen nothing else, gets 68.8% right from the signal of a fifth of the places, with 30 numbers per text piece instead of 6,144. When the words of these places come along, and 30% of them, it is 80.4%, no less than from the
 whole text (77.5%). ([The page](page/glance-page.html): pick a question, see what it asks for.) Such a thought can also go past the memories of a whole library at once: among the 715 passages of the ten papers it puts a right one first in 57 to 67%
 of the 60 questions (three versions), word search in 43%, a specialised search model (ColBERT) in 55 to 62%.
 
 **And ask again?** Yes. "The actor playing Father Gabriel Stokes was born when?" cannot be asked in one go: one text names the actor, another one has the date. Qwen's first thought goes for the name, and with what came back in front of it,
 it thinks a second time and points back at the name: "when was this one born?" Not a word goes out. Among 2,934 texts two thoughts put the one with the answer first in 57% of 300 such questions, a single thought in 23%, the strongest of
-six search methods with text in two steps in 48%. Right answers: 34%, against 15% and 29%. (Qwen's thoughts had practised on such questions, the search had not.)
+six search methods with text in two steps in 48%. Right answers: 34%, against 15% and 29%. (Qwen's thoughts had practised on such questions, the search had not. A search model that has is ahead in finding; the notebook has both.)
 
 **Does it notice when it knows enough?** Yes, after a detour. Our first attempt looked perfect and had only learned to tell two collections of questions apart by their style. It works since every question is practised behind right and wrong texts, and
-since every text introduces itself: its first words always come back as well. On 600 questions, half of which need two texts, Qwen then gets 52% right, against 41% with one thought each and 42% when it reads the three best texts of a search model. Honestly, though:
-the same ability with whole texts, found by that search model and read by Qwen, brings 57%. Qwen takes in three times as much for it.
+since every text introduces itself: its first words always come back as well. On 600 questions, half of which need two texts, Qwen then gets 52% right, against 41% with one thought each and 42% when it reads the three best texts of a search model. Two
+things made it better: names now go along as they are written, because a thought knows what a name means but not how it is spelled; and SmolLM2, which has read the texts, has a say in whether one is enough. It knows that better than Qwen does. With both it is 61.5%. It holds
+outside Wikipedia, where it had practised: in a library of 1,490 study abstracts it answers 58.6% of 215 questions by medical experts; with the right passage put before it, it would be 62.3%.
+(The same ability with whole texts, found by a search model and read by Qwen, brought 57% without these two things; the run with them, and with the same practice, is still to come.)
+
+**What is worth saying, then?** That was the best question of all, and it changed the plan: as long as one side knows everything, nothing has to be said. So we gave each model a library of its own. Qwen has read one text and needs another one from SmolLM2, which knows neither
+the question nor that text. When Qwen writes down what to look for, it names the right thing in 51% of the cases (a Qwen three times its size: 52%). But a small model knows more than it can say: a straight pointer into its inner state hits the right name in 90%.
+The question with these words finds the next text in 92%, with the search that Qwen writes in 82%. ([The page](page/language-page.html) shows both, text by text, and the 256 signs into which the two sort what they want.)
 
 **What does not work?** Several memories in one view: they mix up who has what, so each question has to go to one memory. Long texts: a memory
 fades faster than reading does, and on the ten papers of the review the bigger Qwen gets 78% from memory and 94% from the text (measured after
@@ -84,7 +90,7 @@ Qwen/Qwen2.5-1.5B-Instruct.
 
 ```bash
 pip install -r requirements.txt
-sh fetch_data.sh   # word lists, SQuAD, COVID-QA, HotpotQA and openly licensed abstracts
+sh fetch_data.sh   # word lists, SQuAD, COVID-QA, HotpotQA, BioASQ and openly licensed abstracts
 python3 -I real.py --out runs/real-sq3-fit --sender S --receiver Q --fit 1500 --wide 1,near-5,near,near+5 --routes "" --cpu
 python3 -I real.py --out runs/real-sq3 --sender S --receiver Q --maps runs/real-sq3-fit/maps.pt --train-steps 1000 --micro 1 --routes memory,sibling --float32 --sender-bf16 --free-every 1
 ```
@@ -102,7 +108,7 @@ used the Mac's GPU, one job at a time through `gpu_lock.py`.
 ## What is where
 
 - `*.py`: one script per experiment, each described in its docstring. For real text: `real.py` (maps, training, tests), `asks.py` (the exam
-  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `own.py` (the same training in one piece), `tpu_check.py`, `tpu_rounding.py` and `tpu_try.py` (what a TPU needs), `point.py` (which sentence an answer came
+  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `glance.py`, `want.py`, `second.py`, `turns.py`, `libraries.py` (asking: for places, in a library, twice, until it knows, and with divided knowledge), `names.py` and `rival.py` (against every search we could think of, also after practice), `symbols.py` (a vocabulary of their own), `own.py` (the same training in one piece), `tpu_check.py`, `tpu_rounding.py` and `tpu_try.py` (what a TPU needs), `point.py` (which sentence an answer came
   from), `page.py` (the review as a web page), `cloud.py` (rented GPUs). For the invented cards: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
   `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format

@@ -17,6 +17,9 @@ data/hotpot/*
 !data/covid/
 data/covid/*
 !data/covid/make.py
+!data/mrqa/
+data/mrqa/*
+!data/mrqa/make.py
 !data/agents/
 data/agents/*
 !data/agents/make.py

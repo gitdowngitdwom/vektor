@@ -1,0 +1,119 @@
+{
+ "questions": 400,
+ "texts": 6825,
+ "pieces per question": 16.420000076293945,
+ "ways": {
+  "the whole request": {
+   "alone": 0.785,
+   "with the words": 0.8575,
+   "among three": 0.96,
+   "among six": 0.9775,
+   "numbers": 1371
+  },
+  "the 2 pieces that say most, as vectors": {
+   "alone": 0.4175,
+   "with the words": 0.8275,
+   "among three": 0.9275,
+   "among six": 0.9525,
+   "numbers": 448
+  },
+  "the 2 pieces that say most, a symbol of 256 each": {
+   "alone": 0.0125,
+   "with the words": 0.7875,
+   "among three": 0.9225,
+   "among six": 0.945,
+   "bytes": 4
+  },
+  "the 4 pieces that say most, as vectors": {
+   "alone": 0.61,
+   "with the words": 0.845,
+   "among three": 0.9475,
+   "among six": 0.965,
+   "numbers": 576
+  },
+  "the 4 pieces that say most, a symbol of 256 each": {
+   "alone": 0.02,
+   "with the words": 0.7925,
+   "among three": 0.9175,
+   "among six": 0.95,
+   "bytes": 6
+  },
+  "the 6 pieces that say most, as vectors": {
+   "alone": 0.725,
+   "with the words": 0.8675,
+   "among three": 0.9625,
+   "among six": 0.9725,
+   "numbers": 704
+  },
+  "the 6 pieces that say most, a symbol of 256 each": {
+   "alone": 0.0175,
+   "with the words": 0.7975,
+   "among three": 0.925,
+   "among six": 0.9525,
+   "bytes": 8
+  },
+  "the 8 pieces that say most, as vectors": {
+   "alone": 0.745,
+   "with the words": 0.8725,
+   "among three": 0.965,
+   "among six": 0.98,
+   "numbers": 832
+  },
+  "the 8 pieces that say most, a symbol of 256 each": {
+   "alone": 0.03,
+   "with the words": 0.8,
+   "among three": 0.9275,
+   "among six": 0.9475,
+   "bytes": 10
+  },
+  "every piece, 1 symbol of 64": {
+   "alone": 0.0,
+   "with the words": 0.7725,
+   "among three": 0.905,
+   "among six": 0.9425,
+   "bytes": 14
+  },
+  "every piece, 1 symbol of 256": {
+   "alone": 0.0175,
+   "with the words": 0.8125,
+   "among three": 0.9275,
+   "among six": 0.95,
+   "bytes": 18
+  },
+  "every piece, 1 symbol of 1024": {
+   "alone": 0.12,
+   "with the words": 0.8125,
+   "among three": 0.93,
+   "among six": 0.9525,
+   "bytes": 23
+  },
+  "every piece, 1 symbol of 4096": {
+   "alone": 0.2975,
+   "with the words": 0.805,
+   "among three": 0.935,
+   "among six": 0.955,
+   "bytes": 28
+  },
+  "every piece, 2 symbols of 256": {
+   "alone": 0.09,
+   "with the words": 0.8125,
+   "among three": 0.925,
+   "among six": 0.9425,
+   "bytes": 35
+  },
+  "every piece, 4 symbols of 256": {
+   "alone": 0.2425,
+   "with the words": 0.835,
+   "among three": 0.925,
+   "among six": 0.945,
+   "bytes": 68
+  },
+  "every piece, 8 symbols of 256": {
+   "alone": 0.5325,
+   "with the words": 0.85,
+   "among three": 0.9425,
+   "among six": 0.9525,
+   "bytes": 133
+  }
+ }
+}

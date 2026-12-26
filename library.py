@@ -38,7 +38,8 @@ SEARCH = {   # search models: where to get them, how they pool a text's pieces, 
     "MiniLM": ("sentence-transformers/all-MiniLM-L6-v2", "mean", ""),
     "bge": ("BAAI/bge-small-en-v1.5", "first", "Represent this sentence for searching relevant passages: "),
     "Qwen3": ("Qwen/Qwen3-Embedding-0.6B", "last", "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"),
-    "ColBERT": ("colbert-ir/colbertv2.0", "each", ""), "ColBERT small": ("answerdotai/answerai-colbert-small-v1", "each", "")}
+    "ColBERT": ("colbert-ir/colbertv2.0", "each", ""), "ColBERT small": ("answerdotai/answerai-colbert-small-v1", "each", ""),
+    "practised": ("runs/rival-bge/model", "first", "Represent this sentence for searching relevant passages: ")}   # bge after rival.py: it has learned from the same questions as the thoughts
 GROUP = 20   # passages on the GPU at a time
 
 
@@ -101,18 +102,33 @@ def close(which, questions, texts, device, longest=29):
     return (out[0] @ out[1].T).numpy(), took
 
 
+class Counted:
+    """The words of many texts as they are written, counted (Okapi BM25): rare ones that a question and a text have in common speak for the text."""
+
+    def __init__(self, texts, k=1.5, b=0.75):
+        docs, where = [norm(digits(t)).split() for t in texts], {}
+        length = np.array([len(d) for d in docs])
+        for i, d in enumerate(docs):
+            for w, n in Counter(d).items():
+                where.setdefault(w, []).append((i, n))
+        self.many, self.where = len(docs), {}
+        for w, some in where.items():   # in which texts it stands, and what that is worth
+            i, f = np.array(some).T
+            self.where[w] = i, np.log(1 + (len(docs) - len(i) + 0.5) / (len(i) + 0.5)) * f * (k + 1) / (f + k * (1 - b + b * length[i] / length.mean()))
+
+    def __call__(self, questions):
+        """[questions, texts]"""
+        out = np.zeros((len(questions), self.many))
+        for i, q in enumerate(questions):
+            for w in set(norm(digits(q)).split()) & self.where.keys():
+                at, worth = self.where[w]
+                out[i, at] += worth
+        return out
+
+
 def bm25(questions, texts, k=1.5, b=0.75):
     """Okapi BM25 over the given texts [questions, texts]."""
-    docs = [norm(digits(t)).split() for t in texts]
-    count, length = [Counter(d) for d in docs], np.array([len(d) for d in docs])
-    df = Counter(w for c in count for w in c)
-    out = np.zeros((len(questions), len(texts)))
-    for i, q in enumerate(questions):
-        for w in set(norm(digits(q)).split()):
-            if w in df:
-                f = np.array([c[w] for c in count])
-                out[i] += np.log(1 + (len(docs) - df[w] + 0.5) / (df[w] + 0.5)) * f * (k + 1) / (f + k * (1 - b + b * length / length.mean()))
-    return out
+    return Counted(texts, k, b)(questions)
 
 
 def main():

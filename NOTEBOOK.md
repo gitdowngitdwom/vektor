@@ -3223,7 +3223,7 @@ fitted, and looks for their words elsewhere by itself, near a place and anywhere
 - **Two thoughts find what one cannot:** 34.7 points more than one (28.3 to 41.3).
 - **Against the best search with text the lead is smaller than it first looked.** The first comparison had word search and ColBERT's small sibling (26.3 and 28.3 points behind), and that is what went out on the afternoon of the 25th. Search models with one vector per text take a question with a whole
   text behind it much better: Qwen3-Embedding-0.6B, as large as the reader itself, is 9.3 points behind at first place (2.0 to 17.0) and level among three (-3.0, -9.7 to 4.0) and ten (+1.3, -4.3 to 7.0), bge 11.0 behind (3.3 to 18.7). In fairness the other way: Qwen's two requests have
-  practised on 5,507 questions of this kind, the search models have not.
+  practised on 5,507 questions of this kind, the search models have not. (26 December: now one has, and it is ahead; see "The rival practises, too" below.)
 - **Spelling and pointing back make 20.3 points of the step from one thought to two** (13.0 to 27.7). Pointing back worked before anything was learned for it: behind the right first text the answer's text came first in 61.2% of the practice questions right away, in 80.8% after 500 steps (without both: 51.2%
   after 3,000).
 - The first thought finds the text to start from in 71.7% (one that goes straight for the answer in 25.3%). Then the second one is right in 71.6%, otherwise in 17.6%.
@@ -3324,11 +3324,168 @@ introductions, 89.2% with them, 88.0% for the rival; the state alone 80.4 / 83.6
 | both texts, read | 98.1% | 0.287 |
 
 More signal hardly helps, a few dozen words do. The first turn asks whether a text is about what the question asks about; there the signal is as good as words. The second one asks whether this is the one whom the first text named, and that hangs on letters. A signal carries what a name means, not how it is written:
-the weakness that the requests lost with spelling is still there in what comes back. For the answer the words of the places have come along all the time. Next they will come along for judging, too.
+the weakness that the requests lost with spelling is still there in what comes back. For the answer the words of the places have come along all the time. Next they will come along for judging, too (below, "Names have to be spelled").
 
 Close to this: a small network on a model's states while it writes decides about another search (Probing-RAG, https://arxiv.org/abs/2410.13339), and LAnR (https://arxiv.org/abs/2604.17866) has a head that says stop once all texts are there; both within one model, with text coming back. HALT (https://arxiv.org/abs/2608.02009) checks claim by claim
 with a second model. Adaptive-RAG (https://arxiv.org/abs/2403.14403) sorts questions before anything is read; where none of its strategies answers one, its label is the collection that the question comes from, which is the trap above.
 
+
+**Names have to be spelled (`turns.py`, `library.Counted`; turns, turns-2, turns-names).** The night's plan was to let the words of the places help to judge. That helps, and hardly matters; looking at where the search goes wrong did.
+
+*Words for judging.* The reader takes in the question twice now, behind the signal of the places and behind their words, and both states together say enough / leads on / neither. For the second text of a question the right one is above a wrong one in 94.7% instead of 82.7%, as the trial had promised, and state and search
+together judge 90.9% of the looks correctly instead of 89.2%. On the 600 test questions it settles on the right text more often (70.8 against 68.0%, +2.8, 0.3 to 5.3), but the answers stay where they were (52.7 against 52.2%, +0.5, -1.5 to 2.5). The text rival has 56.8%.
+
+*A second thought learned behind introduced texts* (turns-2; so far it had learned to start from the places asked for alone) finds the right second text about as often: 75.1 against 73.1% of 193 practice questions, and the whole search settles on the right text as often (78.8 against 79.8%). It saves one pass of the reader per look, so it stays.
+
+*In the wild it was worse than one thought.* On the sixty questions about ten papers the whole search gives 38.3% right (it settles on the right passage in 58 to 60%), text with the same ability 35.0% (52%). A single thought that goes straight for the answer had reached 48.3% there.
+
+*Where the search goes wrong.* In 98 of the 300 two-step test questions the first look did not go to the text that leads on (in 22 of them already to the last one, which is as good); in 54 of the 98 bge had it. Reading them side by side showed one pattern. "What continents are the Moneuptychia found in?": the thought goes to a batfish off
+Galapagos, while a text begins "Moneuptychia is a genus of satyrid butterflies". "The birthplace of George McCall Theal is a port city of what bay?": it goes to a cheese maker. The very name stands in the right text, word for word, and the thought runs past it: it carries what a name means, and a name that the models have hardly ever seen
+means nothing to them. The spelling that the requests had learned (the word pieces' vectors) is too blurred for that. For search models this has been known since 2021 (Sciavolino et al., https://arxiv.org/abs/2109.08535: a trained search model finds 50% where counting words finds 72%). We should have looked for it earlier.
+
+*So a request takes the words along, as they are written.* The question's words go to the sender beside the thought, and count for a text as in any word search (BM25, rare ones more); with the second thought also the words of the places that came back, which the sender knows already. Two numbers per turn say how much each counts, from the 400
+watched questions (the shares below are measured on questions that these two numbers were not learned from):
+
+| the right text first, among 6,825 | first look | second look (behind the text that leads on) |
+| --- | ---: | ---: |
+| the thought alone | 78.5% | 75.1% |
+| the words alone | 75.0% | 75.6% |
+| **the thought and the words** | **85.8%** | **92.7%** |
+| bge alone | 82.5% | 68.4% (question and whole text) |
+| bge and the words | 86.5% | 74.6% |
+| ... with the question and the best three sentences of the first text | | 77.7% |
+| Qwen3-Embedding (0.6B) and the words | 87.8% | 74.6% |
+| bge and the words, with the places that the thought had chosen from the first text | | 87.6% |
+| bge and the words, with a search that Qwen writes itself (the small one / one three times its size) | | 82.9 / 80.3% |
+
+- **On the first look the words close the gap,** on the second one they open it: from the thought alone to both it goes up by 7 and by 18 points. The two know different things. The thought knows what is missing now, the words say whom it is about.
+- **My rival had been too weak in the second step** once more. With the whole first text in its search bge finds the second one in 68%, with the best three sentences and the counted words in 78%. It gets that version from now on.
+- **Asking in words of its own is worse than thinking.** Language agents write down what to look for next. With five worked examples the same Qwen writes "Elif Şafak year of birth" or "Joel Selwood height", which looks right and is, mostly; it finds the text in 82.9%, the thought in 92.7%. A Qwen three times its size writes no better searches (80.3%).
+  A thought costs one pass over the question, a written search 0.75 seconds.
+- **Two halves of an exchange:** what the first thought chose from the first text helps a search model, too (87.6 instead of 77.7%), and the second thought is worth another 5 points on top.
+
+**A language of their own? (`symbols.py`; runs/symbols)** If the names go along as they are written, how much is there left to say? A request is one vector of 320 numbers for what is wanted, and one of 64 for every piece of the question (16 of them on average, 21 in the questions of two steps). The one vector alone finds
+no text at all (0 of 400): it says what kind of place is wanted, a date or a name; what it is about, the pieces say. So a thought is something like a sentence. Then its words can be counted. The vectors of all practice questions are sorted into 256 kinds (k-means; an error counts as much as it changes a fit), and from then on every piece is one
+of 256 symbols, a byte, and what is wanted two. Always together with the counted words:
+
+| what goes to the sender besides the known words | bytes | first look | second look |
+| --- | ---: | ---: | ---: |
+| nothing | 0 | 75.0% | 75.6% |
+| "go on from there": it points back at the places that came back, which the sender knows | 0 | | 80.8% |
+| **two symbols for what is wanted, two for the pieces that say most** | **4** | 78.8% | **86.0%** |
+| two and six | 8 | 79.8% | 87.6% |
+| two, and one for every piece | 18 / 23 | 81.2% | 88.6% |
+| the same from 4,096 symbols | 28 / 35 | 80.5% | 90.7% |
+| two, and eight for every piece | 133 / 171 | 85.0% | 91.7% |
+| the six pieces that say most as vectors, and what is wanted (704 numbers) | | 86.8% | 92.7% |
+| the whole request (1,371 / 1,673 numbers) | | 85.8% | 92.7% |
+| *for comparison:* the best search with text | 80 / 400 | 87.8% | 77.7% |
+| *for comparison:* a search in Qwen's own words | 25 | | 82.9% |
+
+- **On the second look a few symbols are enough.** The sender knows the question's words by then, and which places it sent; what is new is what Qwen makes of them, and that fits into a few bytes. Eight symbols are 11.9 points ahead of the known words alone (6.7 to 17.1), and 4.7 of a search that Qwen writes in English (-1.0 to 10.4: may be chance), at a third of its length.
+- **On the first look they help less** (+4.8 over the words alone). There the pieces have to say what the question is about, and 256 kinds of words are too few for that; it takes eight symbols for every piece to come near the vectors.
+- **Six pieces of a question are enough,** on either look: the others say nothing. Seven in ten pieces fall into a handful of symbols that hold "the", "of", "was", commas.
+- **Many symbols have a meaning that a person sees.** For the pieces (second look, six said): 133 gathers "year", "date", "dynasty", "period"; 138 "father", "husband", "mother", "son", "wife"; 81 "city", "town", "village", "county"; 137 "singer", "politician", "artist", "musician"; 135 "founded", "founder", "founding"; 164 "name", "called", "titled", "dubbed". And the first of the two for what is wanted sorts
+  by the kind of answer, more finely than one would by hand: 166 how many, 96 population, 127 nickname, 162 profession, 86 founded in what year, 240 river or mountain; 222, 210 and 121 all stand for a year of birth, of a singer, an actress, an author; 48, 69 and 253 for a nationality, of a player, an actor, a director. Nobody taught them that.
+- **Practising with symbols (`second.py --symbols`) has not worked so far.** 500 steps from the finished requests made both the symbols (91.2 to 86.0% among 1,194 texts) and, for comparison, the vectors worse (93.8 to 90.8%). The other texts of a step are drawn at random, nearly all are easy, and the request unlearns to leave to the words what the words can do. Texts that share words with the question are next.
+
+
+**The one who has read knows best (`turns.py --both`; turns-both).** SmolLM2 had been an archive so far. It searched and sent places; whether a text is enough, Qwen alone decided, from a fifth of it. But SmolLM2 has read its texts, all of each, and since names have to be spelled it has the question's words, too. So it takes in the question behind its own text
+(in the second turn behind both), and three straight directions in *its* state say enough, leads on, or neither, learned from the same looks as Qwen's. 9,752 looks, 1,449 of them asked for by the requests themselves and watched; with names in the search the wrong texts among them are harder to tell from the right ones than before:
+
+| who says it | right | loss | the right text above a wrong one: one step | the one that leads on | the second one |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen, behind the signal of the places and behind their words | 77.3% | 0.554 | 89.8% | 91.1% | 90.2% |
+| **SmolLM2, behind its own text** | 81.0% | 0.488 | **95.6%** | 91.9% | 92.7% |
+| **both** | **82.5%** | **0.435** | 92.2% | 94.4% | 93.7% |
+
+The sender knows better than the reader whether it knows. It says so before layer 24 of its 32 most clearly (79.8% from that state alone). Two opinions are better than either, and more practice would still help: from half as many questions the loss of both is 0.488. That a model knows whether it can answer, also from a text in front of it, is known within one model
+(Kadavath et al., https://arxiv.org/abs/2207.05221), and so is that the relevance of a text can be read off a model's states along a straight line (Bernardelle et al., https://arxiv.org/abs/2607.15555). Here it is the other model that says it, about a text that the reader has not seen in full, and it costs the reader nothing.
+
+*Practice: how often the search settles on the right text (400 watched questions among 6,825 texts, at most six looks)*
+
+| | answering at a belief of | found | one step | two steps | looks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| the evening before (thoughts search, the words of the places help to judge) | 70% | 79.8% | 87.4% | 71.5% | 3.2 |
+| **the question's words search, too** (turns-names) | 70% | 88.0% | 89.4% | **86.5%** | 2.8 |
+| **and the sender says what it knows** (turns-both) | 70% | **89.0%** | 91.3% | 86.5% | **2.3** |
+| the same, more careful | 90% | 89.8% | 90.8% | 88.6% | 3.3 |
+
+*The test (the same 600 questions and 3,842 texts as the evening before; patience and belief as practice chose them: six looks, 90%)*
+
+| | right | one step | two steps | settled on the right text | looks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| one thought for every question, words included | 43.2% | 72.3% | 14.0% | 52.3% | 1 |
+| one or two thoughts, told which | 55.2% | 69.7% | 40.7% | 73.0% | 1.5 |
+| thoughts until it knows, the evening before | 52.2% | 69.3% | 35.0% | 67.5% | 2.6 |
+| **thoughts and spelled words, both say whether it is enough** | **61.5%** | **73.3%** | **49.7%** | **80.2%** | 3.4 |
+| the same, answering at a belief of 70% | 60.7% | 73.0% | 48.3% | 79.3% | 2.4 |
+| text until it knows, the evening before | 56.8% | 68.3% | 45.3% | 78.0% | 2.9 |
+| the right texts given | 71.5% | 79.0% | 64.0% | | |
+
+- **+9.3 points in a night** (6.5 to 12.3), +14.7 on questions of two steps (9.7 to 19.7). Against the text rival of the evening before +4.7 (0.5 to 8.8). That rival had neither the counted words nor the sender's opinion, nor any practice; it gets all three below.
+- Where it says "enough" (58.7% of the questions at 90%) 73.3% of the answers are right, elsewhere 44.8%.
+- **The judge is stricter than HotpotQA's own.** An answer counts if an accepted one stands in it as a whole, and HotpotQA accepts one: "Seoul" is wrong where it says "Seoul, South Korea". If one of the two has to contain the other, it is 68.7% (75.7 and 61.7), with the right texts given 80.3%. `turns.py --judge` gives both, and F1 (65.6).
+
+**In the wild: 215 questions by biomedical experts (`turns.py --medicine`, `data/mrqa/make.py`; turns-both).** BioASQ's questions about abstracts from PubMed, as MRQA's shared task gave them out ("ROSIER scale is used for which disorder?", "Which gene is mutated in ... Naxos disease?"). 1,490 abstracts in 2,605 passages make one library; several may hold the answer,
+and any of those that the experts named counts. The maps had practised on other study abstracts, with questions that Qwen had made itself (one of the 2,605 passages was among them); no question by an expert was ever among the practice, and the requests, the beliefs and the settings come from questions about Wikipedia.
+
+| | right | finds a right passage | looks |
+| --- | ---: | ---: | ---: |
+| one thought with the question's words | 51.2% | 77.2% | 1 |
+| **until it knows, both say when** | **58.6%** | **86.5%** | 3.5 |
+| the same, answering at a belief of 70% | 58.1% | 85.6% | 2.3 |
+| the right passage given | 62.3% | | |
+
+It holds: 7.4 points over one thought (1.9 to 13.0), and nearly what the right passage would bring. If one of answer and accepted answer has to contain the other, it is 67.0 against 70.7%. The rival's run on the same library follows.
+
+**The rival practises, too, and is ahead again (`rival.py`; runs/rival-bge).** One thing in these comparisons was not fair. The thoughts have learned from 12,000 questions of just these kinds, bge had not. So it learned from the same ones: 800 steps, all of its 33 million numbers, the question alone for the first look, the question with the whole first
+text for the second (as in multi-hop dense retrieval, https://arxiv.org/abs/2009.12756). Among the same 6,825 texts, with the counted words:
+
+| the right text first | first look | second look |
+| --- | ---: | ---: |
+| the thought and the words | 85.8% | 92.7% |
+| the same, and the sender looks through its best six before it sends anything (its own opinion counts) | 88.5% | 95.3% |
+| bge and the words, ready made | 86.5% | 77.7% |
+| **bge and the words, after the same practice** | **89.2%** | **95.9%** |
+
+Most of what looked like the thought's lead on the second look was its practice. So "a thought finds the next text better than any search with text", which the notebook suggests in several places above, holds against ready-made search models only.
+
+And a deeper flaw showed. In all of these runs the sender knows everything: every text, the question's words, and which places it has sent. It could search alone, and nothing would have to be said; pointing back at what it sent, which costs nothing, finds the second text in 80.8%. Talking is worth something where knowledge is divided.
+
+**Two libraries: each knows what the other has never seen (`libraries.py`; runs/libraries).** Now the reader has read the first text itself, in a library of its own. The sender has never seen it, nor the question. The second text stands in the sender's library, and everything that helps to find it has to be said. For the names there is a pointer: a straight match
+between Qwen's state at the end of the question and its states at the pieces of the text that it has read, learned from where the first text names what the second one is about (5,519 questions; the same 193 watched ones as above).
+
+| what the sender gets | bytes | the right text first | among six |
+| --- | ---: | ---: | ---: |
+| a search that Qwen writes (five worked examples) | 30 | 56.0% | 73.1% |
+| a search that a Qwen three times its size writes | 32 | 64.2% | 76.7% |
+| **the words that Qwen's state points at** | 43 | **79.8%** | 92.2% |
+| the same, only counted (no search model) | 43 | 61.7% | 86.5% |
+| ... and eight symbols for the rest of the thought | 51 | 76.2% | 93.8% |
+| ... and the rest of the thought as vectors (704 numbers) | | 88.6% | 95.9% |
+| the pointed words, and the six pieces that the symbols stand for as English words | 80 | 87.0% | 97.9% |
+| **the question and the pointed words** | 141 | **91.7%** | 97.9% |
+| the question and the whole first text, bge ready made | 499 | 75.1% | 96.9% |
+| the same after practice | 499 | 94.3% | 100.0% |
+
+(Where nothing else is said, a search model, bge, and the counted words look for what is sent.)
+
+**A small model knows more than it can say.** Which name does Qwen go for?
+
+| | the whole name | at least half of its words |
+| --- | ---: | ---: |
+| the small Qwen, when it writes its search | 46.1% | 51.3% |
+| a Qwen three times its size, when it writes | 49.2% | 52.3% |
+| **the pointer into the small Qwen's state** | **67.9%** | **90.2%** |
+
+When it writes, it often picks another name from the text, or describes ("World's record label"). Its state knows better. The pointer is more generous, 43 bytes instead of 30, often two or three candidates; but that is the advantage of reading a state: it holds all of them with their weights, and a pen has to choose one. A bigger pen does not help.
+Only the strongest piece alone belongs to the right name in 64%, on questions that the pointer has learned from in 91 to 98%; from a quarter of the questions it learns just as much (59.5 against 59.2% with a leaner state), so what is missing is not practice: in a third of the cases a straight look at Qwen's state cannot tell which of the names it is. With the question also in
+front of the text it is no better.
+
+- **Divided knowledge turns the picture around.** The symbols that looked so good above lived on what the sender already knew. Where everything has to be said, a name with eight symbols finds less than the name with the same six pieces in English (76.2 against 87.0%). The search model has learned English from millions of texts, our symbols are read off and nobody has practised them.
+- **The names carry most of it,** and they are spelled. What is worth sending is the question and what the state points at: 141 bytes, 91.7%, against 499 bytes for everything (94.3% after practice).
+- **Nobody writes a word in this system** until the answer: what to look for, whom to name, whether it is enough (both of them) are read off the models' states. Where we could compare it, reading beats letting the model write: a search by 56 to 80%, or 83 to 92% with the question.
 
 Known within one model: heads that point at the answer decide which part of a long context is kept (CompressKV, https://arxiv.org/abs/2508.02401), a coarse pass first and a selection later (RocketKV, https://arxiv.org/abs/2502.14051), coarse bits first and
 finer ones after them for all of the memory (Lynx, https://www.alphaxiv.org/abs/2607.01831). Where models hand each other memories, the sender decides what to send (KVComm, https://arxiv.org/abs/2510.03346; SelectKV, https://arxiv.org/abs/2610.37779) or all of it

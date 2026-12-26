@@ -1,0 +1,136 @@
+{
+ "a thought straight from the start, as it was": {
+  "first": 0.8549222797927462,
+  "among three": 0.9533678756476683,
+  "among six": 0.9637305699481865,
+  "cost": "43 bytes and 1,673 numbers; has learned nothing about this"
+ },
+ "the name alone, counted": {
+  "first": 0.616580310880829,
+  "among three": 0.8031088082901554,
+  "among six": 0.8652849740932642,
+  "cost": "43 bytes"
+ },
+ "a thought alone, vectors": {
+  "first": 0.3316062176165803,
+  "among three": 0.42487046632124353,
+  "among six": 0.5025906735751295,
+  "cost": "704 numbers"
+ },
+ "a thought alone, 8 symbols": {
+  "first": 0.04145077720207254,
+  "among three": 0.08290155440414508,
+  "among six": 0.14507772020725387,
+  "cost": "8 bytes"
+ },
+ "the name and 8 symbols": {
+  "first": 0.7616580310880829,
+  "among three": 0.9067357512953368,
+  "among six": 0.9378238341968912,
+  "cost": "51 bytes"
+ },
+ "the name and a thought in vectors": {
+  "first": 0.8860103626943006,
+  "among three": 0.9585492227979274,
+  "among six": 0.9585492227979274,
+  "cost": "43 bytes and 704 numbers"
+ },
+ "who names the right thing": {
+  "the pointer": {
+   "the whole name": 0.6839378238341969,
+   "at least half of it": 0.9015544041450777
+  },
+  "the small Qwen": {
+   "the whole name": 0.46113989637305697,
+   "at least half of it": 0.5129533678756477
+  },
+  "a Qwen three times its size": {
+   "the whole name": 0.49222797927461137,
+   "at least half of it": 0.5233160621761658
+  }
+ },
+ "bge and the words: the name": {
+  "first": 0.7979274611398963,
+  "among three": 0.8808290155440415,
+  "among six": 0.9222797927461139,
+  "cost": "43 bytes"
+ },
+ "bge and the words: the name and the same six pieces as words": {
+  "first": 0.8704663212435233,
+  "among three": 0.9637305699481865,
+  "among six": 0.9792746113989638,
+  "cost": "80 bytes"
+ },
+ "bge and the words: the question and the name": {
+  "first": 0.917098445595855,
+  "among three": 0.9740932642487047,
+  "among six": 0.9792746113989638,
+  "cost": "141 bytes"
+ },
+ "bge and the words: the question and the whole first text": {
+  "first": 0.7512953367875648,
+  "among three": 0.9326424870466321,
+  "among six": 0.9689119170984456,
+  "cost": "499 bytes"
+ },
+ "bge and the words: a search that the small Qwen writes": {
+  "first": 0.5595854922279793,
+  "among three": 0.689119170984456,
+  "among six": 0.7305699481865285,
+  "cost": "30 bytes"
+ },
+ "bge and the words: a search that a Qwen three times its size writes": {
+  "first": 0.6424870466321243,
+  "among three": 0.7357512953367875,
+  "among six": 0.7668393782383419,
+  "cost": "32 bytes"
+ },
+ "bge and the words: the question and a search that the small Qwen writes": {
+  "first": 0.8186528497409327,
+  "among three": 0.9222797927461139,
+  "among six": 0.9637305699481865,
+  "cost": "129 bytes"
+ },
+ "practised and the words: the name": {
+  "first": 0.8134715025906736,
+  "among three": 0.9015544041450777,
+  "among six": 0.9326424870466321,
+  "cost": "43 bytes"
+ },
+ "practised and the words: the name and the same six pieces as words": {
+  "first": 0.8756476683937824,
+  "among three": 0.9533678756476683,
+  "among six": 0.9637305699481865,
+  "cost": "80 bytes"
+ },
+ "practised and the words: the question and the name": {
+  "first": 0.8860103626943006,
+  "among three": 0.9637305699481865,
+  "among six": 0.9740932642487047,
+  "cost": "141 bytes"
+ },
+ "practised and the words: the question and the whole first text": {
+  "first": 0.9430051813471503,
+  "among three": 0.9948186528497409,
+  "among six": 1.0,
+  "cost": "499 bytes"
+ },
+ "practised and the words: a search that the small Qwen writes": {
+  "first": 0.5699481865284974,
+  "among three": 0.6735751295336787,
+  "among six": 0.7150259067357513,
+  "cost": "30 bytes"
+ },
+ "practised and the words: a search that a Qwen three times its size writes": {
+  "first": 0.6476683937823834,
+  "among three": 0.7305699481865285,
+  "among six": 0.7616580310880829,
+  "cost": "32 bytes"
+ },
+ "practised and the words: the question and a search that the small Qwen writes": {
+  "first": 0.7512953367875648,
+  "among three": 0.917098445595855,
+  "among six": 0.9430051813471503,
+  "cost": "129 bytes"
+ }
+}

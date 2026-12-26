@@ -86,6 +86,7 @@ gpu second.py --out runs/second-spell --first runs/want-spell/want.pt --test --r
 gpu turns.py --out runs/turns --mix
 for step in learn-first think learn; do gpu second.py --out runs/turns --first runs/want-spell/want.pt --$step; done
 # (the first attempt, one text per question, is in the turns.py of commit 9c4053f: it learned the style of the questions; runs/turns-bare/results-style.json)
+# (made before the words searched, too: with the present turns.py these runs, and turns-2 below, need --thought-only, the rival --thought-only --sentences 0)
 # runs/turns-bare is what these steps wrote with --mute --intro 0 (only the places asked for), runs/turns-signal what they and the test wrote with --mute (and the first places of every text)
 for step in look enough practice; do gpu turns.py --out runs/turns --$step; done
 # the rival: the same with text (a search model finds whole texts, the reader reads them)
@@ -95,3 +96,25 @@ gpu turns.py --out runs/turns --test
 gpu bring.py --out runs/turns-what --turn 1
 gpu bring.py --out runs/turns-what --turn 2
 gpu bring.py --out runs/turns-what --answers
+# sixty questions about ten papers, by the same search
+gpu turns.py --out runs/turns --papers
+gpu turns.py --out runs/turns --text bge --papers
+# a second thought that learned behind texts that introduce themselves (questions, texts and the first request are those of runs/turns)
+gpu second.py --out runs/turns-2 --first runs/want-spell/want.pt --think --intro 12
+gpu second.py --out runs/turns-2 --first runs/want-spell/want.pt --learn --intro 12
+for step in look enough practice; do gpu turns.py --out runs/turns-2 --$step; done
+
+# 26 December. Names have to be spelled: who finds the right text, the thought, the words as they are written, search models, or Qwen asking in words of its own?
+gpu names.py --out runs/names
+# from here on the words search along with the thought (runs/turns-names: questions, texts and first request of runs/turns, second request of runs/turns-2)
+for step in look enough practice; do gpu turns.py --out runs/turns-names --$step; done
+# and the sender says what it knows (runs/turns-both: the same looks; --both adds its own state behind every text)
+for step in look enough practice; do gpu turns.py --out runs/turns-both --both --$step; done
+for step in test medicine papers; do gpu turns.py --out runs/turns-both --both --sure 0.9 --$step; done
+# a language of their own: the second request in a few symbols (runs/symbols; no model runs, --cpu works as well)
+gpu symbols.py --out runs/symbols --turn 2
+gpu symbols.py --out runs/symbols --turn 1
+gpu symbols.py --out runs/symbols --turn 2 --meaning
+python3 -I language_page.py --out page/language-page.html
+# the rival practises on the same questions
+gpu rival.py --out runs/rival-bge

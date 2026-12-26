@@ -128,14 +128,15 @@ def around(fit):
     return x[..., 12:-12], both(both(x, 4), 8)
 
 
-NAMES = ("q", "k", "warm", "v", "f", "g", "loud", "mean", "axes", "a", "b", "h", "back")
+NAMES = ("q", "k", "warm", "v", "f", "g", "loud", "mean", "axes", "a", "b", "h", "back", "aims", "signs", "heed", "hark", "most")
 
 
 class Want:
     """What the reader asks for, as log-probabilities over the places of a text. near: a place's key is made of so many neighbours on each side, too: a model that reads from left
     to right knows only later what a word was about. A request can also spell: the vector of a question's piece then says as well which word piece it is, and so does the key of a place
     (a, b: from the two models' tables of word vectors; h: how much a piece counts). Names are found by their letters, not by what they mean. And in a second turn it can point back at
-    what the first one brought (back: how much that counts): "when was this one born?" The sender knows the places it sent, and looks for their words elsewhere (see backwards)."""
+    what the first one brought (back: how much that counts): "when was this one born?" The sender knows the places it sent, and looks for their words elsewhere (see backwards).
+    And it can speak a language of the two models' own: a few symbols out of a small vocabulary instead of vectors (aims, signs: what the symbols stand for; most: so many pieces are said; see symbols.py)."""
 
     def __init__(self, device, path=None, size=0, numbers=320, near=0, heads=True, words=0, axes=None, seed=0):
         """words: numbers for every piece of the question; axes: (mean, principal axes) of the reader's states, for them."""
@@ -173,6 +174,40 @@ class Want:
         if which not in self.table:
             self.table[which] = (vocabulary(model, "cpu").float() @ x.cpu()).half().to(ids.device)
         return self.table[which][ids].float()
+
+    def said(self, aim, say, count):
+        """A request as symbols: what is wanted (aims) and the few pieces that say most (signs), each as the entry of its vocabulary that fits the sender's keys most like it; in several levels, each says what the
+        ones before left out. Returns the same three, rounded so (without a vocabulary only the few pieces, as they are); which entries: self.spoken. While it is being learned the rounding is passed over backwards."""
+        import torch
+        keep = lambda exact, rounded: rounded + exact - exact.detach()
+
+        def rounded(x, books, ear):
+            out, which = torch.zeros_like(x), []
+            with torch.no_grad():
+                heard, there = x @ ear, books @ ear   # an error counts as much as it changes a fit
+                for level in range(len(books)):
+                    d = heard.flatten(0, -2) if heard.dim() > 2 else heard
+                    i = torch.cdist(d.float(), there[level].float()).argmin(1).view(heard.shape[:-1])
+                    heard = heard - there[level][i]
+                    which.append(i)
+            for level, i in enumerate(which):
+                out = out + books[level][i]
+            return out, torch.stack(which, -1)
+        u = say * count[..., None]
+        loud, n = (u @ self.hark).norm(dim=-1).masked_fill(count == 0, -1.0), min(int(self.most) or u.shape[1], u.shape[1])
+        least = loud.topk(n, 1).values[:, -1:].detach()
+        hard = ((loud >= least) & (count > 0)).float()
+        if torch.is_grad_enabled():   # a piece that is nearly said should know what it would have been worth
+            soft = torch.sigmoid((loud - least) / (0.2 * least.clamp(min=1e-3)))
+            hard = hard + soft - soft.detach()
+        if not hasattr(self, "signs"):
+            return aim, u, hard * (count > 0)
+        a, which_a = rounded(aim, self.aims, self.heed)
+        b, which_b = rounded(u, self.signs, self.hark)
+        self.spoken = which_a, which_b, hard.detach() > 0.5
+        far = lambda x, y, ear, much: (((x - y) @ ear).pow(2).sum(-1) * much).sum() / ((x @ ear).pow(2).sum(-1) * much).sum().detach().clamp(min=1e-6)
+        self.off = far(aim, a.detach(), self.heed, 1), far(u, b.detach(), self.hark, hard.detach())   # how much of either is lost
+        return keep(aim, a), keep(u, b), hard * (count > 0)
 
     def cost(self, ask):
         """How many numbers a question's request is."""
@@ -216,9 +251,7 @@ class Want:
         import torch
         import torch.nn.functional as F
         for_it, for_words = k if isinstance(k, tuple) else self.keys(k, there)
-        s = ((m @ self.q)[:, None] * for_it).sum(-1) / math.sqrt(self.q.shape[1]) * self.warm[0].exp()
-        if self.heads:
-            s = s + self.warm[1] * point
+        aim = m @ self.q
         if self.words:
             w, on = words
             say, count = w[..., :MIND] @ self.v, w[..., :MIND] @ self.g
@@ -226,6 +259,12 @@ class Want:
                 which = w[..., MIND].long()
                 say, count = say + self.letters("b", which), count + self.letters("h", which)
             count = torch.sigmoid(count) * on
+            if hasattr(self, "most"):
+                aim, say, count = self.said(aim, say, count)
+        s = (aim[:, None] * for_it).sum(-1) / math.sqrt(self.q.shape[1]) * self.warm[0].exp()
+        if self.heads:
+            s = s + self.warm[1] * point
+        if self.words:
             fit = (say @ for_words.transpose(1, 2)) / math.sqrt(self.words)                        # [questions, pieces, places]
             if there is not None:   # behind the end of a text there is nothing that could fit
                 fit = fit.masked_fill(~there[:, None], -1e4)
@@ -302,7 +341,10 @@ class Want:
             if self.spells:
                 which = w[..., MIND].long()
                 say, count = say + self.letters("b", which), count + self.letters("h", which)
-            parts.append((say, torch.sigmoid(count) * on / 4, self.loud))
+            count = torch.sigmoid(count) * on
+            if hasattr(self, "most"):
+                aim, say, count = self.said(aim, say, count)
+            parts.append((say, count / 4, self.loud))
         if also is not None and hasattr(self, "back"):
             parts.append((*also, self.back))
         for some, a, b, there in shelf:

@@ -237,6 +237,84 @@ def think(args, out):
     print("done", flush=True)
 
 
+def thoughts_of(some, spell, device):
+    """What requests are made of, from the kept states of some practice questions (see gather and think): (ends, (pieces, which there are))."""
+    import torch
+    a, on = torch.zeros(len(some), 64, MIND + spell), torch.zeros(len(some), 64)
+    for i, x in enumerate(some):
+        a[i, :len(x["w"]), :MIND], on[i, FRAME:len(x["w"]) - FRAME] = x["w"].float(), 1
+        if spell:
+            a[i, :len(x["w"]), MIND] = torch.tensor(x["ask"], dtype=torch.float32)
+    return torch.stack([x["m"] for x in some]).float().to(device), (a.to(device), on.to(device))
+
+
+def ears(want, keys, many=1500):
+    """How the sender's keys hear an error in a request: where they vary much, it counts much. Sets want.heed (for what is wanted) and want.hark (for the pieces)."""
+    import torch
+    dev = want.q.device
+    a, b = (torch.cat([x[0] for x in z])[::5].float() for z in zip(*(want.keys(keys[i][None].float().to(dev)) for i in range(0, len(keys), max(1, len(keys) // many)))))
+    for name, z in (("heed", a), ("hark", b)):
+        power, axes = torch.linalg.eigh((z.T @ z / len(z)).cpu().double())
+        setattr(want, name, (axes * power.clamp(min=power.max() * 1e-6).sqrt()).float().to(dev))
+
+
+def written(args, out, items, kept, turn, want, device):
+    """How well the words that go along with every request, as they are written, fit every text [questions, texts], as in turns.py: the question's, and in the second turn those of the places that came back."""
+    from types import SimpleNamespace
+    from transformers import AutoTokenizer
+    from library import Counted
+    from vote import PROMPTS
+    (a, b), q, s = PROMPTS["three"][1].split("{q}"), AutoTokenizer.from_pretrained(VOCABULARIES["Q"]), AutoTokenizer.from_pretrained(VOCABULARIES["S"])
+    look_for = [q.decode(x["ask"])[len(a):-len(b)] for x in items]
+    if "say" in items[0]:   # libraries.py: the sender knows neither the question nor the first text, only what is named
+        look_for = [x["say"] for x in items]
+    elif turn == 2:   # which places the first thought asked for: no model has to run for that, its states are kept
+        import torch
+        first = {tuple(x["ask"]): x for x in torch.load(out / "questions.pt") if x.get("kind", 2) == 2}
+        keys, there = Kept(kept["keys"], kept["texts"], want.spells), SimpleNamespace(R=SimpleNamespace(device=device))
+        for i, x in enumerate(items):
+            e = first[tuple(x["ask"])]
+            w, ids = e["w"].float(), torch.tensor(e["ask"], dtype=torch.float32)[:, None]
+            on = torch.zeros(len(w))
+            on[FRAME:len(w) - FRAME] = 1
+            thought = e["m"].float()[None].to(device), (torch.cat([w, ids], 1)[None].to(device), on[None].to(device))
+            seen = np.union1d(np.arange(min(args.intro, len(kept["keys"][x["start"]]))), Pair.places(there, want, thought, 0, keys[x["start"]], args.share)[0])
+            text = kept["texts"][x["start"]]
+            look_for[i] += " " + excerpts(text, pieces(s, text)[1], seen)
+    return Counted(kept["texts"])(look_for).astype(np.float32)
+
+
+def symbols(args, want, thoughts, items, many=4000, rounds=30, seed=0):
+    """A vocabulary for a request: what the thoughts of some practice questions say now, sorted into so many kinds (k-means, from the vocabulary so far if there is one), where an error counts as much as it
+    changes a fit."""
+    import torch
+    dev, some = want.q.device, random.Random(seed).sample(items, min(many, len(items)))
+    aim, say = [], []
+    with torch.no_grad():
+        for c in range(0, len(some), 64):
+            m, (w, on) = thoughts(some[c:c + 64])
+            v, count = w[..., :MIND] @ want.v, w[..., :MIND] @ want.g
+            if want.spells:
+                v, count = v + want.letters("b", w[..., MIND].long()), count + want.letters("h", w[..., MIND].long())
+            aim.append(m @ want.q)
+            say.append((v * torch.sigmoid(count)[..., None])[on > 0])
+
+        def books(x, ear, levels, old):
+            rest, out, g = x @ ear, [], torch.Generator().manual_seed(seed)
+            near = lambda c: torch.cat([torch.cdist(z, c).argmin(1) for z in rest.split(8192)])
+            for level in range(levels):
+                c = rest[torch.randperm(len(rest), generator=g)[:args.symbols].to(dev)].clone() if old is None else old[level] @ ear
+                for _ in range(rounds):
+                    i = near(c)
+                    n = torch.zeros(len(c), device=dev).index_add_(0, i, torch.ones(len(i), device=dev))
+                    new = torch.zeros_like(c).index_add_(0, i, rest)
+                    c = torch.where(n[:, None] > 0, new / n.clamp(min=1)[:, None], rest[torch.randint(len(rest), (len(c),), generator=g).to(dev)])
+                out.append(c)
+                rest = rest - c[near(c)]
+            return torch.stack(out) @ torch.linalg.inv(ear.cpu().double()).float().to(dev)
+        want.aims, want.signs = books(torch.cat(aim), want.heed, args.levels_aim, getattr(want, "aims", None)), books(torch.cat(say), want.hark, args.levels, getattr(want, "signs", None))
+
+
 def learn(args, out, turn=2):
     """turn 1: from the question alone to the place that names what to look for next; turn 2: from the question behind that to the answer."""
     import torch
@@ -248,28 +326,37 @@ def learn(args, out, turn=2):
     watch, items = items[:args.watch], items[args.watch:]
     seen = {x[k] for x in watch for k in ("start", "end")}
     items = [x for x in items if x["end"] not in seen and x["start"] not in seen]   # nothing that is watched is learned from
-    second = Want(dev, args.first)   # either turn begins with a request that asks for answers; the sender's keys stay
+    second = Want(dev, args.start or args.first)   # either turn begins with a request that asks for answers; the sender's keys stay
     points, second.intro = turn == 2 and not args.no_back, args.intro * (turn == 2)
-    if points:
+    if points and not (args.start and hasattr(second, "back")):
         second.back = torch.tensor([0.0, 0.0, 0.0], device=dev)
     keys, spell = Kept(kept["keys"], kept["texts"], second.spells), int(second.spells)
+    also_words = written(args, out, watch + items, kept, turn, Want(dev, out / "first.pt" if turn == 2 else args.first), dev) if args.counted else None   # what is written helps to find a text, too
+    row, lures = {id(x): i for i, x in enumerate(watch + items)}, []
+    if args.hard:   # texts that share words with a question and are not the right ones
+        for i, x in enumerate(watch + items):
+            some = np.argpartition(-also_words[i], 4 * args.hard + 2)[:4 * args.hard + 2]
+            lures.append([int(t) for t in some if t not in (x["start"], x["end"])])
     wide, small = [second.q, second.v, second.g] + ([second.b, second.h] if spell else []), [second.warm, second.loud] + ([second.back] if points else [])
-    for x in wide + small:
-        x.requires_grad_()
+    if args.counted:
+        second.counts = torch.tensor(-1.0, device=dev)   # how much (its logarithm)
+        small.append(second.counts)
     torch.manual_seed(0)
     print(len(items), "questions to learn from,", len(watch), "to watch", flush=True)
 
-    def thoughts(some):
-        a, on = torch.zeros(len(some), 64, MIND + spell), torch.zeros(len(some), 64)
-        for i, x in enumerate(some):
-            a[i, :len(x["w"]), :MIND], on[i, FRAME:len(x["w"]) - FRAME] = x["w"].float(), 1
-            if spell:
-                a[i, :len(x["w"]), MIND] = torch.tensor(x["ask"], dtype=torch.float32)
-        return torch.stack([x["m"] for x in some]).float().to(dev), (a.to(dev), on.to(dev))
+    thoughts = lambda some: thoughts_of(some, spell, dev)
 
     def before(some):
         """What they point back at."""
         return tuple(torch.stack([x["back"][i] for x in some]).to(dev) for i in (0, 1)) if points else None
+
+    if args.symbols:   # a language of their own: what is wanted, and the few pieces that say most, each as a symbol of a small vocabulary
+        with torch.no_grad():
+            ears(second, keys)
+        second.most = torch.tensor(args.most)
+        symbols(args, second, thoughts, items)
+    for x in wide + small:
+        x.requires_grad_()
 
     def shelf(at):
         some = [keys[i].float() for i in at]
@@ -284,12 +371,14 @@ def learn(args, out, turn=2):
 
     def look():
         """How often the text it should find is the best one, among all texts of the watched questions (in the second turn but the one that was found first)."""
-        texts = list(dict.fromkeys(x[k] for x in watch for k in ("start", "end", "other")))
+        texts = list(dict.fromkeys([x[k] for x in watch for k in ("start", "end", "other")] + [i for some in lures[:len(watch)] for i in some]))
         at, first, got = {i: j for j, i in enumerate(texts)}, Want(dev, args.first), {}
         with torch.no_grad():
             made = second.shelf([keys[i] for i in texts], dev)
             for name, want in (("before it learned", first), ("now", second)):
                 fits = torch.cat([want.fits(*thoughts(watch[c:c + 50]), made, before(watch[c:c + 50]) if want is second else None) for c in range(0, len(watch), 50)])
+                if args.counted:
+                    fits = fits + second.counts.exp() * torch.tensor(also_words[:len(watch)][:, texts], device=dev)
                 rows = torch.arange(len(watch), device=dev)
                 if turn == 2:
                     fits[rows, torch.tensor([at[x["start"]] for x in watch], device=dev)] = -torch.inf
@@ -304,10 +393,19 @@ def learn(args, out, turn=2):
         some = rng.sample(items, 64)
         (m, (w, on)), also = thoughts(some), before(some)
         m, w, parts = F.dropout(m, args.drop), torch.cat([F.dropout(w[..., :MIND], args.drop / 2), w[..., MIND:]], -1), []
+
+        def against(at, turns):
+            """How well the places of one text per question fit the questions: each its own, or (by so many turns) the next one's."""
+            (a, b, there), out = shelf(at), []
+            for r in turns:
+                out.append(second.score(m, (a.roll(-r, 0), b.roll(-r, 0)), there=there.roll(-r, 0), words=(w, on), also=also))
+                if args.counted:
+                    out[-1] = out[-1] + second.counts.exp() * torch.tensor([also_words[row[id(x)], t] for x, t in zip(some, at[r:] + at[:r])], device=dev)[:, None]
+            return out
         for kind in (aim, *({"end", "start"} - {aim}), "other"):   # the text it should find, the one of the other turn, one that only looks right; and those of the next questions
-            a, b, there = shelf([x[kind] for x in some])
-            parts += [second.score(m, (a.roll(-r, 0), b.roll(-r, 0)), there=there.roll(-r, 0), words=(w, on), also=also)
-                      for r in range(int(turn == 2 and kind == "start"), args.among)]   # (the second turn does not look again at the text it has: its own words fit that best)
+            parts += against([x[kind] for x in some], range(int(turn == 2 and kind == "start"), args.among))   # (the second turn does not look again at the text it has: its own words fit that best)
+        for _ in range(args.hard):
+            parts += against([rng.choice(lures[row[id(x)]]) for x in some], (0,))
         logp = torch.cat(parts, 1).log_softmax(-1)
         many = max(1, *(len(x[goals]) for x in some))
         goal = torch.zeros(len(some), many, parts[0].shape[1])
@@ -316,16 +414,21 @@ def learn(args, out, turn=2):
                 goal[i, j, places] = 1 / len(places)
         goal = goal.to(dev)
         loss = -(goal * logp[:, None, :goal.shape[2]].clamp(min=-50)).sum(-1).masked_fill(goal.sum(-1) == 0, -torch.inf).logsumexp(1).mean()
+        if args.symbols:   # a thought should stay near what it is rounded to; and every now and then the vocabulary is sorted again, after what the thoughts say by now
+            loss, apart = loss + args.settle * sum(second.off), [x.item() for x in second.off] if step % args.look == 0 else None
         opt.zero_grad()
         loss.backward()
         opt.step()
         sched.step()
         mean = loss.detach() if mean is None else 0.98 * mean + 0.02 * loss.detach()
+        if args.symbols and step % 20 == 0 and step < 0.9 * args.steps:
+            symbols(args, second, thoughts, items, 1000, 3, step)
         if step % 25 == 0 and dev.type == "mps":
             torch.mps.empty_cache()
         if step % args.look == 0 or step == args.steps:
-            print(f"step {step}: loss {mean.item():.3f}; {look()}; {(time.time() - t0) / step * 1000:.0f} ms per step", flush=True)
-            second.save(out / ("first.pt" if turn == 1 else "want.pt"))
+            print(f"step {step}: loss {mean.item():.3f}; {look()}; {(time.time() - t0) / step * 1000:.0f} ms per step" + (f"; the words count {second.counts.exp().item():.2f}" if args.counted else "")
+                  + (f"; rounding loses {' and '.join(f'{x:.0%}' for x in apart)}; {len(second.spoken[1][second.spoken[2]].unique())} different symbols in {len(some)} thoughts" if args.symbols and apart else ""), flush=True)
+            second.save(out / (args.save or ("first.pt" if turn == 1 else "want.pt")))
     print("done", flush=True)
 
 
@@ -473,6 +576,15 @@ def main():
     p.add_argument("--last", type=float, default=0.3, help="with --test: so much of the last text comes back for the answer")
     p.add_argument("--intro", type=int, default=0, help="with --think and --learn: so many places from the beginning of the first text come back as well (turns.py)")
     p.add_argument("--watch", type=int, default=400)
+    p.add_argument("--start", default="", help="with --learn: a request to go on from, instead of --first")
+    p.add_argument("--counted", action="store_true", help="with --learn: the words that go along with a request, as they are written, count, too (as in turns.py): the thought learns what they do not say")
+    p.add_argument("--hard", type=int, default=0, help="with --counted: so many more texts compete for every question, which share words with it and are wrong")
+    p.add_argument("--symbols", type=int, default=0, help="with --learn: the request is said in a language of the models' own, with so many symbols (0: in vectors)")
+    p.add_argument("--most", type=int, default=6, help="with --symbols: so many pieces of a question are said (0: all)")
+    p.add_argument("--levels", type=int, default=1, help="with --symbols: so many symbols for each of them")
+    p.add_argument("--levels-aim", type=int, default=2, help="with --symbols: and so many for what is wanted")
+    p.add_argument("--settle", type=float, default=0.25, help="with --symbols: how strongly a thought is held near what it is rounded to")
+    p.add_argument("--save", default="", help="with --learn: the file for what was learned (want.pt, or first.pt for the first turn)")
     p.add_argument("--steps", type=int, default=2000)
     p.add_argument("--look", type=int, default=500)
     p.add_argument("--lr", type=float, default=5e-4)

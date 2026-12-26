@@ -19,3 +19,4 @@
 {"step": 450, "answer loss": 1.0095, "gradient norm": 6.6, "s_per_step": 2.97}
 {"step": 475, "answer loss": 0.9801, "gradient norm": 2.957, "s_per_step": 2.97}
 {"step": 500, "answer loss": 0.9537, "gradient norm": 4.336, "s_per_step": 3.11, "held-out, 0 tracks, 10% asked for": 1.5914598951737087}
+{"step": 525, "answer loss": 0.963, "gradient norm": 8.14, "s_per_step": 2.7}

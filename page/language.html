@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>More than it can say</title>
+<meta name="claude:search" content="An interactive explainer of what a small language model knows but does not say. Step through real questions: the text it has read with the words its inner state points at, next to the search it writes when asked. Bars compare what is worth sending to another model, and a dictionary shows 256 dot signs that the two models use for what is wanted. Red ground, white tiles like dominoes. Also: emergent communication, probing hidden states, model-to-model messages, Vektor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#c9321b,#2a0a05);--on:light-dark(#fff,#ffe7df);--soft:light-dark(#ffffff2e,#ffe7df1f);--dark:#210703;--on-dark:#ffe7df;
+--pane:light-dark(#fff,#3b110a);--ink:light-dark(#210703,#ffe7df);--line:light-dark(#21070326,#ffe7df2e);--mark:light-dark(#c9321b,#ff6a4d);--on-mark:light-dark(#fff,#210703)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--on);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.q,.big{font-family:Outfit,"Century Gothic",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.4vw,42px)}p{margin:0}a{color:inherit}
+.band{padding-block:clamp(28px,5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1160px;margin-inline:auto}
+.lead{margin-block:12px 24px}.lead span{display:block;max-width:66ch}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:12px}
+.which{display:flex;align-items:center;gap:12px}.which button{width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:24px;line-height:1}.which span{flex:1;text-align:center}
+.q{font-size:clamp(22px,3.1vw,33px);font-weight:600;line-height:1.25;margin-block:18px 22px}.q span{display:block;max-width:40ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.read{background:var(--pane);color:var(--ink);border-radius:20px;padding:clamp(18px,2.6vw,30px)}
+.read h3{font-size:20px;font-weight:600;margin-bottom:10px}
+#text{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+#text mark{border-radius:5px;padding:1px 4px;margin-inline:-2px;background:color-mix(in srgb,var(--mark) calc(var(--s)*100%),transparent);color:var(--ink);font-weight:600}#text mark.x{color:var(--on-mark)}
+.two{display:grid;gap:16px}.two div{border-radius:20px;padding:clamp(18px,2.6vw,26px);background:var(--soft);display:grid;gap:8px;align-content:start}
+.two div+div{background:var(--dark);color:var(--on-dark)}
+.two b{font:600 clamp(20px,2.4vw,27px)/1.2 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}.two small{font-size:16px}
+.pane{background:var(--pane);color:var(--ink)}
+#bars{margin:24px 0 0;padding:0;display:grid;gap:18px}#bars li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+#bars b{font:700 26px/1 Outfit,system-ui,sans-serif}#bars small{display:block;font-size:15px;opacity:.8}#bars s{grid-column:1/-1;height:18px;border-radius:0 9px 9px 0;background:var(--ink);opacity:.26;text-decoration:none}
+#bars .key s{background:var(--mark);opacity:1}#bars .key{font-weight:600}
+.deep{background:var(--dark);color:var(--on-dark)}
+.t{display:grid;grid-template-columns:1fr 1fr;gap:9%;aspect-ratio:1/2;width:100%;max-width:84px;padding:13%;border-radius:18% / 9%;background:#fff}.t i{border-radius:50%;background:#21070322;aspect-ratio:1}.t i.o{background:#210703}
+.k .t{background:#c9321b}.k .t i{background:#ffffff33}.k .t i.o{background:#fff}
+#signs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 12px;align-items:start}
+#signs button{display:grid;gap:8px;justify-items:center;text-align:center;font-size:15px;line-height:1.25;overflow-wrap:anywhere}#signs [aria-pressed=true] .t{outline:4px solid var(--on-dark);outline-offset:3px}
+.book{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start;margin-top:30px}
+#all{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}#all button{border-radius:22% / 11%}#all .t{max-width:none;padding:14%;background:#ffe7df24}#all .t i{background:#ffe7df1c}#all .t i.o{background:#ffe7df}
+#all .no{opacity:.18}#all [aria-pressed=true] .t{background:#c9321b}
+.find{display:grid;gap:6px;margin-bottom:18px}.find input{height:50px;border-radius:14px;border:2px solid #ffe7df55;background:transparent;padding:0 16px;width:100%}.find input::placeholder{color:#ffe7dfa8}
+.entry{position:sticky;top:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px}.entry p+p{margin-top:8px}.entry .big{font-size:26px}
+footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
+@media(max-width:820px){.stage,.book{grid-template-columns:minmax(0,1fr)}.entry{position:static;grid-row:1}}
+@media(max-width:620px){#signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px}.t{max-width:60px}#all{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}.lead{margin-block:10px 16px}#text{font-size:16px;line-height:1.5}}
+</style>
+</head>
+<body>
+<main>
+<section class="band">
+<h1>It knows more than it can say</h1>
+<p class="lead"><span id="lead"></span></p>
+<div class="which"><button id="back" aria-label="Previous question">‹</button><span id="nth"></span><button id="on" aria-label="Next question">›</button></div>
+<p class="q" id="q"></p>
+<div class="stage">
+<div class="read"><h3 id="from"></h3><p id="text"></p></div>
+<div class="two" id="two" aria-live="polite"></div>
+</div>
+</section>
+<section class="band pane">
+<h2>What is worth sending?</h2>
+<p class="lead"><span id="setting"></span></p>
+<ul id="bars"></ul>
+</section>
+<section class="band deep">
+<h2>And what does it want? In 256 signs</h2>
+<p class="lead"><span id="wants"></span></p>
+<div id="signs" role="group" aria-label="The question above in signs"></div>
+<div class="book">
+<div><div class="find"><label for="word">Find a word</label><input id="word" type="search" autocomplete="off" placeholder="husband, city, film, year"></div><div id="all" role="group" aria-label="All 256 signs"></div></div>
+<div class="entry" id="entry" aria-live="polite"></div>
+</div>
+</section>
+<footer class="band" id="foot"></footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent), $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const tile = n => `<span class="t" aria-hidden="true">${[7, 6, 5, 4, 3, 2, 1, 0].map(b => `<i${n >> b & 1 ? ' class="o"' : ''}></i>`).join('')}</span>`;
+const words = (k, m) => (D.signs[k]?.words || []).slice(0, m).map(w => w[0]), kind = k => D.kinds[k]?.words || [];
+let n = D.start, picked = 0;
+const found = (r, to) => r['place of the right one'] === 1 ? `finds “${esc(r.finds)}”, the right text` : `finds “${esc(r.finds)}”. Wrong, it should be “${esc(to)}”`;
+function show() {
+  const x = D.sentences[n];
+  $('nth').textContent = `Question ${n + 1} of ${D.sentences.length}`;
+  $('q').innerHTML = `<span>${esc(x.q)}?</span>`;
+  $('from').textContent = `Qwen has read: ${x.from}`;
+  $('text').innerHTML = x.text.map(([w, s]) => s >= .08 ? `<mark style="--s:${Math.min(1, s)}"${s > .55 ? ' class="x"' : ''}>${esc(w)}</mark>` : esc(w)).join(' ');
+  $('two').innerHTML = `<div><span>Asked what to look for next, it writes</span><b>${esc(x.writes)}</b><small>and ${found(x.written, x.to)}.</small></div><div><span>Its state points at</span><b>${esc(x.name.replace(/[\s,.;:]+$/, ''))}</b><small>and ${found(x.pointed, x.to)}.</small></div>`;
+  $('signs').innerHTML = x.wanted.map((k, i) => `<button class="k" data-i="${i}" aria-label="Sign ${k} for the kind of answer">${tile(k)}<span>${i ? 'more on that' : 'kind of answer'}</span></button>`).join('')
+    + x.said.map(([w, k], i) => `<button data-i="${i + 2}" aria-label="Sign ${k} for ${esc(w)}">${tile(k)}<b>${esc(w)}</b></button>`).join('');
+  pick(0);
+}
+function pick(i) {
+  picked = i; const x = D.sentences[n];
+  [...$('signs').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  if (i > 1) return look(x.said[i - 2][1]);
+  const k = x.wanted[i], w = i ? [] : kind(k);
+  [...$('all').children].forEach(b => b.setAttribute('aria-pressed', false));
+  $('entry').innerHTML = `<span class="k">${tile(k)}</span><div><p class="big">Kind of answer ${k}</p><p>${i ? 'A second sign, for what the first one leaves out.' : w.length ? `Questions that get it share the words ${esc(w.join(', '))}.` : 'Too few questions got it to say what they share.'}</p><p>The two red signs have dictionaries of their own.</p></div>`;
+}
+function look(k) {
+  const s = D.signs[k];
+  [...$('all').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  $('entry').innerHTML = `${tile(k)}<div><p class="big">Sign ${k}</p><p>${s ? `gathers ${esc(words(k, 20).join(', '))}.` : 'is not used.'}</p>${s ? `<p>Said ${s.times.toLocaleString('en')} times in 6,000 questions.</p>` : ''}</div>`;
+}
+const step = d => { n = (n + d + D.sentences.length) % D.sentences.length; show(); };
+$('back').onclick = () => step(-1); $('on').onclick = () => step(1);
+$('signs').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
+$('all').innerHTML = Array.from({length: 256}, (_, k) => `<button data-k="${k}" aria-label="Sign ${k}: ${esc(words(k, 3).join(', '))}">${tile(k)}</button>`).join('');
+$('all').onclick = e => { const b = e.target.closest('button'); if (b) look(+b.dataset.k); };
+$('word').oninput = () => {
+  const w = $('word').value.trim().toLowerCase(); let best = -1, much = 0;
+  [...$('all').children].forEach((b, k) => { const all = D.signs[k]?.words || [], hit = w && (all.find(x => x[0].toLowerCase() === w) || w.length > 2 && all.find(x => x[0].toLowerCase().startsWith(w))); b.classList.toggle('no', !!w && !hit); if (hit && hit[1] > much) { much = hit[1]; best = k; } });
+  if (best >= 0) look(best);
+};
+for (const k of ['lead', 'setting', 'wants']) $(k).textContent = D[k];
+$('foot').innerHTML = D.foot.map(p => `<p>${p}</p>`).join('');
+$('bars').innerHTML = D.bars.map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
+show();
+}
+</script>
+</body>
+</html>

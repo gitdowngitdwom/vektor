@@ -1,6 +1,6 @@
 #!/bin/sh
 # Downloads into data/ the word lists the cards are drawn from (open_hub.py reads them), and the real texts of the paper's section 8:
-# SQuAD 2.0, HotpotQA, COVID-QA, openly licensed abstracts to practise on (takes a while) and the practice review's ten studies.
+# SQuAD 2.0, HotpotQA, COVID-QA, BioASQ, openly licensed abstracts to practise on (takes a while) and the practice review's ten studies.
 # GeoNames updates its file daily; the published runs used the copy of 17 December 2026.
 set -e
 cd "$(dirname "$0")"
@@ -24,6 +24,10 @@ python3 -I data/hotpot/make.py
 curl -fL -o data/covid/COVID-QA.json \
   https://raw.githubusercontent.com/deepset-ai/COVID-QA/master/data/question-answering/COVID-QA.json
 python3 -I data/covid/make.py
+# experts' questions about abstracts from PubMed: BioASQ, CC BY 2.5, as MRQA's shared task gave them out (needs pyarrow)
+mkdir -p data/mrqa
+curl -fL -o data/mrqa/test.parquet https://huggingface.co/datasets/mrqa-workshop/mrqa/resolve/main/plain_text/test-00000-of-00001.parquet
+python3 -I data/mrqa/make.py
 # abstracts under CC BY from Europe PMC
 python3 -I data/practice/make.py
 python3 -I data/agents/make.py   # the real review's ten papers, from arXiv (needs lxml and pdftotext)

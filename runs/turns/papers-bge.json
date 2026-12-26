@@ -1,0 +1,151 @@
+{
+ "the right passage given": {
+  "right": 0.6833333333333333,
+  "finds the passage": 1.0,
+  "looks": 1.0
+ },
+ "until it knows, 1 looks at most, sure 0.3": {
+  "right": 0.21666666666666667,
+  "finds the passage": 0.35,
+  "looks": 1.0,
+  "says it knows": 0.4166666666666667,
+  "right when it says so": 0.52,
+  "right when it does not": 0.0
+ },
+ "until it knows, 1 looks at most, sure 0.5": {
+  "right": 0.21666666666666667,
+  "finds the passage": 0.35,
+  "looks": 1.0,
+  "says it knows": 0.35,
+  "right when it says so": 0.6190476190476191,
+  "right when it does not": 0.0
+ },
+ "until it knows, 1 looks at most, sure 0.7": {
+  "right": 0.21666666666666667,
+  "finds the passage": 0.35,
+  "looks": 1.0,
+  "says it knows": 0.18333333333333332,
+  "right when it says so": 0.7272727272727273,
+  "right when it does not": 0.10204081632653061
+ },
+ "until it knows, 2 looks at most, sure 0.3": {
+  "right": 0.2833333333333333,
+  "finds the passage": 0.43333333333333335,
+  "looks": 1.5833333333333333,
+  "says it knows": 0.5333333333333333,
+  "right when it says so": 0.5,
+  "right when it does not": 0.03571428571428571
+ },
+ "until it knows, 2 looks at most, sure 0.5": {
+  "right": 0.2833333333333333,
+  "finds the passage": 0.45,
+  "looks": 1.65,
+  "says it knows": 0.5,
+  "right when it says so": 0.5333333333333333,
+  "right when it does not": 0.03333333333333333
+ },
+ "until it knows, 2 looks at most, sure 0.7": {
+  "right": 0.3,
+  "finds the passage": 0.4666666666666667,
+  "looks": 1.8166666666666667,
+  "says it knows": 0.3333333333333333,
+  "right when it says so": 0.55,
+  "right when it does not": 0.175
+ },
+ "until it knows, 3 looks at most, sure 0.3": {
+  "right": 0.3,
+  "finds the passage": 0.43333333333333335,
+  "looks": 2.05,
+  "says it knows": 0.5666666666666667,
+  "right when it says so": 0.5,
+  "right when it does not": 0.038461538461538464
+ },
+ "until it knows, 3 looks at most, sure 0.5": {
+  "right": 0.3,
+  "finds the passage": 0.45,
+  "looks": 2.15,
+  "says it knows": 0.55,
+  "right when it says so": 0.5151515151515151,
+  "right when it does not": 0.037037037037037035
+ },
+ "until it knows, 3 looks at most, sure 0.7": {
+  "right": 0.31666666666666665,
+  "finds the passage": 0.4666666666666667,
+  "looks": 2.4833333333333334,
+  "says it knows": 0.3333333333333333,
+  "right when it says so": 0.55,
+  "right when it does not": 0.2
+ },
+ "until it knows, 4 looks at most, sure 0.3": {
+  "right": 0.2833333333333333,
+  "finds the passage": 0.4166666666666667,
+  "looks": 2.4833333333333334,
+  "says it knows": 0.5666666666666667,
+  "right when it says so": 0.5,
+  "right when it does not": 0.0
+ },
+ "until it knows, 4 looks at most, sure 0.5": {
+  "right": 0.2833333333333333,
+  "finds the passage": 0.43333333333333335,
+  "looks": 2.6,
+  "says it knows": 0.55,
+  "right when it says so": 0.5151515151515151,
+  "right when it does not": 0.0
+ },
+ "until it knows, 4 looks at most, sure 0.7": {
+  "right": 0.3,
+  "finds the passage": 0.45,
+  "looks": 3.15,
+  "says it knows": 0.3333333333333333,
+  "right when it says so": 0.55,
+  "right when it does not": 0.175
+ },
+ "until it knows, 5 looks at most, sure 0.3": {
+  "right": 0.31666666666666665,
+  "finds the passage": 0.4666666666666667,
+  "looks": 2.9166666666666665,
+  "says it knows": 0.6,
+  "right when it says so": 0.5277777777777778,
+  "right when it does not": 0.0
+ },
+ "until it knows, 5 looks at most, sure 0.5": {
+  "right": 0.31666666666666665,
+  "finds the passage": 0.48333333333333334,
+  "looks": 3.05,
+  "says it knows": 0.5833333333333334,
+  "right when it says so": 0.5428571428571428,
+  "right when it does not": 0.0
+ },
+ "until it knows, 5 looks at most, sure 0.7": {
+  "right": 0.3333333333333333,
+  "finds the passage": 0.5,
+  "looks": 3.816666666666667,
+  "says it knows": 0.38333333333333336,
+  "right when it says so": 0.6086956521739131,
+  "right when it does not": 0.16216216216216217
+ },
+ "until it knows, 6 looks at most, sure 0.3": {
+  "right": 0.3333333333333333,
+  "finds the passage": 0.48333333333333334,
+  "looks": 3.316666666666667,
+  "says it knows": 0.6333333333333333,
+  "right when it says so": 0.5,
+  "right when it does not": 0.045454545454545456
+ },
+ "until it knows, 6 looks at most, sure 0.5": {
+  "right": 0.3333333333333333,
+  "finds the passage": 0.5,
+  "looks": 3.466666666666667,
+  "says it knows": 0.6,
+  "right when it says so": 0.5277777777777778,
+  "right when it does not": 0.041666666666666664
+ },
+ "until it knows, 6 looks at most, sure 0.7": {
+  "right": 0.35,
+  "finds the passage": 0.5166666666666667,
+  "looks": 4.433333333333334,
+  "says it knows": 0.38333333333333336,
+  "right when it says so": 0.6086956521739131,
+  "right when it does not": 0.1891891891891892
+ }
+}
