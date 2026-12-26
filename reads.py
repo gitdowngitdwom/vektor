@@ -5,11 +5,12 @@ text as if they were words, every sign as one vector that is learned, and its st
 anything back, without ever having seen the question. The rivals say the same in English, which it has learned from billions of words, and get the same practice: a small learned addition to the words of a message.
 
     python3 -I reads.py --out runs/reads --pick      # which texts come into question for every practice question, as the search with name and signs finds them (a quarter of an hour, --cpu)
-    python3 -I reads.py --out runs/reads --learn     # all ways of saying it at once, behind the same texts (half an hour)
+    python3 -I reads.py --out runs/reads --learn     # all ways of saying it at once, behind the same texts (an hour)
 
 Both models stay as they are. Practice and watched questions are those of libraries.py; the names in practice come from pointers that have not learned from the question (libraries.py --point --folds).
 """
 import argparse, copy, json, math, random, sys, time
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -21,11 +22,11 @@ from second import Kept, past, thoughts_of
 from turns import HEARD
 from want import FRAME, VOCABULARIES, Want
 
-WAYS = ("the name", "the name and their signs", "the name and the same pieces in English", "the name and the question")
+WAYS = ("the name", "the name and their signs", "the name and their signs, looked up", "the name and the same pieces in English", "the name and the question")
 BEFORE, BEHIND = "\nLooking for:", "\nAnswer:"
 NOT_SEEN = -30.0   # the opinion about a text that was not looked at
 NEAR = 200         # so many texts per question are kept for measuring
-ROOM = {"text": (192, 320, 448), "message": (32, 48, 80, 128)}   # a Mac's GPU keeps something for every new size until the program ends: there are only a few of them
+ROOM = {"text": (128, 192), "message": (32, 48, 80, 128)}   # a Mac's GPU keeps something for every new size until the program ends: there are only a few of them
 
 
 def those(args):
@@ -110,7 +111,10 @@ def dictionary(picked, some, ids, emb):
     aims, signs = picked["books"]
     books = {**{f"aims {l}": aims[l].float() for l in range(len(aims))}, "signs": signs[0].float()}
     total, n = {k: torch.zeros(len(b), emb.shape[1]) for k, b in books.items()}, {k: torch.zeros(len(b)) for k, b in books.items()}
+    often = {}
     for x in some:
+        for k, w in zip(x["signs"], x["words"]):
+            often.setdefault(k, Counter())[w.strip()] += 1
         v = [emb[ids(w) or ids(" ")].mean(0) for w in x["words"]]
         for s, e in zip(x["signs"], v):
             total["signs"][s] += e
@@ -120,7 +124,8 @@ def dictionary(picked, some, ids, emb):
             n[f"aims {l}"][a] += 1
     usual = emb.norm(dim=1).mean()
     return {"base": {k: torch.nn.functional.normalize(v, dim=1) * usual for k, v in total.items()},   # (one that never came up: nothing)
-            "like": {k: (v - v.mean(0)) / v.std(0).clamp(min=1e-6) for k, v in books.items()}, "used": {k: f"{int((v > 0).sum())} of {len(v)}" for k, v in n.items()}}
+            "like": {k: (v - v.mean(0)) / v.std(0).clamp(min=1e-6) * 5 * usual / math.sqrt(v.shape[1] * emb.shape[1]) for k, v in books.items()},   # so that what is learned begins as a small part of a word's strength
+            "words": {k: c.most_common(1)[0][0] for k, c in often.items()}, "used": {k: f"{int((v > 0).sum())} of {len(v)}" for k, v in n.items()}}
 
 
 def learn(args, out):
@@ -135,14 +140,14 @@ def learn(args, out):
     emb, size, eos = model.embed_tokens.weight, model.config.hidden_size, tok.eos_token_id
     ids = lambda t: tok(t, add_special_tokens=False)["input_ids"]
     short = lambda t, most: t if len(ids(t)) <= most else tok.decode(ids(t)[:most])   # (a few messages are far longer than all others)
-    ways = [w for w in WAYS if args.ways == "all" or w in args.ways.split(",")]
+    ways = [w for w in WAYS if args.ways == "all" or w in args.ways.split(";")]
     book = dictionary(picked, said[watch:], ids, emb.float().cpu())
     print(f"signs that came up in practice: {book['used']}", flush=True)
     ears = {w: Ear(w, size, dev, book if "signs" in w else None) for w in ways}
 
     def read(at):
         """The sender takes in some texts once; every way of saying it stands behind the same."""
-        some = [ids(f"{args.head} {texts[i]}")[-args.longest:] for i in at]
+        some = [ids(f"{args.head} {texts[i]}")[:args.longest] for i in at]
         w = next(x for x in ROOM["text"] if x >= max(map(len, some)))
         on = torch.tensor([[0] * (w - len(x)) + [1] * len(x) for x in some], device=dev)
         with torch.no_grad():
@@ -160,7 +165,9 @@ def learn(args, out):
         if way == "the name and the same pieces in English":
             return e(f"{BEFORE} {say};{''.join(' ' + w.strip() for w in x['words'])}{BEHIND}")
         signs = [ear.reads(f"aims {l}", torch.tensor([a], device=dev)) for l, a in enumerate(x["aims"])]
-        if x["signs"]:
+        if "looked up" in way:   # every sign as the word that it stood for most often in practice; what is wanted has no word
+            signs.append(e("".join(" " + book["words"].get(k, "") for k in x["signs"])))
+        elif x["signs"]:
             signs.append(ear.reads("signs", torch.tensor(x["signs"], device=dev)))
         return torch.cat([e(f"{BEFORE} {say};"), *signs, e(BEHIND)])
 
@@ -213,8 +220,9 @@ def learn(args, out):
             if len(order) < args.batch:
                 order = rng.sample(range(watch, len(items)), len(items) - watch)
             some, order = order[:args.batch], order[args.batch:]
-            rows = [(i, t) for i in some for t in (items[i]["end"], *picked["wrong"][i - watch])]
-            cut = np.cumsum([0] + [1 + len(picked["wrong"][i - watch]) for i in some])
+            wrong = [rng.sample(picked["wrong"][i - watch], min(args.few, len(picked["wrong"][i - watch]))) for i in some]
+            rows = [(i, t) for i, w in zip(some, wrong) for t in (items[i]["end"], *w)]
+            cut = np.cumsum([0] + [1 + len(w) for w in wrong])
             held = read([t for _, t in rows])
             for way in ways:
                 s = opinion(way, held, [i for i, _ in rows])
@@ -249,17 +257,18 @@ def main():
     p.add_argument("--libraries", default="runs/libraries")
     p.add_argument("--want", default="want-read-4096-6.pt", help="the request with its vocabulary, in the folder of --libraries")
     p.add_argument("--weights", default="name and thought: 7 signs of 4096", help="what each part of the search counts, as libraries.py --compare has found it")
-    p.add_argument("--ways", default="all")
+    p.add_argument("--ways", default="all", help="or some of them, with a semicolon between them")
     p.add_argument("--watch", type=int, default=400, help="so many questions are kept apart from the practice")
     p.add_argument("--watched", type=int, default=400, help="with --learn: and so many of them are looked at (fewer for a trial)")
     p.add_argument("--best", type=int, default=6, help="so many texts the sender looks through")
     p.add_argument("--near", type=int, default=24, help="in practice: so many that the words find; of these the thought picks the wrong ones")
     p.add_argument("--wrong", type=int, default=5, help="so many wrong texts per practice question")
-    p.add_argument("--batch", type=int, default=2, help="questions at a time")
-    p.add_argument("--gather", type=int, default=3, help="and so many times that per step")
-    p.add_argument("--steps", type=int, default=0, help="0: once through all of them")
-    p.add_argument("--look", type=int, default=300)
-    p.add_argument("--longest", type=int, default=400)
+    p.add_argument("--batch", type=int, default=3, help="questions at a time")
+    p.add_argument("--gather", type=int, default=2, help="and so many times that per step")
+    p.add_argument("--steps", type=int, default=500, help="0: once through all of them")
+    p.add_argument("--look", type=int, default=250)
+    p.add_argument("--longest", type=int, default=192, help="so many pieces of every text, from its beginning (most are shorter)")
+    p.add_argument("--few", type=int, default=3, help="with --learn: so many of the wrong texts at a time")
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--lr-out", type=float, default=3e-3)
     p.add_argument("--cpu", action="store_true")

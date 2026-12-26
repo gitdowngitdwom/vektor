@@ -1,0 +1,30 @@
+{
+ "learn": {
+  "out": "runs/thinker-long",
+  "search": false,
+  "learn": true,
+  "think": false,
+  "hear": false,
+  "keep": false,
+  "compare": false,
+  "libraries": "runs/libraries",
+  "turns": "runs/turns-2",
+  "library": "runs/turns/library.pt",
+  "written": "runs/names/searches.json",
+  "messages": "runs/rival-messages",
+  "rank": 16,
+  "rounds": 1,
+  "steps": 0,
+  "batch": 4,
+  "gather": 4,
+  "lr": 0.0003,
+  "teacher": 2.0,
+  "draws": 5,
+  "map": 24000,
+  "again": 3,
+  "look": 300,
+  "watch": 400,
+  "watched": 200,
+  "cpu": false
+ }
+}

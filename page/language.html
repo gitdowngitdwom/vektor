@@ -17,7 +17,7 @@ h1,h2,h3,.q,.big{font-family:Outfit,"Century Gothic",system-ui,sans-serif;font-w
 h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.4vw,42px)}p{margin:0}a{color:inherit}
 .band{padding-block:clamp(28px,5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .band>*{max-width:1160px;margin-inline:auto}
-.lead{margin-block:12px 24px}.lead span{display:block;max-width:66ch}
+.lead{margin-block:12px 24px}.lead span{display:block;max-width:66ch}.lead span+span{margin-top:12px}.after{margin-block:28px 0}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:12px}
 .which{display:flex;align-items:center;gap:12px}.which button{width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:24px;line-height:1}.which span{flex:1;text-align:center}
@@ -65,6 +65,7 @@ footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 <h2>What is worth sending?</h2>
 <p class="lead"><span id="setting"></span></p>
 <ul class="bars" id="bars"></ul>
+<p class="lead after"><span id="beyond"></span></p>
 </section>
 <section class="band">
 <h2>Does it know more than it says?</h2>
@@ -73,7 +74,7 @@ footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 </section>
 <section class="band deep">
 <h2>What does it want? In 256 signs</h2>
-<p class="lead"><span id="wants"></span></p>
+<p class="lead"><span id="wants"></span><span id="code"></span></p>
 <div id="signs" role="group" aria-label="The question above in signs"></div>
 <div class="book">
 <div><div class="find"><label for="word">Find a word</label><input id="word" type="search" autocomplete="off" placeholder="husband, city, film, year"></div><div id="all" role="group" aria-label="All 256 signs"></div></div>
@@ -124,7 +125,7 @@ $('word').oninput = () => {
   [...$('all').children].forEach((b, k) => { const all = D.signs[k]?.words || [], hit = w && (all.find(x => x[0].toLowerCase() === w) || w.length > 2 && all.find(x => x[0].toLowerCase().startsWith(w))); b.classList.toggle('no', !!w && !hit); if (hit && hit[1] > much) { much = hit[1]; best = k; } });
   if (best >= 0) look(best);
 };
-for (const k of ['lead', 'setting', 'more', 'wants']) $(k).textContent = D[k];
+for (const k of ['lead', 'setting', 'beyond', 'more', 'wants', 'code']) $(k).textContent = D[k];
 $('foot').innerHTML = D.foot.map(p => `<p>${p}</p>`).join('');
 for (const k of ['bars', 'know']) $(k).innerHTML = D[k].map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
 show();

@@ -1,0 +1,15 @@
+{
+ "out": "runs/rival-messages",
+ "turns": "runs/turns",
+ "model": "bge",
+ "watch": 400,
+ "steps": 800,
+ "batch": 16,
+ "lr": 2e-05,
+ "heat": 0.02,
+ "look": 200,
+ "messages": true,
+ "libraries": "runs/libraries",
+ "picked": "runs/reads/picked.pt",
+ "written": "runs/names/searches.json"
+}

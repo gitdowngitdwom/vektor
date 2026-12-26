@@ -44,21 +44,35 @@ def main():
     def bar(name, way, key=False):
         return {"name": name, "sent": f"{ways[way]['cost']}; Qwen then answers {100 * ways[way]['right']:.0f}% right", "right": round(100 * ways[way]["finds the text"], 1), "key": key}
 
+    long = here / "runs" / "thinker-long" / "results.json"   # after the longer practice, if it is there
+    thought = json.loads((long if long.exists() else here / "runs" / "thinker" / "results.json").read_text())
+
+    def beyond(name, way, more, key=False):
+        """A name and signs that nobody can read (thinker.py)."""
+        return {"name": name, "sent": f"{thought[way]['bytes']:.0f} bytes; {more}", "right": round(100 * thought[way]["test"], 1), "key": key}
+    theirs, own = ("the names and the search model's vector, 24 bytes", "the names and Qwen's own vector, 24 bytes")
+    if "the names and Qwen's own vector and SmolLM2's own places, 24 bytes" in thought:
+        own = "the names and Qwen's own vector and SmolLM2's own places, 24 bytes"
+
     def knows(name, who, sent, key=False):
         return {"name": name, "sent": sent, "right": round(100 * told[who].mean(), 1), "key": key}
     share, cost = lambda x: f"{round(100 * x)}%", lambda way: ways[way]["cost"]
     differ = [i for i, x in enumerate(some) if x["written"]["place of the right one"] > 1 and x["whole"]["place of the right one"] == 1]
     data = {"start": args.start if args.start >= 0 else differ[0], "signs": z["symbols"], "kinds": z["kinds"], "sentences": some,
-            "lead": f"Qwen, a small language model, has read one text and needs another one for its answer. That one stands in the library of SmolLM2, which knows neither the question nor what Qwen has read. What do the two have to say to each other? A name and a few signs of their own are enough: {ways[signs]['cost']} find as much as the question and everything that Qwen has read, {ways[everything]['cost']}.",
+            "lead": f"Qwen, a small language model, has read one text and needs another one for its answer. That one stands in the library of SmolLM2, which knows neither the question nor what Qwen has read. What do the two have to say to each other? A name and a few signs are enough: {thought[theirs]['bytes']:.0f} bytes find more than the question and everything that Qwen has read, {ways[everything]['cost']}.",
             "setting": f"300 new questions, {test['texts']:,} texts in SmolLM2’s library. How often does it find the right one, depending on what Qwen sends?",
             "bars": [bar("A search that Qwen writes before it has practised", BGE + "a search that the small Qwen writes"), bar("One to three names that it writes after practice", BGE + "a search that the practised Qwen writes"),
-                     bar("These names, and the words that its state points at", BGE + "the practised pen's names and the pointed words"), bar("Both, and eight signs of 256, as shown above", few), bar("Both, and seven signs of 4,096", signs, True), bar("Both, and the same in six English words", words),
-                     bar("Both, and the whole question", BGE + "the question, the practised pen's names and the pointed words"), bar("The question and the whole text that Qwen has read, for a search model that has practised as well", everything)],
+                     bar("These names, and the words that its state points at", BGE + "the practised pen's names and the pointed words"), bar("Both, and eight signs of 256, as shown above", few), bar("Both, and seven signs of 4,096", signs), bar("Both, and the same in six English words", words),
+                     bar("The question and the whole text that Qwen has read, for a search model that has practised as well", everything), beyond("The names, and 24 signs that nobody can read", theirs, "a small search model reads along with Qwen and makes them", True),
+                     beyond("The same, but Qwen has learned to think them itself", own, "no third model takes part any more" if "own places" in own else "only the places of SmolLM2’s texts still come from the search model")],
+            "beyond": "The last two are not a language that one could look through. Of its 24 signs every one says a little about everything: together they are a place, rounded, where the text that is needed should stand among all others. A name says exactly whom, a place says roughly what. "
+                      "Together they are the first message here that is better than any text we tried.",
             "more": f"An earlier version of this page said yes, and that was unfair: a pointer into its state had practised, its writing had not. After the same practice, and with up to three names, Qwen writes the right one in {share(told['after'].mean())} of the questions. But the two go wrong in different places. "
                     f"Where it writes only wrong ones, its state still points at the right one in {share(told['state'][~told['after']].mean())} of the cases. That is why it sends both.",
             "know": [knows("Qwen writes, after five examples", "before", cost(BGE + "a search that the small Qwen writes")), knows("Qwen writes, after practice on 5,519 questions", "after", cost(BGE + "a search that the practised Qwen writes")),
                      knows("A pointer into its state, after the same practice", "state", cost(BGE + "the name")), knows("Both together", "both", cost(names), True)],
-            "wants": "Names have to be spelled. What is wanted need not be: here the thoughts of 4,000 practice questions were sorted into 256 signs of eight dots, one byte each, by how SmolLM2’s memory hears them. Nobody gave them a meaning, and many have one. This is the question above in eight signs. (4,096 signs say it better, in seven, but nobody could look through them.)",
+            "wants": "Names have to be spelled. What is wanted need not be: here the thoughts of 4,000 practice questions were sorted into 256 signs of eight dots, one byte each, by how SmolLM2’s memory hears them. Nobody gave them a meaning, and many have one. This is the question above in eight signs.",
+            "code": f"With 4,096 signs seven say it better. Looked up again, {share(json.loads((run / 'wanted.json').read_text())['the very word again'])} of those are exactly one English word: much of their language is English in code. Only the red sign, for the kind of answer, is not a word. In the test it is worth 2 points.",
             "foot": [f"Finding, in the test: with signs against the same in English words {ahead(signs, words)}, against both names alone {ahead(signs, names)}, against question and whole text {ahead(signs, everything)}. So their signs are as good as English and shorter, not better; written as numbers, the English words would be hardly longer. "
                      "Where signs were sent, places of SmolLM2’s memory with their words come back, otherwise the text.",
                      f"All numbers: the 300 new questions. A name counts if at least half of its words are there. The questions to step through are the first {len(some)} of {len(every)} practice questions that nothing was learned from, right or wrong. Searches use bge-small and counted words.",

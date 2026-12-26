@@ -9,6 +9,11 @@ first text in tow and mean the second one. So that the comparison is fair, bge-s
 Among the texts of all questions of a step, with those that only look right (the other text of a question, and one that does not help). Nothing is learned from the watched questions or their texts.
 
     python3 -I rival.py --out runs/rival-bge           # twenty minutes; turns.py --text practised and names.py --searches practised take it from there
+
+With --messages the second look has neither the question nor the first text, only a short message in English, as libraries.py sends it: names, the words that the reader's state points at, and six words of the question. So that
+such messages have the same practice as everything that is compared with them.
+
+    python3 -I rival.py --out runs/rival-messages --messages
 """
 import argparse, json, math, random, sys, time
 from pathlib import Path
@@ -17,6 +22,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from library import SEARCH
 from vote import PROMPTS
 from want import VOCABULARIES
+
+
+def messages(args, texts, rng):
+    """{question: a short message in English}, as in the test of libraries.py. The names that the reader writes are there for the watched questions; it has learned to write them from the others and would hardly ever be wrong
+    there, so those get the right name as often as it is right on new questions, and else the first words that the pointer says."""
+    import torch
+    from second import named
+    items, title = torch.load(Path(args.libraries) / "questions-second.pt"), {t: n for e in json.load(open("data/hotpot/steps-train.json")) for n, t in e["texts"].items()}
+    seen = {x[k] for x in items[:args.watch] for k in ("start", "end")}
+    items = items[:args.watch] + [x for x in items[args.watch:] if x["start"] not in seen and x["end"] not in seen]
+    six, wrote, out = torch.load(args.picked)["said"], json.loads(Path(args.written).read_text()), {}
+    for i, (x, y) in enumerate(zip(items, six)):
+        if i < len(wrote):
+            name = wrote[i]["the practised Qwen"]
+        elif i < args.watch:
+            continue
+        else:
+            right = named(texts[x["start"]], title[texts[x["end"]]])
+            name = right if right and rng.random() < 0.86 else x["say"].split(" ...")[0]
+        out[tuple(x["ask"])] = f"{name} {x['say']} {' '.join(w.strip() for w in y['words'])}"
+    return out
 
 
 def main():
@@ -30,6 +56,10 @@ def main():
     p.add_argument("--lr", type=float, default=2e-5)
     p.add_argument("--heat", type=float, default=0.02)
     p.add_argument("--look", type=int, default=200)
+    p.add_argument("--messages", action="store_true", help="the second look has only short messages in English (from the runs below)")
+    p.add_argument("--libraries", default="runs/libraries", help="what the pointer says; for the practice questions from pointers that have not learned from them")
+    p.add_argument("--picked", default="runs/reads/picked.pt", help="the six words of every question (reads.py --pick)")
+    p.add_argument("--written", default="runs/names/searches.json", help="the names that the reader writes for the watched questions")
     args = p.parse_args()
     import torch
     from transformers import AutoModel, AutoTokenizer
@@ -44,6 +74,12 @@ def main():
     items = [x for x in items[args.watch:] if x["start"] not in near and x["end"] not in near]
     two = [x for x in items if x["kind"] == 2]
     ask = lambda x: q.decode(x["ask"])[len(a):-len(b)]
+    second = lambda x: f"{before}{ask(x)} {texts[x['start']]}"
+    if args.messages:
+        said = messages(args, texts, rng)
+        two, watch = [x for x in two if tuple(x["ask"]) in said], [x for x in watch if x["kind"] == 1 or tuple(x["ask"]) in said]
+        second = lambda x: before + said[tuple(x["ask"])]
+        print("for example:", [said[tuple(x["ask"])] for x in two[:3]], flush=True)
     print(len(items), "questions for the first look,", len(two), "for the second", flush=True)
     model.eval()   # no dropout: every text goes through twice, and should come out the same
 
@@ -60,7 +96,7 @@ def main():
             there = torch.cat([embed([texts[t] for t in shelf[c:c + 32]]).cpu() for c in range(0, len(shelf), 32)])
             one = torch.cat([embed([before + ask(x) for x in watch[c:c + 32]]).cpu() for c in range(0, len(watch), 32)]) @ there.T
             pairs = [x for x in watch if x["kind"] == 2]
-            then = torch.cat([embed([f"{before}{ask(x)} {texts[x['start']]}" for x in pairs[c:c + 32]]).cpu() for c in range(0, len(pairs), 32)]) @ there.T
+            then = torch.cat([embed([second(x) for x in pairs[c:c + 32]]).cpu() for c in range(0, len(pairs), 32)]) @ there.T
         then[torch.arange(len(pairs)), [at[x["start"]] for x in pairs]] = -9
         right = [float((s.argmax(1) == torch.tensor([at[x[k]] for x in some])).float().mean()) for s, some, k in ((one, watch, "start"), (then, pairs, "end"))]
         return f"the right text first among {len(shelf)}: first look {right[0]:.1%}, second look {right[1]:.1%}", right
@@ -71,7 +107,7 @@ def main():
     for step in range(1, args.steps + 1):
         total = 0.0
         opt.zero_grad()
-        for some, asks, aim in ((s := rng.sample(items, args.batch), [before + ask(x) for x in s], "start"), (s := rng.sample(two, args.batch), [f"{before}{ask(x)} {texts[x['start']]}" for x in s], "end")):
+        for some, asks, aim in ((s := rng.sample(items, args.batch), [before + ask(x) for x in s], "start"), (s := rng.sample(two, args.batch), [second(x) for x in s], "end")):
             shelf = list(dict.fromkeys(x[k] for k in ("start", "end", "other") for x in some))
             # all of them compete at once, but only a few go through the model at a time: first what they come out as and how each should change, then each again for its own part (https://arxiv.org/abs/2101.06983)
             parts = [[xs[c:c + 8] for c in range(0, len(xs), 8)] for xs in (asks, [texts[t] for t in shelf])]

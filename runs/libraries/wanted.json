@@ -1,0 +1,39 @@
+{
+ "193 practice questions, 6825 texts": {
+  "finds the right text": {
+   "names only": 0.8911917098445595,
+   "English words": 0.9222797927461139,
+   "signs": 0.9481865284974094,
+   "signs, without what is wanted": 0.9378238341968912,
+   "English words, and what is wanted as a sign": 0.9481865284974094,
+   "vectors": 0.9689119170984456,
+   "vectors, without what is wanted": 0.9481865284974094,
+   "English words, and what is wanted as a vector": 0.9533678756476683
+  },
+  "ahead": {
+   "signs minus signs, without what is wanted": "+1.0 (-1.0 to 3.1)",
+   "English words, and what is wanted as a sign minus English words": "+2.6 (0.5 to 5.2)",
+   "English words, and what is wanted as a vector minus English words": "+3.1 (1.0 to 5.7)",
+   "vectors minus vectors, without what is wanted": "+2.1 (0.5 to 4.1)"
+  }
+ },
+ "the very word again": 0.7645833333333333,
+ "300 questions of the test, 3842 texts": {
+  "finds the right text": {
+   "names only": 0.87,
+   "English words": 0.9166666666666666,
+   "signs": 0.9166666666666666,
+   "signs, without what is wanted": 0.8966666666666666,
+   "English words, and what is wanted as a sign": 0.9233333333333333,
+   "vectors": 0.9066666666666666,
+   "vectors, without what is wanted": 0.8966666666666666,
+   "English words, and what is wanted as a vector": 0.9233333333333333
+  },
+  "ahead": {
+   "signs minus signs, without what is wanted": "+2.0 (0.3 to 4.0)",
+   "English words, and what is wanted as a sign minus English words": "+0.7 (-0.7 to 2.0)",
+   "English words, and what is wanted as a vector minus English words": "+0.7 (-0.7 to 2.0)",
+   "vectors minus vectors, without what is wanted": "+1.0 (-1.0 to 3.0)"
+  }
+ }
+}

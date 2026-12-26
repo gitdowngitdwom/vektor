@@ -3440,7 +3440,8 @@ and any of those that the experts named counts. The maps had practised on other 
 It holds: 7.4 points over one thought (1.9 to 13.0), and nearly what the right passage would bring. If one of answer and accepted answer has to contain the other, it is 67.0 against 70.7%. The rival that has practised, too (below), gets 60.0% here in the same way, and settles on a right passage in 90.7%: level (-1.4, -7.9 to 5.1). These questions need one text only, and there the
 usual way is as good as all of this: the best five passages of its search at once give 59.1%.
 
-On the sixty questions about ten papers in full the same search gives 45.0% (38.3% the night before), one thought with the words 46.7%, the right passage given 65.0%. Asking on brings nothing there: the first look finds a right passage in 57 to 62%, six in 65%.
+On the sixty questions about ten papers in full the same search gives 45.0% (38.3% the night before), one thought with the words 46.7%, the right passage given 65.0%. Asking on brings nothing there: the first look finds a right passage in 57 to 62%, six in 65%. The rival after practice (below) gets 50.0% by asking on (-5.0 for the thoughts, -18.3 to 8.3; sixty questions are few), but only 26.7% with one search, where one thought gets 46.7% (+20.0, 8.3 to 31.7),
+and 37 to 42% with the best three or five passages at once. Its practice was on Wikipedia, and so was that of the thoughts; on the text of papers the thoughts lose less.
 
 **The rival practises, too, and is ahead again (`rival.py`; runs/rival-bge).** One thing in these comparisons was not fair. The thoughts have learned from 12,000 questions of just these kinds, bge had not. So it learned from the same ones: 800 steps, all of its 33 million numbers, the question alone for the first look, the question with the whole first
 text for the second (as in multi-hop dense retrieval, https://arxiv.org/abs/2009.12756). Among the same 6,825 texts, with the counted words:
@@ -3468,6 +3469,21 @@ Most of what looked like the thought's lead on the second look was its practice.
 - **What comes back is worth more as places of a memory than as text.** Where both have settled on the right text (452 questions), Qwen answers 73.9% from the places and 70.1% from the texts (+3.8, 0.0 to 7.5); where two texts are needed, it is 6.8 points (1.9 to 11.7). With the right texts given it is the same picture (+5.0 on two steps, 0.7 to 9.3). Two whole texts
   in view confuse the small reader more than the places that its own question picks from them.
 - **HotpotQA uses the same paragraphs twice.** 155 of the 3,842 texts stood in the practice pile, too, with other questions; 56 of the 600 questions need one of them. Without those it is 61.9 against 63.8%, so nothing hangs on it (`check_overlap.py`).
+
+*All voices together (`turns.py --also practised`; runs/turns-all).* The two ways of finding know different things. SmolLM2 gets the question's words anyway and knows the texts that it has sent; so it may look for them with the practised search model as well, at no extra cost for the line. On the practice questions the thought, the counted words and the practised search together have the right text first in 93.0%
+on the first look (the practised search with the words 89.2%, +3.8, 1.2 to 6.2) and in 97.9% on the second (95.9%). What comes back stays the same: places of SmolLM2's memory with their words. Beliefs as before, six looks at most, 90%:
+
+| the same 600 questions | right | one step | two steps | settled on the right text | looks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| thought and words | 61.5% | 73.3% | 49.7% | 80.2% | 3.4 |
+| text, the search has practised | 63.2% | 72.3% | 54.0% | 88.7% | 3.4 |
+| **thought, words and practised search** | **65.8%** | **74.7%** | **57.0%** | 87.8% | 3.2 |
+| the same, answering at a belief of 70% | 65.5% | 74.3% | 56.7% | 88.2% | 2.2 |
+| the right texts given | 71.5% | 79.0% | 64.0% | | |
+
+- **The best result so far:** 4.3 points over the thought and the words alone (2.3 to 6.5), 7.3 on questions of two steps (4.0 to 10.7).
+- **Against the practised text search +2.7 points (-1.0 to 6.3):** ahead, but it may be chance. It does not find more in the end (87.8 against 88.7%), the further looks level that out. Told how many steps a question takes it is ahead for certain (63.5 against 59.2%, +4.3, 0.8 to 7.8).
+- What makes the difference is what comes back: where both have settled on the right text, 73.0% from the places and 70.0% from the texts (+3.0, -0.6 to 6.6).
 
 And a deeper flaw showed. In all of these runs the sender knows everything: every text, the question's words, and which places it has sent. It could search alone, and nothing would have to be said; pointing back at what it sent, which costs nothing, finds the second text in 80.8%. Talking is worth something where knowledge is divided.
 
@@ -3558,6 +3574,66 @@ front of the text it is no better.
 - **More is not better.** The whole question behind the names does worse than six pieces of it (86.7 against 91.7%): it drowns them.
 - **The correction holds on new questions.** Qwen names the right thing (at least half of its words) in 46% after five examples and in 86% after practice, the pointer in 88%, both together in 94%. Where all names of the practised pen are wrong (42 questions), the state points at the right one in 60%. With the pointed words beside them the pen's names find 3.0 points more (0.0 to 6.3).
 - 56 of the 300 questions need a text that stood in the practice pile, too. Without them the order is the same (signs 90.6, English 91.0, everything 89.3%).
+
+**How much of their language is English in code? (`wanted.py`)** Most of it. Every sign of the 4,096 got the word that it had stood for most often in practice. On 400 new questions that is the very word again for 76.5% of the signs: "The Bastard of Istanbul was written by this Turkish author born in what year" becomes *written, by, author, born, what, year*, in signs and looked up again. (Of the
+256 signs it is 52.8%; they gather families of words.) So it is no wonder that signs and English words are level to the decimal. Where a thought stands at a word, it is mostly that word.
+
+One sign of the seven is not a word: what is wanted. What does it add? The same 300 questions, weights from the 193 practice questions:
+
+| both names, and | finds the right text |
+| --- | ---: |
+| nothing else | 87.0% |
+| six signs for the pieces | 89.7% |
+| **and the one for what is wanted** | **91.7%** (+2.0, 0.3 to 4.0) |
+| the six pieces in English | 91.7% |
+| and what is wanted, as a sign or as a vector | 92.3% (+0.7, -0.7 to 2.0) |
+
+On the practice questions it had added 2.6 points to the English words (0.5 to 5.2). So there is something in the message that no word says, and it is small. A language that goes beyond words does not come out of cutting up the thoughts of models that have learned from words alone. Both would have to learn it together, on a task where words do not lead.
+
+**A message without letters, and the best one so far (`thinker.py`; runs/thinker).** One opponent had been missing in the test above. Why should the practised search model send 513 bytes of text? It can take in the question and the whole text on Qwen's side and send its *vector*, 384 numbers, and those bear rounding: turned at random, cut into parts, every part one of 256 kinds that are learned from the
+practice questions, a byte each. The same 300 questions; every size is the average over five vocabularies drawn at random (they differ by one to three points):
+
+| bytes of the vector | alone | beside the names that Qwen writes (19 bytes) |
+| --- | ---: | ---: |
+| none | | 85.3% |
+| 16 | 77.7% | 93.4% |
+| **24** | 83.9% | **95.4%** |
+| 32 | 87.5% | 95.7% |
+| 48 | 89.6% | 95.6% |
+| 64 | 90.9% | 96.6% |
+| not rounded (1,536) | 93.0% | 96.0% |
+
+- (Names and everything as text together, 532 bytes, would be the last line: SmolLM2's side could make the vector itself then.)
+- Neither half is new for a search engine: rounding vectors like this is product quantisation (trained with the search: JPQ, https://arxiv.org/abs/2108.00644; single bits: BPR, https://arxiv.org/abs/2106.00882), and that words and vectors together find more than either is known, too (https://arxiv.org/abs/2104.05740). There texts are rounded to save memory; here it is the message.
+- **64 bytes without a single letter** find as much as names and seven signs (91.7%), and as much as the whole text.
+- **A name and 24 bytes that nobody can read, 43 in all, are better than any text we tried:** 3.4 points over names and six English words (1.0 to 6.0), 4.7 over the question and the whole text (1.7 to 7.9), 3.7 over names and seven signs (0.9 to 6.7). English got the same practice, too: the search model learned from 5,519 messages of names and six words (`rival.py --messages`; runs/rival-messages) and finds 92.0% as before, so the lead stays at 3.4 points (1.1 to 5.9).
+- A name says exactly whom, a vector roughly what. Each covers what the other cannot. (The words that the state points at do not help here any more, the names that Qwen writes are enough.)
+- **But a third model reads along.** The search model takes in Qwen's text and question once more, and it has practised on just this.
+
+**Can Qwen think such a vector itself?** Not as it is: a straight map from its states, learned from the 5,519 practice questions, finds 31.6% alone (6,825 texts) and brings the names from 86.5 to 89.6%. SmolLM2's memory of a text, mapped to the text's vector in the same way, 34.7 and 90.2%. But what Qwen could not write it learned to write, so it practises this, too: small additions to its attention,
+as for writing, and one matrix that turns its last state into the place where the text that it needs should stand. Every practice question is held against all 27,357 texts at once. After 52 minutes:
+
+| Qwen's own vector, 300 questions of the test | alone | beside the names |
+| --- | ---: | ---: |
+| 24 bytes | 53.4% | 92.7% |
+| 32 bytes | 56.2% | 92.9% |
+| 64 bytes | 69.0% | 94.3% |
+| not rounded | 73.3% | 95.3% |
+
+43 bytes with nobody's help: level with signs and English in more bytes (92.7 against 91.7 and 92.0%), behind the search model's (95.4%). It has learned its questions nearly by heart; what is missing is a map, where names stand. A longer practice with such a map runs tonight (runs/thinker-long), and after it SmolLM2 learns where its own texts stand, so that no third model takes part.
+
+**Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
+for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:
+
+| what SmolLM2 reads behind its text | right text first | of the six, by its opinion alone | the right one above a wrong one |
+| --- | ---: | ---: | ---: |
+| nothing: the search alone | 84.8% (among six 94.2%) | | |
+| the name | 85.8% | 84.1% | 94.3% |
+| the name and their signs | 85.5% | 80.4% | 92.8% |
+| the name and the same pieces in English | 86.0% | 87.5% | 95.8% |
+| the name and the whole question | 86.5% | 89.4% | 96.7% |
+
+Whatever it reads, it adds one or two points at most: the search has done the work already. English words it understands better than their signs. That comparison is not quite fair, the learned vectors of the signs began about ten times as strong as a word and drowned it at first; it was not repeated, since even the whole question adds only 1.7 points.
 
 **Why practising their language had done harm (`second.py --crowd`, `libraries.py --point --folds`).** Every attempt to let the two practise their signs, or the vectors with wrong texts that share words, had made them worse. Two of the causes were in the way they practised:
 

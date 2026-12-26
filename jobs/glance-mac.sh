@@ -139,9 +139,20 @@ gpu libraries.py --out runs/libraries --compare
 gpu libraries.py --out runs/libraries --say
 gpu libraries.py --out runs/libraries --say
 gpu libraries.py --out runs/libraries --test
+# how much of the signs is English in code, and what the one sign adds that is not a word (ten minutes on the processor)
+python3 -I wanted.py --cpu
 python3 -I language_page.py --out page/language-page.html
 # practising the signs brings nothing, but less harm against a crowd (84.0 to 81.8%)
 gpu second.py --out runs/libraries --first runs/want-spell/want.pt --start runs/libraries/want.pt --learn --no-back --counted --known bge --hard 4 --crowd 27000 --symbols 4096 --most 6 --steps 600 --look 200 --save want-signs-4096-6.pt
 # the sender learns to read the signs behind its own texts
 gpu reads.py --out runs/reads --pick --cpu
 gpu reads.py --out runs/reads --learn
+# a message that nobody can read: the search model's vector, rounded, beside the names; and Qwen learns to think it itself. English messages get the same practice
+gpu rival.py --out runs/rival-messages --messages
+for step in search learn think compare; do gpu thinker.py --out runs/thinker --$step; done
+# the same with a map of all texts, and then SmolLM2 learns where its own texts stand
+mkdir -p runs/thinker-long; ln -sf ../thinker/search.pt runs/thinker-long/search.pt
+gpu thinker.py --out runs/thinker-long --learn --map 24000 --rounds 1 --look 300
+gpu thinker.py --out runs/thinker-long --think
+gpu thinker.py --out runs/thinker-long --hear --rounds 4 --look 300
+for step in keep compare; do gpu thinker.py --out runs/thinker-long --$step; done
