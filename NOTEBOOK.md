@@ -3681,6 +3681,21 @@ And that state can be told from Qwen's: a straight map, in closed form from 1,20
 
 (The weights between names, words and vectors are fitted on 193 instead of 400 practice questions here, so finding differs by up to 0.7 points from the tables above.)
 
+**The question as one short sound (`chord.py`; runs/chord).** The 16 signs are 64 numbers before rounding, and numbers can travel as they are: every number the strength of one tone, all 64 at once, for a tenth of a second. The name has to be spelled, so its letters come first, as bits on 512 tones, short names several times over. Together 0.15 seconds of an ordinary WAV
+file. SmolLM2's side has nothing but that file (how loud a tone is meant to be, the letters of the name tell it), takes the tones apart, reads the name and adds the numbers to its own state. The opponent is the question in English, name in front, as bits on the same 512 tones with the same power, 0.17 seconds on average. 300 questions of the test, the right text in front of
+SmolLM2, on the CPU:
+
+| on the way | name and chord: right (letters all right) | English as bits: right (letters all right) | chord minus English |
+| --- | ---: | ---: | ---: |
+| nothing | 53.3% (all; two in a hundred names are longer than 63 letters) | 65.0% (all) | -11.7 (-16.0 to -7.7) |
+| compressed like a voice message (AAC, 32 kbit/s) | 51.3% (91%) | 54.3% (4%) | -3.0 (-7.7 to 1.7) |
+| hiss as strong as the message (0 dB) | 52.0% (94%) | 51.3% (0.3%) | +0.7 (-4.3 to 5.7) |
+| hiss three times as strong (-5 dB) | **48.0%** (63%) | **8.0%** (none) | +40.0 (34.7 to 45.7) |
+| hiss ten times as strong (-10 dB) | 27.0% (11%) | 4.7% (none) | +22.3 (17.3 to 27.7) |
+
+The numbers get a little blurred (at -5 dB they are off by a quarter of their usual size), and nearby numbers mean nearly the same: with the name intact SmolLM2 answers 55% there, as without hiss. Letters are right or wrong. It hears "Jack Kklby" and a chord and says "integrated circuit". Fair is fair: English with an error-correcting code would bear more hiss
+(by Shannon's count these tones could just about carry the plain text at -5 dB with a perfect one, at -10 dB not in this time). The chord needs none. What breaks first is the name.
+
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:
 

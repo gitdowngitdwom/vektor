@@ -25,12 +25,22 @@ def replies(many):
     some, signs = torch.load(run / "questions.pt", weights_only=False)["test"], Signs(None, "cpu", torch.load(run / "answerer.pt")["signs"])
     kinds = signs.kinds(signs.numbers(torch.stack([x["mind"] for x in some]).float())).tolist()
     asked = [{"q": r["q"].rstrip(" ?"), "name": x["name"], "signs": k, "gold": r["gold"][0], **{w: r["ways"][way][str(r["end"])][:2] for w, way in (("alone", NAME), ("felt", SIGNS), ("english", ASK))}} for r, x, k in zip(rows, some, kinds)]
+    air = here / "runs" / "chord"   # the same message as a sound (chord.py)
+    sound, loud = json.loads((air / "page.json").read_text()), json.loads((air / "results.json").read_text())
+    heard = {x["q"]: x for x in map(json.loads, open(air / "answers.jsonl")) if x["noise"] == "-5"}
+    for x, r, c in zip(asked, rows, sound.pop("chords")):
+        h = heard[r["q"]]
+        x.update(numbers=c["numbers"], hears=h["heard"][0], hiss=[h["says"][0], h["right"][0] > 0], letters=h["heard"][1].rstrip("? ")[:len(r["q"]) + len(x["name"]) + 2], garbled=[h["says"][1], h["right"][1] > 0])
+    aloud = lambda noise, way: f"{100 * loud[noise][way]['right']:.0f}%"
     sent = lambda way, who: f"{who} answers, {res[way]['bytes there']:.0f} + {res[way]['bytes back']:.0f} bytes"
     bar = lambda name, way, who, key=False: {"name": name, "sent": sent(way, who), "right": round(100 * res[way]["right answers"], 1), "key": key}
     place, best = "the reader's own signs for the place, and the sender's own places", "the name and a search model's signs for the place, the text comes back, and the reader answers"
     given = {w: f"{100 * res[way]['right answers with the right text']:.0f}%" for w, way in (("alone", NAME), ("felt", SIGNS), ("english", ASK), ("reader", EVERYTHING))}
     other = np.mean(json.loads((run / "control.json").read_text())["the signs of another question"]["each"])
-    return {"replies": asked[:many], "first": next(i for i, x in enumerate(asked) if x["felt"][1] and not x["alone"][1]),
+    return {"replies": asked[:many], "sound": sound,
+            "tones": f"Numbers can travel as they are. The name comes first, its letters as bits, then a chord: 64 tones at once, and how strong each one is says what is wanted. {loud['none'][SIGNS]['seconds']:.2f} seconds in all.",
+            "air": f"SmolLM2 has nothing but the sound file. It answers {aloud('none', SIGNS)} right from it, {aloud('0', SIGNS)} with hiss as loud as the message, {aloud('-5', SIGNS)} with hiss three times as strong. The question in English, as bits with the same power on the same tones: {aloud('none', ASK)}, {aloud('0', ASK)} and "
+                   f"{aloud('-5', ASK)}. A letter is right or wrong, a thought only gets a little blurred. (With error correction, letters would bear more.)", "first": next(i for i, x in enumerate(asked) if x["felt"][1] and not x["alone"][1]),
             "itself": f"So far the text itself came back. But SmolLM2 has read it, so it can answer, if it knows what is wanted. Sixteen signs from Qwen’s state tell it. It does not read them, it feels them: they are added to its own inner state just before it answers. With the right text in front of it SmolLM2 then answers {given['felt']} right, "
                       f"told the name alone {given['alone']}, told the whole question in English {given['english']}.",
             "ends": [bar("The name alone", NAME, "SmolLM2"), bar("The name and sixteen signs that it feels", SIGNS, "SmolLM2", True), bar("Names and six English words", "names and six English words", "SmolLM2"),

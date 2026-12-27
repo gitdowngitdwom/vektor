@@ -47,6 +47,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .told{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}.told>div{border-radius:20px;padding:clamp(18px,2.6vw,26px);display:grid;gap:8px;align-content:start}
 .told .sent{background:var(--dark);color:var(--on-dark)}.told b{font:600 clamp(20px,2.4vw,27px)/1.2 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}.told .row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;max-width:380px;margin-block:6px}
 .says{background:color-mix(in srgb,var(--ink) 6%,transparent);gap:0!important}.says p{display:grid;gap:4px;padding-block:14px;border-top:1px solid var(--line)}.says p:first-child{border:0;padding-top:0}.says p:last-child{padding-bottom:0}.says i{font-style:normal;font-size:16px;opacity:.8}.says p:not(.yes) b{opacity:.5;text-decoration:line-through;text-decoration-thickness:2px}
+.air{margin-top:16px;border-radius:20px;padding:clamp(18px,2.6vw,26px);background:color-mix(in srgb,var(--ink) 6%,transparent);display:grid;gap:16px}.air h3{font-size:20px;font-weight:600}.air p{max-width:66ch}.air p b{font-weight:600;overflow-wrap:anywhere}
+.chord{display:flex;align-items:center;gap:2px;height:76px}.chord i{flex:1;border-radius:9px;background:var(--mark);height:calc(5% + var(--h)*95%)}
+.play{display:flex;flex-wrap:wrap;gap:10px}.play button{min-height:48px;padding:0 20px;border-radius:24px;background:var(--ink);color:var(--pane);font-weight:600}
 .pane .which button{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 @media(max-width:820px){.stage,.book,.told{grid-template-columns:minmax(0,1fr)}.entry{position:static;grid-row:1}}
@@ -82,6 +85,8 @@ footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 <div class="which"><button id="rback" aria-label="Previous question to answer">‹</button><span id="rnth"></span><button id="ron" aria-label="Next question to answer">›</button></div>
 <p class="q" id="rq"></p>
 <div class="told" id="told" aria-live="polite"></div>
+<div class="air"><h3>The same message as a sound</h3><p id="tones"></p><div class="chord" id="chord" aria-hidden="true"></div>
+<div class="play"><button id="once">Play</button><button id="slow">Slowly</button><button id="hiss">With hiss</button></div><p id="hears" aria-live="polite"></p><p id="air"></p></div>
 <p class="lead after"><span id="swap"></span><span id="comes"></span></p>
 <ul class="bars" id="ends"></ul>
 </section>
@@ -144,10 +149,35 @@ function answer() {
   $('rnth').textContent = `Question ${m + 1} of ${D.replies.length}`;
   $('rq').innerHTML = `<span>${esc(x.q)}?</span>`;
   $('told').innerHTML = `<div class="sent"><span>Qwen sends the ${x.name.includes(', ') ? 'names' : 'name'}</span><b>${esc(x.name)}</b><span>and sixteen signs</span><div class="row">${x.signs.map(tile).join('')}</div></div><div class="says">${says('Told the name alone, SmolLM2 says', x.alone)}${says('With the signs', x.felt)}${says('With the question in English instead', x.english)}</div>`;
+  $('chord').innerHTML = x.numbers.map(v => `<i style="--h:${Math.min(1, Math.abs(v) / 2.6).toFixed(2)}"></i>`).join('');
+  $('hears').innerHTML = `Under hiss three times as strong, SmolLM2 hears the name <b>${esc(x.hears)}</b> and the chord, and says <b>${esc(x.hiss[0] || 'nothing')}</b>: ${x.hiss[1] ? 'right' : 'wrong'}. In English it hears <b>${esc(x.letters)}</b> and says <b>${esc(x.garbled[0] || 'nothing')}</b>: ${x.garbled[1] ? 'right' : 'wrong'}.`;
 }
+const C = D.sound; let audio;
+function tones(x) {   // the letters of the name as bits, said as often as they fit; then the chord, and between its tones how long the name is
+  const name = new TextEncoder().encode(x.name).slice(0, 63), a = new Float64Array(C.tones), b = new Float64Array(C.tones);
+  for (let i = 0; i < C.tones; i++) { const p = i % (8 * name.length); a[i] = name[p >> 3] >> (7 - p % 8) & 1 ? 1 : -1; }
+  x.numbers.forEach((v, i) => b[i * C.step] = v * Math.sqrt(C.step) * .95);
+  C.length.forEach((at, i) => at.forEach(t => b[t] = name.length >> (5 - i) & 1 ? 1 : -1));
+  return [a, b];
+}
+function play(slow, hiss) {
+  const x = D.replies[m], M = C.samples * slow, rest = hiss ? C.rate / 2 | 0 : 0, out = new Float32Array(3 * M + 2 * rest);
+  tones(x).forEach((row, i) => row.forEach((v, k) => {
+    if (!v) return;
+    const w = Math.PI / C.samples * (C.low + k + .5), p = w * (.5 + M / 2), two = 2 * Math.cos(w);
+    for (let n = 0, c = Math.cos(p), before = Math.cos(p - w); n < 2 * M; n++) { out[rest + i * M + n] += v * c * Math.sin(Math.PI / (2 * M) * (n + .5)); [c, before] = [two * c - before, c]; }
+  }));
+  let power = 0; for (const v of out) power += v * v;
+  const loud = (hiss ? .05 : .06) / Math.sqrt(power / (3 * M)), noise = hiss ? .05 * 10 ** .25 : 0;
+  for (let i = 0; i < out.length; i++) out[i] = out[i] * loud + (noise && noise * Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()));
+  audio ||= new AudioContext(); audio.resume();
+  const buffer = audio.createBuffer(1, out.length, C.rate), source = audio.createBufferSource();
+  buffer.copyToChannel(out, 0); source.buffer = buffer; source.connect(audio.destination); source.start();
+}
+$('once').onclick = () => play(1); $('slow').onclick = () => play(10); $('hiss').onclick = () => play(1, true);
 const next = d => { m = (m + d + D.replies.length) % D.replies.length; answer(); };
 $('rback').onclick = () => next(-1); $('ron').onclick = () => next(1);
-for (const k of ['lead', 'setting', 'beyond', 'more', 'itself', 'swap', 'comes', 'wants', 'code']) $(k).textContent = D[k];
+for (const k of ['lead', 'setting', 'beyond', 'more', 'itself', 'tones', 'air', 'swap', 'comes', 'wants', 'code']) $(k).textContent = D[k];
 $('foot').innerHTML = D.foot.map(p => `<p>${p}</p>`).join('');
 for (const k of ['bars', 'know', 'ends']) $(k).innerHTML = D[k].map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
 show();

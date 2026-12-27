@@ -168,3 +168,7 @@ for step in learn test; do gpu reply.py --out runs/reply-reader --who Q --ways "
 python3 -I reply.py --out runs/reply --control --cpu --into 12,16,20
 python3 -I reply.py --out runs/reply --compare
 python3 -I reply.py --out runs/reply --compare --three
+# the same message as a short sound, clean, compressed and under hiss (fifteen minutes on the processor), and its numbers for the page
+python3 -I chord.py --cpu --noise none,0,-5,-10,aac:32000
+python3 -I chord.py --cpu --page 40
+python3 -I language_page.py --out page/language-page.html

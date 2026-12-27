@@ -18,8 +18,8 @@ MAX_POINTS = 80   # per training series
 TRACKED = [
     ("converse", "A whole conversation. Qwen has a question of two to four steps and no texts, SmolLM2 has 21,000 passages and never learns the question. Qwen practises to say what it needs next, as a sentence, by "
                  "pointing at words, or in signs that nobody can read", "right"),
-    ("reply", "The one who has the text answers itself: SmolLM2 practises to answer from its own text when it is told only a name and eight signs, and for comparison in English", "right"),
-    ("reply-reader", "The strongest rival with text: Qwen practises just as long with both texts in front of it", "right"),
+    ("reply", "The one who has the text answers itself: SmolLM2 practises to answer from its own text when it is told only a name and sixteen signs, which are added to its own inner state. 50% right on new questions, with six English words 52%, with the name alone 15%", "right"),
+    ("reply-reader", "The strongest rival with text: Qwen practises just as long with both texts in front of it: 70% right with everything sent as text, 74% when a name and 24 bytes that nobody can read look for the text", "right"),
     ("thinker-long", "Qwen learns to think the place where the text that it needs should stand among all others, three hours, with a map of 24,000 texts. With the name that it writes and 24 bytes of this, SmolLM2 finds "
                      "the right text in 91% of new questions (in English, twice as long: 92%)", "right"),
     ("thinker", "The same, a first try of 52 minutes: 93%", "right"),
