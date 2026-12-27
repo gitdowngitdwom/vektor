@@ -3696,6 +3696,91 @@ SmolLM2, on the CPU:
 The numbers get a little blurred (at -5 dB they are off by a quarter of their usual size), and nearby numbers mean nearly the same: with the name intact SmolLM2 answers 55% there, as without hiss. Letters are right or wrong. It hears "Jack Kklby" and a chord and says "integrated circuit". Fair is fair: English with an error-correcting code would bear more hiss
 (by Shannon's count these tones could just about carry the plain text at -5 dB with a perfect one, at -10 dB not in this time). The chord needs none. What breaks first is the name.
 
+**Can a third model listen, too? (`listener.py`; runs/listener)** The other way round: the newcomer has the text in front of it, is told the name ("What about John Conlee?"), and 16 signs are added to its state just before it answers, by a straight map from the 64 numbers to what a question in English changes there (closed form, 2,000 practice questions). It has never practised anything, it answers as it was downloaded. Where does a question do its
+work? What it really changes, put in in front of a single layer: in LFM2 from layer 9 to 12 of 16 on (60 watched questions, 32 to 48%, below that 20%), in Qwen2.5-1.5B from 19 to 23 of 28 on (40 questions, 30 to 43%, below that 17%). In all three models that is two thirds to three quarters of the way up.
+
+| 300 questions, right answers | SmolLM2 listens (it has practised with these signs) | Qwen2.5-1.5B listens (never practised) | LFM2 listens (never practised) |
+| --- | ---: | ---: | ---: |
+| the name alone | 15.0% | 19.3% | 16.0% |
+| **the name and the signs of the small Qwen** | 53.0% | **42.0%** | 22.0% (layers 6, 8, 10), 17.7% (10, 11, 12) |
+| **the name and the signs of LFM2** (newcomer.py) | 51.0% | **40.3%** | |
+| the name and the signs of Qwen2.5-1.5B (newcomer.py) | 53.0% | 42.0% | |
+| the name and the signs of another question | 6.3% | 14.7% | 8.3%, 6.0% |
+| the name and the question in English | 65.3% | 50.3% | 36.3% |
+
+- **Two that have never met understand each other.** LFM2 has learned from 2,000 examples which signs Qwen would send, the bigger Qwen from 2,000 examples what such signs should do to its state. Neither has practised, neither knows of the other, and SmolLM2, for whose ear the signs were made, is not in the room. LFM2 asks, the bigger Qwen answers 40.3% right, 21.0 points more than with the name alone (14.7 to 27.3), and as many as with the small Qwen's own signs
+  (-1.7, -6.3 to 3.0). It has the question in English in 50.3%.
+- **A weak reader hears little.** LFM2 gets a third right with the question in English, and the signs add 6.0 points to the name alone at best (0.7 to 11.3). With the signs of another question it falls below the name alone, so something arrives.
+- The two Qwens are relatives, trained by the same people on much the same. LFM2 and SmolLM2 are not related to them or to each other.
+
+**Is there anything special about Qwen's thought? (`felt.py`; runs/felt)** Perhaps any vector of the question would do. So a rival gets the same straight map in closed form, from the same questions, into the same layers: the vector that a ready-made search model (bge-small) makes of the question. 193 watched questions, before any practice, nothing rounded, the right text in front of SmolLM2.
+
+| what the map starts from | numbers | word for word | of what a new question changes it tells (in front of layers 12, 16, 20) |
+| --- | ---: | ---: | ---: |
+| nothing, the name alone | | 16.6% | |
+| Qwen's state, map from 500 questions | 64 | 37.3% | 30, 60, 46% |
+| ... from 1,000 | 64 | 40.9% | 34, 63, 49% |
+| ... from 2,000 | 64 | 44.0% | 37, 65, 52% |
+| **... from all 5,519** | 64 | **44.0%** | 41, 68, 55% |
+| ... from all | 256 | 44.6% | 42, 70, 56% |
+| **the search model's vector of the question** (the best of three strengths of the map) | 64 | **21.2%** | 15, 26, 22% |
+| the search model's vector of name and question | 64 | 21.2% | 13, 24, 20% |
+| both, Qwen's state and the search model's vector | 64 | 44.6% | 41, 67, 54% |
+
+It is special. A search model's vector says what a text should be about, and hardly what is to be done with it; Qwen's state at the end of a question is on its way to an answer, and so is SmolLM2's. Neither more questions than 2,000 nor more numbers than 64 help the straight map any further. What is left has to come from practice, on both sides.
+
+**Does the practice carry over? (`abroad.py`; runs/abroad)** Not to medicine. The 215 questions of biomedical experts, the right abstract in front of Qwen: as it was downloaded 64.2%, after its practice in reading on two-step Wikipedia questions 48.8% (-15.3, -22.8 to -8.4). In a quarter of them it says "nothing", as it has learned to do behind wrong texts. When it may not say that, it is 58.1% (-6.0, -12.6 to 0.5). So the 70.0 and 73.9% above hold
+for the kind of question that it has practised, and practising answers is not the way to better answers everywhere.
+
+**A whole conversation (`converse.py`; runs/converse).** Two steps are not many. MuSiQue (https://arxiv.org/abs/2108.00573) has questions that take two to four: "What is the least popular official language of where the villages of Wengen and the place of birth of Otto Furrer are located?" Qwen has the question and not a single text, SmolLM2 has a library and never learns the question. In every turn Qwen says what it needs next, SmolLM2 looks for a
+passage and answers from it in a few words, Qwen takes that in and asks on, until it believes that it knows. It practised on 16,105 such chains (35,617 turns) to write the next question in English, to point at words, and to notice when it is done; SmolLM2 to give its 84,559 practice passages a place, to look for one with each kind of message, and to answer. A ready-made search model takes part in practice only: in the test there are
+the two models and a count of words. When it works, it goes like this: "Otto Furrer: place of birth" Zermatt, "Zermatt: located in the administrative territorial entity" Switzerland, "what is the least popular official language of Switzerland" Romansh.
+
+| 600 new questions, 200 each of two, three and four turns, 21,100 passages | right | 2 / 3 / 4 turns | bytes there / back | pieces that Qwen writes, or looks |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen alone, no texts | 1.5% | 1.5 / 1.5 / 1.5 | | |
+| the whole question in English, asked once | 3.0% | 5.5 / 3.5 / 0.0 | | |
+| **a conversation, a sentence in English in every turn** | **10.8%** | 20.5 / 9.5 / 2.5 | 124 / 31 | 29.2 |
+| words of the question and of the answers so far that its state points at | 8.8% | 16.5 / 7.5 / 2.5 | 89 / 32 | 3.1 |
+| names among them, and 24 signs that nobody can read | 6.5% | 11.5 / 5.5 / 2.5 | 102 / 33 | 2.9 |
+| 24 signs alone | 1.8% | 2.0 / 3.0 / 0.5 | 69 / 31 | 2.9 |
+
+- **Talking helps, English best.** 7.8 points more than asking once (5.3 to 10.5). The signs are behind the sentences here (-4.3, -7.0 to -1.7), and no better than the pointed words (-2.3, -4.7 to 0.0). What speaks for pointing is only that Qwen looks three times instead of writing 29 pieces.
+- **It breaks at the search.** Of 600 conversations in English 178 go to a wrong passage in the first turn, 183 in the second; 97 and 73 have the right one and answer wrongly. With one turn at a time and right answers before it the right passage is first in 44.0% (words 42.9, names and signs 39.8, signs alone 13.9%), and from the right passage SmolLM2 answers 39.9% (36.2, 37.4, 31.1%). A chain of four such steps hardly ever holds. The search model alone, asked with the
+  right sentence, would find 61.5% among four times as many passages: without it SmolLM2 has to look for itself, and it is a beginner at that.
+- **The first try taught it the wrong thing.** Messages were held against the places that SmolLM2 gave its passages itself, new ones against old ones. It learned what new places have in common and put all passages into nearly the same (0.988 alike), and the practice reported 99% found. Held against the fixed places of the search model, 90.5% of its passages have a place of their own.
+
+**We had put the signs into the wrong places (`felt.py --scan`, `--sets`; runs/felt).** The first look went from layer 8 to layer 20 of SmolLM2's 32 and found the last one best. It should have gone on. What an English question really changes, put in in front of a single layer (193 watched questions, word for word): 16 31.6%, 18 30.1%, 20 51.8%, **22 63.2%**, 24 60.1%, 26 61.7%, 28 and 30 59.6%. High up that change already
+contains the answer, which Qwen cannot know. So what counts is the map from Qwen's state (closed form, 2,000 questions, before any practice):
+
+| the signs go into the layers | word for word |
+| --- | ---: |
+| 12, 16, 20 (as in everything above) | 44.0% |
+| 18 / 20 / 21 / **22** / 23 / 24 alone | 27.5 / 42.5 / 45.1 / **52.8** / 49.7 / 45.1% |
+| 20, 22 / 22, 24 / **20, 22, 24** | 52.3 / 56.0 / **56.0%** |
+| 18, 20, 22 / 21, 22, 23 / 22, 23, 24 / 22, 24, 26 | 49.2 / 46.1 / 48.2 / 41.5% |
+| 20 to 24, all five | 34.7% |
+
+Twelve points for nothing. (Too many places add up: what is put in at 20 arrives at 22 as well.) From here on the signs go into 20, 22 and 24.
+
+**Both practise, a first try (`together.py`; runs/reply-together-early).** What was wrong with SmolLM2's answer goes back through the signs into a small addition to Qwen's attention. With the signs in the old places: 60.1% before, 62.7% after 115 and 230 steps, 61.1% after 345. Stopped there, to be repeated in the new places.
+
+**Can a third model join? (`newcomer.py`; runs/newcomer)** LFM2-350M is from another family, Qwen2.5-1.5B three times as big as the small Qwen. Neither has met SmolLM2, or practised anything. A newcomer reads practice questions, each behind the text that the one who asks has read, and is told which 64 numbers Qwen has sent for them. A straight map in closed form from its own state to these numbers is all that it learns. Then it asks,
+and SmolLM2 does not know who is speaking. 300 questions of the test, the right text in front of SmolLM2 (signs in the old places):
+
+| who asks | learned from | right answers | against Qwen | the same signs as Qwen |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen2.5-0.5B, whose signs they are | | 53.0% | | |
+| **LFM2-350M** | 100 questions | 44.3% | -8.7 (-13.3 to -4.0) | 2.3% |
+| | 300 | 46.0% | -7.0 (-11.0 to -3.0) | 4.5% |
+| | 1,000 | 49.0% | -4.0 (-8.0 to 0.0) | 8.4% |
+| | **2,000** | **51.0%** | -2.0 (-5.7 to 1.7) | 8.7% |
+| **Qwen2.5-1.5B** | 300 | 46.3% | -6.7 (-11.0 to -2.3) | 4.7% |
+| | **2,000** | **53.0%** | +0.0 (-3.7 to 3.7) | 10.2% |
+| a search model (bge-small), for comparison | 2,000 | 28.7% | -24.3 (-30.0 to -18.7) | 1.4% |
+
+So it is more than a private code of two: another language model picks it up from a few hundred examples, in minutes, and nobody has to change for it. It does not say the same signs (one in ten), it says neighbouring ones that are understood as well. A search model cannot learn it: it knows what a question is about, not what is to be done.
+
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:
 

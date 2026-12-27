@@ -1,0 +1,27 @@
+{
+ "learn": {
+  "out": "runs/reply-together",
+  "learn": true,
+  "think": false,
+  "compare": false,
+  "reply": "runs/reply",
+  "ways": "the name and signs;the name and the question",
+  "who": "S",
+  "into": "12,16,20",
+  "rank": 16,
+  "rounds": 2,
+  "steps": 0,
+  "batch": 4,
+  "gather_steps": 4,
+  "lr": 0.0003,
+  "lr_answer": 0.0001,
+  "lr_ear": 0.0005,
+  "drop": 0.1,
+  "near": 0.1,
+  "astray": 0.2,
+  "look": 115,
+  "watched": 193,
+  "few": 0,
+  "cpu": false
+ }
+}

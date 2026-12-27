@@ -172,3 +172,22 @@ python3 -I reply.py --out runs/reply --compare --three
 python3 -I chord.py --cpu --noise none,0,-5,-10,aac:32000
 python3 -I chord.py --cpu --page 40
 python3 -I language_page.py --out page/language-page.html
+# is Qwen's thought special, or would a search model's vector do (forty minutes)? And does practice in reading carry over to medicine (five)? Both on the processor
+python3 -I felt.py --out runs/felt
+python3 -I abroad.py --out runs/abroad
+# a third model learns to speak and to listen, on the processor (six hours in all)
+for who in L B R; do python3 -I newcomer.py --who $who --cpu; done
+python3 -I listener.py --who L --cpu --scan 60; python3 -I listener.py --who R --cpu --scan 40
+python3 -I listener.py --who L --cpu; python3 -I listener.py --who R --cpu --into 0.68,0.75,0.82
+for who in L R; do python3 -I listener.py --who R --cpu --into 0.68,0.75,0.82 --speaker $who; done
+# where the signs belong
+python3 -I felt.py --out runs/felt --scan 16,18,20,22,24,26,28,30
+python3 -I felt.py --out runs/felt --sets "12,16,20;18;20;22;24;20,22;22,24;20,22,24"
+# conversations of two to four turns (MuSiQue, see data/musique): ten hours
+python3 -I converse.py --out runs/converse --gather
+gpu converse.py --out runs/converse --ask
+gpu converse.py --out runs/converse --think
+gpu converse.py --out runs/converse --know --ways "a sentence;words" --batch 16 --steps 600 --look 200
+gpu converse.py --out runs/converse --know --go-on --first-steps 600 --batch 16 --steps 600 --look 200
+gpu converse.py --out runs/converse --keep
+gpu converse.py --out runs/converse --converse

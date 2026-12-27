@@ -34,3 +34,5 @@ python3 -I data/agents/make.py   # the real review's ten papers, from arXiv (nee
 for kind in trial behaviour biology; do python3 -I data/abstracts/fetch.py $kind & done
 wait
 echo "data/ is ready"
+
+# MuSiQue (Trivedi et al., CC BY 4.0), for converse.py: the link to musique_data_v1.0.zip is in https://github.com/StonyBrookNLP/musique. Unpack it so that data/musique has musique_ans_v1.0_train.jsonl and musique_ans_v1.0_dev.jsonl

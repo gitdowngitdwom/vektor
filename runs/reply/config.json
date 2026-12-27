@@ -122,6 +122,7 @@
   "learn": false,
   "find": false,
   "test": false,
+  "control": false,
   "compare": true,
   "who": "S",
   "ways": "the name;the name and signs;the name and the 24 signs that find the text;names and six English words;the name and the question;the question and the whole first text",
@@ -152,7 +153,8 @@
   "watch": 400,
   "watched": 193,
   "few": 0,
-  "three": true,
+  "only_test": false,
+  "three": false,
   "other": "runs/reply-reader",
   "cpu": false
  }

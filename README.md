@@ -78,7 +78,7 @@ that Qwen writes, 43 bytes, it finds 95.4%: 3.4 points more than names and Engli
 stand. That finds 91.3% in the same 43 bytes, level with English in 91. (A ready-made search model still helps to look up the names; without it 86.0%.)
 
 **Can the other one just answer?** SmolLM2 has read the text, so it need not send it. It only has to know what is wanted. Told the name alone, it is right in 15% of the 300 questions. With 16 more bytes from Qwen's inner state it is 50%. SmolLM2 does not read those bytes, it
-feels them: they are added to its own inner state just before it answers. "How long is the bridge in the Öresund Region?" With the name alone it says "4 km", with the signs "8 km". And with the signs of another question it answers that other question. As words in the message such signs had done nothing.
+feels them: they are added to its own inner state just before it answers. "How long is the bridge in the Öresund Region?" With the name alone it says "4 km", with the signs "8 km". And with the signs of another question it answers that other question. As words in the message such signs had done nothing. And it has to be a thought: the vector that a ready-made search model gives the question, sent the same way, helps hardly at all.
 
 | What Qwen sends | Bytes there / back | Right answers |
 | --- | --- | --- |
@@ -91,6 +91,19 @@ feels them: they are added to its own inner state just before it answers. "How l
 
 And it can be a sound: the letters of the name as bits, then one chord of 64 tones, each as strong as one of the numbers behind the signs, 0.15 seconds in all ([hear it](page/language-page.html)). From the sound file SmolLM2 answers 53% right (with the right text at hand), and 48% when the hiss is three times as strong
 as the message. The question in English, as bits on the same tones with the same power, goes from 65% to 8%: letters are right or wrong, numbers only blur. (With error correction letters would bear more.)
+
+**Can others join?** Yes, and nobody has to change for them. LFM2, from another family, has never met the two. It read 2,000 example questions and saw which signs Qwen sends for them; a straight map from its own state to these signs is all that it learned, in a few minutes. A Qwen three times as big learned to listen in the same way, without any practice:
+
+| Right answers, the right text at hand | SmolLM2 listens | the bigger Qwen listens (never practised) |
+| --- | --- | --- |
+| the name alone | 15% | 19% |
+| the name and Qwen's signs | 53% | 42% |
+| **the name and LFM2's signs** | **51%** | **40%** |
+| the name and the question in English | 65% | 50% |
+
+So LFM2 and the bigger Qwen, who have never met, understand each other. A search model cannot learn to speak like that (29%), and LFM2 is too weak a reader to listen (22% at best).
+
+**And a whole conversation?** Rarely gets through. On 600 questions that take two to four turns 10.8% are right when Qwen asks in English, 6.5% with names and signs, 3.0% without a conversation. Most break where SmolLM2 has to find the right one of 21,100 passages by itself.
 
 So their signs say as much as six English words and less than the whole question. The best line is the last one: 3.9 points ahead of everything as text (1.3 to 6.7), after the same practice, with half the bytes.
 
@@ -135,7 +148,7 @@ used the Mac's GPU, one job at a time through `gpu_lock.py`.
 ## What is where
 
 - `*.py`: one script per experiment, each described in its docstring. For real text: `real.py` (maps, training, tests), `asks.py` (the exam
-  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `glance.py`, `want.py`, `second.py`, `turns.py`, `libraries.py` (asking: for places, in a library, twice, until it knows, and with divided knowledge), `writer.py` (Qwen learns to write down what to look for), `reads.py` (SmolLM2 learns to read their signs), `names.py` and `rival.py` (against every search we could think of, also after practice), `wanted.py` (how much of those signs is English in code), `thinker.py` (the message that nobody can read, and Qwen learns to think it), `reply.py` (SmolLM2 answers itself, told by signs that it feels), `chord.py` (the same message as a short sound), `check_overlap.py`, `symbols.py` (a vocabulary of their own), `own.py` (the same training in one piece), `tpu_check.py`, `tpu_rounding.py` and `tpu_try.py` (what a TPU needs), `point.py` (which sentence an answer came
+  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `glance.py`, `want.py`, `second.py`, `turns.py`, `libraries.py` (asking: for places, in a library, twice, until it knows, and with divided knowledge), `writer.py` (Qwen learns to write down what to look for), `reads.py` (SmolLM2 learns to read their signs), `names.py` and `rival.py` (against every search we could think of, also after practice), `wanted.py` (how much of those signs is English in code), `thinker.py` (the message that nobody can read, and Qwen learns to think it), `reply.py` (SmolLM2 answers itself, told by signs that it feels), `chord.py` (the same message as a short sound), `felt.py` (where such signs belong, and whether a search model's vector would do), `newcomer.py` and `listener.py` (a third model learns to speak and to listen), `abroad.py` (practice in reading does not carry over to medicine), `check_overlap.py`, `symbols.py` (a vocabulary of their own), `own.py` (the same training in one piece), `tpu_check.py`, `tpu_rounding.py` and `tpu_try.py` (what a TPU needs), `point.py` (which sentence an answer came
   from), `page.py` (the review as a web page), `cloud.py` (rented GPUs). For the invented cards: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
   `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format
@@ -163,7 +176,7 @@ AI model made by Anthropic, designed and ran the experiments, wrote the code and
 ## License
 
 MIT, see [LICENSE](LICENSE). The word lists that `fetch_data.sh` downloads come from GeoNames, the
-google-10000-english list and the xkcd color survey, the texts from SQuAD, COVID-QA, HotpotQA, Europe PMC and arXiv, all under
+google-10000-english list and the xkcd color survey, the texts from SQuAD, COVID-QA, HotpotQA, MuSiQue, Europe PMC and arXiv, all under
 their own terms.
 
 ## Cite

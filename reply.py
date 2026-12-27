@@ -160,7 +160,7 @@ class Answerer:
         self.ways, size, usual, self.first = args.ways.split(";"), self.model.config.hidden_size, float(self.emb.float().norm(dim=1).mean()), {"practice": z["texts"], "test": z["library"]}
         self.enc = lambda t: self.tok(t, add_special_tokens=False)["input_ids"]
         rest = [x for x in z["practice"] if not x["watched"]]
-        self.minds = torch.stack([x["mind"] for x in rest]).float() if SIGNS in self.ways else None
+        self.minds = torch.stack([x["mind"] for x in (rest if len(rest) <= 8000 else random.Random(3).sample(rest, 8000))]).float() if SIGNS in self.ways else None   # (enough to draw 256 kinds of every sign from)
         self.signs = Signs(self.minds, self.dev, state and state["signs"]) if SIGNS in self.ways else None
         self.into, self.put, self.kept = [int(l) for l in args.into.split(",") if l], None, {}   # signs that are felt: in front of these layers they are added to the state at the end of the message
         self.felt = {k: v.to(self.dev).requires_grad_() for k, v in (state or {}).get("felt", {}).items()}
@@ -434,6 +434,8 @@ def test(args, out):
     z, found = torch.load(out / "questions.pt", weights_only=False), torch.load(out / "found.pt", weights_only=False)
     A, t0 = Answerer(args, z, torch.load(out / "answerer.pt")), time.time()
     for k, (side, some, texts) in enumerate((("practice", [x for x in z["practice"] if x["watched"]], z["texts"]), ("test", z["test"], z["library"]))):
+        if side == "practice" and args.only_test:
+            continue
         some = some[:args.few or len(some)]
         jobs = [(way, i, t) for i, x in enumerate(some) for t in sorted({x["end"], *(int(t) for draws in found.values() for both in draws for t in both[k][i])}) for way in A.ways]
         got = A.answers([(way, some[i], texts[t]) for way, i, t in jobs], side)
@@ -477,7 +479,7 @@ def compare(args, out):
     best = max((k for k in found if k.startswith(ASK)), key=lambda k: json.loads((out / "found.json").read_text())[k]["practice"])
     talks = {NAME: (NAME, NAME, name), SIGNS: (NAME, SIGNS, name + PARTS), **{f"{SIGNS}, and {k}": (v, SIGNS, name + PARTS + 24) for k, v in vector.items()}, SHORT: (SHORT, SHORT, short), ASK: (best, ASK, name + 1 + ask),
              **{f"{ASK}, and {k}": (v, ASK, name + 1 + ask + 24) for k, v in vector.items()}, ALL: (ALL, ALL, ask + 1 + text)}
-    hits, res = {}, {}
+    hits, res, talks = {}, {}, {k: v for k, v in talks.items() if v[1] in rows[0]["ways"]}
 
     def tell(what, finds, reads, bytes_, rows, text_back=False):
         each, first, back = [], [], []
@@ -555,6 +557,7 @@ def main():
     p.add_argument("--watch", type=int, default=400)
     p.add_argument("--watched", type=int, default=193)
     p.add_argument("--few", type=int, default=0, help="with --test: only so many questions, for a trial")
+    p.add_argument("--only-test", action="store_true", help="with --test: not the watched practice questions")
     p.add_argument("--three", action="store_true", help="with --compare: the sender looks through the best three texts until one of them has something to say")
     p.add_argument("--other", default="runs/reply-reader", help="with --compare: the run of the rival")
     p.add_argument("--cpu", action="store_true")

@@ -14,6 +14,19 @@ here = Path(__file__).resolve().parent
 BGE, BOTH = "bge and the words: ", "the practised pen's names, the pointed words, and "
 
 
+def join():
+    """Who can speak with these signs, and who understands them (newcomer.py, listener.py, reply.py): right answers with the right text at hand."""
+    new, big, own = json.loads((here / "runs" / "newcomer" / "results.json").read_text()), json.loads((here / "runs" / "listener" / "R.json").read_text()), json.loads((here / "runs" / "reply" / "results.json").read_text())
+    theirs = {k: next((round(100 * v["right"]) for n, v in big.items() if n.endswith(k) and isinstance(v, dict)), None) for k in ("LFM2-350M", "Qwen2.5-1.5B-Instruct")}
+    given = lambda way: round(100 * own[way]["right answers with the right text"])
+    rows = [("The name alone", given("the name"), round(100 * big["told the name"]["right"]), False), ("Qwen’s signs", round(100 * new["Qwen"]["right"]), round(100 * big["told the name, and Qwen's sixteen signs"]["right"]), False),
+            ("LFM2’s signs", round(100 * new["L, 2000 questions"]["right"]), theirs["LFM2-350M"], True), ("The bigger Qwen’s signs", round(100 * new["R, 2000 questions"]["right"]), theirs["Qwen2.5-1.5B-Instruct"], False),
+            ("The question in English", given("the name and the question"), round(100 * big["told the name and the question"]["right"]), False)]
+    return {"others": f"LFM2 comes from another family and has never met the two. It read 2,000 example questions and saw which signs Qwen sends for them. A straight map from its own state to these signs is all that it learned, in a few minutes. SmolLM2 does not notice who is speaking. After 100 examples it is {100 * new['L, 100 questions']['right']:.0f}% already.",
+            "join": [{"name": n, "one": a, "two": b, "key": k} for n, a, b, k in rows],
+            "met": f"A Qwen three times as big learned to listen in the same way, without any practice. LFM2 asks, the bigger Qwen answers: two models that have never met, in signs that were made for neither of them. A search model cannot learn to speak like that ({100 * new['B, 2000 questions']['right']:.0f}%): it knows what a question is about, not what is to be done with it."}
+
+
 def replies(many):
     """The sender answers itself (reply.py): the first questions of the test with the right text in front of it, and how often each way ends with the right answer."""
     import sys
@@ -114,7 +127,7 @@ def main():
                      knows("A pointer into its state, after the same practice", "state", cost(BGE + "the name")), knows("Both together", "both", cost(names), True)],
             "wants": "Names have to be spelled. What is wanted need not be: here the thoughts of 4,000 practice questions were sorted into 256 signs of eight dots, one byte each, by how SmolLM2’s memory hears them. Nobody gave them a meaning, and many have one. This is the question above in eight signs.",
             "code": f"With 4,096 signs seven say it better. Looked up again, {share(json.loads((run / 'wanted.json').read_text())['the very word again'])} of those are exactly one English word: much of their language is English in code. Only the red sign, for the kind of answer, is not a word. In the test it is worth 2 points.",
-            **answered,
+            **answered, **join(),
             "foot": [f"Finding, in the test: with signs against the same in English words {ahead(signs, words)}, against both names alone {ahead(signs, names)}, against question and whole text {ahead(signs, everything)}. So their signs are as good as English and shorter, not better; written as numbers, the English words would be hardly longer. "
                      "Where signs were sent, places of SmolLM2’s memory with their words come back, otherwise the text.",
                      answered["note"],

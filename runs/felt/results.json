@@ -1,0 +1,134 @@
+[
+ {
+  "from": "Qwen's state",
+  "questions": 500,
+  "numbers": 64,
+  "ridge": 3000.0,
+  "word for word": 0.37305699481865284,
+  "told of new questions' changes": {
+   "layer 12": 0.302936851978302,
+   "layer 16": 0.5958888530731201,
+   "layer 20": 0.46419084072113037
+  }
+ },
+ {
+  "from": "Qwen's state",
+  "questions": 1000,
+  "numbers": 64,
+  "ridge": 3000.0,
+  "word for word": 0.40932642487046633,
+  "told of new questions' changes": {
+   "layer 12": 0.344542920589447,
+   "layer 16": 0.6259793043136597,
+   "layer 20": 0.4944347143173218
+  }
+ },
+ {
+  "from": "Qwen's state",
+  "questions": 2000,
+  "numbers": 64,
+  "ridge": 3000.0,
+  "word for word": 0.44041450777202074,
+  "told of new questions' changes": {
+   "layer 12": 0.374386727809906,
+   "layer 16": 0.6488711535930634,
+   "layer 20": 0.5167307555675507
+  }
+ },
+ {
+  "from": "Qwen's state",
+  "questions": 5519,
+  "numbers": 64,
+  "ridge": 3000.0,
+  "word for word": 0.44041450777202074,
+  "told of new questions' changes": {
+   "layer 12": 0.41002804040908813,
+   "layer 16": 0.676054447889328,
+   "layer 20": 0.5461157560348511
+  }
+ },
+ {
+  "from": "Qwen's state",
+  "questions": 5519,
+  "numbers": 256,
+  "ridge": 3000.0,
+  "word for word": 0.44559585492227977,
+  "told of new questions' changes": {
+   "layer 12": 0.4229128956794739,
+   "layer 16": 0.6974653601646423,
+   "layer 20": 0.5609776973724365
+  }
+ },
+ {
+  "from": "the search model's vector of the question",
+  "questions": 5519,
+  "numbers": 64,
+  "ridge": 30.0,
+  "word for word": 0.20725388601036268,
+  "told of new questions' changes": {
+   "layer 12": 0.15302997827529907,
+   "layer 16": 0.262565016746521,
+   "layer 20": 0.22347962856292725
+  }
+ },
+ {
+  "from": "the search model's vector of the question",
+  "questions": 5519,
+  "numbers": 64,
+  "ridge": 300.0,
+  "word for word": 0.21243523316062177,
+  "told of new questions' changes": {
+   "layer 12": 0.15318173170089722,
+   "layer 16": 0.26324981451034546,
+   "layer 20": 0.2245795726776123
+  }
+ },
+ {
+  "from": "the search model's vector of the question",
+  "questions": 5519,
+  "numbers": 64,
+  "ridge": 3000.0,
+  "word for word": 0.17616580310880828,
+  "told of new questions' changes": {
+   "layer 12": 0.1412857174873352,
+   "layer 16": 0.24462342262268066,
+   "layer 20": 0.20988059043884277
+  }
+ },
+ {
+  "from": "the search model's vector of the question",
+  "questions": 5519,
+  "numbers": 256,
+  "ridge": 300.0,
+  "word for word": 0.20207253886010362,
+  "told of new questions' changes": {
+   "layer 12": 0.1438359022140503,
+   "layer 16": 0.259468138217926,
+   "layer 20": 0.21852880716323853
+  }
+ },
+ {
+  "from": "the search model's vector of the name and the question",
+  "questions": 5519,
+  "numbers": 64,
+  "ridge": 300.0,
+  "word for word": 0.21243523316062177,
+  "told of new questions' changes": {
+   "layer 12": 0.1266700029373169,
+   "layer 16": 0.23937124013900757,
+   "layer 20": 0.1994922161102295
+  }
+ },
+ {
+  "from": "both",
+  "questions": 5519,
+  "numbers": 64,
+  "ridge": 3000.0,
+  "word for word": 0.44559585492227977,
+  "told of new questions' changes": {
+   "layer 12": 0.40776264667510986,
+   "layer 16": 0.6738602519035339,
+   "layer 20": 0.5448191165924072
+  }
+ }
+]
