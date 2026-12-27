@@ -16,6 +16,17 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
+    ("converse", "A whole conversation. Qwen has a question of two to four steps and no texts, SmolLM2 has 21,000 passages and never learns the question. Qwen practises to say what it needs next, as a sentence, by "
+                 "pointing at words, or in signs that nobody can read", "right"),
+    ("reply", "The one who has the text answers itself: SmolLM2 practises to answer from its own text when it is told only a name and eight signs, and for comparison in English", "right"),
+    ("reply-reader", "The strongest rival with text: Qwen practises just as long with both texts in front of it", "right"),
+    ("thinker-long", "Qwen learns to think the place where the text that it needs should stand among all others, three hours, with a map of 24,000 texts. With the name that it writes and 24 bytes of this, SmolLM2 finds "
+                     "the right text in 91% of new questions (in English, twice as long: 92%)", "right"),
+    ("thinker", "The same, a first try of 52 minutes: 93%", "right"),
+    ("reads", "SmolLM2 learns to read their signs behind its own texts. It finds the right text one or two points more often, with English words as well", "right"),
+    ("rival-messages", "The rival practises, too: a small search model learns from 5,519 short messages in English. 92% before, 92% after", "right"),
+    ("rival-bge", "The strongest opponent: a search model for text that learns from the same questions as the thoughts. It draws level: 63% right answers against 62%", "right"),
+    ("writer", "Qwen practises to write down the name of what it needs next: from 46 to 86% right on new questions", "right"),
     ("protocol", "SmolLM2 and Qwen learn a protocol of their own: a memory over 64, 128 or 256 parallel tracks instead of 6,144 numbers per text piece, with noise on the line. 70% on Wikipedia "
                  "over 128 tracks (our own choice of 128: 49%, all numbers: 77%)", "memory, trained: right"),
     ("protocol-pulses", "The same with on/off pulses, 512 per text piece, up to 5% of them wrong: 59% on Wikipedia (random pulses: 8%)", "memory, trained: right"),
@@ -236,6 +247,7 @@ METRIC = {"ce": "answer loss", "align": "alignment loss", "align_acc": "alignmen
           "ce_real": "answer loss, real words", "ce_made_up": "answer loss, made-up strings",
           "spell_loss": "spelling loss", "recon": "repeat loss", "qa": "answer loss", "msg_norm_vs_emb": "vector size / word size", "s_per_step": "seconds per step", "gpu_gib": "GPU memory in use (GiB)", "tensors_gib": "GPU memory in tensors (GiB)"}
 PAIR = re.compile(r"^[QSL]>[QSL]$")
+SPOKEN = {"converse", "reply", "reply-reader", "thinker-long", "thinker", "reads", "rival-messages", "rival-bge", "writer"}   # they log looks at watched questions
 
 
 def queue():
@@ -276,6 +288,24 @@ def series_name(key):
     return (pair + " " if pair else "") + METRIC.get(metric, metric)
 
 
+def spoken(entry):
+    """A look at the watched questions as the newer scripts log it, as {"check": {what: share}}: a sentence with percentages, shares by way of asking, or shares alone. And their losses as numbers of their own."""
+    seen, out = entry.get("watched"), {}
+    if isinstance(seen, str):
+        out = {{"the right one": "the right text first", "at least half": "at least half of the name", "the whole name": "the whole name"}[k]: float(v) / 100 for k, v in re.findall(r"(the right one|at least half|the whole name)[^%]*?in (\d+\.\d)%", seen)}
+    elif isinstance(seen, dict):
+        for k, v in seen.items():
+            if isinstance(v, dict):
+                out |= {f"{k}: {a}": b for a, b in v.items() if a in ("finds", "word for word", "first") and k != "the search alone"}
+            else:
+                out[k] = v
+    out |= {k: entry[k] for k in ("first look", "second look") if k in entry}
+    loss, few = entry.get("loss"), {}
+    if isinstance(loss, dict):
+        few = {f"{k}, loss" if not isinstance(v, dict) else k: v for k, v in loss.items() if not isinstance(v, dict)} | {f"{k}: {a}, loss": b for k, v in loss.items() if isinstance(v, dict) for a, b in v.items()}
+    return {k: v for k, v in entry.items() if k not in ("watched", "loss", "first look", "second look")} | ({"loss": loss} if isinstance(loss, (int, float)) else few), {"step": entry["step"], "check": out}
+
+
 def check_series(ev, run):
     """{series: share right in %} from one check: the pairs (hub.py), the held-out words (open_hub.py)
     or every set (speller.py)."""
@@ -291,7 +321,7 @@ def check_series(ev, run):
             out["known words, one vector: " + k[len("known words as one vector: "):]] = 100 * v
         elif run.startswith("zip"):   # losses, not shares
             out[k.replace("recon", "repeat loss").replace("qa", "answer loss")] = v
-        elif PAIR.match(k):
+        elif PAIR.match(k) or run in SPOKEN:
             out[k] = 100 * v
     return out
 
@@ -308,6 +338,10 @@ def main():
         cfg = json.loads((d / "config.json").read_text()) if (d / "config.json").exists() else {}
         total = cfg.get("align_steps", 0) + cfg["steps"] if "steps" in cfg else cfg.get("train_steps")
         entries = [json.loads(line) for line in open(d / "log.jsonl")] if (d / "log.jsonl").exists() else []
+        fresh_kind = any("watched" in e or "first look" in e for e in entries)
+        if fresh_kind:
+            entries = [x for e in entries for x in spoken(e)]
+            total = max(e["step"] for e in entries)
         train = [e for e in entries if "eval" not in e and "final" not in e]
         checks = [e for e in entries if "eval" in e or "check" in e]
         metrics = json.loads((d / "metrics.json").read_text()) if (d / "metrics.json").exists() else None
@@ -315,7 +349,7 @@ def main():
         own = {"protocol": "128 tracks, silent line", "protocol-pulses": "512 pulses, silent line"}.get(run)   # protocol.py's tests
         if own and (d / "results-learned.json").exists():
             metrics = {"memory, trained: right": json.loads((d / "results-learned.json").read_text())[own]["right"]}
-        if metrics is None and ((d / "results.json").exists() or there.exists()):   # cram.py, zip.py: {set or config: {metric: value}}
+        if metrics is None and run not in SPOKEN and ((d / "results.json").exists() or there.exists()):   # cram.py, zip.py: {set or config: {metric: value}}
             res = {"memory, trained": next(v for v in json.loads(there.read_text()).values() if isinstance(v, dict) and "right" in v)} if there.exists() else \
                 json.loads((d / "results.json").read_text())
             metrics = {f"{t}: {k}": v for t, r in res.items() if isinstance(r, dict) for k, v in r.items()}
@@ -325,6 +359,9 @@ def main():
         fresh = any(time.time() - f.stat().st_mtime < 900 for f in [RUNS / f"{run}.log", *RUNS.glob(f"{run}-*.log")]
                     if f.exists())
         done = bool(metrics) and metrics.get("done", True)   # pack.py writes done=false until its job ends
+        logs = [f for f in (RUNS / f"{run}{x}.log" for x in ("", "-learn", "-ask", "-know")) if f.exists()]
+        if run in SPOKEN:   # the newer scripts end every step with "done"
+            done = bool(entries) and all(f.read_text(errors="replace").rstrip().endswith("done") for f in logs)
         status = ("running" if run in running_out else "waiting" if run in waiting_out else "finished" if done else
                   "running" if fresh else "stopped" if entries else "not started")
         series = {}
@@ -351,7 +388,7 @@ def main():
             found = re.findall(r"eta (\d+) min", console.read_text(errors="replace"))
             eta = int(found[-1]) if found else None
         last = train[-1] if train else {}
-        main_loss = next((k for k in ("ce", "Q>S ce", "S>S ce", "align", "Q>S state", "spell_loss", "qa", "qa:1 qa") if k in last),
+        main_loss = next((k for k in ("loss", "ce", "Q>S ce", "S>S ce", "align", "Q>S state", "spell_loss", "qa", "qa:1 qa") if k in last),
                          next((k for k in last if k.startswith("answer loss")), None))
         result = metrics.get(headline) if metrics else None
         runs.append({

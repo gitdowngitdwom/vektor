@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>A name and a few signs</title>
-<meta name="claude:search" content="An interactive explainer of what two small language models have to say to each other. Step through real questions: the text that Qwen has read, the short message it sends to SmolLM2 (a name, the words its inner state points at, eight dot signs) and what SmolLM2 finds with it. Bars compare messages in signs and in English, and a dictionary shows 256 signs that nobody gave a meaning. Red ground, white tiles like dominoes. Also: emergent communication, probing hidden states, model-to-model messages, Vektor.">
+<meta name="claude:search" content="An interactive explainer of what two small language models have to say to each other. Step through real questions: the text that Qwen has read, the short message it sends to SmolLM2 (a name, the words its inner state points at, eight dot signs) and what SmolLM2 finds with it. Bars compare messages in signs and in English, and a dictionary shows 256 signs that nobody gave a meaning. A second stepper shows what SmolLM2 answers when it is told a name alone, sixteen signs that it feels, or the question in English. Red ground, white tiles like dominoes. Also: emergent communication, probing hidden states, model-to-model messages, Vektor.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@600;700&display=swap">
@@ -44,8 +44,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 #all .no{opacity:.18}#all [aria-pressed=true] .t{background:#c9321b}
 .find{display:grid;gap:6px;margin-bottom:18px}.find input{height:50px;border-radius:14px;border:2px solid #ffe7df55;background:transparent;padding:0 16px;width:100%}.find input::placeholder{color:#ffe7dfa8}
 .entry{position:sticky;top:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px}.entry p+p{margin-top:8px}.entry .big{font-size:26px}
+.told{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}.told>div{border-radius:20px;padding:clamp(18px,2.6vw,26px);display:grid;gap:8px;align-content:start}
+.told .sent{background:var(--dark);color:var(--on-dark)}.told b{font:600 clamp(20px,2.4vw,27px)/1.2 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}.told .row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;max-width:380px;margin-block:6px}
+.says{background:color-mix(in srgb,var(--ink) 6%,transparent);gap:0!important}.says p{display:grid;gap:4px;padding-block:14px;border-top:1px solid var(--line)}.says p:first-child{border:0;padding-top:0}.says p:last-child{padding-bottom:0}.says i{font-style:normal;font-size:16px;opacity:.8}.says p:not(.yes) b{opacity:.5;text-decoration:line-through;text-decoration-thickness:2px}
+.pane .which button{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
-@media(max-width:820px){.stage,.book{grid-template-columns:minmax(0,1fr)}.entry{position:static;grid-row:1}}
+@media(max-width:820px){.stage,.book,.told{grid-template-columns:minmax(0,1fr)}.entry{position:static;grid-row:1}}
 @media(max-width:620px){#signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px}.t{max-width:60px}#all{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}.lead{margin-block:10px 16px}#text{font-size:16px;line-height:1.5}}
 </style>
 </head>
@@ -71,6 +75,15 @@ footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 <h2>Does it know more than it says?</h2>
 <p class="lead"><span id="more"></span></p>
 <ul class="bars" id="know"></ul>
+</section>
+<section class="band pane">
+<h2>And if the other one answers itself?</h2>
+<p class="lead"><span id="itself"></span></p>
+<div class="which"><button id="rback" aria-label="Previous question to answer">‹</button><span id="rnth"></span><button id="ron" aria-label="Next question to answer">›</button></div>
+<p class="q" id="rq"></p>
+<div class="told" id="told" aria-live="polite"></div>
+<p class="lead after"><span id="swap"></span><span id="comes"></span></p>
+<ul class="bars" id="ends"></ul>
 </section>
 <section class="band deep">
 <h2>What does it want? In 256 signs</h2>
@@ -125,10 +138,20 @@ $('word').oninput = () => {
   [...$('all').children].forEach((b, k) => { const all = D.signs[k]?.words || [], hit = w && (all.find(x => x[0].toLowerCase() === w) || w.length > 2 && all.find(x => x[0].toLowerCase().startsWith(w))); b.classList.toggle('no', !!w && !hit); if (hit && hit[1] > much) { much = hit[1]; best = k; } });
   if (best >= 0) look(best);
 };
-for (const k of ['lead', 'setting', 'beyond', 'more', 'wants', 'code']) $(k).textContent = D[k];
+let m = D.first;
+function answer() {
+  const x = D.replies[m], says = (what, [said, ok]) => `<p${ok ? ' class="yes"' : ''}><span>${what}</span><b>${esc(said || 'nothing')}</b><i>${ok ? 'Right.' : `Wrong, it is ${esc(x.gold)}.`}</i></p>`;
+  $('rnth').textContent = `Question ${m + 1} of ${D.replies.length}`;
+  $('rq').innerHTML = `<span>${esc(x.q)}?</span>`;
+  $('told').innerHTML = `<div class="sent"><span>Qwen sends the ${x.name.includes(', ') ? 'names' : 'name'}</span><b>${esc(x.name)}</b><span>and sixteen signs</span><div class="row">${x.signs.map(tile).join('')}</div></div><div class="says">${says('Told the name alone, SmolLM2 says', x.alone)}${says('With the signs', x.felt)}${says('With the question in English instead', x.english)}</div>`;
+}
+const next = d => { m = (m + d + D.replies.length) % D.replies.length; answer(); };
+$('rback').onclick = () => next(-1); $('ron').onclick = () => next(1);
+for (const k of ['lead', 'setting', 'beyond', 'more', 'itself', 'swap', 'comes', 'wants', 'code']) $(k).textContent = D[k];
 $('foot').innerHTML = D.foot.map(p => `<p>${p}</p>`).join('');
-for (const k of ['bars', 'know']) $(k).innerHTML = D[k].map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
+for (const k of ['bars', 'know', 'ends']) $(k).innerHTML = D[k].map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
 show();
+answer();
 }
 </script>
 </body>

@@ -3484,6 +3484,8 @@ on the first look (the practised search with the words 89.2%, +3.8, 1.2 to 6.2) 
 - **The best result so far:** 4.3 points over the thought and the words alone (2.3 to 6.5), 7.3 on questions of two steps (4.0 to 10.7).
 - **Against the practised text search +2.7 points (-1.0 to 6.3):** ahead, but it may be chance. It does not find more in the end (87.8 against 88.7%), the further looks level that out. Told how many steps a question takes it is ahead for certain (63.5 against 59.2%, +4.3, 0.8 to 7.8).
 - What makes the difference is what comes back: where both have settled on the right text, 73.0% from the places and 70.0% from the texts (+3.0, -0.6 to 6.6).
+- **In the wild (runs/turns-all, 27 December):** on the 215 questions by biomedical experts 61.4%, the thought and the words alone 58.6%, the practised text search 60.0%. None of these differences is certain (+2.8, -1.4 to 7.0; +1.4, -4.7 to 7.4), but with the right passage put before it Qwen gets 62.3%: finding has almost nothing left to give there (0.9 points, -4.2 to 6.0), what is missing is answering.
+  On the sixty questions about ten papers 48.3% (45.0 and 50.0%), with the right passage 65.0%: there it is finding.
 
 And a deeper flaw showed. In all of these runs the sender knows everything: every text, the question's words, and which places it has sent. It could search alone, and nothing would have to be said; pointing back at what it sent, which costs nothing, finds the second text in 80.8%. Talking is worth something where knowledge is divided.
 
@@ -3620,7 +3622,64 @@ as for writing, and one matrix that turns its last state into the place where th
 | 64 bytes | 69.0% | 94.3% |
 | not rounded | 73.3% | 95.3% |
 
-43 bytes with nobody's help: level with signs and English in more bytes (92.7 against 91.7 and 92.0%), behind the search model's (95.4%). It has learned its questions nearly by heart; what is missing is a map, where names stand. A longer practice with such a map runs tonight (runs/thinker-long), and after it SmolLM2 learns where its own texts stand, so that no third model takes part.
+43 bytes: level with signs and English in more bytes (92.7 against 91.7 and 92.0%), behind the search model's (95.4%). It has learned its questions nearly by heart; what is missing is a map, where names stand.
+
+**With a map, and SmolLM2 learns its half (runs/thinker-long).** A night more. First Qwen for three hours: besides the questions 24,000 texts, each with the question what it is about, which leads to its own place. Then SmolLM2 for an hour and three quarters: small additions to its attention, too, and it learns where its own texts stand. At first every text stands where the search model has it; in every step a few take the
+place that SmolLM2 gives them, held against the thoughts of all practice questions.
+
+| Qwen's own vector, 300 questions of the test: alone / beside the names | after 52 minutes | after three hours with a map | and SmolLM2's own places |
+| --- | ---: | ---: | ---: |
+| 24 bytes | 53.4 / 92.7% | 54.2 / 91.5% | 67.6 / 91.3% |
+| 32 bytes | 56.2 / 92.9% | 62.0 / 92.3% | 74.0 / 91.3% |
+| 64 bytes | 69.0 / 94.3% | 75.4 / 94.1% | 82.6 / 92.3% |
+| not rounded | 73.3 / 95.3% | 82.0 / 94.7% | 85.3 / 93.0% |
+
+- The map helps the vector alone (73.3 to 82.0%), and beside the names not at all. Where names stand is just what the names say already; what the vector should learn is what the name leaves out.
+- SmolLM2's own places are made for Qwen's thoughts: short vectors alone find far more with them than with the search model's (54.2 to 67.6% at 24 bytes). Beside the names both are level.
+- So 43 bytes between two models that have learned both halves themselves find 91.3%, as much as names and English words in 91 bytes (92.0%; -0.7, -3.9 to 2.5) and as the question with the whole text in 513 (90.7%; +0.6, -3.5 to 4.8). The search model's vector stays ahead (95.4%).
+- **No third model? Not quite, and an earlier version of this section said so.** In all these lines the names are looked up on SmolLM2's side by counted words *and* by a ready-made search model (bge). With counted words alone the names find 74.0 instead of 85.3%, and with the 24 bytes 86.0 instead of 91.3% (-5.3, -7.7 to -3.0). SmolLM2 has to learn to look up a name, too.
+
+**The one who has the text answers itself (`reply.py`; runs/reply-words, runs/reply, runs/reply-reader).** In all of the above the text itself comes back, some 450 bytes, or places of the memory, which are far more. But SmolLM2 has read that text. If it knew what is wanted, it could answer itself, and a dozen bytes would do. Whom it is about, the name says. What is wanted
+about that one, Qwen has in mind at the end of the question. So SmolLM2 practises answering, with the same 5,519 questions, a small addition to its attention, and all ways of being asked at once behind the same text: the name alone; the name and 16 signs from Qwen's state; the name and six English words; the name and the whole question; the question and everything that Qwen has read.
+One time in five the text is a wrong one, and "nothing" is right.
+
+*First attempt: signs as words.* Eight signs of 256 kinds take the places of eight words in the message, and practice has to find out what they mean. After 345 steps SmolLM2 answers 17.1% word for word with them, 16.1% with the 24 signs of the place (from above) as words, and 16.6% with the name alone (193 watched questions, the right text in front of it); with the question in English it is 71.0%. A model does not look at words that say nothing yet, and as long as
+it does not look, nothing teaches them to say something.
+
+*Second attempt: signs that are felt.* Where does a question do its work? We took the state that SmolLM2 has where the message ends ("Answer:") behind the English question and put it in place of the one behind the name alone, in front of one layer. In front of layer 8 or 12 that changes nothing (15.0 and 14.5%), in front of layer 16 it is 31.6%, in front of layer 20 51.8%: there one single state holds most of what a question says.
+And that state can be told from Qwen's: a straight map, in closed form from 1,200 questions, gives 38.9%. (It has to be the difference that this question makes. The usual difference alone, the same for every question, gives 10 to 14%.) So the signs begin with this map, 64 numbers rounded to 16 bytes, added in front of layers 12, 16 and 20. Then they practise with everything else.
+
+| word for word, 193 watched questions, the right text in front of SmolLM2 | before | after 172 steps | after 690 steps |
+| --- | ---: | ---: | ---: |
+| the name | 16.6% | 17.6% | 17.6% |
+| **the name and 16 signs that it feels** | **39.4%** | **54.4%** | **60.6%** |
+| names and six English words | 51.3% | 61.1% | 63.7% |
+| the name and the question | 70.5% | 76.7% | 75.6% |
+| the question and everything that Qwen has read | 69.4% | 76.2% | 73.6% |
+
+*The strongest rival* has everything in front of it: the text comes back, and Qwen, after the same practice (three times through the questions), answers with both texts and the question in view. And then the 300 new questions with two libraries (`--find`, `--test`, `--compare`):
+
+| what is sent | who answers | bytes there / back | right text first | right answers | (with the right text) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| the name | SmolLM2 | 19 / 12 | 86.0% | 14.7% | 15.0% |
+| **the name and 16 felt signs** | SmolLM2 | **35 / 13** | 86.0% | **50.0%** | 52.7% |
+| the same and 24 signs for the place, both halves learned by the two themselves | SmolLM2 | 59 / 13 | 91.2% | 51.5% | 52.7% |
+| names and six English words | SmolLM2 | 91 / 14 | 92.3% | 52.3% | 55.0% |
+| the name and the question | SmolLM2 | 116 / 14 | 84.3% | 59.3% | 65.3% |
+| the same and 24 signs for the place | SmolLM2 | 140 / 14 | 91.2% | 63.2% | 65.3% |
+| the question and everything that Qwen has read | SmolLM2 | 513 / 15 | 91.0% | 62.0% | 67.7% |
+| everything as text, there and back | Qwen | 513 / 447 | 91.0% | 70.0% | 76.7% |
+| the name and 24 signs for the place, Qwen's own; the text comes back | Qwen | 43 / 453 | 91.5% | 71.8% | 76.7% |
+| **the name and 24 signs for the place, the search model's; the text comes back** | Qwen | **43 / 443** | 95.6% | **73.9%** | 76.7% |
+
+- **The signs say what is wanted, and not in general but about this question.** "How long is the bridge in the Öresund Region ...?": told the name alone SmolLM2 says "4 km", with the signs "8 km". "The Kilby International Awards were named after the inventor who discovered what electronics phenomenon?": "Robert Noyce", with the signs "integrated circuit". With the signs of another question behind the same name it is right in 6.3%, less often than with the name alone: it answers that other question ("Texas Instruments").
+- **Sixteen bytes say about as much as six English words in 72** (-0.8 points for the 59 bytes against the 91, -5.4 to 3.9), and as much as the numbers before rounding (53.3 and 53.0% on the CPU). For dates and years they are nearly as good as the question itself (79 and 84% of 56).
+- **The whole question in English still says more:** 65.3 against 52.7% with the right text, and 7.8 points in the end (3.0 to 12.6). What gets lost is who does what: "Who did the dancer play in High School Musical?" gets the actress instead of the role.
+- **Who answers matters more than what is said.** With the same things in front of it SmolLM2 gets 67.7% and Qwen 76.7%. So the best way is still to let the text come back: a name and 24 signs that nobody can read there, the text back, and Qwen gets 73.9%, 3.9 points more than with everything sent as text (1.3 to 6.7), in half the bytes. When both go through the best three texts until one has something to say, it is 75.2 against 73.3%
+  (+1.9, 0.1 to 3.7). With the vector that Qwen thinks itself it is level: 71.8% (+1.8, -1.5 to 5.1), and among three 73.2% (-0.1, -2.7 to 2.6).
+- **Practice was missing in the reader, too.** From the same texts Qwen answered 54.3% before it had practised. All lines further up are from before.
+
+(The weights between names, words and vectors are fitted on 193 instead of 400 practice questions here, so finding differs by up to 0.7 points from the tables above.)
 
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:

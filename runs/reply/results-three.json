@@ -1,0 +1,141 @@
+{
+ "the name": {
+  "bytes there": 18.52,
+  "bytes back": 11.916666666666666,
+  "the right text first": 0.86,
+  "right answers": 0.14666666666666667,
+  "right answers with the right text": 0.15
+ },
+ "the name and signs": {
+  "bytes there": 34.519999999999996,
+  "bytes back": 13.013333333333334,
+  "the right text first": 0.86,
+  "right answers": 0.51,
+  "right answers with the right text": 0.5266666666666666
+ },
+ "the name and signs, and the reader's own signs for the place, and the sender's own places": {
+  "bytes there": 58.519999999999996,
+  "bytes back": 13.215333333333334,
+  "the right text first": 0.9120000000000001,
+  "right answers": 0.5166666666666667,
+  "right answers with the right text": 0.5266666666666666
+ },
+ "the name and signs, and the reader's own signs for the place": {
+  "bytes there": 58.519999999999996,
+  "bytes back": 13.357333333333333,
+  "the right text first": 0.9146666666666666,
+  "right answers": 0.5213333333333333,
+  "right answers with the right text": 0.5266666666666666
+ },
+ "the name and signs, and a search model's signs for the place": {
+  "bytes there": 58.519999999999996,
+  "bytes back": 13.337333333333333,
+  "the right text first": 0.9560000000000001,
+  "right answers": 0.5239999999999999,
+  "right answers with the right text": 0.5266666666666666
+ },
+ "names and six English words": {
+  "bytes there": 91.21,
+  "bytes back": 13.693333333333333,
+  "the right text first": 0.9233333333333333,
+  "right answers": 0.53,
+  "right answers with the right text": 0.55
+ },
+ "the name and the question": {
+  "bytes there": 116.13333333333333,
+  "bytes back": 13.703333333333333,
+  "the right text first": 0.8433333333333334,
+  "right answers": 0.61,
+  "right answers with the right text": 0.6533333333333333
+ },
+ "the name and the question, and the reader's own signs for the place, and the sender's own places": {
+  "bytes there": 140.13333333333333,
+  "bytes back": 13.856,
+  "the right text first": 0.9120000000000001,
+  "right answers": 0.6366666666666667,
+  "right answers with the right text": 0.6533333333333333
+ },
+ "the name and the question, and the reader's own signs for the place": {
+  "bytes there": 140.13333333333333,
+  "bytes back": 13.930666666666667,
+  "the right text first": 0.9146666666666666,
+  "right answers": 0.6406666666666666,
+  "right answers with the right text": 0.6533333333333333
+ },
+ "the name and the question, and a search model's signs for the place": {
+  "bytes there": 140.13333333333333,
+  "bytes back": 13.982666666666665,
+  "the right text first": 0.9560000000000001,
+  "right answers": 0.6433333333333333,
+  "right answers with the right text": 0.6533333333333333
+ },
+ "the question and the whole first text": {
+  "bytes there": 512.5466666666666,
+  "bytes back": 14.86,
+  "the right text first": 0.91,
+  "right answers": 0.6433333333333333,
+  "right answers with the right text": 0.6766666666666666
+ },
+ "everything as text, there and back, and the reader answers": {
+  "bytes there": 512.5466666666666,
+  "bytes back": 484.86,
+  "the right text first": 0.91,
+  "right answers": 0.7333333333333333,
+  "right answers with the right text": 0.7666666666666667
+ },
+ "names and six English words, the text comes back, and the reader answers": {
+  "bytes there": 91.21,
+  "bytes back": 498.2366666666667,
+  "the right text first": 0.9233333333333333,
+  "right answers": 0.74,
+  "right answers with the right text": 0.7666666666666667
+ },
+ "the name and a search model's signs for the place, the text comes back, and the reader answers": {
+  "bytes there": 42.519999999999996,
+  "bytes back": 472.00200000000007,
+  "the right text first": 0.9560000000000001,
+  "right answers": 0.7520000000000001,
+  "right answers with the right text": 0.7666666666666667
+ },
+ "the name and the reader's own signs for the place, the text comes back, and the reader answers": {
+  "bytes there": 42.519999999999996,
+  "bytes back": 514.1153333333334,
+  "the right text first": 0.9146666666666666,
+  "right answers": 0.7320000000000001,
+  "right answers with the right text": 0.7666666666666667
+ },
+ "libraries.py: names and seven signs, places come back": {
+  "right answers": 0.5566666666666666
+ },
+ "libraries.py: question and whole text, the text comes back": {
+  "right answers": 0.5433333333333333
+ },
+ "ahead": {
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus the name": "+37.0 (31.3 to 42.7)",
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus the name and signs": "+0.7 (-0.3 to 1.9)",
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus names and six English words": "-1.3 (-6.1 to 3.3)",
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus the name and the question": "-9.3 (-14.1 to -4.6)",
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus the name and the question, and a search model's signs for the place": "-12.7 (-17.3 to -8.3)",
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus the question and the whole first text": "-12.7 (-18.0 to -7.5)",
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus everything as text, there and back, and the reader answers": "-21.7 (-27.4 to -15.9)",
+  "the name and signs, and a search model's signs for the place minus the name": "+37.7 (32.1 to 43.5)",
+  "the name and signs, and a search model's signs for the place minus the name and signs": "+1.4 (0.1 to 3.0)",
+  "the name and signs, and a search model's signs for the place minus names and six English words": "-0.6 (-5.3 to 4.1)",
+  "the name and signs, and a search model's signs for the place minus the name and the question": "-8.6 (-13.4 to -3.9)",
+  "the name and signs, and a search model's signs for the place minus the name and the question, and a search model's signs for the place": "-11.9 (-16.5 to -7.6)",
+  "the name and signs, and a search model's signs for the place minus the question and the whole first text": "-11.9 (-17.1 to -6.9)",
+  "the name and signs, and a search model's signs for the place minus everything as text, there and back, and the reader answers": "-20.9 (-26.7 to -15.3)",
+  "the name and the question, and a search model's signs for the place minus names and six English words": "+11.3 (7.0 to 15.8)",
+  "the name and the question, and a search model's signs for the place minus the question and the whole first text": "+0.0 (-4.1 to 4.2)",
+  "the name and the question, and a search model's signs for the place minus everything as text, there and back, and the reader answers": "-9.0 (-13.7 to -4.3)",
+  "names and six English words, the text comes back, and the reader answers minus everything as text, there and back, and the reader answers": "+0.7 (-1.7 to 3.0)",
+  "the name and a search model's signs for the place, the text comes back, and the reader answers minus everything as text, there and back, and the reader answers": "+1.9 (0.1 to 3.7)",
+  "the name and the reader's own signs for the place, the text comes back, and the reader answers minus everything as text, there and back, and the reader answers": "-0.1 (-2.7 to 2.6)",
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus libraries.py: names and seven signs, places come back": "-4.0 (-9.6 to 1.6)",
+  "the name and signs, and the reader's own signs for the place, and the sender's own places minus libraries.py: question and whole text, the text comes back": "-2.7 (-8.7 to 3.2)",
+  "the name and the question, and a search model's signs for the place minus libraries.py: names and seven signs, places come back": "+8.7 (3.1 to 14.3)",
+  "the name and the question, and a search model's signs for the place minus libraries.py: question and whole text, the text comes back": "+10.0 (4.2 to 15.9)",
+  "everything as text, there and back, and the reader answers minus libraries.py: names and seven signs, places come back": "+17.7 (12.3 to 23.3)",
+  "everything as text, there and back, and the reader answers minus libraries.py: question and whole text, the text comes back": "+19.0 (13.7 to 24.3)"
+ }
+}

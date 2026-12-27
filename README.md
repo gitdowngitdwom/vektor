@@ -63,7 +63,7 @@ six search methods with text in two steps in 48%. Right answers: 34%, against 15
 **Does it notice when it knows enough?** Yes, after a detour. Our first attempt looked perfect and had only learned to tell two collections of questions apart by their style. It works since every question is practised behind right and wrong texts, and
 since every text introduces itself: its first words always come back as well. On 600 questions, half of which need two texts, Qwen then gets 52% right, against 41% with one thought each and 42% when it reads the three best texts of a search model. Two
 things made it better: names now go along as they are written, because a thought knows what a name means but not how it is spelled; and SmolLM2, which has read the texts, has a say in whether one is enough. It knows that better than Qwen does. With both it is 61.5%. It holds
-outside Wikipedia, where it had practised: in a library of 1,490 study abstracts it answers 58.6% of 215 questions by medical experts; with the right passage put before it, it would be 62.3%.
+outside Wikipedia, where it had practised: in a library of 1,490 study abstracts it answers 58.6% of 215 questions by medical experts (61.4% with both ways of finding, see below); with the right passage put before it, it would be 62.3%.
 A search with whole texts that gets all of this as well, and the same practice, reaches 63.2%: level within chance. It finds the right text more often (89 against 80%); where both have found it, Qwen answers better from the places of SmolLM2's memory
 than from the texts (74 against 70%). Both ways of finding together, with places of the memory coming back, are the best so far: 65.8%.
 
@@ -74,7 +74,22 @@ With that SmolLM2 finds the right text in 92% of 300 new questions. The same in 
 a word is the one sign for the kind of answer that is wanted, and it adds 2 points.
 
 **And better than English?** Yes, and nobody can read it. A small search model that has practised reads along with Qwen and says where the text that is needed should stand among all others: one vector, rounded to 24 bytes, each of which says a little about everything. Together with the name
-that Qwen writes, 43 bytes, it finds 95.4%: 3.4 points more than names and English words (1.1 to 5.9), 4.7 more than the question and the whole text (1.7 to 7.9). Qwen has begun to learn to think that vector itself, without a third model reading along: after 52 minutes of practice it is 92.7% in the same 43 bytes.
+that Qwen writes, 43 bytes, it finds 95.4%: 3.4 points more than names and English words (1.1 to 5.9), 4.7 more than the question and the whole text (1.7 to 7.9). The two can also learn both halves of that themselves: Qwen thinks the vector, and SmolLM2 learns where its own texts
+stand. That finds 91.3% in the same 43 bytes, level with English in 91. (A ready-made search model still helps to look up the names; without it 86.0%.)
+
+**Can the other one just answer?** SmolLM2 has read the text, so it need not send it. It only has to know what is wanted. Told the name alone, it is right in 15% of the 300 questions. With 16 more bytes from Qwen's inner state it is 50%. SmolLM2 does not read those bytes, it
+feels them: they are added to its own inner state just before it answers. "How long is the bridge in the Öresund Region?" With the name alone it says "4 km", with the signs "8 km". And with the signs of another question it answers that other question. As words in the message such signs had done nothing.
+
+| What Qwen sends | Bytes there / back | Right answers |
+| --- | --- | --- |
+| a name; SmolLM2 answers | 19 / 12 | 14.7% |
+| **a name and 16 signs that it feels** | **35 / 13** | **50.0%** |
+| names and six English words | 91 / 14 | 52.3% |
+| the name, the question in English, and 24 signs for the place | 140 / 14 | 63.2% |
+| everything as text, the text comes back, and Qwen answers | 513 / 447 | 70.0% |
+| **a name and 24 signs for the place, the text comes back, and Qwen answers** | **43 / 443** | **73.9%** |
+
+So their signs say as much as six English words and less than the whole question. The best line is the last one: 3.9 points ahead of everything as text (1.3 to 6.7), after the same practice, with half the bytes.
 
 For a morning this
 page also said that a small model knows more than it can say. That compared a pointer into its state that had practised with writing that had not; after the same practice Qwen writes nearly all that the pointer finds.
@@ -117,7 +132,7 @@ used the Mac's GPU, one job at a time through `gpu_lock.py`.
 ## What is where
 
 - `*.py`: one script per experiment, each described in its docstring. For real text: `real.py` (maps, training, tests), `asks.py` (the exam
-  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `glance.py`, `want.py`, `second.py`, `turns.py`, `libraries.py` (asking: for places, in a library, twice, until it knows, and with divided knowledge), `writer.py` (Qwen learns to write down what to look for), `reads.py` (SmolLM2 learns to read their signs), `names.py` and `rival.py` (against every search we could think of, also after practice), `wanted.py` (how much of those signs is English in code), `thinker.py` (the message that nobody can read, and Qwen learns to think it), `check_overlap.py`, `symbols.py` (a vocabulary of their own), `own.py` (the same training in one piece), `tpu_check.py`, `tpu_rounding.py` and `tpu_try.py` (what a TPU needs), `point.py` (which sentence an answer came
+  the reader sets itself), `memory.py` (handing a memory over), `review.py` (ten sources, 50 questions), `late.py` (long texts in pieces), `library.py` (many papers on a shelf, against search methods), `shelf_page.py` (that shelf as a web page), `ask.py` (any question to the ten papers), `sound.py`, `stream.py` and `protocol.py` (a memory as a signal, and the learned protocol), `glance.py`, `want.py`, `second.py`, `turns.py`, `libraries.py` (asking: for places, in a library, twice, until it knows, and with divided knowledge), `writer.py` (Qwen learns to write down what to look for), `reads.py` (SmolLM2 learns to read their signs), `names.py` and `rival.py` (against every search we could think of, also after practice), `wanted.py` (how much of those signs is English in code), `thinker.py` (the message that nobody can read, and Qwen learns to think it), `reply.py` (SmolLM2 answers itself, told by signs that it feels), `check_overlap.py`, `symbols.py` (a vocabulary of their own), `own.py` (the same training in one piece), `tpu_check.py`, `tpu_rounding.py` and `tpu_try.py` (what a TPU needs), `point.py` (which sentence an answer came
   from), `page.py` (the review as a web page), `cloud.py` (rented GPUs). For the invented cards: `lexicon.py`
   (one dictionary for three vocabularies), `stitch.py` (memory maps), `handoff.py` (the efficiency benchmark),
   `pack.py` (packing a card into 8 vectors), `bridge.py` (packets across models) and `pivot.py` (one format

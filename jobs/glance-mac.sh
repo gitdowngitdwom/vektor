@@ -156,3 +156,15 @@ gpu thinker.py --out runs/thinker-long --learn --map 24000 --rounds 1 --look 300
 gpu thinker.py --out runs/thinker-long --think
 gpu thinker.py --out runs/thinker-long --hear --rounds 4 --look 300
 for step in keep compare; do gpu thinker.py --out runs/thinker-long --$step; done
+# the sender answers itself. Signs as words of the message say nothing even after an hour; the same signs added to its own state (closed form, then practice) do. The rival is the reader with everything as text, after the same practice
+mkdir -p runs/reply-words runs/reply runs/reply-reader
+gpu reply.py --out runs/reply --gather
+ln -sf ../reply/questions.pt runs/reply-words/questions.pt; ln -sf ../reply/questions.pt runs/reply-reader/questions.pt; ln -sf ../reply/found.pt runs/reply-reader/found.pt
+gpu reply.py --out runs/reply-words --learn   # (with eight signs) stopped after step 345 of 1034
+gpu reply.py --out runs/reply --learn --ways "the name;the name and signs;names and six English words;the name and the question;the question and the whole first text" --from runs/reply-words/answerer.pt --into 12,16,20 --steps 690 --look 172
+gpu reply.py --out runs/reply --find
+gpu reply.py --out runs/reply --test --ways "the name;the name and signs;names and six English words;the name and the question;the question and the whole first text" --into 12,16,20
+for step in learn test; do gpu reply.py --out runs/reply-reader --who Q --ways "the question and the whole first text" --$step; done
+python3 -I reply.py --out runs/reply --control --cpu --into 12,16,20
+python3 -I reply.py --out runs/reply --compare
+python3 -I reply.py --out runs/reply --compare --three

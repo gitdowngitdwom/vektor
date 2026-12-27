@@ -25,7 +25,7 @@ from want import VOCABULARIES
 
 
 def messages(args, texts, rng):
-    """{question: a short message in English}, as in the test of libraries.py. The names that the reader writes are there for the watched questions; it has learned to write them from the others and would hardly ever be wrong
+    """{question: (a name, the rest of a short message in English)}, as in the test of libraries.py. The names that the reader writes are there for the watched questions; it has learned to write them from the others and would hardly ever be wrong
     there, so those get the right name as often as it is right on new questions, and else the first words that the pointer says."""
     import torch
     from second import named
@@ -41,7 +41,7 @@ def messages(args, texts, rng):
         else:
             right = named(texts[x["start"]], title[texts[x["end"]]])
             name = right if right and rng.random() < 0.86 else x["say"].split(" ...")[0]
-        out[tuple(x["ask"])] = f"{name} {x['say']} {' '.join(w.strip() for w in y['words'])}"
+        out[tuple(x["ask"])] = name, f"{x['say']} {' '.join(w.strip() for w in y['words'])}"
     return out
 
 
@@ -76,7 +76,7 @@ def main():
     ask = lambda x: q.decode(x["ask"])[len(a):-len(b)]
     second = lambda x: f"{before}{ask(x)} {texts[x['start']]}"
     if args.messages:
-        said = messages(args, texts, rng)
+        said = {k: " ".join(v) for k, v in messages(args, texts, rng).items()}
         two, watch = [x for x in two if tuple(x["ask"]) in said], [x for x in watch if x["kind"] == 1 or tuple(x["ask"]) in said]
         second = lambda x: before + said[tuple(x["ask"])]
         print("for example:", [said[tuple(x["ask"])] for x in two[:3]], flush=True)
