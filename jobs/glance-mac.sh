@@ -191,3 +191,38 @@ gpu converse.py --out runs/converse --know --ways "a sentence;words" --batch 16 
 gpu converse.py --out runs/converse --know --go-on --first-steps 600 --batch 16 --steps 600 --look 200
 gpu converse.py --out runs/converse --keep
 gpu converse.py --out runs/converse --converse
+# the signs that both have practised: the other layers, five times as many questions, the rival with as many, the control, and the two together (22 hours)
+W3="the name and signs;names and six English words;the name and the question"; W2="the name and signs;the name and the question"; ALL="the question and the whole first text"
+gpu reply.py --out runs/reply-22 --learn --ways "$W3" --from runs/reply-words/answerer.pt --into 20,22,24 --steps 690 --look 172
+gpu reply.py --out runs/reply-22 --test --only-test --ways "$W3" --into 20,22,24
+python3 -I more.py --out runs/reply-more
+gpu reply.py --out runs/reply-more --learn --ways "$W2" --from runs/reply-22/answerer.pt --into 20,22,24 --rounds 1 --look 454
+gpu reply.py --out runs/reply-more --test --only-test --ways "$W2" --into 20,22,24
+for r in reader-more alone-more; do mkdir -p runs/$r; for f in questions.pt found.pt; do ln -sf ../reply-more/$f runs/$r/$f; done; done
+gpu reply.py --out runs/reader-more --who Q --ways "$ALL" --learn --from runs/reply-reader/answerer.pt --rounds 1 --look 454
+gpu reply.py --out runs/reader-more --who Q --ways "$ALL" --test --only-test
+gpu together.py --out runs/alone-more --reply runs/reply-more --into 20,22,24 --learn --alone --rounds 1 --look 454
+gpu reply.py --out runs/alone-more --test --only-test --ways "$W2" --into 20,22,24
+gpu together.py --out runs/together-more --reply runs/reply-more --into 20,22,24 --learn --rounds 1 --look 454
+gpu together.py --out runs/together-more --reply runs/reply-more --into 20,22,24 --think --also 2000
+gpu reply.py --out runs/together-more --test --only-test --ways "$W2" --into 20,22,24
+gpu reply.py --out runs/together-more --test --only-test --right-only --ways "the name;$W2" --into 20,22,24
+gpu reply.py --out runs/together-more --control --into 20,22,24
+python3 -I together.py --out runs/together-more --reply runs/reply-more --compare
+python3 -I reply.py --out runs/together-more --other runs/reader-more --compare
+# the name alone, from question to answer (runs/together-more-name links to the other run's answerer.pt, questions.pt and found.pt)
+python3 -I reply.py --out runs/together-more-name --test --only-test --ways "the name;the name and signs" --into 20,22,24 --cpu
+# the same language as a sound, and for those who want to join
+gpu chord.py --reply runs/together-more --out runs/chord-2 --into 20,22,24 --noise none,0,-5,-10,aac:32000
+gpu chord.py --reply runs/together-more --out runs/chord-2 --into 20,22,24 --page 40
+for who in L B R; do gpu newcomer.py --reply runs/together-more --out runs/newcomer-2 --into 20,22,24 --who $who --many 100,300,1000,2000; done
+gpu listener.py --reply runs/together-more --out runs/listener-2 --who R --into 0.68,0.75,0.82
+for who in L R; do gpu listener.py --reply runs/together-more --out runs/listener-2 --newcomers runs/newcomer-2 --who R --into 0.68,0.75,0.82 --speaker $who; done
+# is it a language, or a code for one kind of question? without any practice on them: Wikipedia questions of one step, and those of medical experts
+gpu elsewhere.py --reply runs/together-more --out runs/elsewhere
+# the conversations once more, about a folder of 20 passages instead of the whole library
+gpu converse.py --out runs/converse --converse --folder
+# questions of other kinds for the next practice: one step, and the turns of conversations
+python3 -I broad.py --out runs/reply-broad --cpu
+python3 -I broad.py --out runs/reply-three --reply runs/reply-broad --turns 24000 --keep 12000,22000
+python3 -I language_page.py --out page/language-page.html

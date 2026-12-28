@@ -100,21 +100,25 @@ class Signs:
     def state(self):
         return {"mean": self.mean.cpu(), "axes": self.axes.cpu(), "turn": self.turn.detach().cpu(), "books": self.books.cpu()}
 
-    def numbers(self, minds, drop=0.0):
+    def inside(self, minds):
+        """The reader's state in the directions that count (they stay as they are)."""
+        return (minds - self.mean) @ self.axes
+
+    def numbers(self, minds, drop=0.0, x=None):
         import torch
-        x = (minds - self.mean) @ self.axes
-        return (torch.nn.functional.dropout(x, drop) @ self.turn).view(len(minds), self.parts, WIDE)
+        x = self.inside(minds) if x is None else x
+        return (torch.nn.functional.dropout(x, drop) @ self.turn).view(len(x), self.parts, WIDE)
 
     def kinds(self, z):
         """Which kind every sign is [questions, signs]."""
         import torch
         return torch.cdist(z.transpose(0, 1), self.books).argmin(2).T
 
-    def drawn(self, minds, rounds):
+    def drawn(self, minds, rounds, x=None):
         """The kinds again, from what the practice questions say now."""
         import torch
         with torch.no_grad():
-            z = self.numbers(minds)
+            z = self.numbers(minds, x=x)
             for _ in range(rounds):
                 for p, k in enumerate(self.kinds(z).T):
                     n = torch.zeros(KINDS, device=z.device).index_add_(0, k, torch.ones(len(k), device=z.device))
@@ -147,6 +151,7 @@ def straight(X, changes, parts, ridge=3000.0):
 
 class Answerer:
     """The model that has the text, what it has learned, and every way of asking it."""
+    through, along = (), None
 
     def __init__(self, args, z, state=None):
         import torch
@@ -164,8 +169,13 @@ class Answerer:
         self.signs = Signs(self.minds, self.dev, state and state["signs"]) if SIGNS in self.ways else None
         self.into, self.put, self.kept = [int(l) for l in args.into.split(",") if l], None, {}   # signs that are felt: in front of these layers they are added to the state at the end of the message
         self.felt = {k: v.to(self.dev).requires_grad_() for k, v in (state or {}).get("felt", {}).items()}
+        self.through, self.along = sorted({int(l) for l in getattr(args, "through", "").split(",") if l} | {int(k.split()[0]) for k in self.felt if "through" in k}), None   # and in front of these to all the other pieces of the message (at first nothing)
+        for l in self.through:
+            for k, shape in ((f"{l} through", (PARTS * WIDE, size)), (f"{l} through always", (size,))):
+                if k not in self.felt:
+                    self.felt[k] = torch.zeros(*shape, device=self.dev).requires_grad_()
         self.ears = {w: Ear(p, n, size, usual / 2, self.dev, state["ears"].get(w) if state else None) for w, p, n in ((SIGNS, PARTS, WIDE), (PLACE, 24, 16)) if w in self.ways and not (w == SIGNS and self.into)}
-        for l in self.into:
+        for l in sorted({*self.into, *self.through}):
             self.model.model.layers[l].register_forward_pre_hook(self.feels(l), with_kwargs=True)
         if PLACE in self.ways:   # the vector that finds the text, rounded as it is sent, and its 24 parts as numbers of the usual size
             places = torch.stack([x["place"] for x in rest]).float()
@@ -174,7 +184,7 @@ class Answerer:
             self.placed = lambda some: ((code(torch.stack([x["place"] for x in some]).float()) - mean) @ turn / wide).to(self.dev)
 
     def feels(self, l):
-        """In front of layer l: what the signs say is added where a message with signs ends, once, before the answer begins."""
+        """In front of layer l: what the signs say is added where a message with signs ends (and, if practised so, to all of the message), once, before the answer begins."""
         def f(module, a, kw):
             h = a[0]
             if self.put is None or h.shape[1] == 1:
@@ -183,7 +193,12 @@ class Answerer:
             self.kept[l] = h
             if z is None:   # (only looking)
                 return None
-            return (h.index_put((rows, spots), h[rows, spots] + (z @ self.felt[f"{l}"] + self.felt[f"{l} always"]).to(h.dtype)), *a[1:]), kw
+            if l in self.into:
+                h = h.index_put((rows, spots), h[rows, spots] + (z @ self.felt[f"{l}"] + self.felt[f"{l} always"]).to(h.dtype))
+            if l in self.through and self.along is not None:
+                r, j, which = self.along
+                h = h.index_put((r, j), h[r, j] + (z @ self.felt[f"{l} through"] + self.felt[f"{l} through always"])[which].to(h.dtype))
+            return (h, *a[1:]), kw
         return f
 
     def felt_by(self, some, spot):
@@ -242,13 +257,14 @@ class Answerer:
         """part: [(question, text, answer)]. The text stands in a row once, behind it every way of asking with the answer, and none of them sees another. Returns the logarithms of the shares of all pieces wherever a
         piece of an answer is due, those pieces, and (row, way) of each."""
         import torch
-        rows, block, place, at, goal = [], [], [], [], []
+        rows, block, place, at, goal, along = [], [], [], [], [], []
         for r, (x, text, answer) in enumerate(part):
             ids, g = self.cut(text), self.enc(f" {answer}") + [self.eos]
             n = len(ids)
             b, p = [0] * n, list(range(n))
             for k, way in enumerate(self.ways):
                 a = self.said(way, x, side)
+                along += [(r, len(ids) + j, r) for j in range(len(a) - 1)] if way == SIGNS else []
                 at += [(r, len(ids) + len(a) - 1 + j, k) for j in range(len(g))]
                 goal += g
                 ids, b, p = ids + a + g[:-1], b + [k + 1] * (len(a) + len(g) - 1), p + list(range(n, n + len(a) + len(g) - 1))
@@ -263,6 +279,7 @@ class Answerer:
             z, far = self.signs(torch.stack([x["mind"] for x in some]).float().to(self.dev), drop)
             n = {(r, k): j for r, j, k in reversed(at)}   # where every message ends
             self.put = torch.arange(len(part), device=self.dev), torch.tensor([n[r, self.ways.index(SIGNS)] for r in range(len(part))], device=self.dev), z
+            self.along = tuple(torch.tensor(v, device=self.dev) for v in zip(*along)) if self.through else None
         h = self.model.model(inputs_embeds=e.to(self.emb.dtype), attention_mask=on[:, None], position_ids=p, use_cache=False).last_hidden_state
         i, j, k = (torch.tensor(v, device=self.dev) for v in zip(*at))
         self.at = i, j, k   # (for whoever wants to look inside)
@@ -282,6 +299,9 @@ class Answerer:
                 rows, on = [[self.eos] * n + parts[i][0] + parts[i][1] for n, i in zip(pad, some)], torch.tensor([[0] * n + [1] * (w - n) for n in pad], device=self.dev)
                 e, _ = self.embedded(torch.tensor(rows, device=self.dev), {k: [jobs[i][1] for i in some if jobs[i][0] == k] for k in self.ears})
                 self.put = self.felt_by([(r, *jobs[i][:2]) for r, i in enumerate(some)], w - 1)
+                if self.through and self.put is not None:
+                    which = {r: n for n, r in enumerate(self.put[0].tolist())}
+                    self.along = tuple(torch.tensor(v, device=self.dev) for v in zip(*[(r, j, which[r]) for r, i in enumerate(some) if r in which for j in range(w - len(parts[i][1]), w - 1)]))
                 got = self.model.generate(inputs_embeds=e.to(self.emb.dtype), attention_mask=on, max_new_tokens=most, do_sample=False, temperature=None, top_p=None, top_k=None, repetition_penalty=1.0, pad_token_id=self.eos,
                                           eos_token_id=self.eos, output_scores=True, return_dict_in_generate=True)
                 share = torch.stack(got.scores, 1).float().log_softmax(-1)
@@ -437,12 +457,12 @@ def test(args, out):
         if side == "practice" and args.only_test:
             continue
         some = some[:args.few or len(some)]
-        jobs = [(way, i, t) for i, x in enumerate(some) for t in sorted({x["end"], *(int(t) for draws in found.values() for both in draws for t in both[k][i])}) for way in A.ways]
+        jobs = [(way, i, t) for i, x in enumerate(some) for t in sorted({x["end"], *(int(t) for draws in ({} if args.right_only else found).values() for both in draws for t in both[k][i])}) for way in A.ways]
         got = A.answers([(way, some[i], texts[t]) for way, i, t in jobs], side)
         rows = [{"q": x["q"], "gold": x["gold"], "start": x["start"], "end": x["end"], "ways": {w: {} for w in A.ways}} for x in some]
         for (way, i, t), (said, silent, sure) in zip(jobs, got):
             rows[i]["ways"][way][t] = [said, bool(grade(said, some[i]["gold"])[0]), round(silent, 4), round(sure, 4)]
-        (out / f"{side}-answers.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows))
+        (out / f"{side}-{'right' if args.right_only else 'answers'}.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows))
         print(f"{side}: {len(jobs)} answers, {(time.time() - t0) / 60:.1f} minutes; with the right text: " + "; ".join(f"{w} {np.mean([x['ways'][w][x['end']][1] for x in rows]):.1%}" for w in A.ways), flush=True)
     print("done", flush=True)
 
@@ -557,6 +577,7 @@ def main():
     p.add_argument("--watch", type=int, default=400)
     p.add_argument("--watched", type=int, default=193)
     p.add_argument("--few", type=int, default=0, help="with --test: only so many questions, for a trial")
+    p.add_argument("--right-only", action="store_true", help="with --test: behind the right text alone, not behind what was found")
     p.add_argument("--only-test", action="store_true", help="with --test: not the watched practice questions")
     p.add_argument("--three", action="store_true", help="with --compare: the sender looks through the best three texts until one of them has something to say")
     p.add_argument("--other", default="runs/reply-reader", help="with --compare: the run of the rival")

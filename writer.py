@@ -69,13 +69,13 @@ def names_it(said, right):
     return f"the whole name in {np.mean([all(x) for x in some]):.1%}, at least half of it in {np.mean([np.mean(x) >= 0.5 for x in some]):.1%}, {np.mean([len(s.encode()) for s in said]):.0f} bytes"
 
 
-def write(tok, model, some, dev, most=20, best=1):
+def write(tok, model, some, dev, most=20, best=1, at_once=8):
     """What it writes, greedily; or its so many best names (beam search), each once, as a list."""
     import torch
     out, order = [None] * len(some), sorted(range(len(some)), key=lambda i: len(some[i]["ids"]))
     with torch.no_grad():
-        for c in range(0, len(order), 8):
-            part = order[c:c + 8]
+        for c in range(0, len(order), at_once):
+            part = order[c:c + at_once]
             w = max(len(some[i]["ids"]) for i in part)
             w += -w % 64
             pad = [w - len(some[i]["ids"]) for i in part]

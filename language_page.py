@@ -11,12 +11,13 @@ from pathlib import Path
 import numpy as np
 
 here = Path(__file__).resolve().parent
+TALK, ALONE, AIR, SPEAK, HEAR = "together-more", "together-more-name", "chord-2", "newcomer-2", "listener-2"   # the runs with the signs that both have practised (together.py)
 BGE, BOTH = "bge and the words: ", "the practised pen's names, the pointed words, and "
 
 
 def join():
     """Who can speak with these signs, and who understands them (newcomer.py, listener.py, reply.py): right answers with the right text at hand."""
-    new, big, own = json.loads((here / "runs" / "newcomer" / "results.json").read_text()), json.loads((here / "runs" / "listener" / "R.json").read_text()), json.loads((here / "runs" / "reply" / "results.json").read_text())
+    new, big, own = json.loads((here / "runs" / SPEAK / "results.json").read_text()), json.loads((here / "runs" / HEAR / "R.json").read_text()), {**json.loads((here / "runs" / TALK / "results.json").read_text()), "the name": json.loads((here / "runs" / ALONE / "results.json").read_text())["the name"]}
     theirs = {k: next((round(100 * v["right"]) for n, v in big.items() if n.endswith(k) and isinstance(v, dict)), None) for k in ("LFM2-350M", "Qwen2.5-1.5B-Instruct")}
     given = lambda way: round(100 * own[way]["right answers with the right text"])
     rows = [("The name alone", given("the name"), round(100 * big["told the name"]["right"]), False), ("Qwen’s signs", round(100 * new["Qwen"]["right"]), round(100 * big["told the name, and Qwen's sixteen signs"]["right"]), False),
@@ -33,12 +34,12 @@ def replies(many):
     import torch
     sys.path.insert(0, str(here))
     from reply import ASK, EVERYTHING, NAME, SIGNS, Signs
-    run = here / "runs" / "reply"
-    res, rows = json.loads((run / "results.json").read_text()), [json.loads(x) for x in open(run / "test-answers.jsonl")]
+    run = here / "runs" / TALK
+    res, rows = {**json.loads((run / "results.json").read_text()), NAME: json.loads((here / "runs" / ALONE / "results.json").read_text())[NAME]}, [json.loads(x) for x in open(run / "test-right.jsonl")]
     some, signs = torch.load(run / "questions.pt", weights_only=False)["test"], Signs(None, "cpu", torch.load(run / "answerer.pt")["signs"])
     kinds = signs.kinds(signs.numbers(torch.stack([x["mind"] for x in some]).float())).tolist()
     asked = [{"q": r["q"].rstrip(" ?"), "name": x["name"], "signs": k, "gold": r["gold"][0], **{w: r["ways"][way][str(r["end"])][:2] for w, way in (("alone", NAME), ("felt", SIGNS), ("english", ASK))}} for r, x, k in zip(rows, some, kinds)]
-    air = here / "runs" / "chord"   # the same message as a sound (chord.py)
+    air = here / "runs" / AIR   # the same message as a sound (chord.py)
     sound, loud = json.loads((air / "page.json").read_text()), json.loads((air / "results.json").read_text())
     heard = {x["q"]: x for x in map(json.loads, open(air / "answers.jsonl")) if x["noise"] == "-5"}
     for x, r, c in zip(asked, rows, sound.pop("chords")):
@@ -48,21 +49,33 @@ def replies(many):
     sent = lambda way, who: f"{who} answers, {res[way]['bytes there']:.0f} + {res[way]['bytes back']:.0f} bytes"
     bar = lambda name, way, who, key=False: {"name": name, "sent": sent(way, who), "right": round(100 * res[way]["right answers"], 1), "key": key}
     place, best = "the reader's own signs for the place, and the sender's own places", "the name and a search model's signs for the place, the text comes back, and the reader answers"
-    given = {w: f"{100 * res[way]['right answers with the right text']:.0f}%" for w, way in (("alone", NAME), ("felt", SIGNS), ("english", ASK), ("reader", EVERYTHING))}
+    given = {w: f"{100 * res[way]['right answers with the right text']:.0f}%" for w, way in (("alone", NAME), ("felt", SIGNS), ("english", ASK))}
     other = np.mean(json.loads((run / "control.json").read_text())["the signs of another question"]["each"])
+
+    def after(run, way=SIGNS):
+        """What this run answers right with the right text at hand, in percent."""
+        return round(100 * np.mean([json.loads(x)["ways"][way][str(json.loads(x)["end"])][1] for x in open(here / "runs" / run / "test-answers.jsonl")]), 1)
+    steps = [("SmolLM2 learns to feel them", "5,519 questions", after("reply"), False), ("SmolLM2 goes on with new questions", "23,540 more", after("reply-more"), False), ("One more round, SmolLM2 alone", "all of them again", after("alone-more"), False),
+             ("The same round, and Qwen learns as well", "all of them again", after(TALK), True), ("For comparison: the question in English", "after all of this", after(TALK, ASK), False)]
+    away = json.loads((here / "runs/elsewhere/results.json").read_text())
     return {"replies": asked[:many], "sound": sound,
             "tones": f"Numbers can travel as they are. The name comes first, its letters as bits, then a chord: 64 tones at once, and how strong each one is says what is wanted. {loud['none'][SIGNS]['seconds']:.2f} seconds in all.",
             "air": f"SmolLM2 has nothing but the sound file. It answers {aloud('none', SIGNS)} right from it, {aloud('0', SIGNS)} with hiss as loud as the message, {aloud('-5', SIGNS)} with hiss three times as strong. The question in English, as bits with the same power on the same tones: {aloud('none', ASK)}, {aloud('0', ASK)} and "
                    f"{aloud('-5', ASK)}. A letter is right or wrong, a thought only gets a little blurred. (With error correction, letters would bear more.)", "first": next(i for i, x in enumerate(asked) if x["felt"][1] and not x["alone"][1]),
             "itself": f"So far the text itself came back. But SmolLM2 has read it, so it can answer, if it knows what is wanted. Sixteen signs from Qwen’s state tell it. It does not read them, it feels them: they are added to its own inner state just before it answers. With the right text in front of it SmolLM2 then answers {given['felt']} right, "
                       f"told the name alone {given['alone']}, told the whole question in English {given['english']}.",
-            "ends": [bar("The name alone", NAME, "SmolLM2"), bar("The name and sixteen signs that it feels", SIGNS, "SmolLM2", True), bar("Names and six English words", "names and six English words", "SmolLM2"),
+            "ends": [bar("The name alone", NAME, "SmolLM2"), bar("The name and sixteen signs that it feels", SIGNS, "SmolLM2", True), bar("The same, and 24 signs that find the text", f"{SIGNS}, and {place}", "SmolLM2"), bar("The name and the question in English", ASK, "SmolLM2"),
                      bar("The name, the question in English, and 24 signs that find the text", f"{ASK}, and {place}", "SmolLM2"), bar("Everything as text: the question and what Qwen has read there, the found text back", EVERYTHING, "Qwen"),
                      bar("The name and 24 signs that nobody can read; the found text comes back", best, "Qwen", True)],
-            "comes": f"And from the question to the answer, with the text that each way finds: this often the answer is right (and so many bytes go there + come back). The signs say as much as six English words, and less than the whole question. Qwen is the better reader, so for the most right answers the text should still come back. (Both have practised answering here, further up Qwen had not.)",
+            "comes": f"And from the question to the answer, with the text that each way finds: this often the answer is right (and so many bytes go there + come back). A name and forty signs do what the name and the question in English do in twice the bytes. Qwen is the better reader, so for the most right answers the text should still come back. (Both have practised answering here, further up Qwen had not.)",
+            "learned": "Nobody has told the two what a sign should mean. SmolLM2 practised first, with what Qwen has in mind anyway. Then Qwen practised, too: whatever was wrong with SmolLM2’s answer went back through the signs, and changed what Qwen has in mind. This often SmolLM2 was right afterwards, on 300 new questions:",
+            "steps": [{"name": n, "sent": q, "right": r, "key": k} for n, q, r, k in steps],
+            "home": "But it is a language with a small home. They have practised one kind of question, two steps through Wikipedia, as in the examples here. On other kinds SmolLM2 gets the kind of answer right (a year, a country) and often not which one: "
+                    + "; ".join(f"on {what} {away[key]['right'][SIGNS]:.0%} right, with the name alone {away[key]['right'][NAME]:.0%}, with the question in English {away[key]['right'][ASK]:.0%}"
+                                for what, key in (("ordinary questions about a paragraph of Wikipedia", "Wikipedia, one step (SQuAD), it has to say something"), ("questions of medical experts", "biomedical experts (BioASQ), it has to say something"))) + ". More kinds are what they have to practise next.",
             "swap": f"Are these signs about this question at all? Behind the same name we gave SmolLM2 the signs of another question. Then it is right in {100 * other:.0f}%: it answers the other question.",
-            "note": f"Answering, after the same practice on 5,519 questions for all: the name and 24 signs with the text back against everything as text {res['ahead'][f'{best} minus {EVERYTHING}'].replace(' (', ' points (').replace('-', '−')}; the name and sixteen signs, with 24 more to find the text, against names and six English words "
-                    f"{res['ahead'][f'{SIGNS}, and {place} minus names and six English words'].replace(' (', ' points (').replace('-', '−')}. The questions to step through are the first {many} of the test."}
+            "note": f"Answering, after the same practice for all: the name and 24 signs with the text back against everything as text {res['ahead'][f'{best} minus {EVERYTHING}'].replace(' (', ' points (').replace('-', '−')}; the name and sixteen signs, with 24 more to find the text, against the name and the question in English "
+                    f"{res['ahead'][f'{SIGNS}, and {place} minus {ASK}'].replace(' (', ' points (').replace('-', '−')}. The questions to step through are the first {many} of the test."}
 
 
 def main():

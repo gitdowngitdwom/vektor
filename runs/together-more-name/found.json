@@ -1,0 +1,47 @@
+{
+ "the name": {
+  "practice": 0.8134715025906736,
+  "test": 0.86,
+  "test, among three": 0.9066666666666666
+ },
+ "the name and the question: bge": {
+  "practice": 0.8963730569948186,
+  "test": 0.8433333333333334,
+  "test, among three": 0.9466666666666667
+ },
+ "the name and the question: practised": {
+  "practice": 0.8704663212435233,
+  "test": 0.8066666666666666,
+  "test, among three": 0.9233333333333333
+ },
+ "the name and the question: messages": {
+  "practice": 0.8704663212435233,
+  "test": 0.8433333333333334,
+  "test, among three": 0.94
+ },
+ "names and six English words": {
+  "practice": 0.9015544041450777,
+  "test": 0.9233333333333333,
+  "test, among three": 0.9633333333333334
+ },
+ "the question and the whole first text": {
+  "practice": 0.927461139896373,
+  "test": 0.91,
+  "test, among three": 0.9966666666666667
+ },
+ "the name and 24 bytes of the search model's vector": {
+  "practice": 0.9046632124352332,
+  "test": 0.9560000000000001,
+  "test, among three": 0.9886666666666667
+ },
+ "the name and 24 bytes of the reader's own vector": {
+  "practice": 0.8611398963730569,
+  "test": 0.9146666666666666,
+  "test, among three": 0.9560000000000001
+ },
+ "the name and 24 bytes of the reader's own vector and the sender's own places": {
+  "practice": 0.8642487046632124,
+  "test": 0.9120000000000001,
+  "test, among three": 0.9566666666666667
+ }
+}

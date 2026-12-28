@@ -4,6 +4,7 @@ A small addition to Qwen's attention practises together with SmolLM2's: Qwen rea
 answer goes back through SmolLM2, through the signs, into Qwen. Nobody says what a sign should mean. They begin with what reply.py has learned. The question in English gets the same further practice behind the same texts.
 
     python3 -I together.py --out runs/reply-together --learn     # hours
+    python3 -I together.py --out runs/reply-alone --learn --alone   # the control: SmolLM2 practises on alone with the same questions in the same order
     python3 -I together.py --out runs/reply-together --think     # what the practised Qwen has in mind, for the watched questions and those of the test (minutes)
     python3 -I reply.py --out runs/reply-together --test --ways "the name and signs;the name and the question" --into 12,16,20
     python3 -I together.py --out runs/reply-together --compare   # with the right text in front of SmolLM2, and with what was found, before and after
@@ -33,9 +34,9 @@ class Thinker:
         self.head, self.ask = enc(PROMPTS["one"][0]), lambda q: enc(PROMPTS["three"][1].format(q=q))
 
     def rows(self, some, texts):
-        """What Qwen reads: its own text, and the question."""
+        """What Qwen reads: its own text, if it has one, and the question; in a conversation the whole question and what is known so far."""
         from real import pieces
-        return [self.head + pieces(self.tok, texts[x["start"]])[0][:384] + self.ask(x["q"]) for x in some]
+        return [self.tok(x["front"], add_special_tokens=False)["input_ids"] if "front" in x else self.head + (pieces(self.tok, texts[x["start"]])[0][:384] if x["start"] is not None else []) + self.ask(x["q"]) for x in some]
 
     def minds(self, rows):
         import torch
@@ -64,7 +65,11 @@ def learn(args, out):
     import torch.nn.functional as F
     z, rng = torch.load(Path(args.reply) / "questions.pt", weights_only=False), random.Random(1)
     A, t0 = Answerer(args, z, torch.load(Path(args.reply) / "answerer.pt")), time.time()
-    T, texts = Thinker(A.dev, args.rank), z["texts"]
+    T, texts = Thinker(A.dev, args.rank, torch.load(args.thinker) if args.thinker else None), z["texts"]
+    for l in A.into:   # places where nothing has been felt so far begin with nothing
+        for k, shape in ((f"{l}", (A.signs.turn.shape[1], A.model.config.hidden_size)), (f"{l} always", (A.model.config.hidden_size,))):
+            if k not in A.felt:
+                A.felt[k] = torch.zeros(*shape, device=A.dev).requires_grad_()
     for model in (A.model, T.model):
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     watch, rest = [x for x in z["practice"] if x["watched"]][:args.watched], [x for x in z["practice"] if not x["watched"]]
@@ -72,10 +77,13 @@ def learn(args, out):
         watch, rest = watch[:args.few], rest[:max(args.few, 300)]
     own, seen = T.rows(rest, texts), T.rows(watch, texts)
     m = T.all(seen[:16])
+    if args.thinker:   # Qwen has practised before, so it has other things in mind than the file says
+        for x, v in zip(rest, T.all(own)):
+            x["mind"] = v.half()
     print(f"what Qwen has in mind here and what reply.py had: {F.cosine_similarity(m, torch.stack([x['mind'] for x in watch[:16]]).float()).min():.4f} alike at least", flush=True)
-    minds = torch.stack([x["mind"] for x in rest]).float().to(A.dev)   # what it had in mind when it was last asked
-    A.signs.drawn(minds, 3)
-    groups = [{"params": list(T.learned.values()), "lr": args.lr}, {"params": list(A.learned.values()), "lr": args.lr_answer}, {"params": list(A.felt.values()), "lr": args.lr_ear}, {"params": [A.signs.turn], "lr": args.lr_ear, "weight_decay": 0.0}]
+    inside = torch.cat([A.signs.inside(torch.stack([x["mind"] for x in rest[c:c + 1000]]).float().to(A.dev)) for c in range(0, len(rest), 1000)])   # what it had in mind when it was last asked, in the directions that count
+    A.signs.drawn(None, 3, inside)
+    groups = ([] if args.alone else [{"params": list(T.learned.values()), "lr": args.lr}]) + [{"params": list(A.learned.values()), "lr": args.lr_answer}, {"params": list(A.felt.values()), "lr": args.lr_ear}, {"params": [A.signs.turn], "lr": args.lr_ear, "weight_decay": 0.0}]
     opt = torch.optim.AdamW(groups, weight_decay=0.01)
     steps = args.steps or args.rounds * len(rest) // (args.batch * args.gather_steps)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 50) * (0.05 + 0.95 * 0.5 * (1 + math.cos(math.pi * min(1, s / steps)))))
@@ -98,8 +106,10 @@ def learn(args, out):
                     silent[turn, part] = s[first, none].exp().view(len(part), many).cpu().numpy() > 0.5
                     if not turn:
                         right[part] = torch.zeros(len(part), many, device=A.dev).index_put_((i, k), (s.argmax(1) != goal).float(), accumulate=True).cpu().numpy() == 0
-        return {w: {"word for word": float(right[:, k].mean()), "nothing, behind the right text": float(silent[0, :, k].mean()), "behind a wrong one": float(silent[1, :, k].mean())} for k, w in enumerate(A.ways)}
-    tell = lambda told: "; ".join(f"{w}: {v['word for word']:.1%} (nothing: {v['nothing, behind the right text']:.0%}, {v['behind a wrong one']:.0%})" for w, v in told.items())
+        kinds = np.array([x.get("kind", "") for x in watch])
+        return {w: {"word for word": float(right[:, k].mean()), "nothing, behind the right text": float(silent[0, :, k].mean()), "behind a wrong one": float(silent[1, :, k].mean()),
+                    **({"by kind": {str(n): float(right[kinds == n, k].mean()) for n in dict.fromkeys(kinds)}} if len(set(kinds)) > 1 else {})} for k, w in enumerate(A.ways)}
+    tell = lambda told: "; ".join(f"{w}: {v['word for word']:.1%} (nothing: {v['nothing, behind the right text']:.0%}, {v['behind a wrong one']:.0%}" + "".join(f"; {n} {r:.1%}" for n, r in v.get("by kind", {}).items()) + ")" for w, v in told.items())
     print(f"{len(rest)} questions to learn from, {steps} steps, {sum(v.numel() for g in groups for v in g['params']):,} numbers; {len(watch)} watched\n  before, word for word: {tell(look())}", flush=True)
     mean, pile, log = {}, [], []
     for step in range(1, steps + 1):
@@ -110,13 +120,20 @@ def learn(args, out):
                 pile = sorted(rng.sample(range(len(rest)), len(rest)), key=lambda i: (len(own[i]) // 64, len(texts[rest[i]["end"]]) // 128))
                 pile = [i for c in rng.sample(range(0, len(pile) - args.batch + 1, args.batch), len(pile) // args.batch) for i in pile[c:c + args.batch]]
             at, pile = pile[:args.batch], pile[args.batch:]
-            m = T.minds([own[i] for i in at])
-            minds[torch.tensor(at, device=A.dev)] = m.detach()
+            if args.alone:   # the control: the same questions in the same order for SmolLM2, and Qwen thinks as before
+                m = torch.stack([rest[i]["mind"] for i in at]).float().to(A.dev)
+            else:
+                m = T.minds([own[i] for i in at])
+                inside[torch.tensor(at, device=A.dev)] = A.signs.inside(m.detach())
             part = [{**rest[i], "mind": v} for i, v in zip(at, m)]
             astray = [bool(x["wrong"]) and rng.random() < args.astray for x in part]
             s, goal, i, k, far = A.packed([(x, texts[rng.choice(x["wrong"]) if a else x["end"]], NOTHING if a else x["gold"][0]) for x, a in zip(part, astray)], "practice", args.drop)
-            loss = F.nll_loss(s, goal, reduction="none")
-            ((loss.mean() + args.near * far) / args.gather_steps).backward()
+            loss, like = F.nll_loss(s, goal, reduction="none"), 0.0
+            if args.like:   # what SmolLM2 would say piece by piece if it had been asked in English is what the signs should make it say
+                english, signs = s[k == A.ways.index(ASK)].detach(), s[k == A.ways.index(SIGNS)]
+                like = (english.exp() * (english - signs)).sum(1).mean()
+                mean["unlike"] = 0.99 * mean.get("unlike", like.item()) + 0.01 * like.item()
+            ((loss.mean() + args.near * far + args.like * like) / args.gather_steps).backward()
             for w, v in zip(A.ways, (torch.zeros(many, device=A.dev).index_add_(0, k, loss.detach()) * many / len(loss)).tolist()):
                 mean[w] = v if w not in mean else 0.99 * mean[w] + 0.01 * v
         for g in groups:
@@ -124,7 +141,7 @@ def learn(args, out):
         opt.step()
         sched.step()
         if step % 10 == 0:
-            A.signs.drawn(minds, 2)
+            A.signs.drawn(None, 2, inside)
         if step % 5 == 0 and A.dev.type == "mps":
             torch.mps.empty_cache()
         if step % 25 == 0:
@@ -134,7 +151,8 @@ def learn(args, out):
             log.append({"step": step, "loss": dict(mean), "watched": told})
             print(f"  after {step} steps, word for word: {tell(told)}", flush=True)
             torch.save({"lora": {n: v.detach().cpu() for n, v in A.learned.items()}, "signs": A.signs.state(), "felt": {n: v.detach().cpu() for n, v in A.felt.items()}, "ears": {}}, out / "answerer.pt")
-            torch.save({n: v.detach().cpu() for n, v in T.learned.items()}, out / "thinker.pt")
+            if not args.alone:
+                torch.save({n: v.detach().cpu() for n, v in T.learned.items()}, out / "thinker.pt")
             (out / "log.jsonl").write_text("".join(json.dumps(x) + "\n" for x in log))
     print("done", flush=True)
 
@@ -148,6 +166,12 @@ def think(args, out):
         for x, m in zip(some, T.all(T.rows(some, texts))):
             x["mind"] = m.half()
         print(key, len(some), "questions", flush=True)
+    if args.also:   # practice questions for those who want to join (newcomer.py and listener.py take the same ones)
+        rest = [x for x in z["practice"] if not x["watched"]]
+        some = [rest[i] for i in torch.randperm(len(rest), generator=torch.Generator().manual_seed(7))[:args.also].tolist()]
+        for x, m in zip(some, T.all(T.rows(some, z["texts"]))):
+            x["mind"] = m.half()
+        print("practice", len(some), "questions", flush=True)
     torch.save(z, out / "questions.pt")
     if not (out / "found.pt").exists():
         (out / "found.pt").symlink_to(Path("..") / Path(args.reply).name / "found.pt")
@@ -175,7 +199,7 @@ def compare(args, out):
             m = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(20000)]
             res[what][name] = f"{d.mean():+.1f} ({np.percentile(m, 2.5):.1f} to {np.percentile(m, 97.5):.1f})"
         print(what, "\n  " + "\n  ".join(f"{k}: {v if isinstance(v, str) else format(v, '.1%')}" for k, v in res[what].items()), flush=True)
-    (out / "results.json").write_text(json.dumps(res, indent=1))
+    (out / "before-after.json").write_text(json.dumps(res, indent=1))
     print("done", flush=True)
 
 
@@ -185,9 +209,14 @@ def main():
     for step in ("learn", "think", "compare"):
         p.add_argument(f"--{step}", action="store_true")
     p.add_argument("--reply", default="runs/reply", help="the run that this one goes on from")
+    p.add_argument("--thinker", default="", help="with --learn: Qwen goes on from this addition, too")
+    p.add_argument("--alone", action="store_true", help="with --learn: only SmolLM2 practises, everything else is the same (the control)")
+    p.add_argument("--also", type=int, default=0, help="with --think: so many practice questions as well")
     p.add_argument("--ways", default=f"{SIGNS};{ASK}")
     p.add_argument("--who", default="S")
     p.add_argument("--into", default="12,16,20")
+    p.add_argument("--through", default="", help="with --learn: the signs are added to every other piece of the message, too, in front of these layers (they begin with nothing)")
+    p.add_argument("--like", type=float, default=0.0, help="with --learn: how much it counts that the signs make SmolLM2 say what the question in English makes it say")
     p.add_argument("--rank", type=int, default=16)
     p.add_argument("--rounds", type=int, default=2)
     p.add_argument("--steps", type=int, default=0)

@@ -1,0 +1,20 @@
+{
+ "with the right text": {
+  "the name and signs, only SmolLM2 has practised": 0.5833333333333334,
+  "the name and the question, only SmolLM2 has practised": 0.6966666666666667,
+  "the name and signs, both have practised": 0.6266666666666667,
+  "the name and the question, both have practised": 0.6833333333333333,
+  "signs, both minus before": "+4.3 (1.0 to 8.0)",
+  "signs minus the question in English, both": "-5.7 (-9.3 to -2.0)",
+  "signs, both, minus the question in English before": "-7.0 (-10.7 to -3.3)"
+ },
+ "with what the name and 24 signs find": {
+  "the name and signs, only SmolLM2 has practised": 0.572,
+  "the name and the question, only SmolLM2 has practised": 0.6839999999999999,
+  "the name and signs, both have practised": 0.6106666666666666,
+  "the name and the question, both have practised": 0.6706666666666666,
+  "signs, both minus before": "+3.9 (0.5 to 7.3)",
+  "signs minus the question in English, both": "-6.0 (-9.7 to -2.3)",
+  "signs, both, minus the question in English before": "-7.3 (-11.0 to -3.7)"
+ }
+}

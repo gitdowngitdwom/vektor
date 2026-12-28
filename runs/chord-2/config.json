@@ -1,0 +1,11 @@
+{
+ "out": "runs/chord-2",
+ "reply": "runs/together-more",
+ "into": "20,22,24",
+ "rank": 16,
+ "who": "S",
+ "noise": "none",
+ "test": 300,
+ "page": 40,
+ "cpu": false
+}

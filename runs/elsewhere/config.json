@@ -1,0 +1,12 @@
+{
+ "out": "runs/elsewhere",
+ "reply": "runs/together-more",
+ "pen": "runs/writer/lora.pt",
+ "into": "20,22,24",
+ "rank": "16",
+ "many": "300",
+ "few": "0",
+ "cpu": "True",
+ "ways": "the name;the name and signs;the name and the question",
+ "who": "S"
+}

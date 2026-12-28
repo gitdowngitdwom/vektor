@@ -1,0 +1,72 @@
+{
+ "none": {
+  "the name and signs": {
+   "right": 0.64,
+   "letters all right": 0.98,
+   "seconds": 0.15
+  },
+  "the name and the question": {
+   "right": 0.6833333333333333,
+   "letters all right": 1.0,
+   "seconds": 0.1668333333333333
+  },
+  "chord minus English": "-4.3 (-8.3 to -0.3)",
+  "the numbers are off by": 5.900048852556777e-10
+ },
+ "0": {
+  "the name and signs": {
+   "right": 0.6366666666666667,
+   "letters all right": 0.9566666666666667,
+   "seconds": 0.15
+  },
+  "the name and the question": {
+   "right": 0.5266666666666666,
+   "letters all right": 0.0033333333333333335,
+   "seconds": 0.1668333333333333
+  },
+  "chord minus English": "+11.0 (5.7 to 16.3)",
+  "the numbers are off by": 0.01908041028241796
+ },
+ "-5": {
+  "the name and signs": {
+   "right": 0.6233333333333333,
+   "letters all right": 0.69,
+   "seconds": 0.15
+  },
+  "the name and the question": {
+   "right": 0.07,
+   "letters all right": 0.0,
+   "seconds": 0.1668333333333333
+  },
+  "chord minus English": "+55.3 (49.3 to 61.0)",
+  "the numbers are off by": 0.05705236901064635
+ },
+ "-10": {
+  "the name and signs": {
+   "right": 0.48333333333333334,
+   "letters all right": 0.14333333333333334,
+   "seconds": 0.15
+  },
+  "the name and the question": {
+   "right": 0.056666666666666664,
+   "letters all right": 0.0,
+   "seconds": 0.1668333333333333
+  },
+  "chord minus English": "+42.7 (37.0 to 48.3)",
+  "the numbers are off by": 0.1547084216652524
+ },
+ "aac:32000": {
+  "the name and signs": {
+   "right": 0.6233333333333333,
+   "letters all right": 0.91,
+   "seconds": 0.15
+  },
+  "the name and the question": {
+   "right": 0.5833333333333334,
+   "letters all right": 0.03666666666666667,
+   "seconds": 0.1668333333333333
+  },
+  "chord minus English": "+4.0 (-1.0 to 9.0)",
+  "the numbers are off by": 0.022615951172030482
+ }
+}

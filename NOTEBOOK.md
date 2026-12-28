@@ -3761,9 +3761,42 @@ contains the answer, which Qwen cannot know. So what counts is the map from Qwen
 | 18, 20, 22 / 21, 22, 23 / 22, 23, 24 / 22, 24, 26 | 49.2 / 46.1 / 48.2 / 41.5% |
 | 20 to 24, all five | 34.7% |
 
-Twelve points for nothing. (Too many places add up: what is put in at 20 arrives at 22 as well.) From here on the signs go into 20, 22 and 24.
+Twelve points for nothing, it seemed. (Too many places add up: what is put in at 20 arrives at 22 as well.) From here on the signs go into 20, 22 and 24. *Later:* after practice nothing is left of these twelve points, see below. What a straight map can say at once and what practice can make of a place are two things.
 
-**Both practise, a first try (`together.py`; runs/reply-together-early).** What was wrong with SmolLM2's answer goes back through the signs into a small addition to Qwen's attention. With the signs in the old places: 60.1% before, 62.7% after 115 and 230 steps, 61.1% after 345. Stopped there, to be repeated in the new places.
+**Both practise, a first try (`together.py`; runs/reply-together-early).** What was wrong with SmolLM2's answer goes back through the signs into a small addition to Qwen's attention. With the signs in the old places: 60.1% before, 62.7% after 115 and 230 steps, 61.1% after 345. Stopped there: the 5,519 questions were used up.
+
+**Better places, five times as many questions, and both practise (`more.py`, `reply.py`, `together.py`; runs/reply-22, runs/reply-more, runs/reader-more, runs/alone-more, runs/together-more).** The night to 28 December: three changes, one after the other, on the same 300 questions of the test, the right text in front of SmolLM2.
+
+| who has practised, on what | the signs go in in front of | the name and 16 signs | the name and the question in English |
+| --- | --- | ---: | ---: |
+| SmolLM2, 5,519 questions (above) | 12, 16, 20 | 52.7% | 65.3% |
+| SmolLM2, the same questions | 20, 22, 24 | 48.3% | 65.0% |
+| SmolLM2, then 29,059 questions, 23,540 of them new | 20, 22, 24 | 58.3% | 69.7% |
+| SmolLM2, and the 29,059 once more (the control) | 20, 22, 24 | 58.7% | 68.0% |
+| **SmolLM2 and Qwen, the 29,059 once more** | 20, 22, 24 | **62.7%** | 68.3% |
+
+- **The better places were none.** Before any practice they were twelve points ahead, after the same practice they are 4.3 behind (-8.7 to 0.0). A guess at the reason: what comes in low down leaves more layers to go back to the text with it, and that can be learned.
+- **More questions help,** the signs by 10.0 points (6.0 to 14.3), English by 4.7 (1.0 to 8.3). `more.py` takes further two-step questions of HotpotQA in which the first text leads to the second one, and none that shares a text with the watched questions or the test.
+- **The rival has reached its ceiling.** Qwen with everything in view as text got the same 23,540 further questions: 76.7% behind the right texts before and after, 70.0% from question to answer before and after.
+- **It is the practising together that helps, not the extra round.** With the same questions in the same order SmolLM2 alone stays where it was (58.7%, +0.3, -2.7 to 3.3). When Qwen practises along it is 62.7%, 4.0 points above this control (1.0 to 7.0; 17 questions go right only then, 5 only in the control). English gains from neither (-1.7, -3.7 to 0.0, and +0.3 against the control). Behind signs from Qwen's state as it was downloaded, English stays 9.3 points ahead (5.3 to 13.7); behind the practised ones 5.7.
+- **English is still ahead,** but by 5.7 points (2.0 to 9.3), not by 12.7 any more. With the signs of another question it is 7.7%, with the numbers before rounding 64.0% (+1.3, -1.3 to 4.0): the bytes are not what is missing. Of the 300 questions 25 go right with English alone and 8 with the signs alone. What the signs lose is mostly the second particular of a question: "What role did an actress from The Secret of NIMH play *in A Patch of Blue*?", "a port city of what *bay*?".
+  Years and dates arrive (82 and 88%), names mostly (66 and 71%), other numbers badly (32 and 45%).
+
+From the question to the answer, with the texts that every way finds (`reply.py --compare`):
+
+| what is sent | who answers | bytes there / back | right text first | right answers | (with the right text) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| the name | SmolLM2 | 19 / 13 | 86.0% | 15.3% | 16.3% |
+| **the name and 16 signs** | SmolLM2 | **35 / 14** | 86.0% | **58.3%** | 62.7% |
+| the same and 24 signs for the place, both halves learned by the two themselves | SmolLM2 | 59 / 14 | 91.2% | 61.1% | 62.7% |
+| the name and the question | SmolLM2 | 116 / 13 | 84.3% | 62.7% | 68.3% |
+| the same and 24 signs for the place | SmolLM2 | 140 / 14 | 91.2% | 67.1% | 68.3% |
+| everything as text, there and back | Qwen | 513 / 447 | 91.0% | 70.0% | 76.7% |
+| the name and 24 signs for the place, Qwen's own; the text comes back | Qwen | 43 / 453 | 91.5% | 71.3% | 76.7% |
+| **the name and 24 signs for the place, the search model's; the text comes back** | Qwen | **43 / 443** | 95.6% | **73.3%** | 76.7% |
+
+The name and 40 signs, 59 bytes, now do as much as the name and the question in English, 116 bytes (-1.6, -5.9 to 2.7); with the 24 signs for the place English is ahead (-6.0). They were 9.5 points worse the morning before (5.2 to 14.0). Everything as text with Qwen as the reader stays 8.9 points ahead of them (3.5 to 14.3), and level with SmolLM2 when that has the question in English and the 24 signs, 154 bytes in all (68.4% with the model from before Qwen's practice, -1.6, -6.9 to 3.7).
+Names and six English words have not practised on the further questions, so nothing can be said about them here.
 
 **Can a third model join? (`newcomer.py`; runs/newcomer)** LFM2-350M is from another family, Qwen2.5-1.5B three times as big as the small Qwen. Neither has met SmolLM2, or practised anything. A newcomer reads practice questions, each behind the text that the one who asks has read, and is told which 64 numbers Qwen has sent for them. A straight map in closed form from its own state to these numbers is all that it learns. Then it asks,
 and SmolLM2 does not know who is speaking. 300 questions of the test, the right text in front of SmolLM2 (signs in the old places):
@@ -3780,6 +3813,48 @@ and SmolLM2 does not know who is speaking. 300 questions of the test, the right 
 | a search model (bge-small), for comparison | 2,000 | 28.7% | -24.3 (-30.0 to -18.7) | 1.4% |
 
 So it is more than a private code of two: another language model picks it up from a few hundred examples, in minutes, and nobody has to change for it. It does not say the same signs (one in ten), it says neighbouring ones that are understood as well. A search model cannot learn it: it knows what a question is about, not what is to be done.
+
+**The same three tests with the language that both have practised (runs/chord-2, runs/newcomer-2, runs/listener-2).** It is no more private than the first one, and it makes a better sound. 300 questions, the right text at hand:
+
+| who asks | learned from | SmolLM2 answers | against Qwen | the first language | Qwen2.5-1.5B answers, never practised | the first language |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| nobody, the name alone | | 16.3% | | 15.0% | 18.7% | 19.3% |
+| Qwen2.5-0.5B, whose signs they are | | 62.7% | | 53.0% | 45.3% | 42.0% |
+| **LFM2-350M** | 100 questions | 49.3% | -13.3 (-18.3 to -8.7) | 44.3% | | |
+| | 1,000 | 56.0% | -6.7 (-11.0 to -2.7) | 49.0% | | |
+| | **2,000** | **56.0%** | -6.7 (-10.7 to -2.7) | 51.0% | **41.7%** | 40.3% |
+| **Qwen2.5-1.5B** | 100 | 49.0% | -13.7 (-18.3 to -9.3) | | | |
+| | **2,000** | **60.3%** | -2.3 (-6.3 to 1.7) | 53.0% | 44.0% | 42.0% |
+| a search model (bge-small) | 2,000 | 33.0% | -29.7 (-35.3 to -24.0) | 28.7% | | |
+| the signs of another question | | 7.7% | | 6.3% | 15.0% | 14.7% |
+| the question in English | | 68.3% | | 65.3% | 49.7% | 50.3% |
+
+Everybody gains when Qwen and SmolLM2 practise, also those who were not there: the newcomers learn a straight map to what is said now. For the bigger Qwen as a listener the signs and the question in English are level by now (-4.3, -11.3 to 2.7), and LFM2, which it has never met, is 3.7 points behind the small Qwen's own signs (-7.7 to 0.3), 23.0 ahead of the name alone (16.7 to 29.3).
+
+| the sound (`chord.py`, 0.15 against 0.17 seconds) | name and chord: right (letters all right) | English as bits: right (letters all right) | chord minus English |
+| --- | ---: | ---: | ---: |
+| nothing on the way | 64.0% (98%) | 68.3% (all) | -4.3 (-8.3 to -0.3) |
+| compressed like a voice message (AAC, 32 kbit/s) | 62.3% (91%) | 58.3% (4%) | +4.0 (-1.0 to 9.0) |
+| hiss as strong as the message (0 dB) | **63.7%** (96%) | 52.7% (0.3%) | +11.0 (5.7 to 16.3) |
+| hiss three times as strong (-5 dB) | **62.3%** (69%) | 7.0% (none) | +55.3 (49.3 to 61.0) |
+| hiss ten times as strong (-10 dB) | 48.3% (14%) | 5.7% (none) | +42.7 (37.0 to 48.3) |
+
+The chord bears hiss better than before (48.0 and 27.0% in the last two lines). The caution from above holds: English with an error-correcting code would bear more, too.
+
+**Is it a language, or a code for one kind of question? (`elsewhere.py`; runs/elsewhere)** All of this was practised and tested on two-step questions about Wikipedia, with a first text in front of Qwen. Now it has to work elsewhere, without any further practice: 300 questions that people asked about single paragraphs (SQuAD, one step) and the 215 questions of biomedical experts (BioASQ). Qwen has nothing but the question, writes a name,
+and sends its 16 signs; SmolLM2 has the right paragraph or abstract. In practice one text in five was a wrong one and "nothing" the right answer. Outside the practised kind SmolLM2 says "nothing" far too often, even when it is asked in English (42 and 37%), so everything is asked twice: as it is, and when it has to say something.
+
+| right answers | SQuAD | SQuAD, it has to answer | BioASQ | BioASQ, it has to answer | (at home: two steps, as above) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| the name alone | 1.0% | 11.3% | 1.9% | 14.9% | 16.3% |
+| **the name and 16 signs** | 16.0% | **47.0%** | 14.9% | **38.6%** | 62.7% |
+| the name and the signs of another question | 0.7% | 11.3% | 6.0% | 16.3% | 7.7% |
+| the name and the question in English | 47.0% | 76.0% | 44.2% | 63.3% | 68.3% |
+| signs minus the name alone | +15.0 (11.0 to 19.0) | +35.7 (29.7 to 41.7) | +13.0 (8.4 to 18.1) | +23.7 (16.3 to 31.2) | +46.3 |
+| signs minus English | -31.0 (-36.7 to -25.3) | -29.0 (-35.0 to -23.0) | -29.3 (-35.8 to -22.8) | -24.7 (-31.6 to -18.1) | -5.7 (-9.3 to -2.0) |
+
+About half of it travels. The signs still say what kind of thing is wanted ("When was Zhu Shijie born?": 1249, with the signs "1249–1314", with the name alone "1303"), and lose which one ("The cities of Los Angeles and San Diego are a part of which state?": "United States"). At home the signs make up nine tenths of the way from the name alone to English, here just over half and just under half. English holds up, 76.0 and 63.3%, once SmolLM2 has to answer.
+So these signs are a language with a small home. It has to be practised on more kinds of questions; `broad.py` adds as many one-step questions as there were two-step ones.
 
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:

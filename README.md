@@ -77,35 +77,38 @@ a word is the one sign for the kind of answer that is wanted, and it adds 2 poin
 that Qwen writes, 43 bytes, it finds 95.4%: 3.4 points more than names and English words (1.1 to 5.9), 4.7 more than the question and the whole text (1.7 to 7.9). The two can also learn both halves of that themselves: Qwen thinks the vector, and SmolLM2 learns where its own texts
 stand. That finds 91.3% in the same 43 bytes, level with English in 91. (A ready-made search model still helps to look up the names; without it 86.0%.)
 
-**Can the other one just answer?** SmolLM2 has read the text, so it need not send it. It only has to know what is wanted. Told the name alone, it is right in 15% of the 300 questions. With 16 more bytes from Qwen's inner state it is 50%. SmolLM2 does not read those bytes, it
-feels them: they are added to its own inner state just before it answers. "How long is the bridge in the Öresund Region?" With the name alone it says "4 km", with the signs "8 km". And with the signs of another question it answers that other question. As words in the message such signs had done nothing. And it has to be a thought: the vector that a ready-made search model gives the question, sent the same way, helps hardly at all.
+**Can the other one just answer?** SmolLM2 has read the text, so it need not send it. It only has to know what is wanted. Told the name alone, it is right in 15% of the 300 questions. With 16 more bytes from Qwen's inner state it is 58%. SmolLM2 does not read those bytes, it
+feels them: they are added to its own inner state just before it answers. "Who did a new permanent member of So You Think You Can Dance play in High School Musical?" With the name alone it says "1988", with the signs "Gabriella Montez". And with the signs of another question it answers that other question. As words in the message such signs had done nothing. And it has to be a thought: the vector that a ready-made search model gives the question, sent the same way, helps hardly at all.
 
 | What Qwen sends | Bytes there / back | Right answers |
 | --- | --- | --- |
-| a name; SmolLM2 answers | 19 / 12 | 14.7% |
-| **a name and 16 signs that it feels** | **35 / 13** | **50.0%** |
-| names and six English words | 91 / 14 | 52.3% |
-| the name, the question in English, and 24 signs for the place | 140 / 14 | 63.2% |
+| a name; SmolLM2 answers | 19 / 13 | 15.3% |
+| **a name and 16 signs that it feels** | **35 / 14** | **58.3%** |
+| a name, those 16 signs, and 24 more for the place of the text | 59 / 14 | 61.1% |
+| the name and the question in English | 116 / 13 | 62.7% |
+| the name, the question in English, and 24 signs for the place | 140 / 14 | 67.1% |
 | everything as text, the text comes back, and Qwen answers | 513 / 447 | 70.0% |
-| **a name and 24 signs for the place, the text comes back, and Qwen answers** | **43 / 443** | **73.9%** |
+| **a name and 24 signs for the place, the text comes back, and Qwen answers** | **43 / 443** | **73.3%** |
 
-And it can be a sound: the letters of the name as bits, then one chord of 64 tones, each as strong as one of the numbers behind the signs, 0.15 seconds in all ([hear it](page/language-page.html)). From the sound file SmolLM2 answers 53% right (with the right text at hand), and 48% when the hiss is three times as strong
-as the message. The question in English, as bits on the same tones with the same power, goes from 65% to 8%: letters are right or wrong, numbers only blur. (With error correction letters would bear more.)
+**They have learned these signs together.** What was wrong with SmolLM2's answer goes back through the signs into Qwen, and nobody says what a sign should mean. With the right text at hand SmolLM2 answered 53% after the first practice, 58% after five times as many questions, and 63% after a round in which Qwen practised as well; without Qwen the same extra round brought nothing (59%). The question in English makes it 68%.
+
+And it can be a sound: the letters of the name as bits, then one chord of 64 tones, each as strong as one of the numbers behind the signs, 0.15 seconds in all ([hear it](page/language-page.html)). From the sound file SmolLM2 answers 64% right (with the right text at hand), and 62% when the hiss is three times as strong
+as the message. The question in English, as bits on the same tones with the same power, goes from 68% to 7%: letters are right or wrong, numbers only blur. (With error correction letters would bear more.)
 
 **Can others join?** Yes, and nobody has to change for them. LFM2, from another family, has never met the two. It read 2,000 example questions and saw which signs Qwen sends for them; a straight map from its own state to these signs is all that it learned, in a few minutes. A Qwen three times as big learned to listen in the same way, without any practice:
 
 | Right answers, the right text at hand | SmolLM2 listens | the bigger Qwen listens (never practised) |
 | --- | --- | --- |
-| the name alone | 15% | 19% |
-| the name and Qwen's signs | 53% | 42% |
-| **the name and LFM2's signs** | **51%** | **40%** |
-| the name and the question in English | 65% | 50% |
+| the name alone | 16.3% | 19% |
+| the name and Qwen's signs | 63% | 45% |
+| **the name and LFM2's signs** | **56%** | **42%** |
+| the name and the question in English | 68% | 50% |
 
-So LFM2 and the bigger Qwen, who have never met, understand each other. A search model cannot learn to speak like that (29%), and LFM2 is too weak a reader to listen (22% at best).
+So LFM2 and the bigger Qwen, who have never met, understand each other. A search model cannot learn to speak like that (33%), and LFM2 is too weak a reader to listen (22% at best).
 
 **And a whole conversation?** Rarely gets through. On 600 questions that take two to four turns 10.8% are right when Qwen asks in English, 6.5% with names and signs, 3.0% without a conversation. Most break where SmolLM2 has to find the right one of 21,100 passages by itself.
 
-So their signs say as much as six English words and less than the whole question. The best line is the last one: 3.9 points ahead of everything as text (1.3 to 6.7), after the same practice, with half the bytes.
+So 59 bytes of a name and signs do what the name and the question in English do in 116, and the question is still ahead when both get the signs for the place. The best line of the table above is its last one: 3.3 points ahead of everything as text (0.8 to 6.1), after the same practice, with half the bytes.
 
 For a morning this
 page also said that a small model knows more than it can say. That compared a pointer into its state that had practised with writing that had not; after the same practice Qwen writes nearly all that the pointer finds.
