@@ -33,7 +33,7 @@ def add(model, rank, device, state=None):
 
         def forward(self, x):
             return self.base(x) + (x.to(self.a.dtype) @ self.a @ self.b).to(x.dtype)
-    learned = {}
+    learned, rank = {}, state["0.q_proj.a"].shape[1] if state and "0.q_proj.a" in state else rank   # (what has been learned says how wide it is)
     for x in model.parameters():
         x.requires_grad_(False)
     for l, layer in enumerate(model.model.layers):

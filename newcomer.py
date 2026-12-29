@@ -56,6 +56,15 @@ def straight(X, Y, ridge):
     return lambda new: (new - mean) / std @ A + usual
 
 
+def closed(X, Y, ridge):
+    """The same map in its parts, for whoever wants to go on from it: what is usual, how wide, the map, and what is always added."""
+    import torch
+    mean, std, usual = X.mean(0), X.std(0).clamp(min=1e-6), Y.mean(0)
+    x = (X - mean) / std
+    A = x.T @ torch.linalg.solve(x @ x.T + ridge * torch.eye(len(x)), Y - usual)
+    return mean, std, A, usual
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", default="runs/newcomer")

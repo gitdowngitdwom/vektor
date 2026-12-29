@@ -21,7 +21,13 @@ search model gives the passages their first places, in practice only: in the con
     python3 -I converse.py --out runs/converse --know --go-on                     # and once more, with the signs
     python3 -I converse.py --out runs/converse --keep       # where it has its passages
     python3 -I converse.py --out runs/converse --converse   # 600 questions that nobody has seen, a conversation about each, in every way
-    python3 -I converse.py --out runs/converse --converse --folder   # the same when the knower has only a folder of some 20 passages, and one model that reads all of it
+    python3 -I converse.py --out runs/converse --converse --folder   # the same when the knower has only a folder of some 20 passages
+    python3 -I converse.py --out runs/converse --reads      # and one model that reads all of such a folder itself
+
+Most of what goes wrong is what the asker asks. It can practise on, and then everything comes from one look: the names, the signs for the search and those for the answer, as if it had been told the next question.
+
+    python3 -I converse.py --out runs/converse-2 --ask --start runs/converse --teach runs/together-three --wider 64 --rounds 3 --quick
+    python3 -I converse.py --out runs/converse-2 --converse --folder --speaks runs/together-three
 """
 import argparse, json, math, random, re, sys, time
 from collections import Counter
@@ -82,6 +88,29 @@ def gather(args, out):
     print("done", flush=True)
 
 
+def further(args, out):
+    """More chains for the asker alone: 2WikiMultihopQA's questions of two steps (data/2wiki/make.py), at most --alike of every pair of relations. Their passages are not in the library, so nobody looks for them."""
+    import torch
+    z, rng = torch.load(out / "chains.pt"), random.Random(0)
+    many, often, alike, some, test = len(z["texts"]), Counter(w for t in z["texts"] for w in set(plain(t))), {}, [], {t["ask"].lower() for side in ("watched", "test") for c in z[side] for t in c["turns"]}
+    for r in map(json.loads, open("data/2wiki/steps.jsonl")):
+        alike.setdefault(tuple(s[1] for s in r["steps"]), []).append(r)
+    for rows in alike.values():
+        for r in rng.sample(rows, min(len(rows), args.alike)):
+            known, turns, about = [], [], re.sub(r"\s*\(.*?\)\s*$", "", r["steps"][0][0])
+            for (_, what, a), text in zip(r["steps"], r["texts"]):
+                ask = f"{known[-1] if known else about}: {what}"
+                here, there = set(plain(" ".join([r["q"], *known]))), set(plain(text))
+                words = [w for w in dict.fromkeys(plain(ask)) if w in here and (often[w] < 0.1 * many or w in ASKING)]
+                turns.append({"known": known[:], "ask": ask, "text": -1, "a": a, "words": words, "names": [w for w in words if w in there and often[w] < 0.01 * many], "wrong": [], "passage": text})
+                known.append(a.strip(" ."))
+            if not test & {t["ask"].lower() for t in turns}:   # nothing that is asked in the test, or among the watched
+                some.append({"q": r["q"], "gold": [r["a"]], "turns": turns, "known": known})
+    rng.shuffle(some)
+    torch.save(some, out / "further.pt")
+    print(f"{len(some)} further chains of {len(alike)} pairs of relations, none of which asks what is asked in the test; for example {json.dumps(some[:3], ensure_ascii=False)[:1200]}\ndone", flush=True)
+
+
 class Asker:
     """The one with the question: a small addition to its attention, and what reads its state at the end: where it points, whether it is done, and where the passage that it needs should stand."""
 
@@ -91,7 +120,7 @@ class Asker:
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
         self.tok, self.model = AutoTokenizer.from_pretrained(VOCABULARIES["Q"]), AutoModelForCausalLM.from_pretrained(VOCABULARIES["Q"], dtype=torch.float32 if args.cpu else torch.bfloat16).to(self.dev).eval()
-        self.learned, self.size, self.eos, g = writer.add(self.model, args.rank, self.dev, state and state["lora"]), self.model.config.hidden_size, self.tok.eos_token_id, torch.Generator().manual_seed(0)
+        self.learned, self.size, self.eos, g = writer.add(self.model, args.rank, self.dev, state and wider(state["lora"], getattr(args, "wider", 0))), self.model.config.hidden_size, self.tok.eos_token_id, torch.Generator().manual_seed(0)
         draw = lambda *s: torch.randn(*s, generator=g) / math.sqrt(self.size)
         x = state["heads"] if state else {"from": draw(2, self.size, POINT), "to": draw(2, self.size, POINT), "each": torch.zeros(2, self.size), "often": torch.full((2,), -1.0), "done": torch.zeros(self.size), "seldom": torch.zeros(1),
                                           "map": draw(self.size, 384), "loud": torch.tensor(math.log(30.0))}
@@ -130,6 +159,43 @@ class Asker:
         s = ((h[None] @ self.x["to"][:, None]) * (m @ self.x["from"])[:, :, None]).sum(-1) / math.sqrt(POINT) + (h @ self.x["each"].T).permute(2, 0, 1) + self.x["often"][:, None, None]
         return m, s, m @ self.x["done"] + self.x["seldom"], torch.nn.functional.normalize(m @ self.x["map"], dim=1)
 
+    def says(self, deep, m, end):
+        """From the same look the numbers of both kinds of signs: what is wanted (64), and what the knower should look for (96)."""
+        import torch
+        mind = torch.cat([*(torch.nn.functional.layer_norm(x[torch.arange(len(m), device=self.dev), end].float(), (self.size,)) for x in deep), m], 1)
+        mind = (mind - self.x["usual"]) / self.x["wide"]
+        return mind @ self.x["wanted"] + self.x["wanted always"], mind @ self.x["sought"] + self.x["sought always"]
+
+    def points_at(self, front, points, r):
+        """The names and the words that it points at in row r."""
+        t, _, of, words = front[r]
+        at = np.flatnonzero(np.array(of) >= 0)
+        on = [np.bincount(np.array(of)[at], points[k, r, at], len(words)) > 0 for k in (0, 1)]   # a word: all of its pieces together
+        return self.pointed(t, words, on[0]), self.pointed(t, words, on[0] | on[1])
+
+    def losses(self, part, T, both):
+        """What was wrong in some turns (or in the last look, that finds that nothing is missing): the sentence, the pointing, whether it is done, the place of the passage among all of T; and the numbers of the signs against those that they should be, as far
+        as both has them (how widely they spread). What it said in these looks stays in self.now."""
+        import torch
+        import torch.nn.functional as F
+        A, dev, enc = self, self.dev, lambda t: self.tok(t, add_special_tokens=False)["input_ids"]
+        front, goal = [A.context(x["q"], x["known"]) for x in part], [enc(f" {x['ask']}") + enc("\n") + [A.eos] for x in part]
+        h = A.states([f[1] + g[:-1] for f, g in zip(front, goal)], "wanted" in A.x)
+        h, deep = h if "wanted" in A.x else (h, None)
+        at = [(r, len(f[1]) - 1 + j, t) for r, (f, g) in enumerate(zip(front, goal)) for j, t in enumerate(g)]
+        i, j, t = (torch.tensor(v, device=dev) for v in zip(*at, *[(0, 0, -100)] * (-len(at) % 64)))   # (few sizes: these tables have 150,000 columns, and the card keeps one of every size; -100 does not count)
+        end = torch.tensor([len(f[1]) - 1 for f in front], device=dev)
+        m, s, done, place = A.reads(h, end)
+        says = dict(zip(("wanted", "sought"), A.says(deep, m, end))) if deep else {}
+        self.now = {"front": front, "points": s.detach(), **says}
+        now = [r for r, x in enumerate(part) if x["ask"] != DONE]
+        spots = [(r, p, f[3][w]) for r, f in enumerate(front) if part[r]["ask"] != DONE for p, w in enumerate(f[2]) if w >= 0]
+        r, p = (torch.tensor([x[k] for x in spots], device=dev) for k in (0, 1))
+        want = torch.tensor([[float(front[a][0][u:v].lower() in part[a][k]) for a, _, (u, v) in spots] for k in ("names", "words")], device=dev)
+        near, gold = A.x["loud"].exp() * place[now] @ T.T, torch.tensor([part[a]["text"] for a in now], device=dev)
+        return {"sentence": F.cross_entropy(A.model.lm_head(h[i, j]).float(), t), "pointing": F.binary_cross_entropy_with_logits(s[:, r, p], want), "done": F.binary_cross_entropy_with_logits(done, torch.tensor([float(x["ask"] == DONE) for x in part], device=dev)),
+                "place": F.cross_entropy(near, gold, ignore_index=-1, reduction="sum") / max(1, sum(part[a]["text"] >= 0 for a in now)), **{k: (((says[k][some] - torch.stack([part[a][k] for a in some]).to(dev)) / wide) ** 2).mean() for k, wide in both.items() for some in [[a for a in now if k in part[a]]] if some}}
+
     def looks(self, some):
         """some: [(question, what is known)]. One look each: what it has in mind, the names and the words that it points at, how sure it is that it is done, and the place of the passage."""
         import torch
@@ -140,14 +206,15 @@ class Asker:
                 part = order[c:c + 32]
                 (h, deep), end = self.states([front[i][1] for i in part], True), torch.tensor([len(front[i][1]) - 1 for i in part], device=self.dev)
                 m, s, done, place = self.reads(h, end)
+                signs = [v.cpu() for v in self.says(deep, m, end)] if "wanted" in self.x else None
                 m = torch.cat([*(x[torch.arange(len(part), device=self.dev), end].float() for x in deep), m], 1).half().cpu()   # what it has in mind: its state at the end, at some depths and at last
                 s, done, place = s.cpu().numpy(), done.sigmoid().tolist(), place.cpu()
                 for r, i in enumerate(part):
                     t, _, of, words = front[i]
                     at = np.flatnonzero(np.array(of) >= 0)
                     on = [np.bincount(np.array(of)[at], s[k, r, at], len(words)) > 0 for k in (0, 1)]   # a word: all of its pieces together
-                    out[i] = {"mind": m[r].clone(), "names": self.pointed(t, words, on[0]), "words": self.pointed(t, words, on[0] | on[1]), "done": done[r], "place": place[r].clone()}
-                if c % 640 == 0 and self.dev.type == "mps":
+                    out[i] = {"mind": m[r].clone(), "names": self.pointed(t, words, on[0]), "words": self.pointed(t, words, on[0] | on[1]), "done": done[r], "place": place[r].clone(), **({"wanted": signs[0][r].clone(), "sought": signs[1][r].clone()} if signs else {})}
+                if (c % 128 == 0 or c + 32 >= len(order)) and self.dev.type == "mps":
                     torch.mps.empty_cache()
         return out
 
@@ -158,6 +225,7 @@ class Asker:
         order = sorted(range(len(some)), key=lambda i: len(front[i]))
         for c in range(0, len(order), 16):
             part = order[c:c + 16]
+            part = part + [part[-1]] * (2 ** math.ceil(math.log2(len(part))) - len(part))   # (few sizes: the card keeps memory for every one of them)
             w = max(len(front[i]) for i in part)
             w += -w % 32
             ids = torch.tensor([[self.eos] * (w - len(front[i])) + front[i] for i in part], device=self.dev)
@@ -167,36 +235,95 @@ class Asker:
             for x, i in zip(got.tolist(), part):
                 n = x.index(self.eos) if self.eos in x else len(x)
                 out[i] = self.tok.decode(x[:n]).split("\n")[0].strip(), n
+            if (c % 64 == 0 or c + 16 >= len(order)) and self.dev.type == "mps":
+                torch.mps.empty_cache()
         return out
 
 
+def wider(lora, rank):
+    """The addition with more room in it: it says the same as before until it has learned more."""
+    import torch
+    g, out = torch.Generator().manual_seed(2), {}
+    for k, v in lora.items():
+        more = rank - (v.shape[1] if k.endswith(".a") else v.shape[0])
+        out[k] = v if more <= 0 else torch.cat([v, torch.randn(len(v), more, generator=g) / math.sqrt(len(v))], 1) if k.endswith(".a") else torch.cat([v, torch.zeros(more, v.shape[1])])
+    return out
+
+
+def goals(args, out, rest, watch):
+    """What the asker should say from one look: the numbers that it, and the Qwen of together.py, have in mind when they are told the next question. For all turns but the last look, that finds that nothing is missing."""
+    import torch
+    from together import Thinker
+    f = out / "goals.pt"
+    if f.exists():
+        return torch.load(f)
+    dev, start = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps"), Path(args.start)
+    told, got = {k: [x["ask"] for x in some if x["ask"] != DONE] for k, some in (("rest", rest), ("watch", watch))}, {}
+    T, signs = Thinker(dev, 16, torch.load(Path(args.teach) / "thinker.pt")), {"wanted": Signs(None, dev, torch.load(Path(args.teach) / "answerer.pt")["signs"]), "sought": Signs(None, dev, torch.load(start / "knower.pt")["signs"], parts=args.parts)}
+    with torch.no_grad():
+        for k, some in told.items():
+            got[k, "wanted"] = signs["wanted"].numbers(T.all([T.head + T.ask(q) for q in some], 32).float().to(dev)).flatten(1).cpu()
+    del T
+    A = Asker(argparse.Namespace(**{**vars(args), "wider": 0}), torch.load(start / "asker.pt"))
+    with torch.no_grad():
+        for k, some in told.items():
+            got[k, "sought"] = signs["sought"].numbers(torch.stack([g["mind"] for g in A.looks([(q, []) for q in some])]).float().to(dev)).flatten(1).cpu()
+    torch.save(got, f)
+    return got
+
+
 def ask(args, out):
-    """The asker practises: in every turn of every chain the sentence, the pointing, whether it is done, and the place of the passage among all others."""
+    """The asker practises: in every turn of every chain the sentence, the pointing, whether it is done, and the place of the passage among all others; and, with --teach, both kinds of signs from the same look."""
     import torch
     import torch.nn.functional as F
-    z, there, rng = torch.load(out / "chains.pt"), torch.load(out / "first.pt"), random.Random(0)
-    A, t0 = Asker(args), time.time()
-    A.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    z, there, rng = torch.load(out / "chains.pt"), torch.load(out / "first.pt"), random.Random(args.seed)
+    if args.few:
+        z["practice"], z["watched"] = z["practice"][:args.few], z["watched"][:args.few]
+    A, t0 = Asker(args, torch.load(Path(args.start) / "asker.pt") if args.start else None), time.time()
+    if not args.quick:
+        A.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     T, enc, dev = there.float().to(A.dev), lambda t: A.tok(t, add_special_tokens=False)["input_ids"], A.dev
-    turns = lambda chains: [{"q": c["q"], **t} for c in chains for t in [*c["turns"], {"known": c["known"], "ask": DONE, "text": -1, "words": [], "names": []}]]
-    rest, watch = turns(z["practice"]), turns(z["watched"])
-    opt = torch.optim.AdamW([{"params": list(A.learned.values()), "lr": args.lr}, {"params": [v for k, v in A.x.items() if k != "loud"], "lr": 3 * args.lr}, {"params": [A.x["loud"]], "lr": 3e-3, "weight_decay": 0.0}], weight_decay=0.01)
+    turns = lambda chains: [{"q": c["q"], "long": len(c["turns"]), **t} for c in chains for t in [*c["turns"], {"known": c["known"], "ask": DONE, "text": -1, "words": [], "names": []}]]
+    rest, watch, more = turns(z["practice"]), turns(z["watched"]), turns(torch.load(out / "further.pt")) if args.further else []
+    made = turns(torch.load(out / "composed.pt")) if args.composed else []   # (chains.py)
+    old, both = [k for k in A.x if k != "loud"], {}
+    if args.teach:   # it begins with a straight map from its state to these numbers, in closed form
+        from newcomer import closed
+        got = goals(args, out, rest, watch)
+        now = {k: [x for x in some if x["ask"] != DONE] for k, some in (("rest", rest), ("watch", watch))}
+        for k, some in now.items():
+            for x, w, s in zip(some, got[k, "wanted"], got[k, "sought"]):
+                x["wanted"], x["sought"] = w, s
+        both = {k: got["rest", k].std(0).to(dev) for k in ("wanted", "sought")}
+        some = rng.sample(now["rest"], min(len(now["rest"]), 6000))
+        with torch.no_grad():
+            X = []
+            for c in range(0, len(some), 32):
+                front = [A.context(x["q"], x["known"])[1] for x in some[c:c + 32]]
+                (h, deep), end = A.states(front, True), torch.tensor([len(f) - 1 for f in front], device=dev)
+                m = F.layer_norm(h.float(), (A.size,))[torch.arange(len(front), device=dev), end]
+                X.append(torch.cat([*(F.layer_norm(x[torch.arange(len(front), device=dev), end].float(), (A.size,)) for x in deep), m], 1).cpu())
+                if c % 320 == 0 and dev.type == "mps":
+                    torch.mps.empty_cache()
+        for k in both:
+            mean, std, A.x[k], A.x[f"{k} always"] = closed(torch.cat(X), torch.stack([x[k] for x in some]), 1000.0)
+        A.x["usual"], A.x["wide"] = mean, std
+        A.x = {k: v.detach().to(dev).requires_grad_(k not in ("usual", "wide")) for k, v in A.x.items()}
+    if args.teach:   # what a question of a turn should bring to mind does not depend on what stands around it
+        told = {x["ask"]: (x["wanted"], x["sought"]) for x in now["rest"]}
+        for x in more + made:
+            if x["ask"] in told:
+                x["wanted"], x["sought"] = told[x["ask"]]
+    if args.longer:   # most questions to practise on have two turns; those of three come twice, those of four four times
+        rest += [x for x in rest for _ in range({3: 1, 4: 3}.get(x["long"], 0))]
+        made += [x for x in made for _ in range({4: 2}.get(x["long"], 0))]
+    rest += more + made
+    opt = torch.optim.AdamW([{"params": list(A.learned.values()), "lr": args.lr}, {"params": [A.x[k] for k in old], "lr": 3 * args.lr}, {"params": [A.x["loud"]], "lr": 3e-3, "weight_decay": 0.0}]
+                            + [{"params": [A.x[n] for k in both for n in (k, f"{k} always")], "lr": 2e-5}] * bool(both), weight_decay=0.01)
     steps = args.steps or args.rounds * len(rest) // args.batch
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 50) * (0.05 + 0.95 * 0.5 * (1 + math.cos(math.pi * min(1, s / steps)))))
 
-    def losses(part):
-        front, goal = [A.context(x["q"], x["known"]) for x in part], [enc(f" {x['ask']}") + enc("\n") + [A.eos] for x in part]
-        h = A.states([f[1] + g[:-1] for f, g in zip(front, goal)])
-        at = [(r, len(f[1]) - 1 + j, t) for r, (f, g) in enumerate(zip(front, goal)) for j, t in enumerate(g)]
-        i, j, t = (torch.tensor(v, device=dev) for v in zip(*at, *[(0, 0, -100)] * (-len(at) % 64)))   # (few sizes: these tables have 150,000 columns, and the card keeps one of every size; -100 does not count)
-        _, s, done, place = A.reads(h, torch.tensor([len(f[1]) - 1 for f in front], device=dev))
-        now = [r for r, x in enumerate(part) if x["ask"] != DONE]
-        spots = [(r, p, f[3][w]) for r, f in enumerate(front) if part[r]["ask"] != DONE for p, w in enumerate(f[2]) if w >= 0]
-        r, p = (torch.tensor([x[k] for x in spots], device=dev) for k in (0, 1))
-        want = torch.tensor([[float(front[a][0][u:v].lower() in part[a][k]) for a, _, (u, v) in spots] for k in ("names", "words")], device=dev)
-        near, gold = A.x["loud"].exp() * place[now] @ T.T, torch.tensor([part[a]["text"] for a in now], device=dev)
-        return {"sentence": F.cross_entropy(A.model.lm_head(h[i, j]).float(), t), "pointing": F.binary_cross_entropy_with_logits(s[:, r, p], want), "done": F.binary_cross_entropy_with_logits(done, torch.tensor([float(x["ask"] == DONE) for x in part], device=dev)),
-                "place": F.cross_entropy(near, gold)}
+    losses = lambda part: A.losses(part, T, both)
 
     def look():
         A.model.eval()
@@ -206,9 +333,20 @@ def ask(args, out):
             for c in range(0, len(now), 64):
                 hit += ((torch.stack([got[i]["place"] for i in now[c:c + 64]]).to(dev) @ T.T).argmax(1).cpu() == torch.tensor([watch[i]["text"] for i in now[c:c + 64]])).tolist()
         right = {k: float(np.mean([set(plain(got[i][k])) == set(watch[i][k]) for i in now])) for k in ("names", "words")}
-        return {"done or not": float(np.mean([(g["done"] > 0.5) == (x["ask"] == DONE) for g, x in zip(got, watch)])), **{f"exactly the right {k}": v for k, v in right.items()}, f"the right passage first of {len(T):,}": float(np.mean(hit))}
+        more = {}
+        with torch.no_grad():   # how likely the right question is to it, per piece; and what its signs tell of those that it should make
+            some = sorted(watch, key=lambda x: len(x["q"]) + sum(map(len, x["known"])) + len(x["ask"]))
+            each = [{k: v.item() for k, v in losses(some[c:c + 16]).items()} for c in range(0, len(some), 16) if any(x["ask"] != DONE for x in some[c:c + 16])]
+            more = {"loss of the sentence": float(np.mean([x["sentence"] for x in each])), **{f"tells of {k}": 1 - float(np.mean([x[k] for x in each])) for k in both}}
+            if dev.type == "mps":
+                torch.mps.empty_cache()
+        return {**more, "done or not": float(np.mean([(g["done"] > 0.5) == (x["ask"] == DONE) for g, x in zip(got, watch)])), **{f"exactly the right {k}": v for k, v in right.items()}, f"the right passage first of {len(T):,}": float(np.mean(hit))}
     print(f"{len(rest)} turns to learn from, {steps} steps of {args.batch}; {len(watch)} watched", flush=True)
     mean, pile, log = {}, [], []
+    if args.start:
+        log.append({"step": 0, "loss": {}, "watched": look()})
+        print("  before: " + ", ".join(f"{k} {v:.3f}" if k.startswith("loss") else f"{k} {v:.1%}" for k, v in log[0]["watched"].items()) + f"; {(time.time() - t0) / 60:.1f} minutes", flush=True)
+        t0 = time.time()
     for step in range(1, steps + 1):
         opt.zero_grad()
         A.model.train()   # (there is no dropout in it; only so the steps are not kept)
@@ -218,13 +356,14 @@ def ask(args, out):
                 n = args.batch // 2
                 pile = [i for c in rng.sample(range(0, len(pile) - n + 1, n), len(pile) // n) for i in pile[c:c + n]]
             part, pile = [rest[i] for i in pile[:args.batch // 2]], pile[args.batch // 2:]
+            part = [{**x, "known": x["known"] + [NOTHING] * rng.choice((1, 1, 2))} if x["ask"] != DONE and rng.random() < args.nothing else x for x in part]
             if all(x["ask"] == DONE for x in part):
                 continue
             loss = losses(part)
-            (sum(loss.values()) / 2).backward()
+            (sum(v * (args.point if k == "pointing" else 1.0) for k, v in loss.items()) / 2).backward()
             for k, v in loss.items():
                 mean[k] = v.item() if k not in mean else 0.99 * mean[k] + 0.01 * v.item()
-        torch.nn.utils.clip_grad_norm_([*A.learned.values(), *A.x.values()], 1.0)
+        torch.nn.utils.clip_grad_norm_([*A.learned.values(), *(v for v in A.x.values() if v.requires_grad)], 1.0)
         opt.step()
         sched.step()
         if step % 5 == 0 and dev.type == "mps":
@@ -234,7 +373,7 @@ def ask(args, out):
         if step % args.look == 0 or step == steps:
             told = look()
             log.append({"step": step, "loss": dict(mean), "watched": told})
-            print(f"  after {step} steps: " + ", ".join(f"{k} {v:.1%}" for k, v in told.items()), flush=True)
+            print(f"  after {step} steps: " + ", ".join(f"{k} {v:.3f}" if k.startswith("loss") else f"{k} {v:.1%}" for k, v in told.items()), flush=True)
             torch.save({"lora": {k: v.detach().cpu() for k, v in A.learned.items()}, "heads": {k: v.detach().cpu() for k, v in A.x.items()}}, out / "asker.pt")
             (out / "log.jsonl").write_text("".join(json.dumps(x) + "\n" for x in log))
     print("done", flush=True)
@@ -289,7 +428,8 @@ class Knower(Answerer):
 
     def heard(self, some, drop=0.0):
         import torch
-        return self.signs(torch.stack([x["mind"] for x in some]).float().to(self.dev), drop)
+        z = lambda k: torch.stack([x[k] for x in some]).float().to(self.dev)
+        return self.signs(None, z=z("sought")) if "sought" in some[0] else self.signs(z("mind"), drop)
 
     def felt_by(self, some, spot):
         import torch
@@ -544,6 +684,22 @@ def keep(args, out):
     print("done", flush=True)
 
 
+def weigh(f, g, gold):
+    """How much the search and the reading count, so that the right passages of the folders get the greatest shares."""
+    import torch
+    far, x, gold = torch.tensor(~np.isfinite(f)), torch.tensor(np.stack([np.nan_to_num(f, neginf=0), np.nan_to_num(g, neginf=0)])), torch.tensor(gold)
+    w = torch.tensor([1.0, 0.0], dtype=torch.float64, requires_grad=True)
+    opt = torch.optim.LBFGS([w], max_iter=200, line_search_fn="strong_wolfe")
+
+    def closure():
+        opt.zero_grad()
+        loss = torch.nn.functional.cross_entropy(torch.tensordot(w, x, 1).masked_fill(far, -torch.inf), gold) + 1e-3 * w.square().sum()
+        loss.backward()
+        return loss
+    opt.step(closure)
+    return w.tolist()
+
+
 def converse(args, out):
     """Every way of asking has its own conversation about every question."""
     import torch
@@ -552,52 +708,89 @@ def converse(args, out):
     from turns import worth
     z, kept = torch.load(out / "chains.pt"), torch.load(out / "places.pt")
     A, K = Asker(args, torch.load(out / "asker.pt")), Knower(args, torch.load(out / "knower.pt"))
-    t0, res, weights = time.time(), {}, {}
+    t0, res, weights, one = time.time(), {}, {}, "wanted" in A.x   # one: names and all signs come from one look
     words = lambda way, x: {SENTENCE: x.get("ask", ""), WORDS: x["words"], NAMES: x["names"], BARE: ""}[way]
     short = args.folder or args.speaks
-    says, kind = (lambda jobs: K.answers(jobs, "")), "-folder" * args.folder + "-speaks" * bool(args.speaks)
+    says, kind = (lambda jobs, most=20: K.answers(jobs, "", most)), "-folder" * args.folder + "-speaks" * bool(args.speaks) + "-read" * args.read_all + f"-deep{args.deep}" * (args.deep != 3)
+    trust = {}   # with --read-all: how much the search and the reading count
     if args.speaks:   # what is wanted goes along in sixteen signs more, and the knower answers with what it has learned from all kinds of questions (together.py)
         import reply
         from types import SimpleNamespace
         from together import Thinker
         run = Path(args.speaks)
-        T = Thinker(A.dev, 16, torch.load(run / "thinker.pt"))
-        B = Answerer(SimpleNamespace(who="S", ways=f"{reply.SIGNS};{reply.ASK}", into=args.felt_into, rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * T.model.config.hidden_size)}]}, torch.load(run / "answerer.pt"))
-        says = lambda jobs: B.answers([(reply.ASK if way == SENTENCE else reply.SIGNS, {"name": x["names"], "q": x["ask"], "short": "", "mind": x["wanted"]}, t) for way, x, t in jobs], "test")
+        T = None if one else Thinker(A.dev, 16, torch.load(run / "thinker.pt"))
+        B = Answerer(SimpleNamespace(who="S", ways=f"{reply.SIGNS};{reply.ASK}", into=args.felt_into, rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * A.size)}]}, torch.load(run / "answerer.pt"))
+        W = Answerer(SimpleNamespace(who="S", ways=reply.SHORT, into="", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": []}, torch.load(Path(args.words) / "answerer.pt")) if args.words else None
+
+        def says(jobs, most=20):
+            """Everything goes to the one that has practised with all of these messages (or the pointed words to one of their own)."""
+            out = [None] * len(jobs)
+            for who, those in ((W or B, [i for i, (way, *_) in enumerate(jobs) if way == WORDS]), (B, [i for i, (way, *_) in enumerate(jobs) if way != WORDS])):
+                asked = [({SENTENCE: reply.ASK, WORDS: reply.SHORT}.get(way, reply.SIGNS), {"name": "" if way == BARE else x["names"], "q": x["ask"], "short": x["words"], ("numbers" if one else "mind"): x["wanted"]}, t) for way, x, t in (jobs[i] for i in those)]
+                for i, a in zip(those, who.answers(asked, "test", most) if those else ()):
+                    out[i] = a
+            return out
 
     def look(front):
         """One look of the asker at every question and what is known so far; and what the one who has practised the sixteen signs has in mind there."""
         some = A.looks(front)
-        if args.speaks:
-            for g, m in zip(some, T.all([T.tok(A.context(*f)[0], add_special_tokens=False)["input_ids"] for f in front])):
+        if args.speaks and not one:
+            for g, m in zip(some, T.all([T.turn(*f) for f in front])):
                 g["wanted"] = m
         return some
     signs = lambda way: (K.parts + 16 * bool(args.speaks)) * (way in (NAMES, BARE))
+    sent = lambda way, x: len(words(way, x).encode()) + signs(way) + (len(x["names"].encode()) + 2) * (bool(args.speaks) and way == SENTENCE)   # (there the names stand in front of the sentence, too)
+
+    def save(side=None, talks=()):
+        """After every way: a run that breaks off loses nothing."""
+        (out / f"results{kind}.json").write_text(json.dumps(res, indent=1))
+        if side:
+            (out / f"{side}-talks{kind}.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in talks))
     if short:   # the weights as they were found with the whole library
         weights = {way: np.array(r["weights"]) for way, r in json.loads((out / "results.json").read_text())["watched"]["one turn"].items()}
-    for side in ("test",) if short else ("watched", "test"):
+    for side in ("test",) if short and not args.read_all else ("watched", "test"):
         chains = z[side][:args.few or None]
         texts = [z["texts"][t] for t in kept["at"]] if side == "watched" else z["library"][:0 if short else args.few or None] or z["library"]
         where = {t: i for i, t in enumerate(kept["at"])} if side == "watched" else {i: i for i in range(len(texts))}
         there, count, res[side] = kept[side].float(), Counted(texts), {}
         folder = [sorted({where[t] for x in c["turns"] for t in (x["text"], *x["wrong"]) if t in where}) for c in chains]   # the passages that belong to a question, some 20
 
-        def ranked(way, some, whose):
-            """The best three passages for every message: of the whole library, or of the folder that belongs to the question."""
+        def searched(way, some, whose):
+            """How well every passage fits: of the whole library, or of the folder that belongs to the question."""
             f = np.tensordot(weights[way], np.array(fits(way, some)), 1)
             if args.folder:
                 for row, c in zip(f, whose):
                     row[np.setdiff1d(np.arange(len(texts)), folder[c])] = -np.inf
-            return np.argsort(-f, 1)[:, :3]
+            return f
+
+        def read(way, some, whose):
+            """The knower has read every passage of the folder and takes the message in behind each: how much likelier it is that there is something to say to it than that there is nothing."""
+            jobs, f = [(i, t) for i, c in enumerate(whose) for t in folder[c]], np.full((len(some), len(texts)), -np.inf)
+            for (i, t), (_, silent, _) in zip(jobs, says([(way, some[i], texts[t]) for i, t in jobs], 1)):
+                f[i, t] = np.log(max(1 - silent, 1e-6) / max(silent, 1e-6))
+            return f
+
+        def ranked(way, some, whose):
+            """The best passages for every message (three, or --deep of them)."""
+            f = searched(way, some, whose)
+            if args.read_all:
+                a, b = trust[way]
+                inside, g = np.isfinite(f), read(way, some, whose)
+                f[inside] = a * f[inside] + b * g[inside]
+            best = np.argsort(-f, 1)[:, :args.deep]
+            return np.where(np.isfinite(np.take_along_axis(f, best, 1)), best, -1)   # (-1: the folder has no more)
 
         def fits(way, some):
             """How well every passage fits every message: where it stands, and which words it shares."""
             return [(K.looks_for(way, some) @ there.T).numpy()] + ([] if way == BARE else [count([words(way, x) for x in some])])
 
         def replies(way, some, order):
-            """The knower looks through its best three until one of them has something to say: (which passage, what it says)."""
+            """The knower looks through its best passages until one of them has something to say: (which passage, what it says)."""
             got, left = [None] * len(some), list(range(len(some)))
             for n in range(order.shape[1]):
+                left = [i for i in left if order[i, n] >= 0]
+                if not left:
+                    break
                 said = says([(way, some[i], texts[order[i, n]]) for i in left])
                 again = []
                 for i, (a, silent, _) in zip(left, said):
@@ -612,24 +805,38 @@ def converse(args, out):
             return got
         # one turn at a time, with the right answers of the turns before it
         turns, whose = [(c["q"], t) for c in chains for t in c["turns"] if t["text"] in where], [i for i, c in enumerate(chains) for t in c["turns"] if t["text"] in where]
+        if side == "watched" and args.read_all:
+            turns, whose = turns[:400], whose[:400]
         looks, wrote = look([(q, t["known"]) for q, t in turns]), A.writes([(q, t["known"]) for q, t in turns])
         some, gold = [{**g, "ask": w} for g, (w, _) in zip(looks, wrote)], np.array([where[t["text"]] for _, t in turns])
+        if side == "watched" and args.read_all:   # how much the two count is learned from watched turns; there is nothing else to do with them
+            for way in K.ways:
+                f, g = searched(way, some, whose), read(way, some, whose)
+                trust[way] = weigh(f, g, gold)
+                first = lambda h: f"{np.mean(np.argmax(h, 1) == gold):.1%}"
+                both = np.where(np.isfinite(f), trust[way][0] * np.nan_to_num(f, neginf=0) + trust[way][1] * np.nan_to_num(g, neginf=0), -np.inf)
+                res[side].setdefault("the right passage first", {})[way] = {"search": first(f), "reading": first(g), "both": first(both), "weights": trust[way]}
+                print(f"watched, {len(some)} turns, {way}: the right passage first by the search {first(f)}, by reading them all {first(g)}, by both {first(both)}; {(time.time() - t0) / 60:.1f} minutes", flush=True)
+            continue
         for way in K.ways:
             if way not in weights:   # (from the watched questions, also for the test)
                 weights[way] = worth(np.array(fits(way, some)), gold)
             order = ranked(way, some, whose)
             got, given = replies(way, some, order), says([(way, x, texts[g]) for x, g in zip(some, gold)])
-            right = lambda said: float(np.mean([grade(a, [t["a"]])[0] for a, (_, t) in zip(said, turns)]))
-            r = res[side].setdefault("one turn", {})[way] = {"the right passage first": float(np.mean(order[:, 0] == gold)), "among three": float(np.mean((order == gold[:, None]).any(1))), "right answers": right([a for _, a in got]),
-                                                           "right answers from the right passage": right([a for a, *_ in given]), "bytes": float(np.mean([len(words(way, x).encode()) for x in some])) + signs(way), "weights": list(weights[way])}
-            print(f"{side}, one turn, {way}: " + ", ".join(f"{k} {v:.1%}" for k, v in r.items() if k not in ("bytes", "weights")) + f", {r['bytes']:.0f} bytes; {(time.time() - t0) / 60:.1f} minutes", flush=True)
+            right = lambda said: [float(grade(a, [t["a"]])[0]) for a, (_, t) in zip(said, turns)]
+            own, told = right([a for _, a in got]), right([a for a, *_ in given])
+            r = res[side].setdefault("one turn", {})[way] = {"the right passage first": float(np.mean(order[:, 0] == gold)), "among three": float(np.mean((order[:, :3] == gold[:, None]).any(1))), "right answers": float(np.mean(own)),
+                                                           "right answers from the right passage": float(np.mean(told)), "bytes": float(np.mean([sent(way, x) for x in some])), "weights": list(weights[way]),
+                                                           "each": {"the place of the right passage": [int(np.flatnonzero(o == g)[0]) if g in o else -1 for o, g in zip(order, gold)], "right": own, "right from the right passage": told}}
+            print(f"{side}, one turn, {way}: " + ", ".join(f"{k} {v:.1%}" for k, v in r.items() if k not in ("bytes", "weights", "each")) + f", {r['bytes']:.0f} bytes; {(time.time() - t0) / 60:.1f} minutes", flush=True)
+            save()
         # and the whole conversation
         talks = [{"q": c["q"], "gold": c["gold"], "turns": len(c["turns"]), "ways": {}} for c in chains]
         for way in K.ways:
             state, left = [{"known": [], "log": []} for _ in chains], list(range(len(chains)))
             for turn in range(args.most):
                 front = [(chains[i]["q"], state[i]["known"]) for i in left]
-                looks, wrote = look(front), A.writes(front) if way == SENTENCE else [("", 1 + bool(args.speaks))] * len(front)
+                looks, wrote = look(front), A.writes(front) if way == SENTENCE else [("", 1 + (bool(args.speaks) and way != WORDS and not one))] * len(front)
                 go = [(i, {**g, "ask": w}, n) for i, g, (w, n) in zip(left, looks, wrote) if not turn or not (norm(w) == DONE if way == SENTENCE else g["done"] > 0.5)]
                 left = [i for i, *_ in go]
                 if not left:
@@ -638,7 +845,7 @@ def converse(args, out):
                 order = ranked(way, some, [i for i, *_ in go])
                 for (i, x, n), (t, a) in zip(go, replies(way, some, order)):
                     state[i]["known"].append(a.strip(" .") or NOTHING)
-                    state[i]["log"].append({"says": words(way, x), "bytes": len(words(way, x).encode()) + signs(way), "steps": n, "passage": t, "answer": a})
+                    state[i]["log"].append({"says": words(way, x), "bytes": sent(way, x), "steps": n, "passage": t, "answer": a})
             for x, s in zip(talks, state):
                 x["ways"][way] = {"answer": s["known"][-1], "right": bool(grade(s["known"][-1], x["gold"])[0]), "F1": grade(s["known"][-1], x["gold"])[1], "log": s["log"]}
             mine, long = [x["ways"][way] for x in talks], np.array([x["turns"] for x in talks])
@@ -647,52 +854,64 @@ def converse(args, out):
                                                                 "bytes back": float(np.mean([sum(len(y["answer"].encode()) for y in x["log"]) for x in mine])), "steps of the asker": float(np.mean([sum(y["steps"] for y in x["log"]) for x in mine]))}
             print(f"{side}, conversations, {way}: right {r['right']:.1%} (" + ", ".join(f"{n} turns {r[f'{n} turns']:.1%}" for n in (2, 3, 4) if f"{n} turns" in r) + f"), F1 {r['F1']:.1%}; {r['turns']:.1f} turns, as many as needed {r['as many turns as needed']:.1%}; "
                   f"{r['bytes there']:.0f} bytes there, {r['bytes back']:.0f} back, {r['steps of the asker']:.1f} steps of the asker; {(time.time() - t0) / 60:.1f} minutes", flush=True)
+            save(side, talks)
         if SENTENCE in K.ways:   # and without a conversation: the whole question at once, in English
             some, long = [{"ask": c["q"], "names": "", "words": "", "wanted": None} for c in chains], np.array([len(c["turns"]) for c in chains])
             order = ranked(SENTENCE, some, range(len(some)))
             right = np.array([float(grade(a, c["gold"])[0]) for (_, a), c in zip(replies(SENTENCE, some, order), chains)])
             res[side]["the whole question, asked once"] = {"right": float(right.mean()), **{f"{n} turns": float(right[long == n].mean()) for n in (2, 3, 4) if (long == n).any()}, "each": right.tolist()}
             print(f"{side}, the whole question asked once: right {right.mean():.1%}", flush=True)
-        if args.folder and not args.speaks:   # and one model that reads the whole folder itself, as it was downloaded
-            del K
-            reads(args, chains, [[texts[t] for t in random.Random(i).sample(f, len(f))] for i, f in enumerate(folder)], res[side], out)
-        (out / f"{side}-talks{kind}.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in talks))
-        (out / f"results{kind}.json").write_text(json.dumps(res, indent=1))
+        save(side, talks)
     print("done", flush=True)
 
 
-def reads(args, chains, folders, res, out):
-    """The rival for a folder: Qwen has all of its passages in view, in chance order, and the question, and answers in one go."""
+def reads(args, out):
+    """The rival for a folder: Qwen, as it was downloaded, has all of its passages in view, in chance order, and the question, and answers in one go."""
     import torch
     from real import grade
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
     from vote import PROMPTS
+    z, res = torch.load(out / "chains.pt"), {}
+    chains = z["test"][:args.few or None]
+    folders = [[z["library"][t] for t in random.Random(i).sample(f, len(f))] for i, f in enumerate(sorted({t for x in c["turns"] for t in (x["text"], *x["wrong"])}) for c in chains)]
     dev, name, t0 = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps"), VOCABULARIES["Q"], time.time()
     tok, model = AutoTokenizer.from_pretrained(name), AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32 if args.cpu else torch.bfloat16).to(dev).eval()
     enc, said, long = lambda t: tok(t, add_special_tokens=False)["input_ids"], [None] * len(chains), np.array([len(c["turns"]) for c in chains])
     rows = [enc(PROMPTS["one"][0]) + enc("\n\n".join(f)) + enc(PROMPTS["three"][1].format(q=c["q"])) for f, c in zip(folders, chains)]
     order = sorted(range(len(rows)), key=lambda i: len(rows[i]))
     with torch.no_grad():
-        for c in range(0, len(order), 4):
-            part = order[c:c + 4]
+        for c in range(0, len(order), 2):
+            part = order[c:c + 2]
             w = max(len(rows[i]) for i in part)
-            w += -w % 256
-            got = model.generate(input_ids=torch.tensor([[tok.eos_token_id] * (w - len(rows[i])) + rows[i] for i in part], device=dev), attention_mask=torch.tensor([[0] * (w - len(rows[i])) + [1] * len(rows[i]) for i in part], device=dev),
-                                 max_new_tokens=24, do_sample=False, temperature=None, top_p=None, top_k=None, repetition_penalty=1.0, pad_token_id=tok.eos_token_id)[:, w:]
-            for i, g in zip(part, got.tolist()):
+            w += -w % 512   # (few sizes, and nothing kept: the card keeps memory for every one of them)
+            ids, on = torch.tensor([[tok.eos_token_id] * (w - len(rows[i])) + rows[i] for i in part], device=dev), torch.tensor([[0] * (w - len(rows[i])) + [1] * len(rows[i]) for i in part], device=dev)
+            at, seen, got = (on.cumsum(1) - 1).clamp(min=0), DynamicCache(), []
+            for a in range(0, w, 256):   # in portions: the table of its attention would be too large for the card at once
+                h = model.model(input_ids=ids[:, a:a + 256], attention_mask=on[:, :a + 256], position_ids=at[:, a:a + 256], past_key_values=seen, use_cache=True).last_hidden_state[:, -1:]
+            for n in range(24):
+                got.append(model.lm_head(h)[:, 0].argmax(-1))
+                if (torch.stack(got, 1) == tok.eos_token_id).any(1).all():
+                    break
+                on = torch.cat([on, on[:, -1:]], 1)
+                h = model.model(input_ids=got[-1][:, None], attention_mask=on, position_ids=at[:, -1:] + n + 1, past_key_values=seen, use_cache=True).last_hidden_state
+            got = [g[:g.index(tok.eos_token_id)] if tok.eos_token_id in g else g for g in torch.stack(got, 1).tolist()]
+            for i, g in zip(part, got):
                 said[i] = tok.decode(g, skip_special_tokens=True).split("\n")[0].strip()
-            if dev.type == "mps" and c % 40 == 0:
+            if dev.type == "mps":
                 torch.mps.empty_cache()
     right = np.array([float(grade(a, c["gold"])[0]) for a, c in zip(said, chains)])
     res["Qwen reads the whole folder"] = {"right": float(right.mean()), **{f"{n} turns": float(right[long == n].mean()) for n in (2, 3, 4) if (long == n).any()}, "pieces": float(np.mean([len(r) for r in rows])), "bytes": float(np.mean([len("\n\n".join(f).encode()) for f in folders])), "each": right.tolist(), "said": said}
     print(f"Qwen reads the whole folder ({res['Qwen reads the whole folder']['pieces']:.0f} pieces, {res['Qwen reads the whole folder']['bytes']:.0f} bytes): right {right.mean():.1%} (" + ", ".join(f"{n} turns {right[long == n].mean():.1%}" for n in (2, 3, 4) if (long == n).any()) + f"); {(time.time() - t0) / 60:.1f} minutes", flush=True)
+    (out / "results-reads.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    print("done", flush=True)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True)
-    for step in ("gather", "ask", "think", "know", "keep", "converse"):
-        p.add_argument(f"--{step}", action="store_true")
+    for step in ("gather", "further", "ask", "think", "know", "keep", "converse", "reads"):
+        p.add_argument(f"--{step}", action="store_true", help={"further": "alone: more chains for the asker; with --ask: it practises with them, too"}.get(step))
+    p.add_argument("--alike", type=int, default=500, help="with --further: at most so many chains of the same two relations")
     p.add_argument("--ways", default=";".join(WAYS))
     p.add_argument("--parts", type=int, default=24, help="so many signs, a byte each")
     p.add_argument("--into", default="20,22,24", help="the signs are added to the knower's state in front of these layers")
@@ -712,9 +931,21 @@ def main():
     p.add_argument("--more", type=int, default=32, help="with --know: so many messages of every kind, and half as many passages, are held against all places in every step besides")
     p.add_argument("--astray", type=float, default=0.2, help="so often the passage is a wrong one, and the right answer is that there is nothing")
     p.add_argument("--most", type=int, default=5, help="so many turns at most")
-    p.add_argument("--speaks", default="", help="with --converse: a run of together.py that has practised turns, too. Its Qwen says what is wanted in sixteen signs more, its SmolLM2 answers (ways: a sentence; names and signs)")
+    p.add_argument("--speaks", default="", help="with --converse: a run of together.py that has practised turns, too. Its Qwen says what is wanted in sixteen signs more, its SmolLM2 answers")
     p.add_argument("--felt-into", default="20,22,24", help="with --speaks: where those sixteen are felt")
-    p.add_argument("--folder", action="store_true", help="with --converse: the knower has only the passages that belong to a question, some 20, and a rival reads all of them itself")
+    p.add_argument("--words", default="", help="with --speaks: a run of reply.py for the pointed words alone, if the one of --speaks has not practised with them")
+    p.add_argument("--read-all", action="store_true", help="with --folder: the knower has read all passages of the folder, takes the message in behind each of them, and that counts together with the search")
+    p.add_argument("--deep", type=int, default=3, help="with --converse: the knower looks through so many of its best passages until one has something to say")
+    p.add_argument("--folder", action="store_true", help="with --converse: the knower has only the passages that belong to a question, some 20")
+    p.add_argument("--start", default="", help="with --ask: a run whose asker goes on practising")
+    p.add_argument("--teach", default="", help="with --ask --start: a run of together.py; what its Qwen has in mind when it is told the next question, and the asker of --start, too, becomes the goal of both kinds of signs")
+    p.add_argument("--wider", type=int, default=0, help="with --start: the addition gets so many numbers wide")
+    p.add_argument("--point", type=float, default=1.0, help="with --ask: how much the pointing counts")
+    p.add_argument("--nothing", type=float, default=0.0, help="with --ask: so often the last answer so far is nothing, and the same question is due once more")
+    p.add_argument("--composed", action="store_true", help="with --ask: the longer questions of chains.py, too")
+    p.add_argument("--longer", action="store_true", help="with --ask: questions of three turns come twice in every round, those of four turns four times")
+    p.add_argument("--quick", action="store_true", help="with --ask: keep every step in memory instead of taking it twice")
+    p.add_argument("--seed", type=int, default=0, help="with --ask: the order of the turns")
     p.add_argument("--look", type=int, default=300)
     p.add_argument("--few", type=int, default=0, help="only so many of everything, for a trial")
     p.add_argument("--cpu", action="store_true")
@@ -722,8 +953,8 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     about = json.loads((out / "config.json").read_text()) if (out / "config.json").exists() else {}
-    for step in ("gather", "ask", "think", "know", "keep", "converse"):
-        if getattr(args, step):
+    for step in ("gather", "further", "ask", "think", "know", "keep", "converse", "reads"):
+        if getattr(args, step) and not (step == "further" and args.ask):
             about[step] = vars(args)
             (out / "config.json").write_text(json.dumps(about, indent=1))
             globals()[step](args, out)

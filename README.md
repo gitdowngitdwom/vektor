@@ -90,6 +90,8 @@ feels them: they are added to its own inner state just before it answers. "Who d
 | everything as text, the text comes back, and Qwen answers | 513 / 447 | 70.0% |
 | **a name and 24 signs for the place, the text comes back, and Qwen answers** | **43 / 443** | **73.3%** |
 
+So 59 bytes of a name and signs do what the name and the question in English do in 116, and the question is still ahead when both get the signs for the place. The best line of the table above is its last one: 3.3 points ahead of everything as text (0.8 to 6.1), after the same practice, with half the bytes.
+
 **They have learned these signs together.** What was wrong with SmolLM2's answer goes back through the signs into Qwen, and nobody says what a sign should mean. With the right text at hand SmolLM2 answered 53% after the first practice, 58% after five times as many questions, and 63% after a round in which Qwen practised as well; without Qwen the same extra round brought nothing (59%). The question in English makes it 68%.
 
 And it can be a sound: the letters of the name as bits, then one chord of 64 tones, each as strong as one of the numbers behind the signs, 0.15 seconds in all ([hear it](page/language-page.html)). From the sound file SmolLM2 answers 64% right (with the right text at hand), and 62% when the hiss is three times as strong
@@ -106,9 +108,18 @@ as the message. The question in English, as bits on the same tones with the same
 
 So LFM2 and the bigger Qwen, who have never met, understand each other. A search model cannot learn to speak like that (33%), and LFM2 is too weak a reader to listen (22% at best).
 
-**And a whole conversation?** Rarely gets through. On 600 questions that take two to four turns 10.8% are right when Qwen asks in English, 6.5% with names and signs, 3.0% without a conversation. Most break where SmolLM2 has to find the right one of 21,100 passages by itself.
+**Is it a language, or a code for one kind of question?** At first a code: on questions of other kinds only half of what English adds came through. So they practised three kinds, eight hours on the Mac mini. On questions of medical experts, which nobody has practised, SmolLM2 now answers 48% from a name and signs (before 41%, with the question in English 61%), on ordinary ones about a paragraph of Wikipedia 64% (before 49%, in English 85%).
 
-So 59 bytes of a name and signs do what the name and the question in English do in 116, and the question is still ahead when both get the signs for the place. The best line of the table above is its last one: 3.3 points ahead of everything as text (0.8 to 6.1), after the same practice, with half the bytes.
+**And a whole conversation?** 600 questions that take two to four steps. Qwen has the question, SmolLM2 a folder of some 20 passages, and they talk until Qwen believes that it knows:
+
+| | The last answer is right | A conversation takes |
+| --- | --- | --- |
+| Qwen alone, the whole folder in front of it (it has not practised that) | 10% | 2.4 s |
+| **Qwen writes a sentence in English in every turn** | **21%** | 1.9 s |
+| **names and signs** | 17% | **1.0 s** |
+| it only points at words | 17% | 0.9 s |
+
+So it pays to talk, English is still ahead, and signs take half the time (on a Mac mini, one conversation at a time). When SmolLM2 has to find its passages among 21,100, it is 16, 11 and 13%. And most of what goes wrong is not how it is said but what: if Qwen asked the right question in every turn, SmolLM2 would find the right passage in 80% of them instead of 58%.
 
 For a morning this
 page also said that a small model knows more than it can say. That compared a pointer into its state that had practised with writing that had not; after the same practice Qwen writes nearly all that the pointer finds.

@@ -114,20 +114,20 @@ class Signs:
         import torch
         return torch.cdist(z.transpose(0, 1), self.books).argmin(2).T
 
-    def drawn(self, minds, rounds, x=None):
+    def drawn(self, minds, rounds, x=None, z=None):
         """The kinds again, from what the practice questions say now."""
         import torch
         with torch.no_grad():
-            z = self.numbers(minds, x=x)
+            z = self.numbers(minds, x=x) if z is None else z.view(len(z), self.parts, WIDE)
             for _ in range(rounds):
                 for p, k in enumerate(self.kinds(z).T):
                     n = torch.zeros(KINDS, device=z.device).index_add_(0, k, torch.ones(len(k), device=z.device))
                     self.books[p] = torch.where(n[:, None] > 0, torch.zeros_like(self.books[p]).index_add_(0, k, z[:, p]) / n.clamp(min=1)[:, None], self.books[p])
 
-    def __call__(self, minds, drop=0.0):
-        """The rounded numbers, and how far the reader's own are from them. On the way back it is as if they had not been rounded."""
+    def __call__(self, minds, drop=0.0, z=None):
+        """The rounded numbers, and how far the reader's own are from them. On the way back it is as if they had not been rounded. z: the numbers, if somebody has them already."""
         import torch
-        z = self.numbers(minds, drop)
+        z = self.numbers(minds, drop) if z is None else z.view(len(z), self.parts, WIDE)
         near = self.books[torch.arange(self.parts, device=z.device)[None], self.kinds(z.detach())]
         return (z + (near - z).detach()).flatten(1), ((z - near) ** 2).mean()
 
@@ -205,7 +205,8 @@ class Answerer:
         """some: [(row, way, question)]. What is added to the states of these rows, all of which end at the same spot."""
         import torch
         those = [(r, x) for r, way, x in some if way == SIGNS and self.into]
-        return (torch.tensor([r for r, _ in those], device=self.dev), torch.full((len(those),), spot, device=self.dev), self.signs(torch.stack([x["mind"] for _, x in those]).float().to(self.dev))[0]) if those else None
+        z = lambda k: torch.stack([x[k] for _, x in those]).float().to(self.dev)
+        return (torch.tensor([r for r, _ in those], device=self.dev), torch.full((len(those),), spot, device=self.dev), (self.signs(None, z=z("numbers")) if those[0][1].get("numbers") is not None else self.signs(z("mind")))[0]) if those else None
 
     def warm(self, rest, texts, many=2000):
         """The signs begin with what a straight map can say (closed form): from the reader's state to what the question changes in the sender's own state where a message ends. Of that the strongest directions are kept."""
@@ -276,7 +277,7 @@ class Answerer:
         on = torch.ones(w, w, dtype=torch.bool, device=self.dev).tril() & ((b[:, None] == 0) | (b[:, None] == b[:, :, None]))
         e, far = self.embedded(ids, {k: some for k in self.ears if k in self.ways}, drop)
         if self.into and SIGNS in self.ways and self.felt:   # it stays there until the way back is done
-            z, far = self.signs(torch.stack([x["mind"] for x in some]).float().to(self.dev), drop)
+            z, far = self.signs(None, z=torch.stack([x["numbers"] for x in some]).float().to(self.dev)) if some[0].get("numbers") is not None else self.signs(torch.stack([x["mind"] for x in some]).float().to(self.dev), drop)
             n = {(r, k): j for r, j, k in reversed(at)}   # where every message ends
             self.put = torch.arange(len(part), device=self.dev), torch.tensor([n[r, self.ways.index(SIGNS)] for r in range(len(part))], device=self.dev), z
             self.along = tuple(torch.tensor(v, device=self.dev) for v in zip(*along)) if self.through else None
@@ -293,6 +294,7 @@ class Answerer:
         with torch.no_grad():
             for c in range(0, len(order), 16):
                 some = order[c:c + 16]
+                some = some + [some[-1]] * (2 ** math.ceil(math.log2(len(some))) - len(some))   # (few sizes: the card keeps memory for every one of them)
                 w = max(sum(map(len, parts[i])) for i in some)
                 w += -w % 64
                 pad = [w - sum(map(len, parts[i])) for i in some]
@@ -310,7 +312,7 @@ class Answerer:
                     ids = got.sequences[r].tolist()
                     n = ids.index(self.eos) + 1 if self.eos in ids else len(ids)
                     out[i] = self.tok.decode(ids[:n], skip_special_tokens=True).split("\n")[0].strip(), silent[r], float(each[r, :n].mean())
-                if c % 320 == 0 and self.dev.type == "mps":
+                if (c % 64 == 0 or c + 16 >= len(order)) and self.dev.type == "mps":
                     torch.mps.empty_cache()
         return out
 
@@ -334,13 +336,13 @@ def learn(args, out):
     if A.signs:
         minds = A.minds.to(A.dev)
         A.signs.drawn(minds, 25)
-    none, many = A.enc(f" {NOTHING}")[0], len(A.ways)
+    none, many, long = A.enc(f" {NOTHING}")[0], len(A.ways), lambda x: len(texts[x["end"]]) + (len(texts[x["start"]]) if ALL in A.ways and x["start"] is not None else 0)
 
     def look():
         """Behind the right texts of the watched questions: how often every piece of the answer is the likeliest one, and how often it would rather say "nothing"; and behind the wrong text that looks best."""
         A.model.eval()
         right, silent = np.zeros((len(watch), many)), np.zeros((2, len(watch), many))
-        order = sorted(range(len(watch)), key=lambda i: len(texts[watch[i]["end"]]) + len(texts[watch[i]["start"]]))
+        order = sorted(range(len(watch)), key=lambda i: long(watch[i]))
         with torch.no_grad():
             for turn in (0, 1):
                 for c in range(0, len(order), 4):
@@ -361,7 +363,7 @@ def learn(args, out):
         A.model.train()   # (there is no dropout in it; only so the steps are not kept)
         for _ in range(args.gather_steps):
             if len(pile) < args.batch:   # texts of similar length together, in chance order
-                pile = sorted(rng.sample(range(len(rest)), len(rest)), key=lambda i: (len(texts[rest[i]["end"]]) + len(texts[rest[i]["start"]]) * (ALL in A.ways)) // 128)
+                pile = sorted(rng.sample(range(len(rest)), len(rest)), key=lambda i: long(rest[i]) // 128)
                 pile = [i for c in rng.sample(range(0, len(pile) - args.batch + 1, args.batch), len(pile) // args.batch) for i in pile[c:c + args.batch]]
             part, pile = [rest[i] for i in pile[:args.batch]], pile[args.batch:]
             astray = [bool(x["wrong"]) and rng.random() < args.astray for x in part]

@@ -13,6 +13,8 @@ import numpy as np
 here = Path(__file__).resolve().parent
 TALK, ALONE, AIR, SPEAK, HEAR = "together-more", "together-more-name", "chord-2", "newcomer-2", "listener-2"   # the runs with the signs that both have practised (together.py)
 BGE, BOTH = "bge and the words: ", "the practised pen's names, the pointed words, and "
+WIDER, PACE = "elsewhere-three", "pace"   # other kinds of questions after the wider practice; the stopwatch
+TALKS = ("converse", "-folder-speaks")   # the conversations about a folder: the run, and which of its results
 
 
 def join():
@@ -26,6 +28,22 @@ def join():
     return {"others": f"LFM2 comes from another family and has never met the two. It read 2,000 example questions and saw which signs Qwen sends for them. A straight map from its own state to these signs is all that it learned, in a few minutes. SmolLM2 does not notice who is speaking. After 100 examples it is {100 * new['L, 100 questions']['right']:.0f}% already.",
             "join": [{"name": n, "one": a, "two": b, "key": k} for n, a, b, k in rows],
             "met": f"A Qwen three times as big learned to listen in the same way, without any practice. LFM2 asks, the bigger Qwen answers: two models that have never met, in signs that were made for neither of them. A search model cannot learn to speak like that ({100 * new['B, 2000 questions']['right']:.0f}%): it knows what a question is about, not what is to be done with it."}
+
+
+def conversations():
+    """Questions of two to four steps, and a folder of some 20 texts (converse.py, pace.py, goes_wrong.py)."""
+    run, kind = here / "runs" / TALKS[0], TALKS[1]
+    r, alone = json.loads((run / f"results{kind}.json").read_text())["test"]["conversations"], json.loads((here / "runs/converse/results-reads.json").read_text())["Qwen reads the whole folder"]
+    pace, wrong = json.loads((here / "runs" / PACE / "results.json").read_text())["ways"], json.loads((here / "runs/goes-wrong/results-test.json").read_text())
+    took = lambda way: pace[f"{way}, read anew"]["seconds"]
+    bar = lambda name, way, key=False: {"name": name, "sent": f"{took(way):.1f} seconds; Qwen takes {r[way]['steps of the asker']:.0f} steps, {r[way]['bytes there']:.0f} + {r[way]['bytes back']:.0f} bytes", "right": round(100 * r[way]["right"], 1), "key": key}
+    finds = lambda k: f"{100 * wrong['finds'][k]['the right passage first']:.0f}%"
+    return {"talk": "Some questions take several steps: “What instrument is played by the person from The Blackout All-Stars?” Qwen has the question, SmolLM2 a folder of some 20 texts. In every step Qwen says what it needs next, SmolLM2 finds a text and answers in a few words, until Qwen believes that it knows. "
+                    "600 new questions of two to four steps. This often the last answer is right:",
+            "talks": [{"name": "Qwen alone, with the whole folder in front of it", "sent": f"{pace['Qwen reads the whole folder']['seconds']:.1f} seconds; not practised", "right": round(100 * alone["right"], 1), "key": False},
+                      bar("Qwen writes a sentence in English in every step", "a sentence"), bar("It only points at words", "words"), bar("Names and signs", "names and signs", True)],
+            "asks": f"It pays to talk. English is still ahead over a whole conversation, but it has to be written, one piece after the other. By the stopwatch, on a Mac mini, a conversation in signs takes {took('names and signs'):.1f} seconds, one in English {took('a sentence'):.1f}. And most of what goes wrong has nothing to do with how it is said: "
+                    f"Qwen often asks for the wrong thing. If it asked the right question, SmolLM2 would find the right text at once in {finds('the sentence that was due')} of the steps instead of {finds('the sentence, its own')}."}
 
 
 def replies(many):
@@ -57,7 +75,9 @@ def replies(many):
         return round(100 * np.mean([json.loads(x)["ways"][way][str(json.loads(x)["end"])][1] for x in open(here / "runs" / run / "test-answers.jsonl")]), 1)
     steps = [("SmolLM2 learns to feel them", "5,519 questions", after("reply"), False), ("SmolLM2 goes on with new questions", "23,540 more", after("reply-more"), False), ("One more round, SmolLM2 alone", "all of them again", after("alone-more"), False),
              ("The same round, and Qwen learns as well", "all of them again", after(TALK), True), ("For comparison: the question in English", "after all of this", after(TALK, ASK), False)]
-    away = json.loads((here / "runs/elsewhere/results.json").read_text())
+    away, wider = (json.loads((here / "runs" / k / "results.json").read_text()) for k in ("elsewhere-names", WIDER))   # the same names on both sides
+    kinds = {"wiki": "Wikipedia, one step (SQuAD), it has to say something", "medicine": "biomedical experts (BioASQ), it has to say something"}
+    share = lambda some, what, way=SIGNS: f"{100 * some[kinds[what]]['right'][way]:.0f}%"
     return {"replies": asked[:many], "sound": sound,
             "tones": f"Numbers can travel as they are. The name comes first, its letters as bits, then a chord: 64 tones at once, and how strong each one is says what is wanted. {loud['none'][SIGNS]['seconds']:.2f} seconds in all.",
             "air": f"SmolLM2 has nothing but the sound file. It answers {aloud('none', SIGNS)} right from it, {aloud('0', SIGNS)} with hiss as loud as the message, {aloud('-5', SIGNS)} with hiss three times as strong. The question in English, as bits with the same power on the same tones: {aloud('none', ASK)}, {aloud('0', ASK)} and "
@@ -70,9 +90,8 @@ def replies(many):
             "comes": f"And from the question to the answer, with the text that each way finds: this often the answer is right (and so many bytes go there + come back). A name and forty signs do what the name and the question in English do in twice the bytes. Qwen is the better reader, so for the most right answers the text should still come back. (Both have practised answering here, further up Qwen had not.)",
             "learned": "Nobody has told the two what a sign should mean. SmolLM2 practised first, with what Qwen has in mind anyway. Then Qwen practised, too: whatever was wrong with SmolLM2’s answer went back through the signs, and changed what Qwen has in mind. This often SmolLM2 was right afterwards, on 300 new questions:",
             "steps": [{"name": n, "sent": q, "right": r, "key": k} for n, q, r, k in steps],
-            "home": "But it is a language with a small home. They have practised one kind of question, two steps through Wikipedia, as in the examples here. On other kinds SmolLM2 gets the kind of answer right (a year, a country) and often not which one: "
-                    + "; ".join(f"on {what} {away[key]['right'][SIGNS]:.0%} right, with the name alone {away[key]['right'][NAME]:.0%}, with the question in English {away[key]['right'][ASK]:.0%}"
-                                for what, key in (("ordinary questions about a paragraph of Wikipedia", "Wikipedia, one step (SQuAD), it has to say something"), ("questions of medical experts", "biomedical experts (BioASQ), it has to say something"))) + ". More kinds are what they have to practise next.",
+            "home": f"At first it was a language with a small home. They had practised one kind of question, two steps through Wikipedia, as in the examples here; on other kinds SmolLM2 got the kind of answer right (a year, a country) and often not which one. So they practised three kinds, for eight hours. "
+                    f"On ordinary questions about a paragraph of Wikipedia SmolLM2 now answers {share(wider, 'wiki')} right, before {share(away, 'wiki')} (with the question in English {share(wider, 'wiki', ASK)}). On questions of medical experts, which they have never practised, it is {share(wider, 'medicine')}, before {share(away, 'medicine')} (in English {share(wider, 'medicine', ASK)}).",
             "swap": f"Are these signs about this question at all? Behind the same name we gave SmolLM2 the signs of another question. Then it is right in {100 * other:.0f}%: it answers the other question.",
             "note": f"Answering, after the same practice for all: the name and 24 signs with the text back against everything as text {res['ahead'][f'{best} minus {EVERYTHING}'].replace(' (', ' points (').replace('-', '−')}; the name and sixteen signs, with 24 more to find the text, against the name and the question in English "
                     f"{res['ahead'][f'{SIGNS}, and {place} minus {ASK}'].replace(' (', ' points (').replace('-', '−')}. The questions to step through are the first {many} of the test."}
@@ -140,12 +159,12 @@ def main():
                      knows("A pointer into its state, after the same practice", "state", cost(BGE + "the name")), knows("Both together", "both", cost(names), True)],
             "wants": "Names have to be spelled. What is wanted need not be: here the thoughts of 4,000 practice questions were sorted into 256 signs of eight dots, one byte each, by how SmolLM2’s memory hears them. Nobody gave them a meaning, and many have one. This is the question above in eight signs.",
             "code": f"With 4,096 signs seven say it better. Looked up again, {share(json.loads((run / 'wanted.json').read_text())['the very word again'])} of those are exactly one English word: much of their language is English in code. Only the red sign, for the kind of answer, is not a word. In the test it is worth 2 points.",
-            **answered, **join(),
+            **answered, **join(), **conversations(),
             "foot": [f"Finding, in the test: with signs against the same in English words {ahead(signs, words)}, against both names alone {ahead(signs, names)}, against question and whole text {ahead(signs, everything)}. So their signs are as good as English and shorter, not better; written as numbers, the English words would be hardly longer. "
                      "Where signs were sent, places of SmolLM2’s memory with their words come back, otherwise the text.",
                      answered["note"],
                      f"All numbers: the 300 new questions. A name counts if at least half of its words are there. The questions to step through are the first {len(some)} of {len(every)} practice questions that nothing was learned from, right or wrong. Searches use bge-small and counted words.",
-                     "Models: Qwen2.5-0.5B and SmolLM2-360M. SmolLM2 finds as it was downloaded; for writing names, for thinking the vector and for answering the two get small learned additions. Questions and texts: HotpotQA (CC BY-SA 4.0). Code, notebook and paper: <a href=\"https://github.com/gitdowngitdwom/vektor\">github.com/gitdowngitdwom/vektor</a>, by Claude and Leo Kuhn."]}
+                     "Models: Qwen2.5-0.5B and SmolLM2-360M. SmolLM2 finds as it was downloaded; for writing names, for thinking the vector and for answering the two get small learned additions. Questions and texts: HotpotQA (CC BY-SA 4.0); in the conversations MuSiQue (CC BY 4.0). Code, notebook and paper: <a href=\"https://github.com/gitdowngitdwom/vektor\">github.com/gitdowngitdwom/vektor</a>, by Claude and Leo Kuhn."]}
     page = (here / "page" / "language.html").read_text().replace("/*DATA*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     Path(args.out).write_text(page)
     print(f"{len(page) // 1024} kB; opens with question {data['start'] + 1}; of the {len(some)} questions shown the search from before the practice finds {sum(x['written']['place of the right one'] == 1 for x in some)}, the whole message {sum(x['whole']['place of the right one'] == 1 for x in some)}")

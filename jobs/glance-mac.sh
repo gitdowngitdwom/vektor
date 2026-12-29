@@ -224,5 +224,27 @@ gpu elsewhere.py --reply runs/together-more --out runs/elsewhere
 gpu converse.py --out runs/converse --converse --folder
 # questions of other kinds for the next practice: one step, and the turns of conversations
 python3 -I broad.py --out runs/reply-broad --cpu
-python3 -I broad.py --out runs/reply-three --reply runs/reply-broad --turns 24000 --keep 12000,22000
+python3 -I broad.py --out runs/reply-three --reply runs/reply-broad --turns 24000 --keep 10000,18000 --point --cpu
+# the words that Qwen points at beside the name that it writes, on the other kinds of questions
+gpu elsewhere.py --reply runs/together-more --names both --must --out runs/elsewhere-names
+# Qwen alone learns to have the next question in mind; then both practise three kinds of questions, with the pointed words and English in the same run
+gpu together.py --out runs/reply-three --reply runs/reply-three --start runs/together-more --thinker runs/together-more/thinker.pt --prepare --rounds 1 --look 250
+ln -sf ../together-more/answerer.pt runs/reply-three/answerer.pt
+W3="the name and signs;names and six English words;the name and the question"
+gpu together.py --out runs/together-three --reply runs/reply-three --thinker runs/reply-three/thinker-prepared.pt --into 20,22,24 --through 8,14,20 --like 0.5 --plain 0.3 --ways "$W3" --learn --lr-answer 2e-4 --rounds 1 --look 406 --watched 579
+gpu together.py --out runs/together-three --reply runs/reply-three --into 20,22,24 --think
+gpu reply.py --out runs/together-three --test --only-test --ways "the name;$W3" --into 20,22,24
+gpu elsewhere.py --reply runs/together-three --names both --out runs/elsewhere-three
+gpu converse.py --out runs/converse --converse --folder --speaks runs/together-three
+# and SmolLM2 takes the message in behind every passage of the folder
+gpu converse.py --out runs/converse --converse --folder --read-all --speaks runs/together-three
+gpu converse.py --out runs/converse --converse --speaks runs/together-three
+gpu converse.py --out runs/converse --reads
+# where a turn goes wrong, and how long a conversation takes (nothing else should run beside the stopwatch)
+gpu goes_wrong.py --out runs/goes-wrong
+gpu pace.py --out runs/pace
+# two of these ideas alone (signs in more places; the answer to English as the model for every other message), on the two-step questions
+gpu together.py --out runs/together-through --reply runs/reply-more --into 20,22,24 --through 8,14,20 --like 0.5 --learn --rounds 1 --look 454
+gpu together.py --out runs/together-through --reply runs/reply-more --into 20,22,24 --think
+gpu reply.py --out runs/together-through --test --only-test --ways "the name and signs;the name and the question" --into 20,22,24
 python3 -I language_page.py --out page/language-page.html

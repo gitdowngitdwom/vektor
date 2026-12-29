@@ -3856,6 +3856,102 @@ and sends its 16 signs; SmolLM2 has the right paragraph or abstract. In practice
 About half of it travels. The signs still say what kind of thing is wanted ("When was Zhu Shijie born?": 1249, with the signs "1249–1314", with the name alone "1303"), and lose which one ("The cities of Los Angeles and San Diego are a part of which state?": "United States"). At home the signs make up nine tenths of the way from the name alone to English, here just over half and just under half. English holds up, 76.0 and 63.3%, once SmolLM2 has to answer.
 So these signs are a language with a small home. It has to be practised on more kinds of questions; `broad.py` adds as many one-step questions as there were two-step ones.
 
+**The names were part of it, a small one.** Where a question has no proper name in it, the pen sometimes writes the example of its own prompt: "Eiffel Tower" for 17 of the 300 SQuAD questions, never for the medical ones. The words of the question that Qwen's state points at (one look, `converse.py`) now stand beside the written name (`--names both`), some ten bytes more:
+
+| it has to answer | SQuAD, written name | and pointed words | | BioASQ, written name | and pointed words | |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| the name alone | 11.3% | 13.0% | +1.7 (0.0 to 3.3) | 14.9% | 14.9% | +0.0 (-2.3 to 2.3) |
+| **the name and 16 signs** | 47.0% | **49.0%** | +2.0 (0.0 to 4.3) | 38.6% | **41.4%** | +2.8 (-0.9 to 6.5) |
+| the name and the signs of another question | 11.3% | 12.7% | +1.3 (-0.7 to 3.3) | 16.3% | 17.7% | +1.4 (-1.4 to 4.2) |
+| the name and the question in English | 76.0% | 75.0% | -1.0 (-3.0 to 1.0) | 63.3% | 62.3% | -0.9 (-2.3 to 0.0) |
+
+At home it is the same small step (62.7 to 63.7%, +1.0, -0.7 to 2.7). Most of the gap to English is still there, so better names do not repair it.
+
+**In a conversation the signs fail for another reason: Qwen has no next question in mind until it writes one.** In a conversation (`converse.py`) nobody hands Qwen the question it should put into signs; it has the whole question, what it knows so far, and has to find the next step itself. 193 watched turns, the right passage in front of SmolLM2, nobody has practised for this:
+
+| what SmolLM2 gets | right | first turns | later turns |
+| --- | ---: | ---: | ---: |
+| the name alone | 20.7% | 35.6% | 14.2% |
+| the name and signs, Qwen has the whole question and what is known so far | 23.8% | 27.1% | 22.4% |
+| the name and signs, Qwen is told the next question | 50.3% | 62.7% | 44.8% |
+| the name and the next question in English | 64.2% | 78.0% | 58.2% |
+
+Told what to ask, Qwen gets it across. Left alone with the whole question, its state says next to nothing about the next step, though it can write that step down: writing is some ten looks one after the other, each of which sees what the last one wrote, and signs are read from a single one. So Qwen has to practise that first, alone (`together.py --prepare`): with only the whole question and what is known so far in front of it, its 64 numbers
+are to become those that it has when it is told the next question. 24,000 turns and 8,000 other questions that keep it what it was, 2,000 steps, an hour on the Mac. Of what the next question changes in these numbers, they held less than nothing before (-59%, worse than no guess at all) and hold 46% now, on turns that were only watched; of the 16 signs 4% were the right ones, now 18%. In the practice of both that follows, SmolLM2 answers from them.
+
+**More kinds to practise on (`broad.py --turns`, `together.py`; runs/together-three, runs/elsewhere-three).** 10,000 questions of two steps (HotpotQA), 18,000 of one step (SQuAD) and 24,000 turns of conversations (MuSiQue), once through all of them, 3,250 steps, eight hours on the Mac. In the same steps, behind the same texts, the two rivals practise as well: the names with the words that Qwen points at (one look, like the signs), and the question in English. 579 questions were only watched, the right text in front of SmolLM2:
+
+| word for word, all (two steps / one step / a turn) | before | after 406 steps | 1,218 | 2,030 | 3,250 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **the name and signs** | 34.4% (67 / 10 / 25) | 48.4% (65 / 33 / 48) | 51.6% (65 / 36 / 53) | 55.3% (67 / 45 / 54) | 52.5% (66 / 41 / 50) |
+| names and pointed words | 16.2% (26 / 2 / 21) | 33.5% (35 / 17 / 48) | 34.0% (35 / 18 / 49) | 35.9% (35 / 18 / 55) | 34.9% (36 / 17 / 52) |
+| the name and the question in English | 51.3% (80 / 37 / 37) | 62.3% (78 / 50 / 59) | 63.0% (74 / 55 / 60) | 64.6% (77 / 56 / 61) | 64.2% (77 / 56 / 60) |
+
+After a third of the way little moves any more, for any of them. Then the tests. The signs of before had practised on two steps only (runs/together-more); the names are the same on both sides except in the last two lines, where the older run had the written names alone:
+
+| right answers, the right text at hand | signs, before | now | | English, before | now | |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| two steps, at home (300) | 62.7% | 61.3% | -1.3 (-5.7 to 3.0) | 68.3% | 64.3% | -4.0 (-8.0 to -0.3) |
+| SQuAD, it has to answer (300) | 49.0% | 64.3% | +15.3 (10.0 to 20.7) | 75.0% | 84.7% | +9.7 (5.3 to 14.0) |
+| **BioASQ, it has to answer (215)** | 41.4% | 47.9% | +6.5 (-0.5 to 13.5) | 62.3% | 60.9% | -1.4 (-6.5 to 3.7) |
+| SQuAD, it may say "nothing" | 16.0% | 59.0% | +43.0 (37.0 to 49.0) | 47.0% | 84.0% | +37.0 (31.3 to 42.7) |
+| BioASQ, it may say "nothing" | 14.9% | 42.8% | +27.9 (21.4 to 34.4) | 44.2% | 57.2% | +13.0 (7.0 to 19.1) |
+
+- **It was the silence that practice took away.** On questions of other kinds SmolLM2 used to say "nothing" far too often, behind the signs and behind English. It is over that now, also for the medical questions, which nobody has practised.
+- **Of what English adds, the signs now keep about 70% elsewhere, before it was a good half** (measured from the signs of another question: SQuAD 58% before and 69% now, BioASQ 53% and 71%). SQuAD questions were practised this time, so BioASQ is the test of a language: there the gap to English has shrunk by 7.9 (0.5 to 15.3) points.
+- **It has a price at home:** English loses four points there, the signs hardly any (-3.0 (-7.3 to 1.0) between them now).
+- **The pointed words are no rival with a whole question:** 34.0% against 61.3% at home, 40.0% against 64.3% on SQuAD, 21.9% against 47.9% on BioASQ, after the same practice, and just as quick. (In conversations it is different, see below.)
+
+**The two other changes do nothing by themselves (runs/together-through).** That run had two new ideas in it as well: the signs are also added to the other pieces of the message, in front of layers 8, 14 and 20 (`--through`), and what SmolLM2 answers to the question in English is the model for its answers to every other message (`--like`). Alone, from the same start and with the same questions as runs/together-more, they give 63.3% instead of 62.7% (+0.7 (-1.7 to 3.0)), and English 68.7% instead of 68.3%. So what has helped above is the practice.
+
+**A folder instead of a library, and a knower that has practised with every kind of message (`converse.py --folder --speaks`; runs/converse).** In the library of 21,100 passages most conversations broke at the search. Here SmolLM2 has the passages that belong to the question, some 20, of which two to four are needed. And the SmolLM2 that answers is the one of runs/together-three, which has practised with sentences, pointed words and signs alike. Besides the 24 signs for the search Qwen sends the 16 for the answer (a second look, since two practices have made two Qwens). 600 questions of two to four steps, right at the end:
+
+| | folder, older knower | folder, now | | two / three / four steps | library, older knower | now | Qwen's steps | bytes there |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| a sentence in English | 15.0% | 21.0% | +6.0 (2.8 to 9.0) | 36 / 18 / 10 | 10.8% | 15.5% | 29 | 163 |
+| **names and signs** | 11.7% | 17.3% | +5.7 (2.5 to 8.8) | 30 / 10 / 12 | 6.5% | 10.5% | 6 | 155 |
+| pointed words | 12.5% | 16.5% | +4.0 (1.7 to 6.5) | 29 / 14 / 6 | 8.8% | 12.7% | 3 | 92 |
+| signs alone | 9.2% | 11.8% | +2.7 (-0.3 to 5.7) | 16 / 10 / 10 | 1.8% | 2.0% | 7 | 132 |
+| the whole question, asked once | 3.3% | 8.2% | | 12 / 9 / 3 | 3.0% | 6.5% | | |
+| Qwen alone, the whole folder in front of it (`--reads`) | | 10.2% | | 10 / 14 / 6 | | | | |
+
+- **It pays to talk.** Qwen alone with all of the folder in view (2,643 pieces) is right in 10.2%; a conversation is better by +10.8 (6.8 to 14.8) points with sentences, +7.2 (3.3 to 11.0) with names and signs, +6.3 (2.7 to 10.0) with pointed words. (This Qwen is as it was downloaded, it has not practised reading whole folders. So the comparison flatters the conversation.)
+- **English is still ahead over a whole conversation:** names and signs against sentences -3.7 (-7.2 to -0.3), against the pointed words +0.8 (-2.5 to 4.0). In the library names and signs are -5.0 (-8.2 to -2.0) against sentences.
+- **In a single turn the signs have caught up.** With the right passage in front of SmolLM2 they are level with the sentence (+1.0 (-1.2 to 3.1)) and ahead of the pointed words (+5.7 (3.6 to 7.7)). The practice of turns has done that: before it was 37.4%.
+
+| one turn (1,800 of them, the answers before it right) | the right passage first / among three | right answers | from the right passage | the same, older knower |
+| --- | ---: | ---: | ---: | ---: |
+| a sentence in English | 58.0% / 76.8% | 38.3% | 43.7% | 39.9% |
+| pointed words | 55.9% / 79.3% | 32.1% | 39.1% | 36.2% |
+| **names and signs** | 56.4% / 80.8% | 36.0% | 44.7% | 37.4% |
+| signs alone | 47.3% / 71.7% | 26.0% | 35.7% | 31.1% |
+
+**What goes wrong is what Qwen asks (`goes_wrong.py`; runs/goes-wrong).** The turns of every third question of the test (599 turns), the answers before them right. Every message goes to SmolLM2 twice: as Qwen makes it, and as it should have been, with the question that is due in this turn (MuSiQue has it). For signs that means: Qwen makes them from the whole question, and once more when it is told the question of the turn.
+
+| | finds the right passage first / among three: Qwen's own | the right question | answers right from the right passage (first / later turns): Qwen's own | the right question |
+| --- | ---: | ---: | ---: | ---: |
+| a sentence in English | 57.6% / 74.8% | 80.0% / 93.7% | 40.4% (63 / 29) | 64.9% (82 / 56) |
+| pointed words | 55.8% / 77.6% | 77.1% / 92.0% | 37.6% (56 / 28) | 56.8% (77 / 47) |
+| **names and signs** | 56.4% / 78.8% | 76.1% / 93.8% | 42.6% (61 / 33) | 53.9% (66 / 48) |
+| Qwen's own names, the signs that were due | 56.4% / 78.8% | 61.4% / 84.8% | 42.6% (61 / 33) | 45.4% (60 / 38) |
+| signs alone | 49.4% / 71.0% | 56.3% / 80.3% | 34.2% (50 / 26) | 37.9% (50 / 32) |
+
+If Qwen asked the right question, SmolLM2 would find the passage in 80.0% instead of 57.6% and answer 64.9% instead of 40.4%. That is more than anything between the ways of saying it. With the right question English is ahead of the signs, a little in finding (-3.8 (-6.8 to -1.0)) and clearly in answering (-11.0 (-14.4 to -7.5)). With Qwen's own it is not (+2.2 (-1.5 to 5.8)): a sentence has to settle on one question, and where that is the wrong one, everything is lost; in the signs there is still some of what Qwen was in two minds about. And the names count for more than the signs: with the right signs behind Qwen's own names it is only 45.4%. The asker of converse.py had gone through its 51,722 turns a single time, an hour, and was still getting better.
+
+**With the stopwatch (`pace.py`; runs/pace).** So far steps were counted. Here 30 conversations about a folder run one at a time on this Mac, nothing else beside them, everything gone through once before it counts. SmolLM2 reads the passages anew for every message, or still has them in mind (reading a folder once takes it 1.3 s):
+
+| a whole conversation | passages read anew | still in mind | Qwen, until its messages are ready | finding | answering (still in mind) | so many times as fast as a sentence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| a sentence in English | 1.86 s | 1.63 s | 1.03 s | 0.10 s | 0.73 s (0.51 s) | 1 |
+| **names and signs** | 1.03 s | 0.81 s | 0.30 s | 0.10 s | 0.63 s (0.43 s) | 1.8 (1.5 to 2.2); 2.0 (1.7 to 2.3) |
+| pointed words | 0.94 s | 0.73 s | 0.14 s | 0.11 s | 0.69 s (0.49 s) | 2.0 (1.7 to 2.3); 2.2 (2.0 to 2.5) |
+| signs alone | 1.19 s | 0.93 s | 0.31 s | 0.11 s | 0.77 s (0.53 s) | 1.6 (1.3 to 1.8); 1.7 (1.5 to 2.0) |
+| Qwen alone reads the whole folder | 2.39 s | | | | | |
+
+- **A conversation in signs takes about half the time of one in English:** 1.03 against 1.86 s, 0.81 against 1.63 s. All of the difference is Qwen's: writing takes it 1.03 s per conversation (35 pieces, one after the other), looking 0.30 s. Pointed words are as quick.
+- **The second look can go.** One Qwen points at names and makes the signs for the search, the other, from `together.py`, those for the answer. A straight map from the first one's state to the numbers of the second, learned from 3,000 practice turns, does nearly the same: 51.3% instead of 53.9% right on 193 watched turns (-2.6 (-7.8 to 2.6)). Without the second look it would be 0.86 s, still in mind 0.65 s: 2.2 and 2.5 times as fast as English.
+- **Alone it is slower and worse:** 2.4 s for 2,690 pieces, and 10.2% right.
+
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:
 

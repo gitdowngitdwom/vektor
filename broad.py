@@ -6,7 +6,10 @@ questions of another kind join them: what people asked about single paragraphs o
 And a third kind: the turns of a conversation (converse.py, MuSiQue). There nobody hands Qwen the next question. It has a question that takes several steps and what is known so far, and has to have in mind what is needed next. The signs should say
 that; the opponent is the next question in English. The name is made of the words among question and answers that name something and stand in the passage.
 
-    python3 -I broad.py --out runs/reply-three --reply runs/reply-broad --turns 24000 --keep 12000,22000     # so many turns, and so many of the two-step and of the one-step questions (a minute)
+    python3 -I broad.py --out runs/reply-three --reply runs/reply-broad --turns 24000 --keep 12000,22000 --point --cpu     # so many turns, and so many of the two-step and of the one-step questions (a quarter of an hour)
+
+What signs cannot say is a second name ("What role did an actress from The Secret of NIMH play in A Patch of Blue?"). With --point the names of the question that Qwen's state points at (converse.py) stand beside the one that it writes. And every question
+gets the message of the rival that needs only one look, too: the name, and the words of the question that belong to what is needed next, pointed at.
 
 Afterwards together.py goes on with --reply runs/reply-three, and elsewhere.py and converse.py --speaks test it on questions that it has not practised on.
 """
@@ -14,6 +17,13 @@ import argparse, json, random, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+
+def beside(name, pointed):
+    """The written name, and what is pointed at beside it."""
+    from converse import plain
+    have = set(plain(name))
+    return "; ".join(n for n in (name, " ".join(w for w in pointed.split() if not set(plain(w)) <= have)) if n)
 
 
 def turns(args):
@@ -33,8 +43,8 @@ def turns(args):
         for x in chains:
             for t in x["turns"]:
                 front, _, _, words = A.context(x["q"], t["known"])
-                name = A.pointed(front, words, [plain(front[u:v])[:1] and plain(front[u:v])[0] in t["names"] for u, v in words])
-                some.append({"q": t["ask"], "gold": [t["a"]], "start": None, "front": front, "end": base + t["text"], "name": name, "short": "", "place": None, "wrong": [base + w for w in rng.sample(t["wrong"], min(5, len(t["wrong"])))], "watched": watched, "kind": "a turn"})
+                name, short = (A.pointed(front, words, [bool(set(plain(front[u:v])) & set(t[k])) for u, v in words]) for k in ("names", "words"))
+                some.append({"q": t["ask"], "gold": [t["a"]], "start": None, "front": front, "whole": x["q"], "known": t["known"], "end": base + t["text"], "name": name, "short": short, "place": None, "wrong": [base + w for w in rng.sample(t["wrong"], min(5, len(t["wrong"])))], "watched": watched, "kind": "a turn"})
         return some
     new, seen = rng.sample(rows(c["practice"], False), args.turns), rng.sample(rows(c["watched"], True), args.watch)
     blank = torch.zeros_like(z["practice"][0]["mind"])   # (together.py --thinker works out what Qwen has in mind before it begins)
@@ -43,7 +53,16 @@ def turns(args):
     kinds, keep = ("two steps", "one step"), [int(n) for n in args.keep.split(",")]
     held = [x for k in kinds for x in [y for y in z["practice"] if y["watched"] and y["kind"] == k][:args.watch]] + seen
     rest = [x for k, n in zip(kinds, keep) for x in rng.sample([y for y in z["practice"] if not y["watched"] and y["kind"] == k], n)] + new
-    torch.save({**z, "practice": held + rest, "texts": z["texts"] + c["texts"]}, out / "questions.pt")
+    test = z["test"]
+    if args.point:
+        P = Asker(args, torch.load(args.asker))
+        for some in (held, rest, test):
+            those = [x for x in some if "front" not in x]
+            for x, g in zip(those, P.looks([(x["q"], [x["name"]] if x["start"] is not None else []) for x in those])):   # (who has read a first text knows the name that leads on)
+                x["name"], x["short"] = beside(x["name"], g["names"]), beside(x["name"], g["words"])
+            print(f"{len(those)} questions, {sum('; ' in x['name'] for x in those)} have more than one name; {[(x['q'], x['name']) for x in those[:4]]}", flush=True)
+    torch.save({**z, "practice": held + rest, "texts": z["texts"] + c["texts"], "test": test}, out / ".questions.new")
+    (out / ".questions.new").replace(out / "questions.pt")
     for f in ("found.pt", "found.json"):
         if not (out / f).exists():
             (out / f).symlink_to(Path("..") / Path(args.reply).name / f)
@@ -61,6 +80,9 @@ def main():
     p.add_argument("--turns", type=int, default=0, help="add so many turns of conversations instead")
     p.add_argument("--keep", default="12000,22000", help="with --turns: so many of the questions of --reply, by kind")
     p.add_argument("--chains", default="runs/converse/chains.pt")
+    p.add_argument("--point", action="store_true", help="with --turns: the names of the question that Qwen's state points at stand beside the one that it writes")
+    p.add_argument("--asker", default="runs/converse/asker.pt", help="who points")
+    p.add_argument("--rank", type=int, default=16)
     p.add_argument("--cpu", action="store_true")
     args = p.parse_args()
     if args.turns:

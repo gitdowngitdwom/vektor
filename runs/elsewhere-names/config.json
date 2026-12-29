@@ -1,0 +1,14 @@
+{
+ "out": "runs/elsewhere-names",
+ "reply": "runs/together-more",
+ "pen": "runs/writer/lora.pt",
+ "names": "both",
+ "asker": "runs/converse/asker.pt",
+ "must": "True",
+ "into": "20,22,24",
+ "rank": "16",
+ "many": "300",
+ "few": "0",
+ "ways": "the name;the name and signs;the name and the question",
+ "who": "S"
+}

@@ -1,0 +1,9 @@
+{
+ "out": "runs/pace",
+ "converse": "runs/converse",
+ "speaks": "runs/together-three",
+ "many": 30,
+ "rounds": 3,
+ "most": 5,
+ "cpu": false
+}
