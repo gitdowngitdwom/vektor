@@ -16,6 +16,12 @@ and beside them the words and signs without the question, as before, to see what
     python3 -I knows.py --out runs/knows --gather      # what Qwen says in every turn of its practice (some minutes)
     python3 -I knows.py --out runs/knows --learn       # some three hours
     python3 -I threads.py --out runs/threads-knows-names-and-signs --knows runs/knows --with-words --modes plan --width 1 --ways "names and signs"
+
+And one Qwen by itself (--who Q)? It knows the question, but from its plan to its reading only words are left over; what it had in mind when it planned is gone. Here it gets that back: it feels its own sixteen signs, as SmolLM2 does. It goes on
+from what it has learned in alone.py, and to feel the signs it begins with a straight map: from their 64 numbers to what the due sentence, beside the question and the words, would change in its state just before it answers. The same further
+practice with the words alone stands beside it.
+
+    python3 -I knows.py --out runs/self --learn --who Q --start runs/alone --says runs/knows --steps 1500
 """
 import argparse, gc, json, math, random, re, sys, time
 from bisect import bisect
@@ -26,7 +32,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from converse import DONE, Asker
-from reply import NOTHING, SIGNS, Answerer
+from reply import NOTHING, PARTS, SIGNS, WIDE, Answerer, Signs
 from want import DEPTHS
 
 WHOLE_SIGNS, WHOLE_WORDS, WHOLE_ASK = KNOWING = ("the whole question, the words and signs", "the whole question and the words", "the whole question and a sentence")
@@ -39,6 +45,12 @@ class Knowing(Answerer):
 
     def __init__(self, args, z, state=None):
         super().__init__(args, z, state)
+        import torch
+        self.who, self.new = args.who, bool(self.into) and f"{self.into[0]}" not in self.felt   # (new: it has never felt any signs)
+        if self.signs is None:
+            self.signs = Signs(None, self.dev, state["signs"])
+        for l in self.into if self.new else ():
+            self.felt[f"{l}"], self.felt[f"{l} always"] = (torch.zeros(*shape, device=self.dev).requires_grad_() for shape in ((PARTS * WIDE, self.model.config.hidden_size), (self.model.config.hidden_size,)))
         for k in [k for k in self.felt if not k.endswith("knows")]:   # (they begin with what it has learned without the question)
             if f"{k} knows" not in self.felt:
                 self.felt[f"{k} knows"] = self.felt[k].detach().clone().requires_grad_()
@@ -51,6 +63,9 @@ class Knowing(Answerer):
         def f(module, a, kw):
             h = a[0]
             if self.put is None or h.shape[1] == 1:
+                return None
+            if self.put == "only looking":
+                self.kept[l] = h
                 return None
             rows, spots, z, knows = self.put
             says = lambda k: torch.where(knows[:, None], z @ self.felt[f"{k} knows"] + self.felt[f"{k} always knows"], z @ self.felt[k] + self.felt[f"{k} always"]).to(h.dtype)
@@ -104,14 +119,45 @@ class Knowing(Answerer):
             self.put = on_dev([r for _ in feel for r in range(len(part))]), on_dev([ends[r, k] for k in feel for r in range(len(part))]), z.repeat(len(feel), 1), on_dev([self.ways[k] == WHOLE_SIGNS for k in feel for _ in part])
             self.along = tuple(map(on_dev, zip(*along))) if self.through else None
         h = self.model.model(inputs_embeds=self.emb[ids], attention_mask=on[:, None], position_ids=p, use_cache=False).last_hidden_state
-        i, j, k = (on_dev(v) for v in zip(*at))
+        i, j, k = self.at = tuple(on_dev(v) for v in zip(*at))
         return self.model.lm_head(h[i, j]).float().log_softmax(-1), on_dev(goal), i, k, far
 
 
-def reader(args, state, ways=(WHOLE_SIGNS, WHOLE_WORDS, WHOLE_ASK, SIGNS)):
-    """SmolLM2 as it is after the practice in here (or before it, with the state of onelook.py)."""
+    def begin(self, rows):
+        """The straight map of a reader that has never felt the signs: from their numbers to what the due sentence changes in its state where the message ends, beside the question and the words (ridge regression over these rows)."""
+        import torch
+        ways, self.ways, told, X = self.ways, [WHOLE_WORDS, WHOLE_ASK], {l: [] for l in self.into}, []
+        with torch.no_grad():
+            for c in range(0, len(rows), 8):
+                self.put = "only looking"
+                self.packed(rows[c:c + 8], "practice")
+                first = {}
+                for i, j, k in zip(*(v.tolist() for v in self.at)):   # where every message ends
+                    first.setdefault((i, k), j)
+                n = len(rows[c:c + 8])
+                for l in self.into:
+                    h = self.kept[l].float()
+                    told[l].append(torch.stack([h[i, first[i, 1]] - h[i, first[i, 0]] for i in range(n)]).cpu())
+                X.append(self.signs(None, z=torch.stack([x["numbers"] for x, *_ in rows[c:c + 8]]).float().to(self.dev))[0].cpu())
+                if c % 256 == 0 and self.dev.type == "mps":
+                    torch.mps.empty_cache()
+            X, note = torch.cat(X).double(), []
+            mid = X.mean(0)
+            for l in self.into:
+                Y = torch.cat(told[l]).double()
+                W = torch.linalg.solve((X - mid).T @ (X - mid) + 0.03 * len(X) * X.var(0).mean() * torch.eye(X.shape[1], dtype=X.dtype), (X - mid).T @ (Y - Y.mean(0)))
+                note.append(1 - float(((Y - Y.mean(0) - (X - mid) @ W) ** 2).sum() / ((Y - Y.mean(0)) ** 2).sum()))
+                self.felt[f"{l} knows"].copy_(W.float()), self.felt[f"{l} always knows"].copy_((Y.mean(0) - mid @ W).float())
+        self.ways, self.put, self.kept = ways, None, {}
+        print(f"a straight map from {len(X)} turns: the signs explain {', '.join(f'{v:.0%}' for v in note)} of what the due sentence changes in front of the layers {self.into}", flush=True)
+
+
+def reader(args, state, ways=()):
+    """The one that reads, SmolLM2 or Qwen, as it is after the practice in here (or before it, with the state of onelook.py or alone.py)."""
     import torch
-    return Knowing(SimpleNamespace(who="S", ways=";".join(ways), into="20,22,24", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * 896)}]}, state)
+    who = state.get("who", "S")
+    return Knowing(SimpleNamespace(who=who, ways=";".join(ways or ((WHOLE_SIGNS, WHOLE_WORDS) if who == "Q" else (WHOLE_SIGNS, WHOLE_WORDS, WHOLE_ASK, SIGNS))), into="16,18,20" if who == "Q" else "20,22,24", through="6,10,15" if who == "Q" else "", rank=16, cpu=args.cpu),
+                   {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * 896)}]}, state)
 
 
 def turns_of(args):
@@ -168,12 +214,19 @@ def learn(args, out):
     rest = [x for x in rest if "now" in x]
     rest += [x for x in rest if "once" in x for _ in range({3: 1, 4: 3}.get(x["long"], 0))]   # (those of longer chains come more often)
     watch = [x for x in (watch[i] for i in sorted(random.Random(7).sample(range(len(watch)), min(len(watch), args.watched)))) if "now" in x]   # (the same as in onelook.py and alone.py)
-    B = reader(args, torch.load(Path(args.start) / "answerer.pt"))
+    log = [json.loads(x) for x in (out / "log.jsonl").read_text().splitlines()] if args.go_on else []
+    begin = log[-1]["step"] if log else 0
+    rng.seed(begin)
+    state = {"who": args.who, **torch.load((out if begin else Path(args.start)) / "answerer.pt")}
+    B = reader(args, state if state["signs"] else {**state, "signs": torch.load(Path(args.numbers) / "answerer.pt")["signs"]})
     dev, B.grid, many, none = B.dev, 32, len(B.ways), B.enc(f" {NOTHING}")[0]
-    whole = numbers_of(SimpleNamespace(out=args.start, speaks=args.start, many_whole=args.many_whole), B, dev)
+    whole = numbers_of(SimpleNamespace(out=args.numbers, speaks=args.numbers, many_whole=args.many_whole), B, dev)
     if args.few:
         rest, whole = rng.sample(rest, min(len(rest), args.few)), whole[:args.few]
     size = said["rest"]["wanted"].float().std(0).to(dev)
+    if B.new:
+        some = rng.sample(rest, min(len(rest), args.straight))
+        B.begin([({"q": x["ask"], "name": x["now"][0], "short": x["now"][1], "beside": x["now"][1], "numbers": x["now"][2], "whole": x["q"], "known": x["known"]}, x["passage"], x["a"]) for x in sorted(some, key=lambda x: len(x["passage"]))])
     B.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     groups = [{"params": list(B.learned.values()), "lr": args.lr}, {"params": list(B.felt.values()), "lr": args.lr_ear}]
     opt = torch.optim.AdamW(groups, weight_decay=0.01)
@@ -239,9 +292,10 @@ def learn(args, out):
         _, i, t = shelf[wrong][min(len(shelf[wrong]) - 1, rng.randrange(a, max(b, a + 40)))]
         x = whole[i]
         return {"q": x["q"], "name": x["name"], "short": x["short"], "beside": x["short"], "numbers": x["numbers"].to(dev), "whole": x["q"], "known": []}, t, NOTHING if wrong else x["gold"]
-    log = [{"step": 0, "watched": look()}]
-    print(f"{len(rest)} turns and {len(whole)} whole questions to learn from, {args.steps} steps, {sum(v.numel() for g in groups for v in g['params']):,} numbers; {len(watch)} watched\n  before, word for word: {tell(log[0]['watched'])}; {(time.time() - t0) / 60:.1f} minutes", flush=True)
-    mean, hands, left_out, t0 = {}, deal(), 0, time.time()
+    now_at = look()
+    log = log or [{"step": 0, "watched": now_at}]
+    print(f"{len(rest)} turns and {len(whole)} whole questions to learn from, {args.steps} steps, {sum(v.numel() for g in groups for v in g['params']):,} numbers; {len(watch)} watched\n  {f'at step {begin}, from where it goes on' if begin else 'before'}, word for word: {tell(now_at)}; {(time.time() - t0) / 60:.1f} minutes", flush=True)
+    mean, hands, left_out, t0 = dict(log[-1].get("loss", {})), deal(), 0, time.time()
 
     def practise():
         """One step's reading and its way back. All that it makes lives only in here: when the memory does not suffice, nothing of it may stay."""
@@ -250,7 +304,6 @@ def learn(args, out):
             hands = hands or deal()
             hand, rows = hands.pop(), []
             n = max(pieces(t or rest[i]["passage"]) for i, t in hand)
-            B.model.train((n + 200) * (args.turns + args.whole) > args.plain)   # (there is no dropout in it; "train" means only that the steps are not kept but taken again on the way back)
             for i, text in hand:
                 x, known = rest[i], list(rest[i]["known"])
                 names, words, asks = x["once"] if "once" in x and rng.random() < 0.5 else (*x["now"][:2], x["ask"])
@@ -259,12 +312,14 @@ def learn(args, out):
                 short, z = blurred(words, x), x["now"][2].float().to(dev)   # (with new questions its signs are less exact, too)
                 rows.append(({"q": asks, "name": blurred(names, x), "short": short, "beside": short, "numbers": z + args.noise * size * torch.randn_like(z), "whole": x["q"], "known": known}, text or x["passage"], NOTHING if text else x["a"]))
             rows += [beside(n) for _ in range(args.whole)]
+            long = max(pieces(t) + sum(len(B.said(way, x, "practice")) for way in B.ways) + len(B.ways) * len(B.enc(f" {a}")) for x, t, a in rows)
+            B.model.train(long * len(rows) > args.plain)   # (there is no dropout in it; "train" means only that the steps are not kept but taken again on the way back)
             s, goal, _, k, _ = B.packed(rows, "practice")
             loss = F.nll_loss(s, goal, reduction="none")
             (loss.mean() / args.gather_steps).backward()
             for w, v in zip(B.ways, (torch.zeros(many, device=dev).index_add_(0, k, loss.detach()) * many / len(loss)).tolist()):
                 mean[w] = v if w not in mean else 0.99 * mean[w] + 0.01 * v
-    for step in range(1, args.steps + 1):
+    for step in range(begin + 1, begin + args.steps + 1):
         opt.zero_grad()
         short_of = False
         try:
@@ -288,11 +343,11 @@ def learn(args, out):
         if step % 5 == 0 and dev.type == "mps":
             torch.mps.empty_cache()
         if step % 25 == 0:
-            print(f"step {step} of {args.steps}: " + ", ".join(f"{w} {v:.3f}" for w, v in mean.items()) + f"; {(time.time() - t0) / step:.2f} s per step" + (f"; {torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest" if dev.type == "mps" else ""), flush=True)
-        if step % args.look == 0 or step == args.steps:
+            print(f"step {step} of {begin + args.steps}: " + ", ".join(f"{w} {v:.3f}" for w, v in mean.items()) + f"; {(time.time() - t0) / (step - begin):.2f} s per step" + (f"; {torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest" if dev.type == "mps" else ""), flush=True)
+        if step % args.look == 0 or step == begin + args.steps:
             log.append({"step": step, "loss": dict(mean), "watched": look()})
             print(f"  after {step} steps, word for word: {tell(log[-1]['watched'])}", flush=True)
-            torch.save({"lora": {n: v.detach().cpu() for n, v in B.learned.items()}, "signs": B.signs.state(), "felt": {n: v.detach().cpu() for n, v in B.felt.items()}, "ears": {}}, out / "answerer.pt")
+            torch.save({"who": args.who, "lora": {n: v.detach().cpu() for n, v in B.learned.items()}, "signs": B.signs.state(), "felt": {n: v.detach().cpu() for n, v in B.felt.items()}, "ears": {}}, out / "answerer.pt")
             (out / "log.jsonl").write_text("".join(json.dumps(x) + "\n" for x in log))
     print("done", flush=True)
 
@@ -302,9 +357,13 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--gather", action="store_true")
     p.add_argument("--learn", action="store_true")
+    p.add_argument("--go-on", action="store_true", help="with --learn: from what lies in --out, --steps more; the optimizer begins anew, and the change grows smaller and smaller towards the end")
     p.add_argument("--says", default="", help="where says.pt lies (--gather), if not in --out")
     p.add_argument("--run", default="runs/converse-3", help="the asker, and the questions (converse.py)")
-    p.add_argument("--start", default="runs/one-look", help="the one that answers, as it is so far (onelook.py)")
+    p.add_argument("--who", default="S", choices=("S", "Q"), help="who reads: SmolLM2, or Qwen itself")
+    p.add_argument("--start", default="runs/one-look", help="the one that answers, as it is so far (onelook.py; with --who Q alone.py)")
+    p.add_argument("--numbers", default="runs/one-look", help="where the numbers behind the signs of the whole questions lie, and what the signs are (onelook.py)")
+    p.add_argument("--straight", type=int, default=2000, help="so many turns for the straight map of a reader that has never felt the signs")
     p.add_argument("--first", default="runs/converse", help="what Qwen pointed at after its first practice (converse.py --think)")
     p.add_argument("--wrote", default="runs/one-look/sentences.pt", help="and what it wrote then (onelook.py --write)")
     p.add_argument("--more", default="runs/converse-2", help="further chains of questions (chains.py; converse.py --further)")
@@ -316,7 +375,7 @@ def main():
     p.add_argument("--whole", type=int, default=1, help="and so many whole questions")
     p.add_argument("--gather-steps", type=int, default=4, help="so many times per step")
     p.add_argument("--plain", type=int, default=1600, help="up to about so many pieces at once every step of its reading stays in memory; with more it takes the steps twice, which is slower, but fits")
-    p.add_argument("--many-whole", type=int, default=5000, help="as many as in the run that --start comes from (its whole.pt)")
+    p.add_argument("--many-whole", type=int, default=5000, help="as many as in --numbers (its whole.pt)")
     p.add_argument("--lr", type=float, default=2e-4)
     p.add_argument("--lr-ear", type=float, default=2e-4)
     p.add_argument("--astray", type=float, default=0.35, help="so often the passage is a wrong one")
@@ -333,7 +392,7 @@ def main():
     about = json.loads((out / "config.json").read_text()) if (out / "config.json").exists() else {}
     for step in ("gather", "learn"):
         if getattr(args, step):
-            about[step] = vars(args)
+            about[step + ", going on" * (step == "learn" and args.go_on)] = vars(args)
             (out / "config.json").write_text(json.dumps(about, indent=1))
             globals()[step](args, out)
 

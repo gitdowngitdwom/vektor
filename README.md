@@ -139,8 +139,14 @@ But for a folder that one model can take in, talking hardly pays. (For a day thi
 The two search again at every step, and that is what helps. It does not take two for that. One Qwen that has practised all of it does at least as well by itself: 35.5% about a folder and 22.3% among all passages (24.3% when it writes sentences for itself), in the same time. So where one model may read everything, a second one of its size is not needed. Two are for the
 other cases: texts that belong to somebody else, or, as we hope and test next, one who asks that is so big that its reading is expensive.
 
-And there is something that SmolLM2 was never told: the question. "Who does the performer of Don't Be Cruel play in The Wire?" Both find Bobby Brown and read the same passage. SmolLM2, which has only heard words and signs, says "Wallace"; Qwen, with the question in front of it, says "Western District uniformed officer". Whether SmolLM2 does better when it knows
-the question, too, and whether the signs still help then, is being tested.
+And there is something that SmolLM2 was never told: the question. "Who does the performer of Don't Be Cruel play in The Wire?" Both find Bobby Brown and read the same passage. SmolLM2, which has only heard words and signs, says "Wallace"; Qwen, with the question in front of it, says "Western District uniformed officer". So we told it the question, too, once, in the beginning:
+
+| What SmolLM2 hears at every step | it does not know the question | it knows the question |
+| --- | --- | --- |
+| words of the question that Qwen points at | 24.7% | 31.0% |
+| **these words and the signs** | 32.8% | **34.5%** |
+
+The question helps the words a lot and the signs hardly: they have most of it in them already. And when both know it, the signs still add 3.5 points (0.2 to 6.8). With that the two are level with the Qwen that does everything by itself.
 
 For a morning this
 page also said that a small model knows more than it can say. That compared a pointer into its state that had practised with writing that had not; after the same practice Qwen writes nearly all that the pointer finds.

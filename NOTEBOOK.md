@@ -4145,7 +4145,34 @@ One to three points everywhere, for all ways alike. (The signs of single questio
 - Both begin with the very same plan. Both are right in 22.2%, only the lone Qwen in 13.3%, only the two in 10.7%. In 28% they give the same answer, and then it is right in 69%.
 - **During practice** (200 watched turns, the right passage at hand, every piece of the answer right): with the whole question 8.5% before, 53.5% after 500 steps, 58.0% at the end; with the English sentence that is due 39.5%, 64.0% and 67.0%.
 - **A trap on the Mac.** Twice this test ran out of memory after ten minutes, although every single step needed little. Its graphics chip keeps memory for every size of table that it has ever seen, and questions of all lengths made some thousands of them, 6 GB. With few sizes (16 rows at once, texts filled up to a multiple of 64 pieces, messages to 32) it stays at 4.8 GB, and no answer changes.
-- **Next:** SmolLM2 gets the question, too, once, in the beginning (`knows.py`). That is also the toughest test for the signs: if both know the task, are the words that Qwen points at not enough?
+- **Next:** SmolLM2 gets the question, too, once, in the beginning (`knows.py`, below).
+
+**SmolLM2 knows the question, too (`knows.py`, `threads.py --knows`; runs/knows, runs/threads-knows-names-and-signs, runs/threads-knows-words).** People who work together both know the task. So SmolLM2 gets the whole question once, in the beginning, and what has been found so far it knows anyway. Every message has both in front of it. The signs are felt as before, by maps of their own that began as the old ones. It went on from runs/one-look, on the same 67,719 turns as the lone Qwen, with the words and signs, the words alone and an English sentence behind the same passages, and beside them the words and signs without the question, to see what the practice alone does. That is the toughest test for the signs, too: if both know the task, are the words not enough?
+
+| whole plans, the surest answers, 600 questions about a folder (2 / 3 / 4 steps) | without the question | with the question |
+| --- | ---: | ---: |
+| words | 24.7% (34.5 / 26.5 / 13.0) | 31.0% (42.0 / 29.5 / 21.5) |
+| **words and signs** | 32.8% (45.5 / 30.5 / 22.5) | **34.5%** (44.0 / 34.5 / 25.0) |
+| one Qwen by itself, its words | | 35.5% (53.0 / 35.0 / 18.5) |
+
+- **The question helps the words** (+6.3, 3.3 to 9.5) **and hardly the signs** (+1.7, -1.3 to 4.7). Words and signs without the question are level with words and the whole question (+1.8, -1.7 to 5.3): the signs have most of it in them.
+- **When both know the question the signs still help:** +3.5 (0.2 to 6.8) over the words alone.
+- **The two are level with the lone Qwen now** (-1.0, -4.8 to 2.8). So my guess of the afternoon was half right: SmolLM2 did lack something, but the signs had made up for most of it.
+- In single steps (540 watched ones) the surest answer is right in 53.9% with words and signs and 53.1% with words; without the question it was 51.9 and 48.3%.
+- During practice (200 watched turns, the right passage at hand, every piece right), before / after 1,000 / after 1,600 steps: words and signs, with the question 47.0 / 53.5 / 53.0%; words and signs, without it 54.5 / 56.0 / 55.0%; words, with the question 39.5 / 49.0 / 51.5%; the sentence that is due, with the question 54.0 / 60.5 / 61.5%.
+- The practice ran out of memory in 35 of the first 1,000 steps, always with the longest rows (I had guessed their length too short). So it was stopped at step 1,000 and went on from there for 600 calmer steps with an exact count (8 left out). For the longest passages it is a little less practice than it should have been.
+- Still to do: an English sentence beside the question, the signs of another question, the library, the stopwatch (`zsh jobs/knows-mac.sh 2`).
+
+**Two readers behind the same passages? (`threads.py --beside runs/alone --only-watched`; runs/threads-beside-watched)** The two and the lone Qwen do not fail on the same questions, one of them is right in 46%. So a quick trial without any practice: both read the same three passages, SmolLM2 with the words and signs, Qwen with the whole question. Each says how sure it is, by a table of its own, and whether the other one says the same counts, too. The surest answer is taken. 540 watched steps, judged by questions that the tables have not learned from:
+
+| single steps | the surest answer is right | any of its answers |
+| --- | ---: | ---: |
+| SmolLM2, words and signs | 52.0% | 64.6% |
+| **Qwen, the whole question** | **58.1%** | 70.7% |
+| both, the chances of the same answer added up | 56.9% | 76.1% |
+| both, whether the other one says the same | 56.7% | 76.1% |
+
+The right answer is among the offers more often, and it is not taken: -1.3 points (-3.6 to 0.9) against Qwen alone. With people it is like that, too. Two who can tell each other how sure they are decide better than each of them alone if they are about equally good; if one is much better, two heads are worse than that one (Bahrami et al., Science 2010, https://doi.org/10.1126/science.1185718). So no test on the 600 questions.
 
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:

@@ -79,7 +79,11 @@ def pays():
                 ("All 21,100 texts", "one Qwen, all by itself", self_("threads-alone-library-names-and-signs"), "{:.2f} seconds".format(self_time("pace-library-alone")), False), ("All 21,100 texts", "the two, words and signs", ours(BOTH_, 1), far.get(BOTH_, ""), True))],
             "then": "One does at least as well as two, in the same time. So where one model may read everything itself, it does not take a second one of its size. Two are for the other cases: when the texts belong to somebody else, or, as we hope and test next, when the one who asks is so big that reading is expensive. "
                     "And there is something that SmolLM2 was never told: the question itself. “Who does the performer of Don’t Be Cruel play in The Wire?” Both find Bobby Brown and read the same text about the series. SmolLM2, which has only heard words and signs, says “Wallace”. Qwen, with the question in front of it, says “Western District uniformed officer”. "
-                    "Does SmolLM2 do better when it knows the question, too, and do the signs still help then? That is the next test."}
+                    "So now it gets the question, too, once, in the beginning. That is also the toughest test for the signs: when both know the task, are the words not enough?",
+            "bothknow": [row(name, load(f"{run}/results.json")["test"][f"{w}, a plan"]["1 threads"]["right"], sent, key) for name, run, w, sent, key in (
+                ("Only the words", SURE[POINTS], POINTS, "SmolLM2 does not know the question", False), ("Only the words", "threads-knows-words", POINTS, "it knows the question", False),
+                ("Words and signs", SURE[BOTH_], BOTH_, "SmolLM2 does not know the question", False), ("Words and signs", "threads-knows-names-and-signs", BOTH_, "it knows the question", True))],
+            "still": "The question helps the words a lot, and the signs hardly: they have most of it in them already. And when both know the question, the signs still make a difference. With that the two are level with the Qwen that does everything by itself."}
 
 
 def plans(many):
