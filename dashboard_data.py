@@ -16,6 +16,16 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
+    ("alone", "The toughest rival. One Qwen plans, searches, reads and answers by itself, step by step. Here it practises reading: in how many of 200 watched steps is every piece of its answer right?", "right"),
+    ("one-look-big", "A Qwen three times as big and SmolLM2 practise together", "right"),
+    ("converse-big", "A Qwen three times as big learns to ask in the signs that the two small ones have made", "right"),
+    ("solo", "The fair rival. Qwen alone has all texts of a question in front of it and practises on 6,000 of them. Before the practice it got 10% of the 600 test questions right, now 29%, the two together 33%. Among 21,100 texts it gets 10%, the two 21%", "right"),
+    ("one-look-words", "A thousand steps more, with words and signs side by side. They were not needed: 25% of 600 conversations end right with them and without them", "right"),
+    ("one-look", "Both practise whole conversations together. Everything that Qwen says comes from one look, and half of the time it says its whole plan at once, with places left open for the answers that SmolLM2 will find by itself. "
+                 "With words and signs from one look a whole plan is right in 25% of 600 new questions, as often as in English (24%), in 0.75 instead of 1.31 seconds. When SmolLM2 takes the answer that it is surest of, it is 33% against 31%", "right"),
+    ("converse-2", "Qwen practises to ask better, with 19,000 more questions. Single turns got better, whole conversations did not: 22% right in English (21% before), 15% with names and signs (17%)", "right"),
+    ("together-three", "Qwen and SmolLM2 practise three kinds of questions together, 52,000 in eight hours: from 49 to 64% right on questions about Wikipedia, from 41 to 48% on medical ones", "right"),
+    ("together-more", "Qwen and SmolLM2 practise their signs together: 63% right on new questions, in English 68%", "right"),
     ("converse", "A whole conversation. Qwen has a question of two to four steps and no texts, SmolLM2 has 21,000 passages and never learns the question. Qwen practises to say what it needs next, as a sentence, by "
                  "pointing at words, or in signs that nobody can read", "right"),
     ("reply", "The one who has the text answers itself: SmolLM2 practises to answer from its own text when it is told only a name and sixteen signs, which are added to its own inner state. 50% right on new questions, with six English words 52%, with the name alone 15%", "right"),
@@ -247,7 +257,52 @@ METRIC = {"ce": "answer loss", "align": "alignment loss", "align_acc": "alignmen
           "ce_real": "answer loss, real words", "ce_made_up": "answer loss, made-up strings",
           "spell_loss": "spelling loss", "recon": "repeat loss", "qa": "answer loss", "msg_norm_vs_emb": "vector size / word size", "s_per_step": "seconds per step", "gpu_gib": "GPU memory in use (GiB)", "tensors_gib": "GPU memory in tensors (GiB)"}
 PAIR = re.compile(r"^[QSL]>[QSL]$")
-SPOKEN = {"converse", "reply", "reply-reader", "thinker-long", "thinker", "reads", "rival-messages", "rival-bge", "writer"}   # they log looks at watched questions
+SPOKEN = {"alone", "one-look-big", "converse-big", "solo", "one-look-words", "one-look", "converse-2", "together-three", "together-more", "converse", "reply", "reply-reader", "thinker-long", "thinker", "reads", "rival-messages", "rival-bge", "writer"}   # they log looks at watched questions
+
+
+CHECK = {**{r: "the name and signs: word for word" for r in ("one-look-big", "one-look-words", "one-look", "together-three", "together-more")}, **{r: "exactly the right names" for r in ("converse", "converse-2", "converse-big")}, "solo": "right", "alone": "its own question: word for word"}   # what a run shows in the list
+
+
+# The night to 30 December: jobs/night-mac.sh hands the card one job after the other, so the queue itself never knows the next ones. (its log in runs/, what it does)
+TONIGHT = [
+    ("solo-learn", "The fair rival: Qwen alone practises to read all texts by itself"),
+    ("solo-test", "And its test on the same 600 questions"),
+    ("solo-pace-2", "And its time by the stopwatch"),
+    ("threads-words", "The surest answers for words alone, to compare"),
+    ("threads-library-names-and-signs", "All 21,100 texts instead of some 20: the two search again at every step, with words and signs"),
+    ("threads-library-a-sentence", "The same in English"),
+    ("solo-library", "Qwen alone reads the 20 best of all 21,100 texts"),
+    ("threads-library-words", "The two among all texts, with words alone"),
+    ("threads-others", "Does it matter what the signs say? The same words with the signs of another question"),
+    ("pace-library", "With the stopwatch: how long does a question take among all texts?"),
+    ("solo-pace-library", "And for Qwen alone with the 20 best"),
+    ("threads-none", "Does it matter what the signs say? The same words with signs that say nothing"),
+    ("converse-3-folder-words", "Words and signs step by step, to compare with the plan"),
+    ("threads-other-names-and-signs", "Whole plans for 600 questions that people wrote and that Qwen has never practised: words and signs"),
+    ("threads-other-a-sentence", "The same questions in English"),
+    ("threads-other-words", "The same questions with words alone"),
+    ("one-look-home", "Is anything forgotten? The questions about Wikipedia from before"),
+    ("one-look-elsewhere", "Is anything forgotten? Questions of other kinds, medical ones among them"),
+    ("alone-learn", "The toughest rival: one Qwen that plans, searches, reads and answers by itself. It practises, three hours"),
+    ("threads-alone-names-and-signs", "And its test on the 600 questions"),
+    ("threads-alone-a-sentence", "The same, with sentences that it writes for itself"),
+    ("threads-alone-library-names-and-signs", "And among all 21,100 texts"),
+    ("threads-alone-library-a-sentence", "The same, with sentences"),
+    ("pace-sure-alone", "And its time by the stopwatch"),
+    ("pace-library-alone", "And its time among all texts"),
+    ("converse-big-ask", "A Qwen three times as big learns to ask in the same signs, about six hours"),
+    ("one-look-big", "The big Qwen and SmolLM2 practise together"),
+    ("threads-big-names-and-signs", "The big Qwen asks: the 600 questions with words and signs"),
+    ("threads-big-a-sentence", "The same in English"),
+    ("threads-big-words", "The same with words alone"),
+    ("pace-sure-big", "And its time by the stopwatch"),
+    ("converse-big-at-once", "The big Qwen with first answers, the whole plan at once"),
+    ("converse-big-folder", "The big Qwen step by step"),
+    ("goes-wrong-big", "Where do the steps of the big Qwen go wrong?"),
+    ("reads-big", "The big Qwen alone with all texts, as it was downloaded"),
+    ("threads-four-names-and-signs", "SmolLM2 follows four possible answers side by side, with words and signs"),
+    ("threads-four-a-sentence", "The same in English"),
+]
 
 
 def queue():
@@ -272,6 +327,14 @@ def queue():
         rows.append({"position": len(rows) + 1, "state": state, "about": about,
                      "job": ((" then ".join(names) or "job") + (": " + ", ".join(outs) if outs else ""))[:140],
                      "minutes": round(minutes) if minutes is not None else None, "out": outs[0] if outs else None})
+    log = lambda name: (RUNS / f"{name}.log").read_text(errors="replace") if (RUNS / f"{name}.log").exists() else None
+    begun = [n for n, (name, _) in enumerate(TONIGHT) if log(name) is not None]
+    about = dict(TONIGHT)
+    for r in rows:   # a job whose folder has the name of its log
+        r["about"] = about.get((r["job"] or "").split(": ")[-1], r["about"])
+    if rows and begun and not log(TONIGHT[begun[-1]][0]).rstrip().endswith("done"):
+        rows[0]["about"] = rows[0]["about"] or TONIGHT[begun[-1]][1]
+        rows += [{"position": len(rows) + 1 + n, "state": "waiting", "about": what, "job": name, "minutes": None, "out": None} for n, (name, what) in enumerate(TONIGHT[begun[-1] + 1:])]
     return rows
 
 
@@ -296,9 +359,11 @@ def spoken(entry):
     elif isinstance(seen, dict):
         for k, v in seen.items():
             if isinstance(v, dict):
-                out |= {f"{k}: {a}": b for a, b in v.items() if a in ("finds", "word for word", "first") and k != "the search alone"}
-            else:
+                out |= {f"{k}: {a}": b for a, b in v.items() if (a in ("finds", "word for word", "in a plan", "first") or a.startswith("exactly")) and k != "the search alone"}
+            elif not k.startswith("loss"):
                 out[k] = v
+    elif isinstance(seen, float):
+        out = {"right": seen}
     out |= {k: entry[k] for k in ("first look", "second look") if k in entry}
     loss, few = entry.get("loss"), {}
     if isinstance(loss, dict):
@@ -334,7 +399,7 @@ def main():
     runs, curves = [], []
     for run, what, headline in TRACKED:
         d = RUNS / run
-        pair = headline.split(": ")[-1]
+        pair = CHECK.get(run, headline.split(": ")[-1])
         cfg = json.loads((d / "config.json").read_text()) if (d / "config.json").exists() else {}
         total = cfg.get("align_steps", 0) + cfg["steps"] if "steps" in cfg else cfg.get("train_steps")
         entries = [json.loads(line) for line in open(d / "log.jsonl")] if (d / "log.jsonl").exists() else []
@@ -342,7 +407,14 @@ def main():
         if fresh_kind:
             entries = [x for e in entries for x in spoken(e)]
             total = max(e["step"] for e in entries)
-        train = [e for e in entries if "eval" not in e and "final" not in e]
+        console = next((f for f in (RUNS / f"{run}{x}.log" for x in ("", "-learn", "-ask")) if f.exists()), None)
+        pace = None
+        if run in SPOKEN and console:   # between two looks the newer scripts tell their losses only on the console: "step 25 of 4000: ... 0.318, ...; 4.13 s per step"
+            told = [m for m in re.finditer(r"^step (\d+) of (\d+): (.+?); ([\d.]+) s per step", console.read_text(errors="replace"), re.M)]
+            if told:
+                total, pace = int(told[-1][2]), float(told[-1][4])
+                entries = [e for e in entries if "check" in e] + [{"step": int(m[1]), **({"loss": float(m[3])} if re.fullmatch(r"[\d.]+", m[3]) else {f"{k}, loss": float(v) for k, v in re.findall(r"([^,]+?) (\d+\.\d+)(?:, |$)", m[3])})} for m in told]
+        train = [e for e in entries if "eval" not in e and "final" not in e and "check" not in e]
         checks = [e for e in entries if "eval" in e or "check" in e]
         metrics = json.loads((d / "metrics.json").read_text()) if (d / "metrics.json").exists() else None
         there = RUNS / {"big-book-0": "squad-soup-big", "longer-0": "length-longer-1"}.get(run, f"squad-{run}") / "results.json"   # trained on a rented card, scored by a run of its own
@@ -383,13 +455,15 @@ def main():
                 if k == pair:
                     last_check = round(v, 1)
         eta = None
+        if status == "running" and pace and train:
+            eta = round((total - train[-1]["step"]) * pace / 60)
         console = RUNS / f"{run}.log"
-        if status == "running" and console.exists() and not metrics:
+        if status == "running" and console.exists() and not metrics and not pace:
             found = re.findall(r"eta (\d+) min", console.read_text(errors="replace"))
             eta = int(found[-1]) if found else None
         last = train[-1] if train else {}
-        main_loss = next((k for k in ("loss", "ce", "Q>S ce", "S>S ce", "align", "Q>S state", "spell_loss", "qa", "qa:1 qa") if k in last),
-                         next((k for k in last if k.startswith("answer loss")), None))
+        main_loss = next((k for k in ("loss", "the name and signs, loss", "ce", "Q>S ce", "S>S ce", "align", "Q>S state", "spell_loss", "qa", "qa:1 qa") if k in last),
+                         next((k for k in last if k.startswith("answer loss")), next((k for k in last if k.endswith(", loss")), None)))
         result = metrics.get(headline) if metrics else None
         runs.append({
             "run": run, "what": what, "status": status, "step": last.get("step"), "total": total,

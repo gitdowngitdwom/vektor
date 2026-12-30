@@ -110,16 +110,31 @@ So LFM2 and the bigger Qwen, who have never met, understand each other. A search
 
 **Is it a language, or a code for one kind of question?** At first a code: on questions of other kinds only half of what English adds came through. So they practised three kinds, eight hours on the Mac mini. On questions of medical experts, which nobody has practised, SmolLM2 now answers 48% from a name and signs (before 41%, with the question in English 61%), on ordinary ones about a paragraph of Wikipedia 64% (before 49%, in English 85%).
 
-**And a whole conversation?** 600 questions that take two to four steps. Qwen has the question, SmolLM2 a folder of some 20 passages, and they talk until Qwen believes that it knows:
+**And a whole conversation?** 600 questions that take two to four steps. Qwen has the question, SmolLM2 the texts. Qwen looks once and says its whole plan in one message, with open places for the answers that are still to come: the words of the question that its state points at,
+and 40 signs per step. SmolLM2 works through it alone; at every step it reads its three best passages and takes the answer that it is surest of.
 
-| | The last answer is right | A conversation takes |
+| About a folder of some 20 passages | The last answer is right | A question takes | with the folder read before |
+| --- | --- | --- | --- |
+| **the two, words and signs** | **33%** | **1.5 s** | 1.1 s |
+| the two, the same plan in English | 31% | 2.0 s | 1.5 s |
+| the two, only the words | 25% | 1.6 s | 1.1 s |
+| Qwen alone, the whole folder in front of it, after five hours of practice | 29% | 2.0 s | **0.5 s** |
+| Qwen alone, as it was downloaded | 10% | 2.4 s | |
+
+So signs are at least as good as English now, and faster. And it matters what they say: with the signs of another question beside the same words only 11% end right.
+
+On questions that people wrote the signs are ahead. Qwen has practised asking on questions that were put together from single ones, never on these 600 of HotpotQA: words and signs 34%, English 28%, only the words 20%. Its practised English has become a jargon ("Flinders University: founded by", where the year was wanted); the signs come straight from the state in which it holds the question.
+
+But for a folder that one model can take in, talking hardly pays. (For a day this page said that it does. Qwen alone had not practised reading folders then.) It is different with more texts than one can read:
+
+| Among all 21,100 passages | The last answer is right | A question takes |
 | --- | --- | --- |
-| Qwen alone, the whole folder in front of it (it has not practised that) | 10% | 2.4 s |
-| **Qwen writes a sentence in English in every turn** | **21%** | 1.9 s |
-| **names and signs** | 17% | **1.0 s** |
-| it only points at words | 17% | 0.9 s |
+| **the two, words and signs** | **21.5%** | **1.4 s** |
+| the two, the same plan in English | 20.8% | 1.9 s |
+| the two, only the words | 18.7% | 1.4 s |
+| Qwen alone reads the 20 best that the same search finds | 9.7% | 2.3 s |
 
-So it pays to talk, English is still ahead, and signs take half the time (on a Mac mini, one conversation at a time). When SmolLM2 has to find its passages among 21,100, it is 16, 11 and 13%. And most of what goes wrong is not how it is said but what: if Qwen asked the right question in every turn, SmolLM2 would find the right passage in 80% of them instead of 58%.
+The two search again at every step, and that is what helps. Whether it takes two for that is the next question: one model could search, read and answer step by step by itself.
 
 For a morning this
 page also said that a small model knows more than it can say. That compared a pointer into its state that had practised with writing that had not; after the same practice Qwen writes nearly all that the pointer finds.

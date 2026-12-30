@@ -1,0 +1,27 @@
+{
+ "learn": {
+  "out": "runs/alone",
+  "run": "runs/converse-3",
+  "start": "runs/reader-more",
+  "first": "runs/converse",
+  "wrote": "runs/one-look/sentences.pt",
+  "more": "runs/converse-2",
+  "questions": "runs/together-three",
+  "steps": 4000,
+  "turns": 3,
+  "whole": 1,
+  "gather_steps": 4,
+  "plain": 2200,
+  "composed": 0.5,
+  "further": 0.33,
+  "many_whole": 8000,
+  "lr": 0.0002,
+  "astray": 0.35,
+  "nothing": 0.1,
+  "blur": 0.35,
+  "look": 500,
+  "watched": 200,
+  "few": 0,
+  "cpu": false
+ }
+}

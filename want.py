@@ -75,8 +75,14 @@ def spelled(k, ids):
     return torch.cat([k.float().cpu(), torch.tensor(ids, dtype=torch.float32)[:, None]], 1)
 
 
-VOCABULARIES = {"S": "HuggingFaceTB/SmolLM2-360M-Instruct", "Q": "Qwen/Qwen2.5-0.5B-Instruct"}
+VOCABULARIES = {"S": "HuggingFaceTB/SmolLM2-360M-Instruct", "Q": "Qwen/Qwen2.5-0.5B-Instruct", "R": "Qwen/Qwen2.5-1.5B-Instruct"}
 SPELLING = {}   # the two models' tables of word vectors, loaded once per device
+
+
+def chip(args):
+    """Where the models run: on a rented card, on the Mac's own, or on the processor."""
+    import torch
+    return torch.device("cpu" if args.cpu else "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
 
 
 def vocabulary(which, device):
@@ -546,7 +552,7 @@ def when_sure(p, at, sure):
 
 def learn(args, out):
     import torch
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     kept = [e for name in ("kept", "more") for f in sorted(out.glob(f"{name}-*.pt")) for e in torch.load(f)]
     asks = [(e, i) for e in kept if not e["held"] for i in range(len(e["at"]))]
     watch = [(e, i) for e in kept if e["held"] for i in range(len(e["at"]))]

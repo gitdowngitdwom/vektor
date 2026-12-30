@@ -21,7 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reply import ASK, NAME, NOTHING, SIGNS, Answerer, Signs
-from want import DEPTHS, VOCABULARIES
+from want import DEPTHS, VOCABULARIES, chip
 
 
 class Thinker:
@@ -72,7 +72,7 @@ def prepare(args, out):
     """Qwen alone, before both practise turns. The goal is what it has in mind when it is told the next question, as numbers in the directions that become signs; what it has in mind for all other questions should stay."""
     import torch
     z, rng, t0 = torch.load(Path(args.reply) / "questions.pt", weights_only=False), random.Random(5), time.time()
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     T, S, texts = Thinker(dev, args.rank, torch.load(args.thinker) if args.thinker else None), Signs(None, dev, torch.load(Path(args.start or args.reply) / "answerer.pt")["signs"]), z["texts"]
     turns, other = ([x for x in z["practice"] if ("whole" in x) == a] for a in (True, False))
     watch, turns, other = [x for x in turns if x["watched"]], [x for x in turns if not x["watched"]], [x for x in other if not x["watched"]]
@@ -233,7 +233,7 @@ def learn(args, out):
 def think(args, out):
     """The questions once more, with what the practised Qwen has in mind now."""
     import torch
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     z, T = torch.load(Path(args.reply) / "questions.pt", weights_only=False), Thinker(dev, args.rank, torch.load(out / "thinker.pt"))
     for key, some, texts in (("practice", [x for x in z["practice"] if x["watched"]], z["texts"]), ("test", z["test"], z["library"])):
         for x, m in zip(some, T.all(T.rows(some, texts))):

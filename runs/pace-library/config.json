@@ -1,0 +1,15 @@
+{
+ "out": "runs/pace-library",
+ "converse": "runs/converse-3",
+ "speaks": "runs/one-look",
+ "alone": "",
+ "sure": "runs/threads-library-names-and-signs,runs/threads-library-a-sentence,runs/threads-library-words",
+ "ways": "a sentence;words;names and signs",
+ "with_words": true,
+ "library": true,
+ "many": 30,
+ "rounds": 3,
+ "most": 5,
+ "finish": false,
+ "cpu": false
+}

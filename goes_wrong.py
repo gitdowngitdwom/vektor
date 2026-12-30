@@ -14,9 +14,9 @@ from types import SimpleNamespace
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from converse import BARE, NAMES, SENTENCE, WAYS, WORDS, Asker, Knower
+from converse import BARE, NAMES, SENTENCE, WAYS, WORDS, Asker, Knower, beside
 from reply import ASK, SHORT, SIGNS, Answerer
-from want import DEPTHS
+from want import DEPTHS, chip
 
 
 def main():
@@ -27,6 +27,7 @@ def main():
     p.add_argument("--told", default="runs/converse", help="the asker that is told the question of the turn (its signs for the search are what the knower has learned)")
     p.add_argument("--side", default="test", choices=("watched", "test"))
     p.add_argument("--every", type=int, default=3, help="every so-manieth question")
+    p.add_argument("--with-words", action="store_true", help="beside the signs stand all the words that the asker points at, not only the names")
     p.add_argument("--cpu", action="store_true")
     args = p.parse_args()
     import torch
@@ -48,7 +49,7 @@ def main():
     A = Asker(about, torch.load(Path(args.told) / "asker.pt"))
     knows, size = A.looks([(q, []) for q in due]), A.size
     del A
-    T = Thinker(torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps"), 16, torch.load(speaks / "thinker.pt"))
+    T = Thinker(chip(args), 16, torch.load(speaks / "thinker.pt"))
     mind, told = None if one else T.all([T.turn(*f) for f in front], 32), T.all([T.head + T.ask(q) for q in due], 32)
     del T
     print(f"{len(turns)} turns of {len(chains)} questions; {(time.time() - t0) / 60:.1f} minutes", flush=True)
@@ -58,6 +59,7 @@ def main():
     signs = [{**{k: v for k, v in g.items() if k != "sought"}, "mind": s["mind"], "for the answer": s["for the answer"]} for g, s in zip(mine, should)]
     cases = {"the sentence, its own": (SENTENCE, mine), "the sentence that was due": (SENTENCE, should), "the pointed words, its own": (WORDS, mine), "the words that were due": (WORDS, should), "names and signs, its own": (NAMES, mine), "its own names, the signs that were due": (NAMES, signs),
              "names and signs that were due": (NAMES, should), "signs alone, its own": (BARE, mine), "the signs that were due, alone": (BARE, signs)}
+    cases = {name: (way, beside(way, some, args.with_words)) for name, (way, some) in cases.items()}
     res = {"turns": len(turns), "later turns": int(late.sum()), "finds": {}, "answers": {}}
     K = Knower(about, torch.load(run / "knower.pt"))
     there, count, weights = kept[args.side].float(), Counted(texts), {w: np.array(r["weights"]) for w, r in json.loads((run / "results.json").read_text())["watched"]["one turn"].items()}

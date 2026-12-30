@@ -1,0 +1,18 @@
+{
+ "test": {
+  "conversations": {
+   "names and signs": {
+    "right": 0.11666666666666667,
+    "2 turns": 0.19,
+    "3 turns": 0.12,
+    "4 turns": 0.04,
+    "F1": 0.12739265364265365,
+    "as many turns as needed": 0.7033333333333334,
+    "turns": 2.7383333333333333,
+    "bytes there": 187.62166666666667,
+    "bytes back": 27.30666666666667,
+    "steps of the asker": 1.0
+   }
+  }
+ }
+}

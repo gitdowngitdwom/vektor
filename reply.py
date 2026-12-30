@@ -29,10 +29,11 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from want import VOCABULARIES
+from want import VOCABULARIES, chip
 
 NAME, SIGNS, PLACE, SHORT, ASK, ALL = WAYS = ("the name", "the name and signs", "the name and the 24 signs that find the text", "names and six English words", "the name and the question", "the question and the whole first text")
 EVERYTHING = "everything as text, there and back, and the reader answers"
+OWN = "its own question"   # (alone.py: nobody has asked it; the whole question, what is known, and the words that it points at itself)
 NOTHING, LONGEST = "nothing", 320          # what is right behind a wrong text; so many pieces of a text at most (one in a hundred is longer)
 MIND, PARTS, WIDE, KINDS = 256, 16, 4, 256 # of the reader's state: so many of its strongest directions; so many signs, of so many numbers each, and so many kinds of each sign
 
@@ -151,14 +152,14 @@ def straight(X, changes, parts, ridge=3000.0):
 
 class Answerer:
     """The model that has the text, what it has learned, and every way of asking it."""
-    through, along = (), None
+    through, along, grid = (), None, 128   # (grid: rows are filled up to a multiple of so many pieces)
 
     def __init__(self, args, z, state=None):
         import torch
         import writer
         from thinker import rounder
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        self.dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+        self.dev = chip(args)
         name = VOCABULARIES[args.who]
         self.tok, self.model = AutoTokenizer.from_pretrained(name), AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32 if args.cpu else torch.bfloat16).to(self.dev).eval()
         self.learned, self.emb, self.eos = writer.add(self.model, args.rank, self.dev, state and state["lora"]), self.model.model.embed_tokens.weight, self.tok.eos_token_id
@@ -230,11 +231,14 @@ class Answerer:
         print(f"closed form, from {len(some)} questions, what a question changes in front of the layers {self.into}: {note}", flush=True)
 
     def cut(self, t):
-        return self.enc(t)[:LONGEST]
+        """A text in pieces, or several texts in a row (three.py)."""
+        return self.enc(t)[:LONGEST] if isinstance(t, str) else [i for n, x in enumerate(t) for i in (self.enc("\n\n") if n else []) + self.enc(x)[:LONGEST]]
 
     def said(self, way, x, side):
         """What stands behind the text. Signs have no piece of their own: -1 and -2 are places for what the ears hear."""
-        name = self.tok.decode(self.enc(x["name"])[:48])
+        name = self.tok.decode(self.enc(x["beside"] if way == SIGNS and "beside" in x else x["name"])[:48])   # (beside its signs may stand more than names: all the words that the asker points at)
+        if way == OWN:
+            return self.enc(f"\nQuestion: {x['whole']}\nKnown: {'; '.join(x['known']) or 'nothing yet'}\nAbout: {self.tok.decode(self.enc(x['short'])[:96])}\nAnswer:")
         if way == ALL:
             return self.enc(f"\nKnown: {self.tok.decode(self.cut(self.first[side][x['start']]))}\nQuestion: {x['q']}\nAnswer:")
         if way == PLACE or way == SIGNS and not self.into:
@@ -271,7 +275,7 @@ class Answerer:
                 ids, b, p = ids + a + g[:-1], b + [k + 1] * (len(a) + len(g) - 1), p + list(range(n, n + len(a) + len(g) - 1))
             rows, block, place = rows + [ids], block + [b], place + [p]
         w = max(map(len, rows))
-        w += -w % 128
+        w += -w % self.grid
         fill = lambda some, v: torch.tensor([x + [v] * (w - len(x)) for x in some], device=self.dev)
         ids, b, p, some = fill(rows, self.eos), fill(block, -9), fill(place, 0), [x for x, *_ in part]
         on = torch.ones(w, w, dtype=torch.bool, device=self.dev).tril() & ((b[:, None] == 0) | (b[:, None] == b[:, :, None]))
@@ -399,7 +403,7 @@ def find(args, out):
     from thinker import rounder
     from turns import worth
     torch.set_grad_enabled(False)
-    dev, z = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps"), torch.load(out / "questions.pt", weights_only=False)
+    dev, z = chip(args), torch.load(out / "questions.pt", weights_only=False)
     SEARCH["messages"] = (str(Path(args.messages) / "model"), *SEARCH["practised"][1:])
     watch, test = [x for x in z["practice"] if x["watched"]], z["test"]
     sides = [(watch, z["texts"]), (test, z["library"])]

@@ -1,0 +1,26 @@
+{
+ "gather": {
+  "out": "runs/sure",
+  "gather": true,
+  "learn": false,
+  "run": "runs/converse-3",
+  "speaks": "runs/one-look",
+  "ways": "names and signs",
+  "with_words": true,
+  "all": false,
+  "few": 0,
+  "cpu": false
+ },
+ "learn": {
+  "out": "runs/sure",
+  "gather": false,
+  "learn": true,
+  "run": "runs/converse-3",
+  "speaks": "runs/one-look",
+  "ways": "names and signs",
+  "with_words": false,
+  "all": true,
+  "few": 0,
+  "cpu": false
+ }
+}

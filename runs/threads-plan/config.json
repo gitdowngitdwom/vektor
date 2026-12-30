@@ -1,0 +1,16 @@
+{
+ "out": "runs/threads-plan",
+ "run": "runs/converse-3",
+ "speaks": "runs/one-look",
+ "ways": "a sentence;words",
+ "modes": "plan",
+ "width": "1",
+ "passages": 3,
+ "answers": 2,
+ "most": 5,
+ "every": 1,
+ "watched": false,
+ "with_words": false,
+ "few": 0,
+ "cpu": false
+}

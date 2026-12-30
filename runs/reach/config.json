@@ -1,0 +1,8 @@
+{
+ "out": "runs/reach",
+ "run": "runs/converse-4",
+ "speaks": "runs/one-look-words",
+ "reaches": "0,1,2,3,99",
+ "every": 1,
+ "cpu": false
+}

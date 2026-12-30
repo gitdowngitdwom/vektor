@@ -3915,7 +3915,7 @@ After a third of the way little moves any more, for any of them. Then the tests.
 | the whole question, asked once | 3.3% | 8.2% | | 12 / 9 / 3 | 3.0% | 6.5% | | |
 | Qwen alone, the whole folder in front of it (`--reads`) | | 10.2% | | 10 / 14 / 6 | | | | |
 
-- **It pays to talk.** Qwen alone with all of the folder in view (2,643 pieces) is right in 10.2%; a conversation is better by +10.8 (6.8 to 14.8) points with sentences, +7.2 (3.3 to 11.0) with names and signs, +6.3 (2.7 to 10.0) with pointed words. (This Qwen is as it was downloaded, it has not practised reading whole folders. So the comparison flatters the conversation.)
+- **It pays to talk.** Qwen alone with all of the folder in view (2,643 pieces) is right in 10.2%; a conversation is better by +10.8 (6.8 to 14.8) points with sentences, +7.2 (3.3 to 11.0) with names and signs, +6.3 (2.7 to 10.0) with pointed words. (This Qwen is as it was downloaded, it has not practised reading whole folders. So the comparison flatters the conversation.) (30 December: that Qwen had not practised to read folders. After five hours of practice it gets 29.2%, `solo.py` below; so this sentence came too early.)
 - **English is still ahead over a whole conversation:** names and signs against sentences -3.7 (-7.2 to -0.3), against the pointed words +0.8 (-2.5 to 4.0). In the library names and signs are -5.0 (-8.2 to -2.0) against sentences.
 - **In a single turn the signs have caught up.** With the right passage in front of SmolLM2 they are level with the sentence (+1.0 (-1.2 to 3.1)) and ahead of the pointed words (+5.7 (3.6 to 7.7)). The practice of turns has done that: before it was 37.4%.
 
@@ -3951,6 +3951,172 @@ If Qwen asked the right question, SmolLM2 would find the passage in 80.0% instea
 - **A conversation in signs takes about half the time of one in English:** 1.03 against 1.86 s, 0.81 against 1.63 s. All of the difference is Qwen's: writing takes it 1.03 s per conversation (35 pieces, one after the other), looking 0.30 s. Pointed words are as quick.
 - **The second look can go.** One Qwen points at names and makes the signs for the search, the other, from `together.py`, those for the answer. A straight map from the first one's state to the numbers of the second, learned from 3,000 practice turns, does nearly the same: 51.3% instead of 53.9% right on 193 watched turns (-2.6 (-7.8 to 2.6)). Without the second look it would be 0.86 s, still in mind 0.65 s: 2.2 and 2.5 times as fast as English.
 - **Alone it is slower and worse:** 2.4 s for 2,690 pieces, and 10.2% right.
+
+**Practising to ask, and everything from one look (`chains.py`, `converse.py --ask --teach`; runs/converse-2, runs/goes-wrong-2).** If most of what goes wrong is what Qwen asks, it should practise that. Only 336 of its 16,105 practice questions had four steps, in the test it is every third. So there are more now: 6,835 questions of three steps and 1,079 of four, put together from steps that are known (the answer of one is what the next one is about; none of them asks what the test asks), and 11,169 of two steps from 2WikiMultihopQA. 144,734 turns, 4,522 steps, two hours, four times the room in its addition. And it learns to say everything from one and the same look: the names, the 24 signs for the search and the 16 for the answer; the goal for both kinds of signs is what Qwen has in mind when it is told the question of the turn.
+
+| | before | after |
+| --- | ---: | ---: |
+| watched turns: exactly the right names / words | 42.2% / 19.6% | 51.1% / 29.8% |
+| its signs tell of those that were due (answer / search) | 39.1% / 56.0% | 49.7% / 61.1% |
+| loss of the sentence | 0.807 | 0.819 |
+| test (599 turns), finds the right passage first: sentence | 57.6% | 58.9%, +1.3 (-1.5 to 4.2) |
+| names and signs | 56.4% | 60.6%, +4.2 (1.3 to 7.0) |
+| answers right from the right passage: sentence | 40.4% | 44.4%, +4.0 (0.8 to 7.3) |
+| names and signs (before: a second look for them) | 42.6% | 42.1%, -0.5 (-3.8 to 2.8) |
+| **whole conversations about a folder (600):** sentence | 21.0% | 22.0%, +1.0 (-2.0 to 4.0) |
+| pointed words | 16.5% | 18.7%, +2.2 (-0.7 to 5.0) |
+| names and signs | 17.3% | 15.3%, -2.0 (-5.0 to 1.0) |
+
+- **Single turns get better, whole conversations do not.** Nothing in the last three lines is more than chance.
+- **One look instead of two costs little in a single turn,** but imitation is not the same as practice together: names and signs are now behind the sentence by 6.7 (3.3 to 10.2) points over a whole conversation.
+- **Where a conversation leaves the right path first** (sentences, all 600): in 40% with a wrong answer from a right passage, in 17% with a wrong passage, in 17% there is nothing to say, in 9% it gets the same passage again; in 14% every step is right. A wrong answer from a right passage is mostly a wrong question. Where Qwen's sentence was word for word the one that was due (247 different ones), SmolLM2 answered 85% right. But most sentences are not: "What is the population of Tammy Leitner at birth?" instead of "What was Tammy Leitner's city of birth?", "Andy Roddick: country of citizenship" instead of "What city is Andy Roddick from?".
+
+**Both practise conversations together, and Qwen learns to say a whole plan (`onelook.py`; runs/one-look).** So far the signs of a turn came from imitation. Now the two practise together: what was wrong with SmolLM2's answer goes back through SmolLM2 and through the signs into Qwen. 67,719 turns and 5,000 whole questions, 4,000 steps, five hours on the Mac. The pointed words and the question in English get the same practice behind the same passages. In half of the later turns Qwen does not know the answers before it, only that there will be some ("#1", "#2"); SmolLM2, who has them, puts them into the names. So Qwen can say everything in the beginning, and the conversation needs no turns any more. In words such a plan is known from ReWOO (https://arxiv.org/abs/2305.18323) and LLMCompiler (https://arxiv.org/abs/2312.04511).
+
+200 watched turns behind the right passage; right: every piece of the answer is the likeliest one. In brackets: said in a plan.
+
+| | before | 500 steps | 1,000 | 2,000 | 3,000 | 4,000 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| names and signs | 43.5% (28.0) | 48.5% (46.5) | 49.0% (50.0) | 49.0% (47.5) | 49.0% (46.5) | 48.5% (49.0) |
+| names and pointed words | 44.0% (34.0) | 44.0% (47.5) | 44.0% (47.0) | 45.0% (45.5) | 44.0% (45.0) | 46.5% (48.5) |
+| the name and the question that was due | 62.5% (61.5) | 62.0% (62.0) | 62.5% (61.5) | 61.5% (59.5) | 60.0% (60.0) | 62.5% (61.0) |
+| Qwen points at exactly the right names | 51.5% (30.0) | 51.5% (50.5) | 52.0% (53.0) | 52.0% (54.0) | 53.5% (54.5) | 54.0% (54.5) |
+| at exactly the right words | 31.0% (19.0) | 31.0% (27.5) | 33.0% (33.5) | 31.0% (27.5) | 31.0% (32.0) | 31.0% (32.5) |
+
+- **In a plan a turn is now as good as with the answers in sight.** Before the practice Qwen had never seen a "#1".
+- **All of it came in the first 500 to 1,000 steps.** After that only the practice questions got better (loss of names and signs 0.34 after 500 steps, 0.19 after 4,000); on the watched ones nothing moves beyond chance. What is missing is different questions or a larger Qwen, not more steps.
+- **No gain of signs over pointed words** in single turns: 48.5% and 46.5%, on 200 turns that is the same.
+- The third line is no rival that exists. It has the question that was due, not the one that Qwen would have written.
+- The first attempt ended at step 1,122. One step had not fitted into memory, one variable kept all that this step had computed, and so every step after it failed as well. A step is a function of its own now, `--go-on` starts from the last look, and in the 3,000 steps after that none was left out.
+
+**The whole plan in one message (`converse.py --at-once`; runs/converse-3, runs/goes-wrong-3).** 600 new questions of two to four steps, each with a folder of some 20 passages. Turn by turn: Qwen hears every answer and asks on. At once: it looks one single time at all the turns that there could be, side by side, and everything goes out in one message; SmolLM2 works through it alone and puts its own answers into their places.
+
+| right in the end (questions of 2 / 3 / 4 steps) | before the practice | turn by turn | at once |
+| --- | ---: | ---: | ---: |
+| a sentence | 21.0% | 25.2% (36.5 / 26.5 / 12.5) | 24.2% (38.0 / 25.5 / 9.0) |
+| pointed words | 16.5% | 16.0% (27.0 / 17.0 / 4.0) | 18.7% (30.5 / 18.0 / 7.5) |
+| names and signs | 17.3% | 18.8% (26.0 / 15.0 / 15.5) | 18.8% (29.5 / 16.0 / 11.0) |
+| the same names, the signs of another question | | | 2.2% |
+| the same names, signs that say nothing (the average of all) | | | 3.2% |
+
+- **The plan costs nothing.** At once against turn by turn: names and signs +0.0 (-3.0 to 3.0), sentence -1.0 (-3.8 to 2.0), words +2.7 (0.3 to 5.0). It has as many turns as needed in 70% of the questions; turn by turn that is 37 to 45%, Qwen often asks on for too long. Its sentences took it 36.4 steps of writing in a conversation and take 12.3 now (they are written side by side, the longest one counts); names and signs take one look instead of 3.5.
+- **The signs carry the message.** With the signs of another question behind the same names 16.7 points are gone (13.5 to 19.8), with signs that say nothing 15.7 (12.7 to 18.7). Many methods of this kind fail exactly here: in LatentCommBench (https://arxiv.org/abs/2612.03355) the messages of most of them can be exchanged or set to zero, and hardly anything changes.
+- **English is still ahead,** by 6.3 points turn by turn (2.8 to 10.0) and by 5.3 with a plan (1.7 to 9.0). It gained from the same practice, too: +4.2 (1.0 to 7.3) against before.
+- **In single turns the two are level:** 45.9% and 45.4% right from the right passage (599 turns), 40.9% each with the search before it (1,800 turns). Over whole conversations the sentence wins with its first turns (62.3% right against 58.0%); in the later ones names and signs are ahead. And a look at what was sent shows a mistake of ours: only *names* stood beside the signs, words that are rare. So the relation got lost ("Bernard Braden" where "Bernard Braden: child" was due, and SmolLM2 named his wife), or the second detail ("crash Luke Bryan" where "home alone tonight" was meant).
+
+**All the words beside the signs (`--with-words`; runs/converse-3, runs/one-look-words, runs/converse-4).** The words that Qwen points at come from the same look as the names. Beside the signs they cost some bytes (189 instead of 147 for a plan) and no time. The same pair, the same 600 questions, the whole plan at once; and the pair after 1,000 further steps in which words and signs stood together:
+
+| right in the end (2 / 3 / 4 steps) | the pair as it is | after 1,000 steps with both |
+| --- | ---: | ---: |
+| **words and signs** | **24.8%** (37.0 / 24.0 / 13.5) | 25.0% (37.5 / 22.5 / 15.0) |
+| names and signs | 18.8% (29.5 / 16.0 / 11.0) | |
+| pointed words | 18.7% (30.5 / 18.0 / 7.5) | 18.7% (29.0 / 18.0 / 9.0) |
+| a sentence | 24.2% (38.0 / 25.5 / 9.0) | 21.3% (35.5 / 21.5 / 7.0) |
+| the same words, the signs of another question | (below: 11.3% with the surest answers) | 5.0% |
+| the same words, signs that say nothing | (below: 17.2% with the surest answers) | 11.7% |
+| words and signs, turn by turn | 25.5% (37.5 / 23.5 / 15.5) | 23.5% (35.0 / 22.0 / 13.5) |
+
+- **Together they do more than each of them:** +6.0 points (2.8 to 9.3) over names and signs, +6.2 (3.0 to 9.3) over the words alone.
+- **Whole conversations are now level with English:** +0.7 (-2.7 to 4.0) with the whole plan at once, +0.3 (-3.2 to 3.8) turn by turn.
+- **It took no practice.** After a thousand steps with both it is +0.2 (-2.3 to 2.7), and English has lost 2.8 points (0.2 to 5.5). On the watched turns the gain is there before the first step, too: 52.0% instead of 48.5%, in a plan 54.5% instead of 49.0%; after the thousand steps 54.5% and 54.0%. So the pair stays as it is.
+- **SmolLM2 believes the signs.** With the signs of another question it is much worse than with the words alone.
+- In single turns (1,800, after the thousand steps) words and signs are ahead of the sentence: 43.4% right against 40.9% (+2.4, 0.4 to 4.5), 2.7 points behind in first turns, 5.0 ahead in later ones.
+- **Pointing at more words does not help (`reach.py`; runs/reach).** So far a word goes along when Qwen points at it more than not. With all words that it gives more than 27% it is -1.3 points (-3.3 to 0.7) for words and signs and +1.3 (-0.9 to 3.5) for words alone (540 watched turns, the right passage at hand).
+
+**A plan by the stopwatch (`pace.py --plan --with-words`; runs/pace-one-look).** The same as before: 30 conversations about a folder, one at a time on this Mac, nothing else running, everything gone through once before it counts. SmolLM2 reads its passages anew for every answer, or it still has them in mind (it reads a folder once in 1.3 seconds).
+
+| seconds for one conversation | read anew | of these Qwen | still in mind | right (600 questions) |
+| --- | ---: | ---: | ---: | ---: |
+| a sentence, turn by turn | 2.05 | 1.17 | 1.81 | 25.2% |
+| a sentence, the whole plan at once | 1.31 | 0.67 | 1.14 | 24.2% |
+| **words and signs, the whole plan at once** | **0.75** | 0.11 | **0.61** | **24.8%** |
+| words, the whole plan at once | 0.72 | 0.11 | 0.57 | 18.7% |
+| words and signs, turn by turn | 1.09 | 0.14 | 0.84 | 25.5% |
+| Qwen alone, as it was downloaded, reads the folder | 2.39 | | | 10.2% |
+
+- **As good as English in 57% of the time.** Against a plan in English words and signs are 1.74 times as fast (1.61 to 1.89), against English turn by turn 2.72 times (2.39 to 3.09).
+- The signs cost nothing over the words alone (0.96 times as fast, 0.89 to 1.03).
+- What is left is SmolLM2's: 0.56 of the 0.75 seconds it reads and answers. Qwen's part has shrunk from 1.17 to 0.11 seconds.
+- The bare loop said the same last answer as in the test in all 30 questions.
+
+**The answer that it is surest of (`threads.py --modes plan --width 1`, `pace_sure.py`; runs/threads-signs, runs/threads-plan, runs/pace-sure).** Where do plans break? In 266 of the 600 SmolLM2 has nothing to say at one of the steps, and of those only 14 end right all the same. It falls silent in 16% of the steps after a right answer and in 42% of those after a wrong one. So far it takes the first of its three best passages that has something to say. Now it answers from all three at once, from each with its two likeliest beginnings, and takes the answer that it is surest of. How sure it is follows from six numbers: how well the passage fits, how clearly there is something to say, how likely the first piece of the answer is and all of it, and whether it only repeats what is known already (a logistic regression, learned from 540 watched steps, for every way of asking its own). Nothing practises for that, and Qwen is not asked again.
+
+| whole plans, 600 questions (2 / 3 / 4 steps) | the first answer | the surest answer | seconds: first / surest | still in mind |
+| --- | ---: | ---: | ---: | ---: |
+| **words and signs** | 24.8% (37.0 / 24.0 / 13.5) | **32.8%** (45.5 / 30.5 / 22.5) | 0.75 / **1.53** | 0.61 / 1.06 |
+| a sentence | 24.2% (38.0 / 25.5 / 9.0) | 30.7% (40.5 / 34.0 / 17.5) | 1.31 / 2.01 | 1.14 / 1.51 |
+| words | 18.7% (30.5 / 18.0 / 7.5) | 24.7% (34.5 / 26.5 / 13.0) | 0.72 / 1.58 | 0.57 / 1.08 |
+| the same words, the signs of another question | | 11.3% (15.5 / 12.0 / 6.5) | | |
+| the same words, signs that say nothing (the average of all) | | 17.2% (21.0 / 18.5 / 12.0) | | |
+| for comparison: a sentence, turn by turn | 25.2% (36.5 / 26.5 / 12.5) | | 2.05 | 1.81 |
+
+- **Six to eight points more without any practice:** +8.0 (5.3 to 10.7) for words and signs, +6.5 (3.7 to 9.5) for sentences, +6.0 (3.3 to 8.7) for words. Words and signs stay ahead of words alone: +8.2 (4.7 to 11.7).
+- **It matters what the signs say.** With the signs of another question's plan beside the same words 21.5 points are gone (17.7 to 25.3), and it is 13.3 points worse than with the words alone (9.7 to 17.0): SmolLM2 believes the signs more than the words. With signs that say nothing, the average of all, 15.7 points are gone (12.0 to 19.5).
+- **Words and signs are still level with English, or a little ahead:** +2.2 (-1.8 to 6.0), and 1.31 times as fast (1.25 to 1.38; with the folder still in mind 1.43, 1.34 to 1.52). Against English turn by turn, the best that we had before, they are 7.7 points ahead (3.7 to 11.7) in three quarters of the time.
+- It costs time, and SmolLM2's alone: 1.31 of the 1.53 seconds. The two languages differ in Qwen's part, 0.13 against 0.55 seconds; the longer the other one thinks, the less that is worth.
+- **The two do not fail on the same questions.** One of them is right in 43.8%. Taking the plan with more weight at the end brings 34.7%, +1.8 over words and signs alone (-0.5 to 4.2): how sure SmolLM2 is does not say enough about which of two plans is the right one.
+- In single steps the right answer is among its offers in 65%, and the surest one is right in 52% (540 watched steps; the first one in 47%). So there is more to be had from knowing better which one is right.
+- **Its own state knows it, too (`sure.py`; runs/sure).** Does SmolLM2 feel whether its answer is right, as larger models do (Kadavath et al., https://arxiv.org/abs/2207.05221; Azaria and Mitchell, https://arxiv.org/abs/2304.13734)? To learn from there are 1,693 single steps of MuSiQue's dev questions that are neither practised nor in the test and that need no passage of the test. One straight direction in its state behind the answer (layer 24) puts a right answer above a wrong one in 87.6% of these, the six numbers in 85.4%, both together in 89.8% (every fifth judged by the other four). On the watched steps the surest answer is then right in 53.0% instead of 51.9%. That is little; it is not in the results above.
+
+**What would help it to choose better? Three quick tries (30 December).** In single steps the right answer is among SmolLM2's six offers in 65%, and the one that it takes is right in 52%.
+
+- *More passages.* If it answers from all 20 passages of a folder at every step, and not from the best three, the right answer is among its offers in 73.0% of the 540 watched steps. The surest one is right in 51.9%, exactly as before (`threads.py --passages 20`). So many readers side by side, each with its own part of the shelf, would not help either, as long as nobody knows better which of them is right.
+- *All three in one view (`threads.py --together`; runs/threads-together-names-and-signs).* The three passages stand in one row, the best first, and it answers once. It has never practised that. 28.3% of the 600 whole plans end right (37.5 / 25.0 / 22.5): 4.5 points less than with one passage at a time (1.0 to 8.0), 3.5 more than with the first answer (0.0 to 7.0), and with a third of the answers to write. It could learn to compare (`three.py`).
+- *Qwen has a say.* It has the question. When each offer stands in front of it as the newest answer, does its state know whether that fits? A straight direction, learned from the 1,693 steps of `sure.py`, puts a right offer above a wrong one in 73.3% (the six numbers 85.4%, both together 87.7%). Then the surest offer is right 1.9 points more often (0.9 to 2.8), and with SmolLM2's own state as well 3.0 points (1.8 to 4.2; both over 2,233 steps, on the 540 watched ones alone +1.7 and +1.1). It would cost one more look per step.
+
+**The toughest rival: one model that has everything in front of it (`solo.py`; runs/solo).** Qwen alone, with the whole folder in view and as it was downloaded, gets 10.2% of the 600 questions right. That was no fair rival, our two have practised for days. So now it practises on the same chains of questions: 6,000 of them, 1,500 steps, five hours, its folder in chance order; it writes the answers of all steps, one after the other, and the last one counts ("Antonio Vivaldi; Venice; Rialto Bridge"). A folder in practice has the passages that are needed and 2 to 18 others. On 60 watched questions it is right in 18 to 25% from step 250 on, while its loss still falls from 0.66 to 0.21: more of the same practice would not help.
+
+| 600 questions about a folder | right (2 / 3 / 4 steps) | seconds, read anew | still in mind |
+| --- | ---: | ---: | ---: |
+| Qwen alone, as it was downloaded | 10.2% (10.5 / 14.0 / 6.0) | 2.39 | |
+| **Qwen alone, after its practice** | **29.2%** (34.5 / 25.5 / 27.5) | 1.96 | **0.46** |
+| the two, words and signs, a plan, the first answer | 24.8% (37.0 / 24.0 / 13.5) | 0.75 | 0.61 |
+| **the two, words and signs, a plan, the surest answer** | **32.8%** (45.5 / 30.5 / 22.5) | 1.53 | 1.06 |
+| the two, a plan in English, the surest answer | 30.7% (40.5 / 34.0 / 17.5) | 2.01 | 1.51 |
+
+- **It is a real rival.** With the first answers our two are behind it: -4.3 points (-8.5 to 0.0). With the surest ones they are ahead by 3.7, and that can still be chance (-0.7 to 8.0).
+- **They are good at different things.** With two steps the two are ahead by 11.0 points (4.0 to 18.0), with four steps it is (-5.0, -12.5 to 2.5). Every step of a plan can break, and everything after it is lost; whoever has all texts in view at the same time can also see from the end what must have come before. One of both is right in 46.0% of the questions.
+- **For many questions about the same few texts one model is the better choice.** Once Qwen has read a folder and keeps it in mind, a question takes it 0.46 seconds: 29 pieces to read, 11 to write. The two need 1.06 seconds with everything in mind (0.61 for the first answer). Only with a folder that is new for every question are they faster, 1.53 against 1.96 seconds.
+- So the two have to earn their keep where one model cannot have everything in view: when there are more texts than it can read, or when the one who asks may not see them. The next test is about the first of these.
+
+**More texts than one model can read (`threads.py --library`, `solo.py --library`; runs/threads-library-names-and-signs, runs/threads-library-a-sentence, runs/threads-library-words, runs/solo/results-library.json).** The same 600 questions and the same models, and nothing practised for it. But there is no folder: all 21,100 passages of the test stand together. The two search all of them at every step, and SmolLM2 takes the answer that it is surest of (how sure it is was learned anew, from the watched questions and their 8,000 passages). Qwen alone cannot read them all. It gets the 20 best that the same search finds with the whole question, the practised places and the counted words together.
+
+| 600 questions, 21,100 passages | right (2 / 3 / 4 steps) | seconds, read anew |
+| --- | ---: | ---: |
+| **the two, words and signs** | **21.5%** (35.5 / 21.5 / 7.5) | **1.44** |
+| the two, a plan in English | 20.8% (33.5 / 23.5 / 5.5) | 1.86 |
+| the two, words | 18.7% (32.0 / 19.0 / 5.0) | 1.35 |
+| Qwen alone, after its practice, the 20 best passages | 9.7% (16.0 / 10.0 / 3.0) | 2.33 |
+
+- **Here the two are right more than twice as often:** +11.8 points for words and signs (8.3 to 15.3), +11.2 for English (7.7 to 14.7), +9.0 for words (5.5 to 12.5), with two steps as with three; with four all are weak.
+- **It is what the search can find with the whole question.** All that is needed is among the 20 best for 19.7% of the questions (46.5 / 12.0 / 0.5), the passage with the last answer for 44.2%; among 40 it would be 25.7%. With the counted words alone it is 14.5%, with the practised places alone 8.0%. Who wants to know in which year the husband of a queen died has to know first who he was.
+- From the folder to the library the two lose a third (32.8 to 21.5%), Qwen alone two thirds (29.2 to 9.7%).
+- **By the stopwatch** (`pace_sure.py --library`, `solo.py --pace --library 20`; runs/pace-library, runs/solo/pace-library.json; 30 questions, one at a time) words and signs are 1.29 times as fast as the plan in English (1.20 to 1.40). To go through all 21,100 passages takes 0.1 seconds for a whole plan. Qwen alone has 3,009 pieces to read. (SmolLM2 no longer finishes an answer that cannot win any more, so these times are a little shorter than those about a folder.)
+- **Words and signs are level with English,** +0.7 (-2.5 to 3.8), and 2.8 points ahead of words alone (-0.2 to 5.8). Before, turn by turn, with the first answers and without the joint practice, it had been 15.5% in English, 12.7% with words and 10.5% with names and signs.
+- **What this does not show: that it takes two.** Searching at every step may be all that helps, and one model could do that by itself. That is the next rival (`alone.py`).
+
+**Questions of another origin (`other_talks.py`, `threads.py --run runs/converse-other`; runs/threads-other-names-and-signs, runs/threads-other-a-sentence, runs/threads-other-words).** MuSiQue's questions were put together from single ones, and Qwen has practised asking on 16,105 of them. HotpotQA's (https://arxiv.org/abs/1809.09600) were written by people who had two paragraphs of Wikipedia in front of them. Qwen has never practised asking on them; SmolLM2 has practised answering single questions of the training set, in every way of being asked alike. 600 questions of its dev set that truly take two steps, each with its ten passages, whole plans, the surest answers (how sure it is comes from MuSiQue's watched questions):
+
+| 600 questions of HotpotQA | right | first answer from one of the two texts | has read the text with the answer |
+| --- | ---: | ---: | ---: |
+| **words and signs** | **34.0%** | 73.7% | 76.8% |
+| a sentence | 27.7% | 72.2% | 75.7% |
+| words | 19.5% | 74.5% | 70.7% |
+
+- **Here the signs are ahead of English:** +6.3 points (2.3 to 10.3), and +14.5 (11.0 to 18.0) over the words alone. With MuSiQue's 600 questions together it is +4.2 (1.4 to 7.1) against English.
+- **They find equally well; what differs is what they want from the text.** Qwen's practised English has become a jargon: 63% of its messages here are a name and a relation as Wikidata has it ("located in the administrative territorial entity" 65 times, "performer" 48, "cast member" 44), because MuSiQue's single questions are full of them. "Kristine Moore Gebbie is a professor at a university founded in what year?" became "Flinders University: founded by" and brought "Matthew Flinders"; "Flinders University" and the signs brought "1966". "A Therapy was written and directed by what French-Polish film director?" became "Roman Polanski: place of birth"; "Roman Polanski" and the signs brought his full name, which is what had been asked for.
+- A sentence has to settle for something. The words are the question's own, and the signs come from Qwen's state, which holds the whole question.
+- One of both is right in 43.7% of the questions.
+
+**Is anything forgotten? (`reply.py --test`, `elsewhere.py`; runs/one-look, runs/elsewhere-one-look)** The two have practised conversations for 4,000 steps since they were last asked single questions. The same questions again, with the right text at hand; in brackets before (runs/together-three, runs/elsewhere-three):
+
+| right answers | the name | the name and signs | six words | the question in English | the signs of another question |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| two steps of HotpotQA, 300 | 21.0% (20.3) | 59.3% (61.3) | 32.0% (34.0) | 64.3% (64.3) | |
+| one step of SQuAD, 300 | 27.0% (30.0) | 63.0% (64.3) | 34.3% (40.0) | 81.3% (84.7) | 15.3% (19.3) |
+| medical experts (BioASQ), 215 | 17.7% (21.4) | 46.5% (47.9) | 18.1% (21.9) | 59.5% (60.9) | 14.0% (16.7) |
+
+One to three points everywhere, for all ways alike. (The signs of single questions still come from the other Qwen, that of runs/together-three.)
 
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:

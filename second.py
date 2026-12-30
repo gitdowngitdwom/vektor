@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from glance import best, excerpts, sentences, spots, widen
 from own import Whole, angles, batch, layers
 from real import NOTHING, grade, pieces
-from want import DEPTHS, FRAME, MIND, VOCABULARIES, WIDE, Want, roomy, spelled, states
+from want import DEPTHS, FRAME, MIND, VOCABULARIES, WIDE, Want, roomy, spelled, states, chip
 
 LONGEST = 384   # pieces of a text
 SHARE = 0.2     # of a text's places come back, if nothing else is said
@@ -340,7 +340,7 @@ def learn(args, out, turn=2):
     """turn 1: from the question alone to the place that names what to look for next; turn 2: from the question behind that to the answer."""
     import torch
     import torch.nn.functional as F
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     kept, items, rng = torch.load(out / "texts.pt"), torch.load(out / ("questions.pt" if turn == 1 else "questions-second.pt")), random.Random(0)
     aim, goals = ("start", "via") if turn == 1 else ("end", "at")   # in which of its texts, and at which places
     items = [x for x in items if turn == 1 or x.get("kind", 2) == 2]

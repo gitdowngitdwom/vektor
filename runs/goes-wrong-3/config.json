@@ -1,0 +1,9 @@
+{
+ "out": "runs/goes-wrong-3",
+ "run": "runs/converse-3",
+ "speaks": "runs/one-look",
+ "told": "runs/converse",
+ "side": "test",
+ "every": 3,
+ "cpu": false
+}

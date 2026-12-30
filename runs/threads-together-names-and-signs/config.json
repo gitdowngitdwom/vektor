@@ -1,0 +1,22 @@
+{
+ "out": "runs/threads-together-names-and-signs",
+ "run": "runs/converse-3",
+ "speaks": "runs/one-look",
+ "alone": "",
+ "ways": "names and signs",
+ "modes": "plan",
+ "width": "1",
+ "passages": 3,
+ "answers": 2,
+ "together": true,
+ "most": 5,
+ "every": 1,
+ "library": false,
+ "watched": false,
+ "with_words": true,
+ "sure": "",
+ "feels": "",
+ "signs": "own",
+ "few": 0,
+ "cpu": true
+}

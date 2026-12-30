@@ -1,0 +1,352 @@
+{
+ "names and signs": {
+  "the six numbers": {
+   "right above wrong, aside": 0.8544563196672633,
+   "right above wrong, watched": 0.807032668215537,
+   "the surest is right, aside": 0.6113408151210868,
+   "the surest is right, watched": 0.5185185185185185
+  },
+  "behind layer 12, end, ridge 0.3": {
+   "right above wrong, aside": 0.7734279387374009,
+   "right above wrong, watched": 0.5914732446343596,
+   "the surest is right, aside": 0.4654459539279386,
+   "the surest is right, watched": 0.2796296296296296
+  },
+  "    with the six": {
+   "right above wrong, aside": 0.872973370970853,
+   "right above wrong, watched": 0.817978350677195,
+   "the surest is right, aside": 0.622563496751329,
+   "the surest is right, watched": 0.5185185185185185
+  },
+  "behind layer 12, end, ridge 1.0": {
+   "right above wrong, aside": 0.7624591321108745,
+   "right above wrong, watched": 0.5946511680026296,
+   "the surest is right, aside": 0.45304193738924986,
+   "the surest is right, watched": 0.2833333333333333
+  },
+  "behind layer 12, end, ridge 3.0": {
+   "right above wrong, aside": 0.7425194046856085,
+   "right above wrong, watched": 0.5959480356489194,
+   "the surest is right, aside": 0.42941523922031893,
+   "the surest is right, watched": 0.3
+  },
+  "behind layer 12, end - first, ridge 0.3": {
+   "right above wrong, aside": 0.7989896496820791,
+   "right above wrong, watched": 0.6267322072896512,
+   "the surest is right, aside": 0.505611340815121,
+   "the surest is right, watched": 0.3425925925925926
+  },
+  "behind layer 12, end - first, ridge 1.0": {
+   "right above wrong, aside": 0.7861832139704057,
+   "right above wrong, watched": 0.6307632544206303,
+   "the surest is right, aside": 0.4861193148257531,
+   "the surest is right, watched": 0.35
+  },
+  "behind layer 12, end - first, ridge 3.0": {
+   "right above wrong, aside": 0.7619309347365132,
+   "right above wrong, watched": 0.6250334301999836,
+   "the surest is right, aside": 0.46603662138216184,
+   "the surest is right, watched": 0.337037037037037
+  },
+  "behind layer 12, both, ridge 0.3": {
+   "right above wrong, aside": 0.8278955966729096,
+   "right above wrong, watched": 0.6927843061085753,
+   "the surest is right, aside": 0.535735380980508,
+   "the surest is right, watched": 0.3888888888888889
+  },
+  "behind layer 12, both, ridge 1.0": {
+   "right above wrong, aside": 0.8223923884269466,
+   "right above wrong, watched": 0.7046682753004982,
+   "the surest is right, aside": 0.5457767277023036,
+   "the surest is right, watched": 0.40185185185185185
+  },
+  "behind layer 12, both, ridge 3.0": {
+   "right above wrong, aside": 0.8080085507135158,
+   "right above wrong, watched": 0.7071843180612725,
+   "the surest is right, aside": 0.5363260484347312,
+   "the surest is right, watched": 0.3907407407407407
+  },
+  "behind layer 16, end, ridge 0.3": {
+   "right above wrong, aside": 0.8231820573287731,
+   "right above wrong, watched": 0.7163639895115083,
+   "the surest is right, aside": 0.544595392793857,
+   "the surest is right, watched": 0.40925925925925927
+  },
+  "behind layer 16, end, ridge 1.0": {
+   "right above wrong, aside": 0.8140233637461638,
+   "right above wrong, watched": 0.7235550309649562,
+   "the surest is right, aside": 0.5369167158889545,
+   "the surest is right, watched": 0.40185185185185185
+  },
+  "behind layer 16, end, ridge 3.0": {
+   "right above wrong, aside": 0.7943650189535746,
+   "right above wrong, watched": 0.7222865509745183,
+   "the surest is right, aside": 0.5203780271707029,
+   "the surest is right, watched": 0.40370370370370373
+  },
+  "behind layer 16, end - first, ridge 0.3": {
+   "right above wrong, aside": 0.8309941241498892,
+   "right above wrong, watched": 0.7394610827649577,
+   "the surest is right, aside": 0.5546367395156527,
+   "the surest is right, watched": 0.42592592592592593
+  },
+  "behind layer 16, end - first, ridge 1.0": {
+   "right above wrong, aside": 0.823151499313136,
+   "right above wrong, watched": 0.7425911953444244,
+   "the surest is right, aside": 0.5522740696987596,
+   "the surest is right, watched": 0.42592592592592593
+  },
+  "behind layer 16, end - first, ridge 3.0": {
+   "right above wrong, aside": 0.8056233662350519,
+   "right above wrong, watched": 0.7369211346097818,
+   "the surest is right, aside": 0.5345540460720615,
+   "the surest is right, watched": 0.4203703703703704
+  },
+  "behind layer 16, both, ridge 0.3": {
+   "right above wrong, aside": 0.841898772770734,
+   "right above wrong, watched": 0.7524730877552087,
+   "the surest is right, aside": 0.583579444772593,
+   "the surest is right, watched": 0.43148148148148147
+  },
+  "behind layer 16, both, ridge 1.0": {
+   "right above wrong, aside": 0.8380725220525861,
+   "right above wrong, watched": 0.7688692001404442,
+   "the surest is right, aside": 0.5794447725930302,
+   "the surest is right, watched": 0.45925925925925926
+  },
+  "behind layer 16, both, ridge 3.0": {
+   "right above wrong, aside": 0.8257216911441903,
+   "right above wrong, watched": 0.7729794338903788,
+   "the surest is right, aside": 0.5717660956881275,
+   "the surest is right, watched": 0.45925925925925926
+  },
+  "behind layer 20, end, ridge 0.3": {
+   "right above wrong, aside": 0.8511416737358004,
+   "right above wrong, watched": 0.7823862065874303,
+   "the surest is right, aside": 0.5912581216774956,
+   "the surest is right, watched": 0.4888888888888889
+  },
+  "behind layer 20, end, ridge 1.0": {
+   "right above wrong, aside": 0.8457064950993101,
+   "right above wrong, watched": 0.7825819320040938,
+   "the surest is right, aside": 0.5924394565859421,
+   "the surest is right, watched": 0.48703703703703705
+  },
+  "behind layer 20, end, ridge 3.0": {
+   "right above wrong, aside": 0.8333907851681625,
+   "right above wrong, watched": 0.7750382859832214,
+   "the surest is right, aside": 0.5759007678676905,
+   "the surest is right, watched": 0.48333333333333334
+  },
+  "behind layer 20, end - first, ridge 0.3": {
+   "right above wrong, aside": 0.85335913480717,
+   "right above wrong, watched": 0.7885508101687572,
+   "the surest is right, aside": 0.5971647962197283,
+   "the surest is right, watched": 0.4777777777777778
+  },
+  "behind layer 20, end - first, ridge 1.0": {
+   "right above wrong, aside": 0.8495556988970768,
+   "right above wrong, watched": 0.7906514967018026,
+   "the surest is right, aside": 0.600708800945068,
+   "the surest is right, watched": 0.4759259259259259
+  },
+  "behind layer 20, end - first, ridge 3.0": {
+   "right above wrong, aside": 0.8391455093889849,
+   "right above wrong, watched": 0.7865098871217158,
+   "the surest is right, aside": 0.5823981098641465,
+   "the surest is right, watched": 0.48333333333333334
+  },
+  "behind layer 20, both, ridge 0.3": {
+   "right above wrong, aside": 0.8610222831538914,
+   "right above wrong, watched": 0.7871224628532583,
+   "the surest is right, aside": 0.61193148257531,
+   "the surest is right, watched": 0.48518518518518516
+  },
+  "behind layer 20, both, ridge 1.0": {
+   "right above wrong, aside": 0.8579844568934942,
+   "right above wrong, watched": 0.7980756157506668,
+   "the surest is right, aside": 0.6131128174837567,
+   "the surest is right, watched": 0.4962962962962963
+  },
+  "behind layer 20, both, ridge 3.0": {
+   "right above wrong, aside": 0.8475980500944049,
+   "right above wrong, watched": 0.7986672742621077,
+   "the surest is right, aside": 0.6001181334908446,
+   "the surest is right, watched": 0.5074074074074074
+  },
+  "behind layer 24, end, ridge 0.3": {
+   "right above wrong, aside": 0.8656720793070383,
+   "right above wrong, watched": 0.7915569135147653,
+   "the surest is right, aside": 0.6125221500295334,
+   "the surest is right, watched": 0.4740740740740741
+  },
+  "behind layer 24, end, ridge 1.0": {
+   "right above wrong, aside": 0.8616456113642633,
+   "right above wrong, watched": 0.7924025668417238,
+   "the surest is right, aside": 0.6048434731246308,
+   "the surest is right, watched": 0.48148148148148145
+  },
+  "behind layer 24, end, ridge 3.0": {
+   "right above wrong, aside": 0.8515877378011641,
+   "right above wrong, watched": 0.7872001553850636,
+   "the surest is right, aside": 0.5977554636739516,
+   "the surest is right, watched": 0.4685185185185185
+  },
+  "behind layer 24, end - first, ridge 0.3": {
+   "right above wrong, aside": 0.8669165233827585,
+   "right above wrong, watched": 0.7901390248093171,
+   "the surest is right, aside": 0.6184288245717661,
+   "the surest is right, watched": 0.48148148148148145
+  },
+  "behind layer 24, end - first, ridge 1.0": {
+   "right above wrong, aside": 0.8642057093711478,
+   "right above wrong, watched": 0.8010906836195756,
+   "the surest is right, aside": 0.622563496751329,
+   "the surest is right, watched": 0.49444444444444446
+  },
+  "behind layer 24, end - first, ridge 3.0": {
+   "right above wrong, aside": 0.8520606265499379,
+   "right above wrong, watched": 0.8042656188135454,
+   "the surest is right, aside": 0.6154754873006497,
+   "the surest is right, watched": 0.5018518518518519
+  },
+  "behind layer 24, both, ridge 0.3": {
+   "right above wrong, aside": 0.8761930243378694,
+   "right above wrong, watched": 0.7962393826431896,
+   "the surest is right, aside": 0.6261075014766686,
+   "the surest is right, watched": 0.5055555555555555
+  },
+  "behind layer 24, both, ridge 1.0": {
+   "right above wrong, aside": 0.8739161064939931,
+   "right above wrong, watched": 0.805747753266448,
+   "the surest is right, aside": 0.6243354991139988,
+   "the surest is right, watched": 0.5037037037037037
+  },
+  "behind layer 24, both, ridge 3.0": {
+   "right above wrong, aside": 0.8638208996086223,
+   "right above wrong, watched": 0.8061033460081727,
+   "the surest is right, aside": 0.6266981689308919,
+   "the surest is right, watched": 0.5
+  },
+  "behind layer 28, end, ridge 0.3": {
+   "right above wrong, aside": 0.8543069863781769,
+   "right above wrong, watched": 0.7833200110562449,
+   "the surest is right, aside": 0.5942114589486119,
+   "the surest is right, watched": 0.49074074074074076
+  },
+  "behind layer 28, end, ridge 1.0": {
+   "right above wrong, aside": 0.8504905529410708,
+   "right above wrong, watched": 0.779826835299303,
+   "the surest is right, aside": 0.5888954518606024,
+   "the surest is right, watched": 0.48703703703703705
+  },
+  "behind layer 28, end, ridge 3.0": {
+   "right above wrong, aside": 0.839589775924017,
+   "right above wrong, watched": 0.7722787070169803,
+   "the surest is right, aside": 0.5794447725930302,
+   "the surest is right, watched": 0.46296296296296297
+  },
+  "behind layer 28, end - first, ridge 0.3": {
+   "right above wrong, aside": 0.8479876993616693,
+   "right above wrong, watched": 0.7888914620389808,
+   "the surest is right, aside": 0.5930301240401654,
+   "the surest is right, watched": 0.4777777777777778
+  },
+  "behind layer 28, end - first, ridge 1.0": {
+   "right above wrong, aside": 0.8453432557007637,
+   "right above wrong, watched": 0.7960675626209277,
+   "the surest is right, aside": 0.5953927938570585,
+   "the surest is right, watched": 0.49074074074074076
+  },
+  "behind layer 28, end - first, ridge 3.0": {
+   "right above wrong, aside": 0.8365049373318704,
+   "right above wrong, watched": 0.796663703393819,
+   "the surest is right, aside": 0.583579444772593,
+   "the surest is right, watched": 0.4962962962962963
+  },
+  "behind layer 28, both, ridge 0.3": {
+   "right above wrong, aside": 0.8629347171551456,
+   "right above wrong, watched": 0.7947408132316358,
+   "the surest is right, aside": 0.609568812758417,
+   "the surest is right, watched": 0.4981481481481482
+  },
+  "behind layer 28, both, ridge 1.0": {
+   "right above wrong, aside": 0.8621285939372068,
+   "right above wrong, watched": 0.8012505509446366,
+   "the surest is right, aside": 0.6107501476668635,
+   "the surest is right, watched": 0.512962962962963
+  },
+  "behind layer 28, both, ridge 3.0": {
+   "right above wrong, aside": 0.8545977714772035,
+   "right above wrong, watched": 0.8015090280216045,
+   "the surest is right, aside": 0.5983461311281748,
+   "the surest is right, watched": 0.5111111111111111
+  },
+  "behind layer 32, end, ridge 0.3": {
+   "right above wrong, aside": 0.8385351787056261,
+   "right above wrong, watched": 0.774340547284123,
+   "the surest is right, aside": 0.5800354400472534,
+   "the surest is right, watched": 0.4703703703703704
+  },
+  "behind layer 32, end, ridge 1.0": {
+   "right above wrong, aside": 0.8324351903895733,
+   "right above wrong, watched": 0.7696416431970476,
+   "the surest is right, aside": 0.5688127584170112,
+   "the surest is right, watched": 0.4666666666666667
+  },
+  "behind layer 32, end, ridge 3.0": {
+   "right above wrong, aside": 0.8174512540885173,
+   "right above wrong, watched": 0.76288687519143,
+   "the surest is right, aside": 0.5599527466036621,
+   "the surest is right, watched": 0.4703703703703704
+  },
+  "behind layer 32, end - first, ridge 0.3": {
+   "right above wrong, aside": 0.8358184190167648,
+   "right above wrong, watched": 0.7820575074144075,
+   "the surest is right, aside": 0.5847607796810396,
+   "the surest is right, watched": 0.48703703703703705
+  },
+  "behind layer 32, end - first, ridge 1.0": {
+   "right above wrong, aside": 0.8337695109818732,
+   "right above wrong, watched": 0.7855925176115522,
+   "the surest is right, aside": 0.5800354400472534,
+   "the surest is right, watched": 0.5
+  },
+  "behind layer 32, end - first, ridge 3.0": {
+   "right above wrong, aside": 0.8236736127386827,
+   "right above wrong, watched": 0.7844749404232749,
+   "the surest is right, aside": 0.5652687536916716,
+   "the surest is right, watched": 0.48333333333333334
+  },
+  "behind layer 32, both, ridge 0.3": {
+   "right above wrong, aside": 0.8452525495548001,
+   "right above wrong, watched": 0.7838145539029292,
+   "the surest is right, aside": 0.5888954518606024,
+   "the surest is right, watched": 0.4962962962962963
+  },
+  "behind layer 32, both, ridge 1.0": {
+   "right above wrong, aside": 0.8460928258490392,
+   "right above wrong, watched": 0.7911131696311846,
+   "the surest is right, aside": 0.5930301240401654,
+   "the surest is right, watched": 0.5111111111111111
+  },
+  "behind layer 32, both, ridge 3.0": {
+   "right above wrong, aside": 0.8383594355478216,
+   "right above wrong, watched": 0.7899970865300573,
+   "the surest is right, aside": 0.5847607796810396,
+   "the surest is right, watched": 0.5092592592592593
+  },
+  "its state alone (layer 24, both, ridge 0.3)": {
+   "right above wrong, aside": 0.8761930243378694,
+   "right above wrong, watched": 0.7962393826431896,
+   "the surest is right, aside": 0.6261075014766686,
+   "the surest is right, watched": 0.5055555555555555
+  },
+  "both": {
+   "right above wrong, aside": 0.8978474574279138,
+   "right above wrong, watched": 0.8225009524805582,
+   "the surest is right, aside": 0.6402835203780272,
+   "the surest is right, watched": 0.5296296296296297
+  }
+ }
+}

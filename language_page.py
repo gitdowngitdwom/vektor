@@ -13,8 +13,10 @@ import numpy as np
 here = Path(__file__).resolve().parent
 TALK, ALONE, AIR, SPEAK, HEAR = "together-more", "together-more-name", "chord-2", "newcomer-2", "listener-2"   # the runs with the signs that both have practised (together.py)
 BGE, BOTH = "bge and the words: ", "the practised pen's names, the pointed words, and "
-WIDER, PACE = "elsewhere-three", "pace"   # other kinds of questions after the wider practice; the stopwatch
-TALKS = ("converse", "-folder-speaks")   # the conversations about a folder: the run, and which of its results
+WIDER = "elsewhere-three"   # other kinds of questions after the wider practice
+TALKS, CLOCK, SOLO = "converse-3", "pace-one-look", "solo"   # the conversations about a folder, the stopwatch, and Qwen alone after practice on whole folders
+SURE, SURE_CLOCK = {"a sentence": "threads-plan", "words": "threads-words", "names and signs": "threads-signs"}, "pace-sure"   # whole plans in which SmolLM2 takes the answer that it is surest of (threads.py), and the stopwatch for them
+ENGLISH, POINTS, BOTH_ = "a sentence", "words", "names and signs"   # (with --with-words all the pointed words stand beside the signs)
 
 
 def join():
@@ -30,20 +32,74 @@ def join():
             "met": f"A Qwen three times as big learned to listen in the same way, without any practice. LFM2 asks, the bigger Qwen answers: two models that have never met, in signs that were made for neither of them. A search model cannot learn to speak like that ({100 * new['B, 2000 questions']['right']:.0f}%): it knows what a question is about, not what is to be done with it."}
 
 
+def ways():
+    """What came out of the 600 conversations about a folder, for every way of asking, turn by turn and with the whole plan at once (converse.py), and how long one takes (pace.py)."""
+    run, load = here / "runs" / TALKS, lambda k: json.loads(next(f for f in (here / "runs" / r / f"results{k}.json" for r in (TALKS, "converse-4")) if f.exists()).read_text())["test"]["conversations"]
+    plain, words = "-folder-speaks", "-folder-speaks-with-words"
+    turns, once = {**load(plain), BOTH_: load(words)[BOTH_]}, {**load(f"-at-once{plain}"), BOTH_: load(f"-at-once{words}")[BOTH_]}
+    clock = json.loads((here / "runs" / CLOCK / "results.json").read_text())["ways"]
+
+    def bar(name, way, plan, key=False):
+        r = (once if plan else turns)[way]
+        return {"name": name, "sent": f"{clock[f'{way}, read anew' + ', a plan' * plan]['seconds']:.2f} seconds, {r['bytes there']:.0f} + {r['bytes back']:.0f} bytes", "right": round(100 * r["right"], 1), "key": key}
+    return turns, once, clock, bar, run
+
+
 def conversations():
-    """Questions of two to four steps, and a folder of some 20 texts (converse.py, pace.py, goes_wrong.py)."""
-    run, kind = here / "runs" / TALKS[0], TALKS[1]
-    r, alone = json.loads((run / f"results{kind}.json").read_text())["test"]["conversations"], json.loads((here / "runs/converse/results-reads.json").read_text())["Qwen reads the whole folder"]
-    pace, wrong = json.loads((here / "runs" / PACE / "results.json").read_text())["ways"], json.loads((here / "runs/goes-wrong/results-test.json").read_text())
-    took = lambda way: pace[f"{way}, read anew"]["seconds"]
-    bar = lambda name, way, key=False: {"name": name, "sent": f"{took(way):.1f} seconds; Qwen takes {r[way]['steps of the asker']:.0f} steps, {r[way]['bytes there']:.0f} + {r[way]['bytes back']:.0f} bytes", "right": round(100 * r[way]["right"], 1), "key": key}
+    """Questions of two to four steps, and a folder of some 20 texts, turn by turn (converse.py, pace.py, goes_wrong.py)."""
+    turns, _, _, bar, _ = ways()
+    wrong = json.loads((here / "runs/goes-wrong-3/results-test.json").read_text())
     finds = lambda k: f"{100 * wrong['finds'][k]['the right passage first']:.0f}%"
     return {"talk": "Some questions take several steps: “What instrument is played by the person from The Blackout All-Stars?” Qwen has the question, SmolLM2 a folder of some 20 texts. In every step Qwen says what it needs next, SmolLM2 finds a text and answers in a few words, until Qwen believes that it knows. "
                     "600 new questions of two to four steps. This often the last answer is right:",
-            "talks": [{"name": "Qwen alone, with the whole folder in front of it", "sent": f"{pace['Qwen reads the whole folder']['seconds']:.1f} seconds; not practised", "right": round(100 * alone["right"], 1), "key": False},
-                      bar("Qwen writes a sentence in English in every step", "a sentence"), bar("It only points at words", "words"), bar("Names and signs", "names and signs", True)],
-            "asks": f"It pays to talk. English is still ahead over a whole conversation, but it has to be written, one piece after the other. By the stopwatch, on a Mac mini, a conversation in signs takes {took('names and signs'):.1f} seconds, one in English {took('a sentence'):.1f}. And most of what goes wrong has nothing to do with how it is said: "
-                    f"Qwen often asks for the wrong thing. If it asked the right question, SmolLM2 would find the right text at once in {finds('the sentence that was due')} of the steps instead of {finds('the sentence, its own')}."}
+            "talks": [bar("Qwen only points at words", POINTS, False), bar("Words and signs", BOTH_, False, True), bar("Qwen writes a sentence in English in every step", ENGLISH, False)],
+            "asks": "Signs come close to English, which has to be written, one piece after the other. And most of what goes wrong has nothing to do with how it is said: Qwen often asks for the wrong thing. "
+                    f"If it asked the right question, SmolLM2 would find the right text at once in {finds('the sentence that was due')} of the steps instead of {finds('the sentence, its own')}."}
+
+
+def pays():
+    """Is it worth talking at all? Qwen alone after practice of its own (solo.py), about a folder that it can take in, and among more texts than it can read (threads.py --library)."""
+    load = lambda f: json.loads((here / "runs" / f).read_text())
+    alone, took, first, clock = load(f"{SOLO}/results.json"), load(f"{SOLO}/pace.json"), load("converse/results-reads.json")["Qwen reads the whole folder"], load(f"{SURE_CLOCK}/results.json")["ways"]
+    ours = lambda w, more="": load(f"threads-library-{w.replace(' ', '-')}/results.json" if more else f"{SURE[w]}/results.json")["test"][f"{w}, a plan"]["1 threads"]["right"]
+    time = lambda w: "{:.2f} seconds, {:.2f} when the folder is known already".format(*(clock[f"{w}, {k}, a plan, the surest answer"]["seconds"] for k in ("read anew", "still in mind")))
+    row = lambda name, right, sent, key=False: {"name": name, "sent": sent, "right": round(100 * right, 1), "key": key}
+    lib, far, f = load(f"{SOLO}/results-library.json"), {}, here / "runs/pace-library/results.json"
+    if f.exists() and (here / "runs" / SOLO / "pace-library.json").exists():
+        far = {**{w: f"{v['seconds']:.2f} seconds" for w in SURE for v in [json.loads(f.read_text())["ways"][f"{w}, read anew, a plan, the surest answer"]]}, "alone": f"{load(f'{SOLO}/pace-library.json')['seconds']:.2f} seconds"}
+    return {"worth": f"Would one model do better alone? Qwen by itself, with the whole folder in front of it, gets {100 * first['right']:.0f}% right as it was downloaded. But that is no fair rival, the two have practised for days. So Qwen practised, too: five hours, 6,000 such folders.",
+            "single": [row("Qwen alone, after its practice", alone["right"], "{:.2f} seconds, {:.2f} when the folder is known already".format(took["seconds"], took["seconds, still in mind"])), row("The two, words and signs", ours(BOTH_), time(BOTH_), True)],
+            "shelf": f"For a folder that one model can take in, talking hardly pays, and when many questions go to the same folder, Qwen alone is faster. Now the same questions with all 21,100 texts. The two search again at every step. Qwen alone gets the 20 best that the same search finds with the whole question; in {100 * (1 - lib['all that is needed is among them']):.0f}% of the questions something that it needs is missing there:",
+            "far": [row("Qwen alone, after its practice", lib["right"], far.get("alone", "the 20 best texts")), row("Only the words", ours(POINTS, 1), far.get(POINTS, "three texts for every step")), row("The plan in English", ours(ENGLISH, 1), far.get(ENGLISH, "three texts for every step")), row("Words and signs", ours(BOTH_, 1), far.get(BOTH_, "three texts for every step"), True)],
+            "takes": "So with more than one can read the two are right twice as often. It is searching again at every step that helps. Whether it takes two for that is the next question: one model could search, read and answer step by step by itself."}
+
+
+def plans(many):
+    """The whole plan from one look, and SmolLM2 takes the answers that it is surest of (threads.py, pace_sure.py): the first questions of the test, what Qwen plans for every step, and what SmolLM2 finds and says without asking back."""
+    import torch
+    _, _, _, _, run = ways()
+    clock, title = json.loads((here / "runs" / SURE_CLOCK / "results.json").read_text())["ways"], lambda t: t.split(":")[0]
+    right = {w: json.loads((here / "runs" / r / "results.json").read_text())["test"][f"{w}, a plan"]["1 threads"] for w, r in SURE.items() if (here / "runs" / r / "results.json").exists()}
+    said = {w: [json.loads(x) for x in open(here / "runs" / SURE[w] / f"test-{w.replace(' ', '-')}-a-plan-1.jsonl")][:many] for w in (BOTH_, ENGLISH)}
+    texts, planned = torch.load(run / "chains.pt")["library"], [json.loads(x)["ways"][BOTH_]["log"] for x in open(run / "test-talks-at-once-folder-speaks-with-words.jsonl")][:many]   # (the same plans: the words with open places, and the signs)
+    gaps = lambda words, n: " ".join(f"#{w}" if w.isdigit() and 0 < int(w) <= n else w for w in words.split())   # (the pointed words have a bare number where an answer belongs)
+    shown = [{"q": x["q"].rstrip(" ?"), "gold": x["gold"][0], "right": x["right"], "english": [e["answer"], e["right"]],
+              "steps": [{"planned": gaps(p[n]["planned"], n) if n < len(p) else y["says"], "signs": p[n]["signs"] if n < len(p) else [], "finds": title(texts[y["passage"]]), "answer": y["answer"]} for n, y in enumerate(x["log"])]} for x, e, p in zip(said[BOTH_], said[ENGLISH], planned)]
+    bar = lambda name, w, key=False: {"name": name, "sent": f"{clock[f'{w}, read anew, a plan, the surest answer']['seconds']:.2f} seconds, {right[w]['bytes there']:.0f} + {right[w]['bytes back']:.0f} bytes", "right": round(100 * right[w]["right"], 1), "key": key}
+    f = here / "runs/threads-others/results.json"
+    other = json.loads(f.read_text())["test"][f"{BOTH_}, a plan"]["1 threads"]["right"] if f.exists() else json.loads((here / "runs/converse-4/results-at-once-folder-speaks-others-with-words.json").read_text())["test"]["conversations"][BOTH_]["right"]
+    took = lambda w: clock[f"{w}, read anew, a plan, the surest answer"]["seconds"]
+    row = lambda name, w, key=False: {"name": name, "sent": "two steps, ten texts", "right": round(100 * json.loads((here / "runs" / f"threads-other-{w.replace(' ', '-')}" / "results.json").read_text())["test"][f"{w}, a plan"]["1 threads"]["right"], 1), "key": key}
+    return {"planned": shown, "planfirst": next((i for i, x in enumerate(shown) if x["right"] and len(x["steps"]) > 1), 0),
+            "plan": "In a conversation Qwen waits for every answer before it asks on. But it has the whole question from the start. So now it looks once and says its whole plan: for every step some words that its state points at, and signs, with open places for the answers that do not exist yet. "
+                    "SmolLM2 fills them in and works on alone, without asking back. It weighs what its three best texts say and takes the answer that it is surest of.",
+            "often": "The same 600 questions, now with the whole plan at once. This often the last answer is right:",
+            "plans": [*([bar("Only the words", POINTS)] if POINTS in right else []), bar("The plan in English", ENGLISH), bar("Words and signs", BOTH_, True)],
+            "control": f"So words and signs from one look do at least as well as English, in {100 * took(BOTH_) / took(ENGLISH):.0f}% of the time. Most of what is left is SmolLM2’s reading. Do the signs matter, or are the words enough? "
+                       f"With the signs of another question beside the same words only {100 * other:.0f}% end right: SmolLM2 believes the signs.",
+            "wrote": "These questions were put together from single ones, and Qwen has practised asking on 16,000 others of their kind. Now 600 that people wrote. Qwen has never practised asking on such questions:",
+            "people": [row("Only the words", POINTS), row("The plan in English", ENGLISH), row("Words and signs", BOTH_, True)],
+            "jargon": "Here their own language is ahead, and that is not chance. Both find the text with the answer equally often. But Qwen’s practised English has become a jargon: “Flinders University: founded by”, where the year was wanted. A sentence has to settle for something. The signs come straight from the state in which Qwen holds the whole question."}
 
 
 def replies(many):
@@ -102,6 +158,7 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--questions", type=int, default=24)
     p.add_argument("--replies", type=int, default=40, help="so many questions that SmolLM2 answers itself")
+    p.add_argument("--plans", type=int, default=40, help="so many questions with a whole plan")
     p.add_argument("--start", type=int, default=-1, help="the question that the page opens with (from 0); -1: the first one where the search from before the practice goes wrong and the message does not")
     args = p.parse_args()
     run = here / "runs" / "libraries"
@@ -159,7 +216,7 @@ def main():
                      knows("A pointer into its state, after the same practice", "state", cost(BGE + "the name")), knows("Both together", "both", cost(names), True)],
             "wants": "Names have to be spelled. What is wanted need not be: here the thoughts of 4,000 practice questions were sorted into 256 signs of eight dots, one byte each, by how SmolLM2’s memory hears them. Nobody gave them a meaning, and many have one. This is the question above in eight signs.",
             "code": f"With 4,096 signs seven say it better. Looked up again, {share(json.loads((run / 'wanted.json').read_text())['the very word again'])} of those are exactly one English word: much of their language is English in code. Only the red sign, for the kind of answer, is not a word. In the test it is worth 2 points.",
-            **answered, **join(), **conversations(),
+            **answered, **join(), **conversations(), **plans(args.plans), **pays(),
             "foot": [f"Finding, in the test: with signs against the same in English words {ahead(signs, words)}, against both names alone {ahead(signs, names)}, against question and whole text {ahead(signs, everything)}. So their signs are as good as English and shorter, not better; written as numbers, the English words would be hardly longer. "
                      "Where signs were sent, places of SmolLM2’s memory with their words come back, otherwise the text.",
                      answered["note"],

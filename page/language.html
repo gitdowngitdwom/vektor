@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .pane{background:var(--pane);color:var(--ink)}
 .bars{margin:24px 0 0;padding:0;display:grid;gap:18px}.bars li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
 .bars b{font:700 26px/1 Outfit,system-ui,sans-serif}.bars small{display:block;font-size:15px;opacity:.8}.bars s{grid-column:1/-1;height:18px;border-radius:0 9px 9px 0;background:var(--ink);opacity:.26;text-decoration:none}
-.bars .key s{background:var(--mark);opacity:1}#know s,#talks s,#know .key s,#talks .key s{background:var(--on)}.bars .key{font-weight:600}
+.bars .key s{background:var(--mark);opacity:1}#know s,#talks s,#single s,#far s,#know .key s,#talks .key s,#single .key s,#far .key s{background:var(--on)}.bars .key{font-weight:600}
 .deep{background:var(--dark);color:var(--on-dark)}
 .t{display:grid;grid-template-columns:1fr 1fr;gap:9%;aspect-ratio:1/2;width:100%;max-width:84px;padding:13%;border-radius:18% / 9%;background:#fff}.t i{border-radius:50%;background:#21070322;aspect-ratio:1}.t i.o{background:#210703}
 .k .t{background:#c9321b}.k .t i{background:#ffffff33}.k .t i.o{background:#fff}
@@ -47,6 +47,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .told{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}.told>div{border-radius:20px;padding:clamp(18px,2.6vw,26px);display:grid;gap:8px;align-content:start}
 .told .sent{background:var(--dark);color:var(--on-dark)}.told b{font:600 clamp(20px,2.4vw,27px)/1.2 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}.told .row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;max-width:380px;margin-block:6px}
 .says{background:color-mix(in srgb,var(--ink) 6%,transparent);gap:0!important}.says p{display:grid;gap:4px;padding-block:14px;border-top:1px solid var(--line)}.says p:first-child{border:0;padding-top:0}.says p:last-child{padding-bottom:0}.says i{font-style:normal;font-size:16px;opacity:.8}.says p:not(.yes) b{opacity:.5;text-decoration:line-through;text-decoration-thickness:2px}
+.plan{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:20px}.plan li{display:grid;gap:10px}.line{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;max-width:440px}.line .t{padding:12%}.open{display:inline-block;border:2px dashed currentColor;border-radius:10px;padding:1px 10px 3px;font-weight:600}
 .air{margin-top:16px;border-radius:20px;padding:clamp(18px,2.6vw,26px);background:color-mix(in srgb,var(--ink) 6%,transparent);display:grid;gap:16px}.air h3{font-size:20px;font-weight:600}.pane>h3{font-size:22px;font-weight:600;margin:34px 0 8px}.air p{max-width:66ch}.air p b{font-weight:600;overflow-wrap:anywhere}
 .chord{display:flex;align-items:center;gap:2px;height:76px}.chord i{flex:1;border-radius:9px;background:var(--mark);height:calc(5% + var(--h)*95%)}
 .play{display:flex;flex-wrap:wrap;gap:10px}.play button{min-height:48px;padding:0 20px;border-radius:24px;background:var(--ink);color:var(--pane);font-weight:600}
@@ -103,7 +104,29 @@ footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 <ul class="bars" id="talks"></ul>
 <p class="lead after"><span id="asks"></span></p>
 </section>
-<section class="band pane">
+<section class="band pane" id="ahead" hidden>
+<h2>Can it say everything at once?</h2>
+<p class="lead"><span id="plan"></span></p>
+<div class="which"><button id="pback" aria-label="Previous question with a plan">‹</button><span id="pnth"></span><button id="pon" aria-label="Next question with a plan">›</button></div>
+<p class="q" id="pq"></p>
+<div class="told" id="planned" aria-live="polite"></div>
+<p class="lead after"><span id="often"></span></p>
+<ul class="bars" id="plans"></ul>
+<p class="lead after"><span id="control"></span></p>
+<h3>And questions that people wrote?</h3>
+<p class="lead"><span id="wrote"></span></p>
+<ul class="bars" id="people"></ul>
+<p class="lead after"><span id="jargon"></span></p>
+</section>
+<section class="band">
+<h2>Does it pay to talk?</h2>
+<p class="lead"><span id="worth"></span></p>
+<ul class="bars" id="single"></ul>
+<p class="lead after"><span id="shelf"></span></p>
+<ul class="bars" id="far"></ul>
+<p class="lead after"><span id="takes"></span></p>
+</section>
+<section class="band">
 <h2>Can others join?</h2>
 <p class="lead"><span id="others"></span></p>
 <table class="join"><thead><tr><th scope="col" style="text-align:left">Right answers, the right text at hand</th><th scope="col">SmolLM2 listens</th><th scope="col">The bigger Qwen listens</th></tr></thead><tbody id="join"></tbody></table>
@@ -194,12 +217,25 @@ function play(slow, hiss) {
   buffer.copyToChannel(out, 0); source.buffer = buffer; source.connect(audio.destination); source.start();
 }
 $('once').onclick = () => play(1); $('slow').onclick = () => play(10); $('hiss').onclick = () => play(1, true);
+if (D.planned) {
+  const P = D.planned, gap = s => esc(s || 'no name').replace(/#(\d)/g, '<span class="open">answer $1</span>'), end = ([said, ok], gold) => `<b>${esc(said || 'nothing')}</b><i>${ok ? 'Right.' : `Wrong, it is ${esc(gold)}.`}</i>`; let c = D.planfirst;
+  const plan = () => {
+    const x = P[c];
+    $('pnth').textContent = `Question ${c + 1} of ${P.length}`;
+    $('pq').innerHTML = `<span>${esc(x.q)}?</span>`;
+    $('planned').innerHTML = `<div class="sent"><span>Qwen’s plan, from one look</span><ol class="plan">${x.steps.map(s => `<li><b>${gap(s.planned)}</b><span class="line">${s.signs.map(tile).join('')}</span></li>`).join('')}</ol></div><div class="says">${x.steps.map((s, i) => `<p class="${i + 1 < x.steps.length || x.right ? 'yes' : ''}"><span>${i + 1 < x.steps.length || x.steps.length < 2 ? '' : 'In the end '}SmolLM2 finds “${esc(s.finds)}” and says</span>${i + 1 < x.steps.length ? `<b>${esc(s.answer || 'nothing')}</b>` : end([s.answer, x.right], x.gold)}</p>`).join('')}<p${x.english[1] ? ' class="yes"' : ''}><span>With the plan in English instead</span>${end(x.english, x.gold)}</p></div>`;
+  };
+  const turn = d => { c = (c + d + P.length) % P.length; plan(); };
+  $('pback').onclick = () => turn(-1); $('pon').onclick = () => turn(1);
+  for (const k of ['plan', 'often', 'control', 'wrote', 'jargon']) $(k).textContent = D[k];
+  $('ahead').hidden = false; plan();
+}
 const next = d => { m = (m + d + D.replies.length) % D.replies.length; answer(); };
 $('rback').onclick = () => next(-1); $('ron').onclick = () => next(1);
 $('join').innerHTML = D.join.map(r => `<tr${r.key ? ' class="key"' : ''}><th scope="row">${esc(r.name)}</th><td>${r.one}%</td><td>${r.two === null ? '' : r.two + '%'}</td></tr>`).join('');
-for (const k of ['lead', 'setting', 'beyond', 'more', 'others', 'met', 'itself', 'tones', 'air', 'swap', 'learned', 'home', 'comes', 'talk', 'asks', 'wants', 'code']) $(k).textContent = D[k];
+for (const k of ['lead', 'setting', 'beyond', 'more', 'others', 'met', 'itself', 'tones', 'air', 'swap', 'learned', 'home', 'comes', 'talk', 'asks', 'worth', 'shelf', 'takes', 'wants', 'code']) $(k).textContent = D[k];
 $('foot').innerHTML = D.foot.map(p => `<p>${p}</p>`).join('');
-for (const k of ['bars', 'know', 'steps', 'ends', 'talks']) $(k).innerHTML = D[k].map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
+for (const k of ['bars', 'know', 'steps', 'ends', 'talks', 'plans', 'people', 'single', 'far']) $(k).innerHTML = (D[k] || []).map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
 show();
 answer();
 }

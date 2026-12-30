@@ -15,7 +15,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from second import named
 from vote import PROMPTS
-from want import FRAME, VOCABULARIES
+from want import FRAME, VOCABULARIES, chip
 
 ASK = "\nQuestion: {q}\nSearch:"
 
@@ -50,7 +50,7 @@ def add(model, rank, device, state=None):
 def ready(args):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     tok, model = AutoTokenizer.from_pretrained(VOCABULARIES["Q"]), AutoModelForCausalLM.from_pretrained(VOCABULARIES["Q"], dtype=torch.float32).to(dev).eval()
     run = Path(args.libraries)
     items, texts = torch.load(run / "questions-own.pt"), torch.load(Path(args.turns) / "texts.pt", mmap=True)["texts"]

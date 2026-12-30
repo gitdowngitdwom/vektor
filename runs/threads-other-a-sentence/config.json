@@ -1,0 +1,22 @@
+{
+ "out": "runs/threads-other-a-sentence",
+ "run": "runs/converse-other",
+ "speaks": "runs/one-look",
+ "alone": "",
+ "ways": "a sentence",
+ "modes": "plan",
+ "width": "1",
+ "passages": 3,
+ "answers": 2,
+ "together": false,
+ "most": 5,
+ "every": 1,
+ "library": false,
+ "watched": false,
+ "with_words": true,
+ "sure": "runs/threads-signs,runs/threads-plan",
+ "feels": "",
+ "signs": "own",
+ "few": 0,
+ "cpu": false
+}

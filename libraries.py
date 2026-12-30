@@ -30,7 +30,7 @@ from real import load, pieces
 from second import Kept, Pair, ears, named, past, symbols, thoughts_of
 from turns import pile, worth
 from vote import PROMPTS
-from want import DEPTHS, FRAME, MIND, VOCABULARIES, Want, states
+from want import DEPTHS, FRAME, MIND, VOCABULARIES, Want, states, chip
 
 NUMBERS = 128            # of the pointer
 HEADS = range(8, 24)     # the layers whose attention heads it also listens to: what each of them looks at from the end of the question
@@ -121,7 +121,7 @@ def point(args, out):
     pointer is right far more often than on new ones, and whoever practises with such names learns that nothing else has to be said."""
     import torch
     from transformers import AutoTokenizer
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     items, texts = torch.load(out / "questions-own.pt"), torch.load(Path(args.turns) / "texts.pt", mmap=True)["texts"]
     watch = items[:args.watch]
     texts_of = lambda some: {x[k] for x in some for k in ("start", "end")}
@@ -199,7 +199,7 @@ def compare(args, out):
     from transformers import AutoTokenizer
     from names import embedder, places
     torch.set_grad_enabled(False)
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     run = Path(args.turns)
     items, texts, keys = pile(SimpleNamespace(watch=args.watch, looks=2000), run)
     items = [x for x in items[:args.watch] if x["kind"] == 2]
@@ -378,7 +378,7 @@ def say(args, out):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from names import WRITERS, write
     from second import chosen
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     q, s = (AutoTokenizer.from_pretrained(VOCABULARIES[k]) for k in ("Q", "S"))
     ids = lambda t: q(t, add_special_tokens=False)["input_ids"]
     pair = SimpleNamespace(m=SimpleNamespace(S=SimpleNamespace(tok=s)), ask=lambda t: ids(PROMPTS["three"][1].format(q=t)))

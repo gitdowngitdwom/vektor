@@ -1,0 +1,16 @@
+{
+ "out": "runs/threads-signs",
+ "run": "runs/converse-3",
+ "speaks": "runs/one-look",
+ "ways": "names and signs",
+ "modes": "plan",
+ "width": "1,4",
+ "passages": 3,
+ "answers": 2,
+ "most": 5,
+ "every": 1,
+ "watched": false,
+ "with_words": true,
+ "few": 0,
+ "cpu": false
+}

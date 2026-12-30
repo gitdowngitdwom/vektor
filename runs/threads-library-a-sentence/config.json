@@ -1,0 +1,20 @@
+{
+ "out": "runs/threads-library-a-sentence",
+ "run": "runs/converse-3",
+ "speaks": "runs/one-look",
+ "ways": "a sentence",
+ "modes": "plan",
+ "width": "1",
+ "passages": 3,
+ "answers": 2,
+ "most": 5,
+ "every": 1,
+ "library": true,
+ "watched": false,
+ "with_words": true,
+ "sure": "",
+ "feels": "",
+ "signs": "own",
+ "few": 0,
+ "cpu": false
+}

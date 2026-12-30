@@ -1,0 +1,12 @@
+{
+ "out": "runs/pace-one-look",
+ "converse": "runs/converse-3",
+ "speaks": "runs/one-look",
+ "plan": true,
+ "ways": "a sentence;words;names and signs",
+ "many": 30,
+ "rounds": 3,
+ "most": 5,
+ "with_words": true,
+ "cpu": false
+}

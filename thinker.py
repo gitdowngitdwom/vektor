@@ -23,7 +23,7 @@ from types import SimpleNamespace
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from want import FRAME, VOCABULARIES
+from want import FRAME, VOCABULARIES, chip
 
 SIZES = (16, 24, 32, 48, 64)   # bytes of a rounded vector
 
@@ -46,7 +46,7 @@ def search(args, out):
     import torch
     from names import embedder
     from transformers import AutoTokenizer
-    dev, tok = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps"), AutoTokenizer.from_pretrained(VOCABULARIES["Q"])
+    dev, tok = chip(args), AutoTokenizer.from_pretrained(VOCABULARIES["Q"])
     (items, texts), (rows, lib), embed = those(args), tests(args), embedder("practised", dev)
     ask = lambda x: tok.decode(x["ask"][FRAME:len(x["ask"]) - FRAME]).strip()
     z = {"texts": embed(texts).half(), "practice": embed([f"{ask(x)} {texts[x['start']]}" for x in items], True).half(), "test": embed([f"{x['q']} {lib[x['start']]}" for x in rows], True).half(), "library": embed(lib).half()}
@@ -176,7 +176,7 @@ def sender(args, state=None):
     import torch
     import writer
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    dev = torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps")
+    dev = chip(args)
     tok, model = AutoTokenizer.from_pretrained(VOCABULARIES["S"]), AutoModelForCausalLM.from_pretrained(VOCABULARIES["S"], dtype=torch.float32).to(dev).eval()
     learned = writer.add(model, args.rank, dev, state and state["lora"])
     enc = lambda t: tok(t, add_special_tokens=False)["input_ids"]
@@ -345,7 +345,7 @@ def compare(args, out):
     if f.exists() and words.exists():
         from library import SEARCH
         SEARCH["messages"] = (str(f), *SEARCH["practised"][1:])
-        said, meant = json.loads(words.read_text()), embedder("messages", torch.device("cpu" if args.cpu or not torch.backends.mps.is_available() else "mps"))
+        said, meant = json.loads(words.read_text()), embedder("messages", chip(args))
         tell("names and six English words, after practice with such messages", [([(meant(said["practice"], True) @ meant(texts).T).numpy(), A.count(said["practice"])], [(meant(said["test"], True) @ meant(lib).T).numpy(), B.count(said["test"])])], float(np.mean([len(x.encode()) for x in said["test"]])))
     way = lambda w: hits[w] if w in hits else np.array([x["ways"][w][0] == x["goal"] for x in rows], float)
     both = "the practised pen's names, the pointed words, and "
