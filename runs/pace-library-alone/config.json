@@ -1,0 +1,17 @@
+{
+ "out": "runs/pace-library-alone",
+ "converse": "runs/converse-3",
+ "speaks": "runs/one-look",
+ "alone": "runs/alone",
+ "knows": "",
+ "sure": "runs/threads-alone-library-a-sentence,runs/threads-alone-library-names-and-signs",
+ "ways": "a sentence;names and signs",
+ "with_words": true,
+ "together": false,
+ "library": true,
+ "many": 30,
+ "rounds": 3,
+ "most": 5,
+ "finish": false,
+ "cpu": false
+}

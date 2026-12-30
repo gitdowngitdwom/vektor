@@ -4118,6 +4118,35 @@ If Qwen asked the right question, SmolLM2 would find the passage in 80.0% instea
 
 One to three points everywhere, for all ways alike. (The signs of single questions still come from the other Qwen, that of runs/together-three.)
 
+**One Qwen does everything by itself (`alone.py`, `threads.py --alone`, `pace_sure.py --alone`; runs/alone, runs/threads-alone-names-and-signs, runs/threads-alone-a-sentence, runs/threads-alone-library-names-and-signs, runs/threads-alone-library-a-sentence, runs/pace-sure-alone, runs/pace-library-alone).** The toughest rival that we could think of. In `solo.py --library` Qwen alone looks once at twenty passages, while the two search again at every step. One model can do that, too. The same Qwen makes its plan from one look and searches with its words and its 24 signs, exactly as the two do (the places of the passages are still SmolLM2's, the words are counted). Then it reads the three best passages itself. Behind each stand the whole question, what is known so far, and the words that it points at. It practised that on the same 67,719 turns as SmolLM2 and on 8,000 whole questions (4,000 steps, 3.2 hours, beginning with what it had learned as a reader in `reply.py`), and in every row the same turn stood once more as an English sentence. How sure it is of an answer it has learned from the same watched steps.
+
+| whole plans, the surest answers, 600 questions (2 / 3 / 4 steps) | about a folder | seconds: read anew | still in mind | 21,100 passages | seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **one Qwen, the whole question in front of it** | **35.5%** (53.0 / 35.0 / 18.5) | 1.49 | 1.02 | **22.3%** (39.0 / 20.5 / 7.5) | 1.57 |
+| one Qwen, with its own sentences | 33.0% (46.0 / 38.0 / 15.0) | 1.73 | 1.26 | 24.3% (41.0 / 24.5 / 7.5) | 1.77 |
+| the two, words and signs | 32.8% (45.5 / 30.5 / 22.5) | 1.53 | 1.06 | 21.5% (35.5 / 21.5 / 7.5) | 1.44 |
+| the two, a sentence | 30.7% (40.5 / 34.0 / 17.5) | 2.01 | 1.51 | 20.8% (33.5 / 23.5 / 5.5) | 1.86 |
+| Qwen alone, everything in one view | 29.2% (34.5 / 25.5 / 27.5) | 1.96 | 0.46 | 9.7% (16.0 / 10.0 / 3.0) | 2.33 |
+
+- **One is at least as good as two.** With words and signs +2.7 (−1.2 to 6.5) points about a folder, +0.8 (−2.2 to 3.8) in the library; with sentences +2.3 (−1.2 to 5.8) and +3.5 (0.5 to 6.3). Over all four, question by question, +2.3 (0.3 to 4.4). It takes about as long; Qwen reads and answers as fast as SmolLM2 does.
+- **What had helped in the library was to search again at every step, not the second model.** Against the Qwen that looks once at the 20 best it is +12.7 (9.2 to 16.2); about a folder, against the Qwen with everything in one view, +6.3 (1.7 to 11.0).
+- So a second model of the same size is not needed where one may read everything. What is left for two: texts that belong to somebody else, and perhaps one who asks that is so big that its reading is expensive (next).
+- **Is it the question that SmolLM2 lacks?** It looks like that; the test comes next. 540 watched steps, the three best passages, with the right answers so far:
+
+| right in single steps | the first answer | the surest | any of them |
+| --- | ---: | ---: | ---: |
+| Qwen, the whole question | 51.3% | 58.0% | 70.7% |
+| Qwen, its own sentence | 45.7% | 50.9% | 61.7% |
+| SmolLM2, words and signs | 46.7% | 51.9% | 64.6% |
+| SmolLM2, the sentence | 41.9% | 48.0% | 60.2% |
+| SmolLM2, the words | 43.5% | 48.3% | 63.3% |
+
+  With the same sentences Qwen is only a slightly better reader than SmolLM2. With the whole question it is another matter. "Who does the performer of Don't Be Cruel play in The Wire?" Both send and find the same: "performer Don't Be Cruel" brings Bobby Brown, and then both read the same passage about the series. SmolLM2 says "Wallace", Qwen "Western District uniformed officer". "What percent of Nigerians in 2010 were the same religion as Avicenna?" SmolLM2: 49.3, Qwen: 48.8.
+- Both begin with the very same plan. Both are right in 22.2%, only the lone Qwen in 13.3%, only the two in 10.7%. In 28% they give the same answer, and then it is right in 69%.
+- **During practice** (200 watched turns, the right passage at hand, every piece of the answer right): with the whole question 8.5% before, 53.5% after 500 steps, 58.0% at the end; with the English sentence that is due 39.5%, 64.0% and 67.0%.
+- **A trap on the Mac.** Twice this test ran out of memory after ten minutes, although every single step needed little. Its graphics chip keeps memory for every size of table that it has ever seen, and questions of all lengths made some thousands of them, 6 GB. With few sizes (16 rows at once, texts filled up to a multiple of 64 pieces, messages to 32) it stays at 4.8 GB, and no answer changes.
+- **Next:** SmolLM2 gets the question, too, once, in the beginning (`knows.py`). That is also the toughest test for the signs: if both know the task, are the words that Qwen points at not enough?
+
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:
 

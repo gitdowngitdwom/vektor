@@ -64,6 +64,8 @@ def pays():
     ours = lambda w, more="": load(f"threads-library-{w.replace(' ', '-')}/results.json" if more else f"{SURE[w]}/results.json")["test"][f"{w}, a plan"]["1 threads"]["right"]
     time = lambda w: "{:.2f} seconds, {:.2f} when the folder is known already".format(*(clock[f"{w}, {k}, a plan, the surest answer"]["seconds"] for k in ("read anew", "still in mind")))
     row = lambda name, right, sent, key=False: {"name": name, "sent": sent, "right": round(100 * right, 1), "key": key}
+    self_ = lambda run: load(f"{run}/results.json")["test"][f"{BOTH_}, a plan"]["1 threads"]["right"]   # (one Qwen that does everything by itself: alone.py)
+    self_time = lambda run: load(f"{run}/results.json")["ways"][f"{BOTH_}, read anew, a plan, the surest answer"]["seconds"]
     lib, far, f = load(f"{SOLO}/results-library.json"), {}, here / "runs/pace-library/results.json"
     if f.exists() and (here / "runs" / SOLO / "pace-library.json").exists():
         far = {**{w: f"{v['seconds']:.2f} seconds" for w in SURE for v in [json.loads(f.read_text())["ways"][f"{w}, read anew, a plan, the surest answer"]]}, "alone": f"{load(f'{SOLO}/pace-library.json')['seconds']:.2f} seconds"}
@@ -71,7 +73,13 @@ def pays():
             "single": [row("Qwen alone, after its practice", alone["right"], "{:.2f} seconds, {:.2f} when the folder is known already".format(took["seconds"], took["seconds, still in mind"])), row("The two, words and signs", ours(BOTH_), time(BOTH_), True)],
             "shelf": f"For a folder that one model can take in, talking hardly pays, and when many questions go to the same folder, Qwen alone is faster. Now the same questions with all 21,100 texts. The two search again at every step. Qwen alone gets the 20 best that the same search finds with the whole question; in {100 * (1 - lib['all that is needed is among them']):.0f}% of the questions something that it needs is missing there:",
             "far": [row("Qwen alone, after its practice", lib["right"], far.get("alone", "the 20 best texts")), row("Only the words", ours(POINTS, 1), far.get(POINTS, "three texts for every step")), row("The plan in English", ours(ENGLISH, 1), far.get(ENGLISH, "three texts for every step")), row("Words and signs", ours(BOTH_, 1), far.get(BOTH_, "three texts for every step"), True)],
-            "takes": "So with more than one can read the two are right twice as often. It is searching again at every step that helps. Whether it takes two for that is the next question: one model could search, read and answer step by step by itself."}
+            "takes": "So with more than one can read the two are right twice as often. But is it the second model that helps, or searching again at every step? One Qwen learned to do all of it by itself: it plans, searches, reads three texts for every step, always with the whole question in front of it, and answers.",
+            "lone": [row(f"{where}: {who}", right, sent, key) for where, who, right, sent, key in (
+                ("Some 20 texts", "one Qwen, all by itself", self_("threads-alone-names-and-signs"), "{:.2f} seconds".format(self_time("pace-sure-alone")), False), ("Some 20 texts", "the two, words and signs", ours(BOTH_), "{:.2f} seconds".format(clock[f"{BOTH_}, read anew, a plan, the surest answer"]["seconds"]), True),
+                ("All 21,100 texts", "one Qwen, all by itself", self_("threads-alone-library-names-and-signs"), "{:.2f} seconds".format(self_time("pace-library-alone")), False), ("All 21,100 texts", "the two, words and signs", ours(BOTH_, 1), far.get(BOTH_, ""), True))],
+            "then": "One does at least as well as two, in the same time. So where one model may read everything itself, it does not take a second one of its size. Two are for the other cases: when the texts belong to somebody else, or, as we hope and test next, when the one who asks is so big that reading is expensive. "
+                    "And there is something that SmolLM2 was never told: the question itself. “Who does the performer of Don’t Be Cruel play in The Wire?” Both find Bobby Brown and read the same text about the series. SmolLM2, which has only heard words and signs, says “Wallace”. Qwen, with the question in front of it, says “Western District uniformed officer”. "
+                    "Does SmolLM2 do better when it knows the question, too, and do the signs still help then? That is the next test."}
 
 
 def plans(many):

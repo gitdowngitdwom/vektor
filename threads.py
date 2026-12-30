@@ -21,6 +21,8 @@ With --library it searches everything that there is for every message, some 21,1
 
 With --alone nobody is asked: Qwen itself reads the passages that its words, its signs or its sentences have found, with its own question in front of it, and answers (alone.py). Plan, search and table are the same.
 
+With --knows SmolLM2 has the whole question in front of every message, and what has been found so far (knows.py).
+
 With --together SmolLM2 has its best passages in one view and answers once, with its two likeliest beginnings (it has to have practised that: three.py).
 """
 import argparse, json, math, re, sys, time
@@ -62,6 +64,7 @@ def several(B, jobs, many, most=20):
         cut[t] = cut.get(t) or B.cut(t)
         about.setdefault(t, []).append(i)
     order, on_dev = sorted(cut, key=lambda t: len(cut[t])), lambda v: torch.tensor(v, device=B.dev)
+    heavy = getattr(B, "heavy", OWN in B.ways)   # (the whole question stands in every row, and questions are of all lengths. The card keeps memory for every size that it has ever seen, some thousands of them were too many: so few sizes, and small ones)
     fill = lambda rows, w: (on_dev([[B.eos] * (w - len(x)) + x for x in rows]), on_dev([[0] * (w - len(x)) + [1] * len(x) for x in rows]))
     with torch.no_grad():
         for n in range(1000000):
@@ -69,17 +72,17 @@ def several(B, jobs, many, most=20):
                 break
             texts = [order.pop()]   # (the longest first: if the card has too little memory, it shows at once)
             rows, far = lambda some: sum(len(about[t]) for t in some), len(cut[texts[0]]) > 352   # (several texts in one view: fewer of them at once)
-            while order and len(texts) < 16 and rows((*texts, order[-1])) <= 48 and (not far or rows((*texts, order[-1])) * many * len(cut[texts[0]]) <= 16000):
+            while order and len(texts) < 16 and rows((*texts, order[-1])) <= (16 if heavy else 48) and (not far or rows((*texts, order[-1])) * many * len(cut[texts[0]]) <= 16000):
                 texts.append(order.pop())
             those = [(r, i) for r, t in enumerate(texts) for i in about[t]]
             those, texts = those + [those[-1]] * (-len(those) % (4 if far else 16)), texts + [texts[-1]] * (2 ** math.ceil(math.log2(len(texts))) - len(texts))   # (few sizes: the card keeps memory for every one of them)
             w = max(len(cut[t]) for t in texts)
-            ids, on = fill([cut[t] for t in texts], w + -w % 32)
+            ids, on = fill([cut[t] for t in texts], w + -w % (64 if heavy else 32))
             seen, B.put, B.along = DynamicCache(), None, None
             B.model.model(input_ids=ids, attention_mask=on, position_ids=(on.cumsum(1) - 1).clamp(min=0), past_key_values=seen, use_cache=True)
             which, m = on_dev([r for r, _ in those]), max(len(said[i]) for _, i in those)
             seen.batch_select_indices(which)
-            m += -m % 8
+            m += -m % (32 if heavy else 8)
             ids, more = fill([said[i] for _, i in those], m)
             on = torch.cat([on[which], more], 1)
             at = (on.cumsum(1) - 1).clamp(min=0)[:, -m:]
@@ -107,7 +110,7 @@ def several(B, jobs, many, most=20):
                     j = x.index(B.eos) + 1 if B.eos in x else len(x)
                     out[i].append((B.tok.decode(x[:j], skip_special_tokens=True).split("\n")[0].strip(" ."), silent[r], v[0], sum(v[:j]) / j))
             del seen
-            if (n % 4 == 0 or not order) and B.dev.type == "mps":
+            if (heavy or n % 4 == 0 or not order) and B.dev.type == "mps":
                 torch.mps.empty_cache()
     return out
 
@@ -132,6 +135,7 @@ def main():
     p.add_argument("--run", default="runs/converse-3", help="the asker, the one that finds, and the questions (converse.py)")
     p.add_argument("--speaks", default="runs/one-look", help="the one that answers (onelook.py, together.py)")
     p.add_argument("--alone", default="", help="a run of alone.py: Qwen reads and answers itself")
+    p.add_argument("--knows", default="", help="a run of knows.py: SmolLM2 knows the whole question, too")
     p.add_argument("--ways", default=";".join((NAMES, SENTENCE, WORDS)))
     p.add_argument("--modes", default="turns,plan", help="turns: Qwen hears every answer and asks on; plan: it says everything in the beginning")
     p.add_argument("--width", default="1,4", help="so many threads at most")
@@ -160,7 +164,11 @@ def main():
     A, K = Asker(about, torch.load(run / "asker.pt")), Knower(about, torch.load(run / "knower.pt"))
     if "wanted" not in A.x:
         raise SystemExit("this asker does not say everything from one look")
-    B = Answerer(SimpleNamespace(who="Q", ways=f"{OWN};{ASK}", into="", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": []}, torch.load(Path(args.alone) / "answerer.pt")) if args.alone else Answerer(SimpleNamespace(who="S", ways=f"{SIGNS};{ASK};{SHORT}", into="20,22,24", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * A.size)}]}, torch.load(speaks / "answerer.pt"))
+    asked = lambda way: ASK if way == SENTENCE else OWN if args.alone else SHORT if way == WORDS else SIGNS
+    if args.knows:
+        from knows import WHOLE_ASK, WHOLE_SIGNS, WHOLE_WORDS, reader
+        asked = lambda way: {SENTENCE: WHOLE_ASK, WORDS: WHOLE_WORDS}.get(way, WHOLE_SIGNS)
+    B = reader(args, torch.load(Path(args.knows) / "answerer.pt")) if args.knows else Answerer(SimpleNamespace(who="Q", ways=f"{OWN};{ASK}", into="", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": []}, torch.load(Path(args.alone) / "answerer.pt")) if args.alone else Answerer(SimpleNamespace(who="S", ways=f"{SIGNS};{ASK};{SHORT}", into="20,22,24", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * A.size)}]}, torch.load(speaks / "answerer.pt"))
     weights = {way: np.array(r["weights"]) for way, r in json.loads((run / "results.json").read_text())["watched"]["one turn"].items()}
     words = lambda way, x: {SENTENCE: x["ask"], WORDS: x["words"], NAMES: x["names"], BARE: ""}[way]
     sent = lambda way, x: len(words(way, x).encode()) + 40 * (way in (NAMES, BARE)) + (len(x["names"].encode()) + 2) * (way == SENTENCE)
@@ -196,7 +204,7 @@ def main():
             those = [n for n in np.argsort(-v) if not tried or int(S.folder[c][n]) not in tried[i]][:args.passages]
             for n in [those] * bool(those) if args.together else those:
                 x = some[i]
-                jobs.append((ASK if way == SENTENCE else OWN if args.alone else SHORT if way == WORDS else SIGNS, {"name": "" if way == BARE else x["names"], "q": x["ask"], "short": x["words"], "numbers": x["wanted"], "whole": S.chains[c]["q"], "known": known[i]}, tuple(S.texts[t] for t in S.folder[c][n]) if args.together else S.texts[S.folder[c][n]]))
+                jobs.append((asked(way), {"name": "" if way == BARE else x["names"], "q": x["ask"], "short": x["words"], "numbers": x["wanted"], "whole": S.chains[c]["q"], "known": known[i]}, tuple(S.texts[t] for t in S.folder[c][n]) if args.together else S.texts[S.folder[c][n]]))
                 of.append((i, tuple(S.folder[c][n].tolist()), v[n].tolist()) if args.together else (i, int(S.folder[c][n]), float(v[n])))
         if way in feels:
             from sure import several as with_states
@@ -245,6 +253,8 @@ def main():
                     old = new[i].get(key, (0.0,))
                     new[i][key] = old[0] + w * q, [*known, a], [*log, {"says": words(way, x), "passage": t[0] if isinstance(t, tuple) else t, "answer": a, "sure": round(q, 3), "tried": sorted({j for t, *_ in some for j in (t if isinstance(t, tuple) else (t,))})}]
             threads = [sorted(n.values(), key=lambda v: -v[0])[:width] for n in new]
+            if B.dev.type == "mps":
+                print(f"  turn {turn + 1}: {len(go)} messages; {torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest", flush=True)
         out = []
         for c, e, u in zip(S.chains, ends, used):
             best = max(e.values(), key=lambda v: v[0]) if e else (0.0, "", [])

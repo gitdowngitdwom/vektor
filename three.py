@@ -232,7 +232,7 @@ def main():
     p.add_argument("--whole", type=int, default=1, help="and so many whole questions")
     p.add_argument("--gather-steps", type=int, default=4, help="so many times per step")
     p.add_argument("--plain", type=int, default=0, help="up to about so many pieces at once every step of its reading stays in memory; with more it takes the steps twice, which is slower, but fits")
-    p.add_argument("--many-whole", type=int, default=8000)
+    p.add_argument("--many-whole", type=int, default=5000, help="as many as in the run that --speaks comes from (its whole.pt)")
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--lr-ear", type=float, default=2e-4)
     p.add_argument("--astray", type=float, default=0.2, help="so often the right passage is taken away")

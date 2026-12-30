@@ -123,6 +123,7 @@ def main():
     p.add_argument("--converse", default="runs/converse-3", help="the asker, the one that finds, and the questions (converse.py)")
     p.add_argument("--speaks", default="runs/one-look", help="the one that answers (onelook.py)")
     p.add_argument("--alone", default="", help="a run of alone.py: Qwen reads and answers itself")
+    p.add_argument("--knows", default="", help="a run of knows.py: SmolLM2 knows the whole question, too")
     p.add_argument("--sure", default="runs/threads-signs,runs/threads-plan", help="runs of threads.py that have learned how sure an answer is, for every way")
     p.add_argument("--ways", default=";".join((SENTENCE, WORDS, NAMES)))
     p.add_argument("--with-words", action="store_true", help="beside the signs stand all the words that the asker points at, not only the names")
@@ -150,7 +151,11 @@ def main():
                 then[way] = {x["q"]: x["answer"] for x in map(json.loads, open(t))} if t.exists() else {}
     z, about = torch.load(run / "chains.pt"), SimpleNamespace(**{**json.loads(Path("runs/converse/config.json").read_text())["converse"], "cpu": args.cpu, "ways": ";".join(WAYS)})
     A, K = Asker(about, torch.load(run / "asker.pt")), Knower(about, torch.load(run / "knower.pt"))
-    B = Answerer(SimpleNamespace(who="Q", ways=f"{OWN};{ASK}", into="", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": []}, torch.load(Path(args.alone) / "answerer.pt")) if args.alone else Answerer(SimpleNamespace(who="S", ways=f"{SIGNS};{ASK};{SHORT}", into="20,22,24", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * A.size)}]}, torch.load(speaks / "answerer.pt"))
+    asked = lambda way: ASK if way == SENTENCE else OWN if args.alone else SHORT if way == WORDS else SIGNS
+    if args.knows:
+        from knows import WHOLE_ASK, WHOLE_SIGNS, WHOLE_WORDS, reader
+        asked = lambda way: {SENTENCE: WHOLE_ASK, WORDS: WHOLE_WORDS}.get(way, WHOLE_SIGNS)
+    B = reader(args, torch.load(Path(args.knows) / "answerer.pt")) if args.knows else Answerer(SimpleNamespace(who="Q", ways=f"{OWN};{ASK}", into="", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": []}, torch.load(Path(args.alone) / "answerer.pt")) if args.alone else Answerer(SimpleNamespace(who="S", ways=f"{SIGNS};{ASK};{SHORT}", into="20,22,24", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * A.size)}]}, torch.load(speaks / "answerer.pt"))
     there, texts = torch.load(run / "places.pt")["test"].float(), z["library"]
     count, weights = Counted(texts), {way: np.array(r["weights"]) for way, r in json.loads((run / "results.json").read_text())["watched"]["one turn"].items()}
     chains = [c for n in (2, 3, 4) for c in [c for c in z["test"] if len(c["turns"]) == n][:args.many // 3]]
@@ -188,7 +193,7 @@ def main():
                     at = None if a is None else origin(a, [texts[t] for t, _ in some], norm)
                     fits = (max if w[0] > 0 else min)(v for _, v in some) if a is None else min(v for _, v in some) if at is None else some[at][1]
                 return w[0] * fits + w[1] * float(np.clip(np.log(max(1 - silent, 1e-9) / max(silent, 1e-9)), -8, 8)) + w[2] * max(first, -8.0) + (max(0.0, -5 * w[3]) if each is None else w[3] * max(each, -5.0)) + (max(0.0, w[4]) if a is None else w[4] * again) + w[5]
-            for r, said in enumerate(side_by_side(B, ASK if way == SENTENCE else OWN if args.alone else SHORT if way == WORDS else SIGNS, m, [B.cut(tuple(texts[t] for t, _ in some))] if args.together else [B.cut(texts[t]) for t, _ in some], kept and [kept[t] for t, _ in some], judge=None if args.finish else judge)):
+            for r, said in enumerate(side_by_side(B, asked(way), m, [B.cut(tuple(texts[t] for t, _ in some))] if args.together else [B.cut(texts[t]) for t, _ in some], kept and [kept[t] for t, _ in some], judge=None if args.finish else judge)):
                 for n, (a, silent, first, each) in enumerate(said):
                     if not empty(a) and norm(a) not in [norm(b) for b, *_ in said[:n]]:
                         say[norm(a)] = say.get(norm(a), (0.0,))[0] + float(1 / (1 + np.exp(-judge(r, a, silent, first, each)))), a

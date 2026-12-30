@@ -41,6 +41,8 @@ def numbers_of(args, B, dev):
     some = random.Random(6).sample(some, min(len(some), args.many_whole))
     if f.exists():
         got = torch.load(f)
+        if len(got) != len(some):   # (another number of questions is another choice of them: these numbers would belong to other questions)
+            raise SystemExit(f"{f} was made with --many-whole {len(got)}")
     else:
         T = Thinker(dev, 16, torch.load(Path(args.speaks) / "thinker.pt"))
         with torch.no_grad():
@@ -93,6 +95,7 @@ def main():
     p.add_argument("--first", default="runs/converse", help="the asker's first practice (converse.py --think)")
     p.add_argument("--look", type=int, default=750)
     p.add_argument("--with-words", action="store_true", help="beside the signs of a turn stand all the words that Qwen points at, not only the names")
+    p.add_argument("--knows", action="store_true", help="SmolLM2 has the whole question in front of every message (--speaks is a run of knows.py)")
     p.add_argument("--go-on", action="store_true", help="from the last look in --out, with the hands that are left; only the optimizer starts anew, slowly")
     p.add_argument("--watched", type=int, default=200, help="so many of the watched turns are looked at")
     p.add_argument("--few", type=int, default=0)
@@ -111,7 +114,9 @@ def main():
         (out / "config.json").write_text(json.dumps({"learn": vars(args)}, indent=1))
     z, state = torch.load(run / "chains.pt"), torch.load((out if start else speaks) / "answerer.pt")
     A = Asker(SimpleNamespace(rank=16, cpu=args.cpu), torch.load((out if start else run) / "asker.pt"))
-    B = Answerer(SimpleNamespace(who="S", ways=f"{SIGNS};{SHORT};{ASK}", into="20,22,24", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * A.size)}]}, state)
+    if args.knows:
+        from knows import reader
+    B = reader(args, state) if args.knows else Answerer(SimpleNamespace(who="S", ways=f"{SIGNS};{SHORT};{ASK}", into="20,22,24", rank=16, cpu=args.cpu), {"texts": [], "library": [], "practice": [{"watched": False, "mind": torch.zeros(len(DEPTHS) * A.size)}]}, state)
     dev, texts, T, B.grid = A.dev, z["texts"], torch.load(run / "first.pt").float().to(A.dev), 32
 
     def blurred(said, x):
@@ -175,7 +180,7 @@ def main():
         right, silent, order = np.zeros((2, len(watch), many)), np.zeros((2, len(watch), many)), sorted(range(len(watch)), key=lambda i: len(watch[i]["passage"]))
         with torch.no_grad():
             for plan, astray in ((0, 0), (0, 1), (1, 0)):
-                some = [{"q": x["ask"], "name": g["names"], "short": g["words"], "numbers": g["wanted"], **({"beside": g["words"]} if args.with_words else {})} for x, g in zip(watch, ahead if plan else seen)]
+                some = [{"q": x["ask"], "whole": x["q"], "known": x["known"], "name": g["names"], "short": g["words"], "numbers": g["wanted"], **({"beside": g["words"]} if args.with_words else {})} for x, g in zip(watch, ahead if plan else seen)]
                 for c in range(0, len(order), 8):
                     part = order[c:c + 8]
                     s, goal, i, k, _ = B.packed([(some[j], lost[j] if astray else watch[j]["passage"], watch[j]["a"]) for j in part], "practice")
@@ -219,7 +224,7 @@ def main():
         a, b = bisect(shelf[wrong], (n - 24,)), bisect(shelf[wrong], (n + 8,))
         a = max(0, min(a, b - 40))
         _, i, t = shelf[wrong][min(len(shelf[wrong]) - 1, rng.randrange(a, max(b, a + 40)))]
-        return {**whole[i], "numbers": whole[i]["numbers"].to(dev)}, t, NOTHING if wrong else whole[i]["gold"]
+        return {**whole[i], "whole": whole[i]["q"], "known": [], "numbers": whole[i]["numbers"].to(dev)}, t, NOTHING if wrong else whole[i]["gold"]
     now_at = look()
     log = log or [{"step": 0, "watched": now_at}]
     print(f"{len(rest)} turns and {len(whole)} whole questions to learn from, {steps} steps, {sum(v.numel() for g in groups for v in g['params']):,} numbers; {len(watch)} watched\n  {f'at step {start}, from where it goes on' if start else 'before'}, word for word: {tell(now_at)}; {(time.time() - t0) / 60:.1f} minutes", flush=True)
@@ -234,7 +239,7 @@ def main():
             hands = hands or deal()
             hand = hands.pop()
             at, n = [i for i, _ in hand], max(pieces(t or rest[i]["passage"]) for i, t in hand)
-            B.model.train((n + 100) * (args.turns + args.whole) > args.plain)   # (there is no dropout in them; "train" means only that the steps are not kept but taken again on the way back)
+            B.model.train((n + (230 if args.knows else 100)) * (args.turns + args.whole) > args.plain)   # (there is no dropout in them; "train" means only that the steps are not kept but taken again on the way back)
             part = [planned(x) if x["known"] and rng.random() < args.plan else {**x, "known": x["known"] + [NOTHING] * rng.choice((1, 1, 2))} if rng.random() < args.nothing else x for x in (rest[i] for i in at)]
             part += [planned(x) if rng.random() < args.plan else x for x in rng.sample(last, max(1, args.turns // 3))]
             own = A.losses(part, T, both)
@@ -245,7 +250,7 @@ def main():
                 x, plan = rest[i], bool(part[r]["known"]) and part[r]["known"][0] == "#1"
                 names, words, asks = x["once"] if "once" in x and rng.random() < 0.5 else (*(filled(v, x["known"]) if plan else v for v in A.points_at(A.now["front"], points, r)), x["ask"])
                 short = blurred(words, x)
-                rows.append(({"q": asks, "name": blurred(names, x), "short": short, "numbers": z_[r], **({"beside": short} if args.with_words else {})}, text or x["passage"], NOTHING if text else x["a"]))
+                rows.append(({"q": asks, "whole": x["q"], "known": x["known"], "name": blurred(names, x), "short": short, "numbers": z_[r], **({"beside": short} if args.with_words else {})}, text or x["passage"], NOTHING if text else x["a"]))
             rows += [beside(n) for _ in range(args.whole)]
             if args.noise:   # with new questions its signs are less exact than with those that it has practised on
                 for x, *_ in rows[:len(hand)]:

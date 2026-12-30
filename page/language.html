@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .pane{background:var(--pane);color:var(--ink)}
 .bars{margin:24px 0 0;padding:0;display:grid;gap:18px}.bars li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
 .bars b{font:700 26px/1 Outfit,system-ui,sans-serif}.bars small{display:block;font-size:15px;opacity:.8}.bars s{grid-column:1/-1;height:18px;border-radius:0 9px 9px 0;background:var(--ink);opacity:.26;text-decoration:none}
-.bars .key s{background:var(--mark);opacity:1}#know s,#talks s,#single s,#far s,#know .key s,#talks .key s,#single .key s,#far .key s{background:var(--on)}.bars .key{font-weight:600}
+.bars .key s{background:var(--mark);opacity:1}#know s,#talks s,#single s,#far s,#lone s,#know .key s,#talks .key s,#single .key s,#far .key s,#lone .key s{background:var(--on)}.bars .key{font-weight:600}
 .deep{background:var(--dark);color:var(--on-dark)}
 .t{display:grid;grid-template-columns:1fr 1fr;gap:9%;aspect-ratio:1/2;width:100%;max-width:84px;padding:13%;border-radius:18% / 9%;background:#fff}.t i{border-radius:50%;background:#21070322;aspect-ratio:1}.t i.o{background:#210703}
 .k .t{background:#c9321b}.k .t i{background:#ffffff33}.k .t i.o{background:#fff}
@@ -125,6 +125,8 @@ footer{font-size:15px}footer p{max-width:92ch}footer p+p{margin-top:8px}
 <p class="lead after"><span id="shelf"></span></p>
 <ul class="bars" id="far"></ul>
 <p class="lead after"><span id="takes"></span></p>
+<ul class="bars" id="lone"></ul>
+<p class="lead after"><span id="then"></span></p>
 </section>
 <section class="band">
 <h2>Can others join?</h2>
@@ -233,9 +235,9 @@ if (D.planned) {
 const next = d => { m = (m + d + D.replies.length) % D.replies.length; answer(); };
 $('rback').onclick = () => next(-1); $('ron').onclick = () => next(1);
 $('join').innerHTML = D.join.map(r => `<tr${r.key ? ' class="key"' : ''}><th scope="row">${esc(r.name)}</th><td>${r.one}%</td><td>${r.two === null ? '' : r.two + '%'}</td></tr>`).join('');
-for (const k of ['lead', 'setting', 'beyond', 'more', 'others', 'met', 'itself', 'tones', 'air', 'swap', 'learned', 'home', 'comes', 'talk', 'asks', 'worth', 'shelf', 'takes', 'wants', 'code']) $(k).textContent = D[k];
+for (const k of ['lead', 'setting', 'beyond', 'more', 'others', 'met', 'itself', 'tones', 'air', 'swap', 'learned', 'home', 'comes', 'talk', 'asks', 'worth', 'shelf', 'takes', 'then', 'wants', 'code']) $(k).textContent = D[k];
 $('foot').innerHTML = D.foot.map(p => `<p>${p}</p>`).join('');
-for (const k of ['bars', 'know', 'steps', 'ends', 'talks', 'plans', 'people', 'single', 'far']) $(k).innerHTML = (D[k] || []).map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
+for (const k of ['bars', 'know', 'steps', 'ends', 'talks', 'plans', 'people', 'single', 'far', 'lone']) $(k).innerHTML = (D[k] || []).map(r => `<li${r.key ? ' class="key"' : ''}><span>${esc(r.name)}<small>${esc(r.sent)}</small></span><b>${r.right.toFixed(1)}%</b><s style="width:${r.right}%"></s></li>`).join('');
 show();
 answer();
 }

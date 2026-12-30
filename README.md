@@ -119,13 +119,14 @@ and 40 signs per step. SmolLM2 works through it alone; at every step it reads it
 | the two, the same plan in English | 31% | 2.0 s | 1.5 s |
 | the two, only the words | 25% | 1.6 s | 1.1 s |
 | Qwen alone, the whole folder in front of it, after five hours of practice | 29% | 2.0 s | **0.5 s** |
+| **one Qwen that does all of it by itself: plans, searches, reads, answers** | **36%** | 1.5 s | 1.0 s |
 | Qwen alone, as it was downloaded | 10% | 2.4 s | |
 
 So signs are at least as good as English now, and faster. And it matters what they say: with the signs of another question beside the same words only 11% end right.
 
 On questions that people wrote the signs are ahead. Qwen has practised asking on questions that were put together from single ones, never on these 600 of HotpotQA: words and signs 34%, English 28%, only the words 20%. Its practised English has become a jargon ("Flinders University: founded by", where the year was wanted); the signs come straight from the state in which it holds the question.
 
-But for a folder that one model can take in, talking hardly pays. (For a day this page said that it does. Qwen alone had not practised reading folders then.) It is different with more texts than one can read:
+But for a folder that one model can take in, talking hardly pays. (For a day this page said that it does. Qwen alone had not practised reading folders then.) With more texts than one can read at once:
 
 | Among all 21,100 passages | The last answer is right | A question takes |
 | --- | --- | --- |
@@ -133,8 +134,13 @@ But for a folder that one model can take in, talking hardly pays. (For a day thi
 | the two, the same plan in English | 20.8% | 1.9 s |
 | the two, only the words | 18.7% | 1.4 s |
 | Qwen alone reads the 20 best that the same search finds | 9.7% | 2.3 s |
+| **one Qwen that does all of it by itself, step by step** | **22.3%** | 1.6 s |
 
-The two search again at every step, and that is what helps. Whether it takes two for that is the next question: one model could search, read and answer step by step by itself.
+The two search again at every step, and that is what helps. It does not take two for that. One Qwen that has practised all of it does at least as well by itself: 35.5% about a folder and 22.3% among all passages (24.3% when it writes sentences for itself), in the same time. So where one model may read everything, a second one of its size is not needed. Two are for the
+other cases: texts that belong to somebody else, or, as we hope and test next, one who asks that is so big that its reading is expensive.
+
+And there is something that SmolLM2 was never told: the question. "Who does the performer of Don't Be Cruel play in The Wire?" Both find Bobby Brown and read the same passage. SmolLM2, which has only heard words and signs, says "Wallace"; Qwen, with the question in front of it, says "Western District uniformed officer". Whether SmolLM2 does better when it knows
+the question, too, and whether the signs still help then, is being tested.
 
 For a morning this
 page also said that a small model knows more than it can say. That compared a pointer into its state that had practised with writing that had not; after the same practice Qwen writes nearly all that the pointer finds.
