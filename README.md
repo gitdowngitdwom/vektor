@@ -146,7 +146,7 @@ And there is something that SmolLM2 was never told: the question. "Who does the 
 | words of the question that Qwen points at | 24.7% | 31.0% |
 | **these words and the signs** | 32.8% | **34.5%** |
 
-The question helps the words a lot and the signs hardly: they have most of it in them already. And when both know it, the signs still add 3.5 points (0.2 to 6.8). With that the two are level with the Qwen that does everything by itself.
+The question helps the words a lot and the signs hardly: they have most of it in them already. When both know it, words and signs are still 3.5 points ahead of the words, but that can just be chance (−0.1 to 7.3). With that the two are level with the Qwen that does everything by itself.
 
 For a morning this
 page also said that a small model knows more than it can say. That compared a pointer into its state that had practised with writing that had not; after the same practice Qwen writes nearly all that the pointer finds.

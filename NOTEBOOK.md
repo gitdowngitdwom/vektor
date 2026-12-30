@@ -4156,7 +4156,7 @@ One to three points everywhere, for all ways alike. (The signs of single questio
 | one Qwen by itself, its words | | 35.5% (53.0 / 35.0 / 18.5) |
 
 - **The question helps the words** (+6.3, 3.3 to 9.5) **and hardly the signs** (+1.7, -1.3 to 4.7). Words and signs without the question are level with words and the whole question (+1.8, -1.7 to 5.3): the signs have most of it in them.
-- **When both know the question the signs still help:** +3.5 (0.2 to 6.8) over the words alone.
+- When both know the question, words and signs are 3.5 points ahead of the words alone. (I first wrote: the signs still help, 0.2 to 6.8. With the right calculation, two blocks below, it is -0.1 to 7.3 and can just be chance.)
 - **The two are level with the lone Qwen now** (-1.0, -4.8 to 2.8). So my guess of the afternoon was half right: SmolLM2 did lack something, but the signs had made up for most of it.
 - In single steps (540 watched ones) the surest answer is right in 53.9% with words and signs and 53.1% with words; without the question it was 51.9 and 48.3%.
 - During practice (200 watched turns, the right passage at hand, every piece right), before / after 1,000 / after 1,600 steps: words and signs, with the question 47.0 / 53.5 / 53.0%; words and signs, without it 54.5 / 56.0 / 55.0%; words, with the question 39.5 / 49.0 / 51.5%; the sentence that is due, with the question 54.0 / 60.5 / 61.5%.
@@ -4173,6 +4173,33 @@ One to three points everywhere, for all ways alike. (The signs of single questio
 | both, whether the other one says the same | 56.7% | 76.1% |
 
 The right answer is among the offers more often, and it is not taken: -1.3 points (-3.6 to 0.9) against Qwen alone. With people it is like that, too. Two who can tell each other how sure they are decide better than each of them alone if they are about equally good; if one is much better, two heads are worse than that one (Bahrami et al., Science 2010, https://doi.org/10.1126/science.1185718). So no test on the 600 questions.
+
+**How much is there to gain from asking better? (`threads.py --due`; runs/threads-due-a-sentence, runs/threads-due-alone-a-sentence)** Before a bigger model asks: in every step of its plan Qwen says exactly what is due, the single question from which the whole one was put together. No asker can do better.
+
+| whole plans, the surest answers, 600 questions about a folder (2 / 3 / 4 steps) | its own sentences | what is due |
+| --- | ---: | ---: |
+| SmolLM2 reads | 30.7% (40.5 / 34.0 / 17.5) | **43.7%** (45.0 / 47.5 / 38.5) |
+| Qwen reads | 33.0% (46.0 / 38.0 / 15.0) | **43.5%** (54.5 / 50.0 / 26.0) |
+
+- So there are some ten points to win with a better asker (+13.0 over the plan in English, +10.8 over words and signs), and no more. In single steps the surest answer is then right in 66.9% (SmolLM2) and 69.3% (Qwen), and the right one is among the offers in 80%.
+- With four steps Qwen looks much worse than SmolLM2 here (-12.5). That was not a weakness of Qwen but one of my test, see the next block.
+
+**A mistake in all my ranges for conversations (`ranges.py`, 30 December, late in the evening).** Looking for the reason why Qwen fails with four steps, I saw the same ends again and again: "Who won the Indy car race in Phoenix?", "Brown County: capital". MuSiQue's questions were put together from single ones, and many share a step. Whoever gets that step right gets all of them right. So the 600 questions are not independent. Those that share a step, directly or through others, form 232 groups; with four steps it is 29 groups of 200 questions. My ranges had resampled single questions and were too narrow. The paper even says that questions about one text are kept together, and here they were not.
+
+| difference in points | as I had it | with whole groups |
+| --- | ---: | ---: |
+| words and signs - the plan in English | +2.2 (-1.7 to 6.0) | (-1.9 to 6.4) |
+| words and signs - words | +8.2 (4.7 to 11.7) | (4.1 to 12.4) |
+| its own signs - those of another question | +21.5 (17.7 to 25.3) | (16.7 to 26.8) |
+| among all passages: the two - Qwen that looks once | +11.8 (8.3 to 15.3) | (7.4 to 16.5) |
+| one Qwen by itself - the two, over four comparisons | +2.3 (0.3 to 4.4) | (0.0 to 4.7) |
+| words: SmolLM2 knows the question - does not | +6.3 (3.3 to 9.5) | (2.9 to 9.8) |
+| **it knows the question: words and signs - words** | +3.5 (0.2 to 6.8) | **(-0.1 to 7.3)** |
+| Qwen reads what is due - SmolLM2 does, four steps | -12.5 (-19.5 to -5.5) | (-28.4 to 3.2) |
+
+- No finding turns around. Two that were just beyond chance are not any more: what the signs add when both know the question, and the lead of the lone Qwen.
+- The questions that people wrote (HotpotQA) are independent: 6 of their 1,194 passages occur twice. The lead of the signs there stays as it was (+6.3, 2.3 to 10.3), and so do the tests with 300 questions about two libraries.
+- All ranges above this block that belong to MuSiQue's 600 questions are the old ones. In the paper they are corrected.
 
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:

@@ -83,7 +83,7 @@ def pays():
             "bothknow": [row(name, load(f"{run}/results.json")["test"][f"{w}, a plan"]["1 threads"]["right"], sent, key) for name, run, w, sent, key in (
                 ("Only the words", SURE[POINTS], POINTS, "SmolLM2 does not know the question", False), ("Only the words", "threads-knows-words", POINTS, "it knows the question", False),
                 ("Words and signs", SURE[BOTH_], BOTH_, "SmolLM2 does not know the question", False), ("Words and signs", "threads-knows-names-and-signs", BOTH_, "it knows the question", True))],
-            "still": "The question helps the words a lot, and the signs hardly: they have most of it in them already. And when both know the question, the signs still make a difference. With that the two are level with the Qwen that does everything by itself."}
+            "still": "The question helps the words a lot, and the signs hardly: they have most of it in them already. When both know the question, words and signs are still 3.5 points ahead of the words, but that can just be chance; more tests will tell. With that the two are level with the Qwen that does everything by itself."}
 
 
 def plans(many):

@@ -16,7 +16,7 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
-    ("knows", "SmolLM2 gets to know the whole question, too, as the lone Qwen does. After this practice 34.5% of the 600 questions end right with words and signs (without the question 32.8%), and 31.0% with words alone (24.7%). So the signs still help when both know the question", "right"),
+    ("knows", "SmolLM2 gets to know the whole question, too, as the lone Qwen does. After this practice 34.5% of the 600 questions end right with words and signs (without the question 32.8%), and 31.0% with words alone (24.7%). The question helps the words a lot and the signs hardly: they have most of it in them already", "right"),
     ("alone", "The toughest rival: one Qwen that plans, searches, reads and answers all by itself, step by step. After this practice it gets 36% of the 600 questions right, the two together 33%. Among 21,100 texts it is 22% against 21%. One does at least as well as two", "right"),
     ("one-look-big", "A Qwen three times as big and SmolLM2 practise together", "right"),
     ("converse-big", "A Qwen three times as big learns to ask in the signs that the two small ones have made", "right"),
@@ -298,12 +298,17 @@ TONIGHT = [
     ("threads-knows-words", "The same with words alone: do the signs still help when both know the question?"),
     ("threads-knows-a-sentence", "The same in English"),
     ("pace-sure-knows", "And its time by the stopwatch"),
+    ("threads-due-a-sentence", "How much is there to gain from asking better? Qwen says in every step exactly what is due, and SmolLM2 reads"),
+    ("threads-due-alone-a-sentence", "The same, and Qwen itself reads"),
     ("converse-big-ask", "A Qwen three times as big learns to ask in the same signs, about six hours"),
     ("one-look-big", "The big Qwen and SmolLM2 practise together"),
     ("threads-big-names-and-signs", "The big Qwen asks: the 600 questions with words and signs"),
     ("threads-big-a-sentence", "The same in English"),
     ("threads-big-words", "The same with words alone"),
     ("pace-sure-big", "And its time by the stopwatch"),
+    ("self-learn", "One Qwen by itself again. From its plan to its reading it now keeps not only words: it feels its own signs"),
+    ("threads-self-names-and-signs", "And its test on the 600 questions, with its signs"),
+    ("threads-self-words", "The same without them"),
     ("converse-big-at-once", "The big Qwen with first answers, the whole plan at once"),
     ("converse-big-folder", "The big Qwen step by step"),
     ("goes-wrong-big", "Where do the steps of the big Qwen go wrong?"),
