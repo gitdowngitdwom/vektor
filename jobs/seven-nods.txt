@@ -1,0 +1,21 @@
+# January: the one that thinks is twenty times as big as the one that skims (Qwen2.5-7B and SmolLM2-360M). It asks in words and signs, SmolLM2 skims and points, and it nods. Its rivals: the same Qwen does everything by itself, and the same two with a plan in English.
+# One line after the other on one card (jobs/seven-nods-put.sh brings what is needed there and says how to start). When the card is taken away, the lines that are done stay done, and a practice goes on where it was
+
+# The 7-billion Qwen learns to ask from one look (what the 1.5-billion one has practised; practising together with SmolLM2 changed nothing for that one, so it is left out)
+links.py --out runs/converse-seven converse/chains.pt converse/first.pt converse-2/composed.pt converse-2/further.pt converse-2/goals.pt && converse.py --out runs/converse-seven --ask --who U --teach runs/together-three --plans 0.5 --further --composed --longer --nothing 0.2 --point 3 --plain 4000 --parts-of 4 --look 565 --signs-after 1000 --resume-every 100 && links.py --out runs/converse-seven-3 converse/chains.pt converse/places.pt converse/knower.pt converse/results.json converse-seven/asker.pt && links.py --out runs/converse-other-seven converse-other/chains.pt converse-other/places.pt converse/knower.pt converse/results.json converse-seven/asker.pt
+
+# It practises to read by itself and to look where SmolLM2 points, half and half, as the 1.5-billion one did (jobs/big-points-mac.sh)
+alone.py --out runs/seven-alone --who U --run runs/converse-seven-3 --step --one-way --plain 4000 --places 1:0,1:2 --pointed runs/pointed --start '' --steps 2000 --look 500 --resume-every 100
+
+# 1. It asks in words and signs, SmolLM2 skims five passages, it nods. 2. It does everything by itself, from three passages at every step. 3. As 1, but it asks in English
+threads.py --out runs/threads-seven-nods --run runs/converse-seven-3 --quotes --with-words --modes plan --width 1 --ways 'names and signs' --knows runs/knows --beside runs/seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows
+threads.py --out runs/threads-seven-nods-other --run runs/converse-other-seven --quotes --with-words --modes plan --width 1 --ways 'names and signs' --knows runs/knows --beside runs/seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows --sure runs/threads-seven-nods
+threads.py --out runs/threads-seven-alone --run runs/converse-seven-3 --quotes --with-words --modes plan --width 1 --ways 'names and signs' --alone runs/seven-alone --step --passages 3
+threads.py --out runs/threads-seven-alone-other --run runs/converse-other-seven --quotes --with-words --modes plan --width 1 --ways 'names and signs' --alone runs/seven-alone --step --passages 3 --sure runs/threads-seven-alone
+threads.py --out runs/threads-seven-nods-sentence --run runs/converse-seven-3 --quotes --with-words --modes plan --width 1 --ways 'a sentence' --knows runs/knows --beside runs/seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows-sentence
+threads.py --out runs/threads-seven-nods-sentence-other --run runs/converse-other-seven --quotes --with-words --modes plan --width 1 --ways 'a sentence' --knows runs/knows --beside runs/seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows-sentence --sure runs/threads-seven-nods-sentence
+
+# With the stopwatch, all on the same card (nothing else may run there)
+pace_sure.py --out runs/pace-seven-nods --converse runs/converse-seven-3 --quotes --with-words --ways 'names and signs' --knows runs/knows --beside runs/seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows --sure runs/threads-seven-nods
+pace_sure.py --out runs/pace-seven-alone --converse runs/converse-seven-3 --quotes --with-words --ways 'names and signs' --alone runs/seven-alone --step --passages 3 --sure runs/threads-seven-alone
+pace_sure.py --out runs/pace-seven-nods-sentence --converse runs/converse-seven-3 --quotes --with-words --ways 'a sentence' --knows runs/knows --beside runs/seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows-sentence --sure runs/threads-seven-nods-sentence

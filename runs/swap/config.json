@@ -1,0 +1,7 @@
+{
+ "out": "runs/swap",
+ "run": "runs/one-look",
+ "knows": "runs/knows",
+ "many": 300,
+ "cpu": true
+}

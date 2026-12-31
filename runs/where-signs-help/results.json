@@ -1,0 +1,1064 @@
+{
+ "people's questions": {
+  "ways": {
+   "it knows the question: words and signs": {
+    "right at the end": 0.43333333333333335,
+    "has read the passage": 0.7733333333333333,
+    "takes its answer from there": 0.6216666666666667,
+    "says a number when one is wanted": 0.9216867469879518,
+    "says a number when none is": 0.02304147465437788,
+    "right when a number is wanted": 0.6265060240963856,
+    "right when none is": 0.35944700460829493
+   },
+   "it knows the question: words": {
+    "right at the end": 0.37166666666666665,
+    "has read the passage": 0.7616666666666667,
+    "takes its answer from there": 0.5816666666666667,
+    "says a number when one is wanted": 0.7891566265060241,
+    "says a number when none is": 0.02534562211981567,
+    "right when a number is wanted": 0.4879518072289157,
+    "right when none is": 0.3271889400921659
+   },
+   "words and signs": {
+    "right at the end": 0.34,
+    "has read the passage": 0.7216666666666667,
+    "takes its answer from there": 0.5483333333333333,
+    "says a number when one is wanted": 0.8975903614457831,
+    "says a number when none is": 0.03225806451612903,
+    "right when a number is wanted": 0.45180722891566266,
+    "right when none is": 0.29723502304147464
+   },
+   "words": {
+    "right at the end": 0.195,
+    "has read the passage": 0.6483333333333333,
+    "takes its answer from there": 0.45,
+    "says a number when one is wanted": 0.6024096385542169,
+    "says a number when none is": 0.03225806451612903,
+    "right when a number is wanted": 0.25301204819277107,
+    "right when none is": 0.1728110599078341
+   },
+   "an English sentence": {
+    "right at the end": 0.27666666666666667,
+    "has read the passage": 0.71,
+    "takes its answer from there": 0.49833333333333335,
+    "says a number when one is wanted": 0.7289156626506024,
+    "says a number when none is": 0.01152073732718894,
+    "right when a number is wanted": 0.40963855421686746,
+    "right when none is": 0.22580645161290322
+   },
+   "it knows the question and the step: words and signs": {
+    "right at the end": 0.43,
+    "has read the passage": 0.77,
+    "takes its answer from there": 0.63,
+    "says a number when one is wanted": 0.9216867469879518,
+    "says a number when none is": 0.020737327188940093,
+    "right when a number is wanted": 0.6204819277108434,
+    "right when none is": 0.35714285714285715
+   },
+   "it knows the question and the step: words": {
+    "right at the end": 0.36666666666666664,
+    "has read the passage": 0.7533333333333333,
+    "takes its answer from there": 0.58,
+    "says a number when one is wanted": 0.8072289156626506,
+    "says a number when none is": 0.029953917050691243,
+    "right when a number is wanted": 0.463855421686747,
+    "right when none is": 0.3294930875576037
+   },
+   "it knows the question, and at the last step it hears it again: words and signs": {
+    "right at the end": 0.4683333333333333,
+    "has read the passage": 0.7666666666666667,
+    "takes its answer from there": 0.5933333333333334,
+    "says a number when one is wanted": 0.9096385542168675,
+    "says a number when none is": 0.0069124423963133645,
+    "right when a number is wanted": 0.6385542168674698,
+    "right when none is": 0.4032258064516129
+   },
+   "it knows the question, and at the last step it hears it again: words": {
+    "right at the end": 0.45,
+    "has read the passage": 0.7716666666666666,
+    "takes its answer from there": 0.5783333333333334,
+    "says a number when one is wanted": 0.927710843373494,
+    "says a number when none is": 0.013824884792626729,
+    "right when a number is wanted": 0.5843373493975904,
+    "right when none is": 0.3986175115207373
+   }
+  },
+  "pairs": {
+   "it knows the question: words and signs - it knows the question: words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.43333333333333335,
+      0.37166666666666665
+     ],
+     "difference": [
+      6.166666666666667,
+      2.666666666666667,
+      9.666666666666666
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.7733333333333333,
+      0.7616666666666667
+     ],
+     "difference": [
+      1.1666666666666667,
+      -1.8333333333333333,
+      4.333333333333334
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 416,
+     "shares": [
+      0.5480769230769231,
+      0.49278846153846156
+     ],
+     "difference": [
+      5.528846153846153,
+      1.6826923076923077,
+      9.375
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 166,
+     "shares": [
+      0.9216867469879518,
+      0.7891566265060241
+     ],
+     "difference": [
+      13.253012048192772,
+      7.228915662650602,
+      19.879518072289155
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 166,
+     "shares": [
+      0.6265060240963856,
+      0.4879518072289157
+     ],
+     "difference": [
+      13.855421686746988,
+      7.228915662650602,
+      20.481927710843372
+     ]
+    },
+    "right when none is": {
+     "questions": 434,
+     "shares": [
+      0.35944700460829493,
+      0.3271889400921659
+     ],
+     "difference": [
+      3.225806451612903,
+      -0.6912442396313364,
+      7.142857142857142
+     ]
+    }
+   },
+   "words and signs - words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.34,
+      0.195
+     ],
+     "difference": [
+      14.499999999999998,
+      10.833333333333334,
+      18.166666666666668
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.7216666666666667,
+      0.6483333333333333
+     ],
+     "difference": [
+      7.333333333333333,
+      3.833333333333333,
+      10.833333333333334
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 350,
+     "shares": [
+      0.47714285714285715,
+      0.3028571428571429
+     ],
+     "difference": [
+      17.42857142857143,
+      12.571428571428573,
+      22.285714285714285
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 166,
+     "shares": [
+      0.8975903614457831,
+      0.6024096385542169
+     ],
+     "difference": [
+      29.518072289156628,
+      22.289156626506024,
+      36.74698795180723
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 166,
+     "shares": [
+      0.45180722891566266,
+      0.25301204819277107
+     ],
+     "difference": [
+      19.879518072289155,
+      12.048192771084338,
+      27.710843373493976
+     ]
+    },
+    "right when none is": {
+     "questions": 434,
+     "shares": [
+      0.29723502304147464,
+      0.1728110599078341
+     ],
+     "difference": [
+      12.442396313364055,
+      8.525345622119817,
+      16.359447004608295
+     ]
+    }
+   },
+   "words and signs - an English sentence": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.34,
+      0.27666666666666667
+     ],
+     "difference": [
+      6.333333333333334,
+      2.3333333333333335,
+      10.333333333333334
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.7216666666666667,
+      0.71
+     ],
+     "difference": [
+      1.1666666666666667,
+      -2.666666666666667,
+      5.0
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 359,
+     "shares": [
+      0.4568245125348189,
+      0.38440111420612816
+     ],
+     "difference": [
+      7.242339832869081,
+      2.2284122562674096,
+      12.256267409470752
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 166,
+     "shares": [
+      0.8975903614457831,
+      0.7289156626506024
+     ],
+     "difference": [
+      16.867469879518072,
+      9.63855421686747,
+      24.096385542168676
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 166,
+     "shares": [
+      0.45180722891566266,
+      0.40963855421686746
+     ],
+     "difference": [
+      4.216867469879518,
+      -3.614457831325301,
+      12.048192771084338
+     ]
+    },
+    "right when none is": {
+     "questions": 434,
+     "shares": [
+      0.29723502304147464,
+      0.22580645161290322
+     ],
+     "difference": [
+      7.142857142857142,
+      2.5345622119815667,
+      11.751152073732719
+     ]
+    }
+   },
+   "it knows the question and the step: words and signs - it knows the question and the step: words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.43,
+      0.36666666666666664
+     ],
+     "difference": [
+      6.333333333333334,
+      3.0,
+      9.666666666666666
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.77,
+      0.7533333333333333
+     ],
+     "difference": [
+      1.6666666666666667,
+      -1.5,
+      4.833333333333333
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 410,
+     "shares": [
+      0.551219512195122,
+      0.4902439024390244
+     ],
+     "difference": [
+      6.097560975609756,
+      2.4390243902439024,
+      9.75609756097561
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 166,
+     "shares": [
+      0.9216867469879518,
+      0.8072289156626506
+     ],
+     "difference": [
+      11.44578313253012,
+      5.421686746987952,
+      17.46987951807229
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 166,
+     "shares": [
+      0.6204819277108434,
+      0.463855421686747
+     ],
+     "difference": [
+      15.66265060240964,
+      9.63855421686747,
+      22.289156626506024
+     ]
+    },
+    "right when none is": {
+     "questions": 434,
+     "shares": [
+      0.35714285714285715,
+      0.3294930875576037
+     ],
+     "difference": [
+      2.7649769585253456,
+      -1.1520737327188941,
+      6.682027649769585
+     ]
+    }
+   },
+   "it knows the question, and at the last step it hears it again: words and signs - it knows the question, and at the last step it hears it again: words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.4683333333333333,
+      0.45
+     ],
+     "difference": [
+      1.8333333333333333,
+      -1.1666666666666667,
+      4.833333333333333
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.7666666666666667,
+      0.7716666666666666
+     ],
+     "difference": [
+      -0.5,
+      -3.6666666666666665,
+      2.666666666666667
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 415,
+     "shares": [
+      0.5927710843373494,
+      0.5783132530120482
+     ],
+     "difference": [
+      1.4457831325301205,
+      -1.2048192771084338,
+      4.096385542168675
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 166,
+     "shares": [
+      0.9096385542168675,
+      0.927710843373494
+     ],
+     "difference": [
+      -1.8072289156626504,
+      -5.421686746987952,
+      1.8072289156626504
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 166,
+     "shares": [
+      0.6385542168674698,
+      0.5843373493975904
+     ],
+     "difference": [
+      5.421686746987952,
+      -0.6024096385542169,
+      11.44578313253012
+     ]
+    },
+    "right when none is": {
+     "questions": 434,
+     "shares": [
+      0.4032258064516129,
+      0.3986175115207373
+     ],
+     "difference": [
+      0.4608294930875576,
+      -2.995391705069124,
+      3.686635944700461
+     ]
+    }
+   },
+   "it knows the question: words and signs - it knows the question, and at the last step it hears it again: words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.43333333333333335,
+      0.45
+     ],
+     "difference": [
+      -1.6666666666666667,
+      -5.333333333333334,
+      2.0
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.7733333333333333,
+      0.7716666666666666
+     ],
+     "difference": [
+      0.16666666666666669,
+      -3.0,
+      3.3333333333333335
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 416,
+     "shares": [
+      0.5480769230769231,
+      0.5817307692307693
+     ],
+     "difference": [
+      -3.3653846153846154,
+      -7.451923076923077,
+      0.7211538461538461
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 166,
+     "shares": [
+      0.9216867469879518,
+      0.927710843373494
+     ],
+     "difference": [
+      -0.6024096385542169,
+      -5.421686746987952,
+      4.216867469879518
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 166,
+     "shares": [
+      0.6265060240963856,
+      0.5843373493975904
+     ],
+     "difference": [
+      4.216867469879518,
+      -3.0120481927710845,
+      11.44578313253012
+     ]
+    },
+    "right when none is": {
+     "questions": 434,
+     "shares": [
+      0.35944700460829493,
+      0.3986175115207373
+     ],
+     "difference": [
+      -3.9170506912442393,
+      -8.294930875576037,
+      0.4608294930875576
+     ]
+    }
+   }
+  }
+ },
+ "MuSiQue": {
+  "ways": {
+   "it knows the question: words and signs": {
+    "right at the end": 0.345,
+    "has read the passage": 0.8783333333333333,
+    "takes its answer from there": 0.6483333333333333,
+    "says a number when one is wanted": 0.868020304568528,
+    "says a number when none is": 0.02729528535980149,
+    "right when a number is wanted": 0.3604060913705584,
+    "right when none is": 0.337468982630273
+   },
+   "it knows the question: words": {
+    "right at the end": 0.31,
+    "has read the passage": 0.8583333333333333,
+    "takes its answer from there": 0.6766666666666666,
+    "says a number when one is wanted": 0.7918781725888325,
+    "says a number when none is": 0.01240694789081886,
+    "right when a number is wanted": 0.350253807106599,
+    "right when none is": 0.2903225806451613
+   },
+   "words and signs": {
+    "right at the end": 0.3283333333333333,
+    "has read the passage": 0.8783333333333333,
+    "takes its answer from there": 0.6433333333333333,
+    "says a number when one is wanted": 0.8477157360406091,
+    "says a number when none is": 0.02481389578163772,
+    "right when a number is wanted": 0.3756345177664975,
+    "right when none is": 0.3052109181141439
+   },
+   "words": {
+    "right at the end": 0.24666666666666667,
+    "has read the passage": 0.8583333333333333,
+    "takes its answer from there": 0.66,
+    "says a number when one is wanted": 0.7817258883248731,
+    "says a number when none is": 0.03970223325062035,
+    "right when a number is wanted": 0.27411167512690354,
+    "right when none is": 0.23325062034739455
+   },
+   "an English sentence": {
+    "right at the end": 0.30666666666666664,
+    "has read the passage": 0.8233333333333334,
+    "takes its answer from there": 0.6466666666666666,
+    "says a number when one is wanted": 0.7360406091370558,
+    "says a number when none is": 0.009925558312655087,
+    "right when a number is wanted": 0.3147208121827411,
+    "right when none is": 0.3027295285359802
+   },
+   "it knows the question and the step: words and signs": {
+    "right at the end": 0.35,
+    "has read the passage": 0.8783333333333333,
+    "takes its answer from there": 0.6583333333333333,
+    "says a number when one is wanted": 0.8781725888324873,
+    "says a number when none is": 0.03225806451612903,
+    "right when a number is wanted": 0.3756345177664975,
+    "right when none is": 0.337468982630273
+   },
+   "it knows the question and the step: words": {
+    "right at the end": 0.31666666666666665,
+    "has read the passage": 0.8583333333333333,
+    "takes its answer from there": 0.68,
+    "says a number when one is wanted": 0.8375634517766497,
+    "says a number when none is": 0.02729528535980149,
+    "right when a number is wanted": 0.3604060913705584,
+    "right when none is": 0.29528535980148884
+   },
+   "it knows the question, and at the last step it hears it again: words and signs": {
+    "right at the end": 0.3283333333333333,
+    "has read the passage": 0.875,
+    "takes its answer from there": 0.6483333333333333,
+    "says a number when one is wanted": 0.7055837563451777,
+    "says a number when none is": 0.004962779156327543,
+    "right when a number is wanted": 0.350253807106599,
+    "right when none is": 0.3176178660049628
+   },
+   "it knows the question, and at the last step it hears it again: words": {
+    "right at the end": 0.2866666666666667,
+    "has read the passage": 0.855,
+    "takes its answer from there": 0.68,
+    "says a number when one is wanted": 0.6903553299492385,
+    "says a number when none is": 0.007444168734491315,
+    "right when a number is wanted": 0.29441624365482233,
+    "right when none is": 0.28287841191067
+   }
+  },
+  "pairs": {
+   "it knows the question: words and signs - it knows the question: words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.345,
+      0.31
+     ],
+     "difference": [
+      3.5000000000000004,
+      -0.1481646825396825,
+      7.279092561121295
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.8783333333333333,
+      0.8583333333333333
+     ],
+     "difference": [
+      2.0,
+      -0.3577977827790281,
+      4.770148632352648
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 508,
+     "shares": [
+      0.7539370078740157,
+      0.7106299212598425
+     ],
+     "difference": [
+      4.330708661417323,
+      0.9835743502206191,
+      7.875934156034736
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 197,
+     "shares": [
+      0.868020304568528,
+      0.7918781725888325
+     ],
+     "difference": [
+      7.614213197969544,
+      0.7296644436275799,
+      14.444550063371345
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 197,
+     "shares": [
+      0.3604060913705584,
+      0.350253807106599
+     ],
+     "difference": [
+      1.015228426395939,
+      -4.46441041500399,
+      6.951871657754011
+     ]
+    },
+    "right when none is": {
+     "questions": 403,
+     "shares": [
+      0.337468982630273,
+      0.2903225806451613
+     ],
+     "difference": [
+      4.714640198511166,
+      0.29848525230987916,
+      9.18918918918919
+     ]
+    }
+   },
+   "words and signs - words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.3283333333333333,
+      0.24666666666666667
+     ],
+     "difference": [
+      8.166666666666666,
+      4.084883953581433,
+      12.376255030566346
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.8783333333333333,
+      0.8583333333333333
+     ],
+     "difference": [
+      2.0,
+      -0.3577977827790281,
+      4.770148632352648
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 508,
+     "shares": [
+      0.7460629921259843,
+      0.6850393700787402
+     ],
+     "difference": [
+      6.102362204724409,
+      2.3255813953488373,
+      10.256410256410255
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 197,
+     "shares": [
+      0.8477157360406091,
+      0.7817258883248731
+     ],
+     "difference": [
+      6.598984771573605,
+      1.1764705882352942,
+      12.121212121212121
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 197,
+     "shares": [
+      0.3756345177664975,
+      0.27411167512690354
+     ],
+     "difference": [
+      10.152284263959391,
+      1.8404907975460123,
+      19.35483870967742
+     ]
+    },
+    "right when none is": {
+     "questions": 403,
+     "shares": [
+      0.3052109181141439,
+      0.23325062034739455
+     ],
+     "difference": [
+      7.196029776674938,
+      2.459016393442623,
+      12.011194155048901
+     ]
+    }
+   },
+   "words and signs - an English sentence": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.3283333333333333,
+      0.30666666666666664
+     ],
+     "difference": [
+      2.166666666666667,
+      -1.8975905588710495,
+      6.423646862987366
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.8783333333333333,
+      0.8233333333333334
+     ],
+     "difference": [
+      5.5,
+      1.6245029693689998,
+      9.445301779077885
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 479,
+     "shares": [
+      0.7703549060542797,
+      0.7661795407098121
+     ],
+     "difference": [
+      0.41753653444676403,
+      -3.5476718403547673,
+      4.615384615384616
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 197,
+     "shares": [
+      0.8477157360406091,
+      0.7360406091370558
+     ],
+     "difference": [
+      11.16751269035533,
+      3.3333333333333335,
+      18.6046511627907
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 197,
+     "shares": [
+      0.3756345177664975,
+      0.3147208121827411
+     ],
+     "difference": [
+      6.091370558375635,
+      0.0,
+      12.637362637362637
+     ]
+    },
+    "right when none is": {
+     "questions": 403,
+     "shares": [
+      0.3052109181141439,
+      0.3027295285359802
+     ],
+     "difference": [
+      0.24813895781637718,
+      -5.5696202531645564,
+      5.827523703290573
+     ]
+    }
+   },
+   "it knows the question and the step: words and signs - it knows the question and the step: words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.35,
+      0.31666666666666665
+     ],
+     "difference": [
+      3.3333333333333335,
+      -1.085313447927199,
+      7.83341141396933
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.8783333333333333,
+      0.8583333333333333
+     ],
+     "difference": [
+      2.0,
+      -0.3577977827790281,
+      4.770148632352648
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 508,
+     "shares": [
+      0.7637795275590551,
+      0.7244094488188977
+     ],
+     "difference": [
+      3.937007874015748,
+      0.7904748540200046,
+      7.1685108777194255
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 197,
+     "shares": [
+      0.8781725888324873,
+      0.8375634517766497
+     ],
+     "difference": [
+      4.060913705583756,
+      -2.424315975286849,
+      10.285714285714285
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 197,
+     "shares": [
+      0.3756345177664975,
+      0.3604060913705584
+     ],
+     "difference": [
+      1.5228426395939088,
+      -5.309841391988371,
+      9.317011553438654
+     ]
+    },
+    "right when none is": {
+     "questions": 403,
+     "shares": [
+      0.337468982630273,
+      0.29528535980148884
+     ],
+     "difference": [
+      4.218362282878412,
+      -0.28820526061534874,
+      8.945014485755669
+     ]
+    }
+   },
+   "it knows the question, and at the last step it hears it again: words and signs - it knows the question, and at the last step it hears it again: words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.3283333333333333,
+      0.2866666666666667
+     ],
+     "difference": [
+      4.166666666666666,
+      1.09375,
+      7.468123861566485
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.875,
+      0.855
+     ],
+     "difference": [
+      2.0,
+      -0.3577977827790281,
+      4.770148632352648
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 506,
+     "shares": [
+      0.7608695652173914,
+      0.7114624505928854
+     ],
+     "difference": [
+      4.940711462450593,
+      1.436219722164994,
+      8.649789029535865
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 197,
+     "shares": [
+      0.7055837563451777,
+      0.6903553299492385
+     ],
+     "difference": [
+      1.5228426395939088,
+      -3.7383177570093453,
+      6.635123516336028
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 197,
+     "shares": [
+      0.350253807106599,
+      0.29441624365482233
+     ],
+     "difference": [
+      5.583756345177665,
+      1.1049723756906076,
+      10.526315789473683
+     ]
+    },
+    "right when none is": {
+     "questions": 403,
+     "shares": [
+      0.3176178660049628,
+      0.28287841191067
+     ],
+     "difference": [
+      3.4739454094292808,
+      -0.48546642099544085,
+      7.651715039577836
+     ]
+    }
+   },
+   "it knows the question: words and signs - it knows the question, and at the last step it hears it again: words": {
+    "right at the end": {
+     "questions": 600,
+     "shares": [
+      0.345,
+      0.2866666666666667
+     ],
+     "difference": [
+      5.833333333333333,
+      1.7270412721100592,
+      10.147718545713365
+     ]
+    },
+    "finds the passage": {
+     "questions": 600,
+     "shares": [
+      0.8783333333333333,
+      0.855
+     ],
+     "difference": [
+      2.3333333333333335,
+      0.0,
+      5.081973339214389
+     ]
+    },
+    "the step is right where both have read it": {
+     "questions": 506,
+     "shares": [
+      0.7549407114624506,
+      0.7114624505928854
+     ],
+     "difference": [
+      4.3478260869565215,
+      0.9559887193855899,
+      7.936593092172483
+     ]
+    },
+    "says a number when one is wanted": {
+     "questions": 197,
+     "shares": [
+      0.868020304568528,
+      0.6903553299492385
+     ],
+     "difference": [
+      17.766497461928935,
+      9.036144578313253,
+      26.153846153846157
+     ]
+    },
+    "right when a number is wanted": {
+     "questions": 197,
+     "shares": [
+      0.3604060913705584,
+      0.29441624365482233
+     ],
+     "difference": [
+      6.598984771573605,
+      -0.957052815605447,
+      14.572864321608039
+     ]
+    },
+    "right when none is": {
+     "questions": 403,
+     "shares": [
+      0.337468982630273,
+      0.28287841191067
+     ],
+     "difference": [
+      5.459057071960298,
+      0.8547008547008548,
+      10.29810298102981
+     ]
+    }
+   }
+  }
+ }
+}

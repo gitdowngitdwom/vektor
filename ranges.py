@@ -5,6 +5,8 @@ Until the evening of 30 December 2026 our ranges for this test resampled single 
     python3 -I ranges.py                                                                  # every difference of whole plans that the paper names
     python3 -I ranges.py runs/threads-signs runs/threads-plan                             # one run against another (threads.py, solo.py)
     python3 -I ranges.py "runs/threads-plan:a sentence" "runs/threads-plan:words"         # with several ways in one run
+    python3 -I ranges.py --half runs/threads-points runs/threads-alone-five               # what is half right counts half
+    python3 -I ranges.py --questions runs/converse-more runs/threads-more-names-and-signs runs/threads-more-a-sentence      # the 1,817 further questions (more_questions.py)
 """
 import json, sys
 from pathlib import Path
@@ -40,8 +42,20 @@ def spread(x, group, rounds=20000):
     return tuple(100 * float(q) for q in (x.mean(), *np.quantile(v, (0.025, 0.975))))
 
 
+HALF = False   # (--half: an answer that is half right counts half, F1 with the best of the accepted ones, as is usual for MuSiQue and HotpotQA; from what the tests have stored)
+
+
+def half(run):
+    from real import grade
+    f = [f for f in Path(run).glob("test-*-1.jsonl")]
+    assert len(f) == 1, f"{run}: {len(f)} files of answers"
+    return np.array([grade(x["answer"], x["gold"])[1] for x in map(json.loads, f[0].read_text().splitlines())])
+
+
 def each(run):
     """Right or wrong for every question of the test, from a run of threads.py (one way, or "run:way") or solo.py ("runs/solo:library" among all passages)."""
+    if HALF:
+        return half(run)
     run, _, way = run.partition(":")
     if Path(run).name.startswith("solo"):
         return np.array(json.loads((Path(run) / f"results{'-library' if way == 'library' else ''}.json").read_text())["each"])
@@ -61,9 +75,15 @@ PAIRS = [("words and signs - English", "threads-signs", "threads-plan"), ("words
 
 def main():
     import torch
-    g = groups(torch.load("runs/converse-3/chains.pt")["test"])
+    global HALF
+    said, of = sys.argv[1:], "runs/converse-3"
+    if "--half" in said:
+        HALF = said.pop(said.index("--half")) is not None
+    if said[:1] == ["--questions"]:   # (another test: more_questions.py, other_talks.py)
+        of, said = said[1], said[2:]
+    g = groups(torch.load(Path(of) / "chains.pt")["test"])
     print(f"{len(g)} questions, {len(set(g.tolist()))} groups that share no step")
-    pairs = PAIRS if len(sys.argv) < 3 else [(" - ".join(sys.argv[1:3]), *sys.argv[1:3])]
+    pairs = PAIRS if len(said) < 2 else [(" - ".join(said[:2]), *said[:2])]
     path = lambda r: r if r.startswith("runs/") else f"runs/{r}"
     for name, a, b in pairs:
         if all(Path(path(r).partition(":")[0]).is_dir() for r in (a, b)):

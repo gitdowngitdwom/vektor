@@ -1,0 +1,155 @@
+{
+ "Qwen reads": {
+  "1": 0.5055555555555555,
+  "2": 0.562962962962963,
+  "3": 0.5777777777777777,
+  "5": 0.5925925925925926,
+  "7": 0.5962962962962963,
+  "10": 0.5907407407407408
+ },
+ "Qwen remembers": {
+  "1": 0.4925925925925926,
+  "2": 0.5407407407407407,
+  "3": 0.55,
+  "5": 0.5592592592592592,
+  "7": 0.5555555555555556,
+  "10": 0.5574074074074075
+ },
+ "SmolLM2 answers": {
+  "1": 0.48518518518518516,
+  "2": 0.5296296296296297,
+  "3": 0.5407407407407407,
+  "5": 0.5555555555555556,
+  "7": 0.562962962962963,
+  "10": 0.5611111111111111
+ },
+ "the search alone, Qwen reads 1": {
+  "what it reads": 0.5055555555555555
+ },
+ "the search alone, Qwen reads 2": {
+  "what it reads": 0.562962962962963
+ },
+ "the search alone, Qwen reads 3": {
+  "what it reads": 0.5777777777777777
+ },
+ "Qwen remembers skims 1, Qwen reads 1": {
+  "what it reads": 0.5055555555555555,
+  "the surer of the two": 0.5111111111111111
+ },
+ "Qwen remembers skims 2, Qwen reads 1": {
+  "what it reads": 0.5481481481481482,
+  "the surer of the two": 0.5518518518518518
+ },
+ "Qwen remembers skims 3, Qwen reads 1": {
+  "what it reads": 0.5555555555555556,
+  "the surer of the two": 0.5574074074074075
+ },
+ "Qwen remembers skims 5, Qwen reads 1": {
+  "what it reads": 0.5722222222222222,
+  "the surer of the two": 0.5777777777777777
+ },
+ "Qwen remembers skims 7, Qwen reads 1": {
+  "what it reads": 0.5685185185185185,
+  "the surer of the two": 0.5740740740740741
+ },
+ "Qwen remembers skims 10, Qwen reads 1": {
+  "what it reads": 0.5722222222222222,
+  "the surer of the two": 0.5833333333333334
+ },
+ "Qwen remembers skims 2, Qwen reads 2": {
+  "what it reads": 0.562962962962963,
+  "the surer of the two": 0.5703703703703704
+ },
+ "Qwen remembers skims 3, Qwen reads 2": {
+  "what it reads": 0.5796296296296296,
+  "the surer of the two": 0.5888888888888889
+ },
+ "Qwen remembers skims 5, Qwen reads 2": {
+  "what it reads": 0.5944444444444444,
+  "the surer of the two": 0.5962962962962963
+ },
+ "Qwen remembers skims 7, Qwen reads 2": {
+  "what it reads": 0.5888888888888889,
+  "the surer of the two": 0.5944444444444444
+ },
+ "Qwen remembers skims 10, Qwen reads 2": {
+  "what it reads": 0.5925925925925926,
+  "the surer of the two": 0.6018518518518519
+ },
+ "Qwen remembers skims 3, Qwen reads 3": {
+  "what it reads": 0.5777777777777777,
+  "the surer of the two": 0.5907407407407408
+ },
+ "Qwen remembers skims 5, Qwen reads 3": {
+  "what it reads": 0.5888888888888889,
+  "the surer of the two": 0.5981481481481481
+ },
+ "Qwen remembers skims 7, Qwen reads 3": {
+  "what it reads": 0.5944444444444444,
+  "the surer of the two": 0.5981481481481481
+ },
+ "Qwen remembers skims 10, Qwen reads 3": {
+  "what it reads": 0.5981481481481481,
+  "the surer of the two": 0.6018518518518519
+ },
+ "SmolLM2 answers skims 1, Qwen reads 1": {
+  "what it reads": 0.5055555555555555,
+  "the surer of the two": 0.512962962962963
+ },
+ "SmolLM2 answers skims 2, Qwen reads 1": {
+  "what it reads": 0.5518518518518518,
+  "the surer of the two": 0.55
+ },
+ "SmolLM2 answers skims 3, Qwen reads 1": {
+  "what it reads": 0.562962962962963,
+  "the surer of the two": 0.5611111111111111
+ },
+ "SmolLM2 answers skims 5, Qwen reads 1": {
+  "what it reads": 0.5777777777777777,
+  "the surer of the two": 0.5814814814814815
+ },
+ "SmolLM2 answers skims 7, Qwen reads 1": {
+  "what it reads": 0.5814814814814815,
+  "the surer of the two": 0.587037037037037
+ },
+ "SmolLM2 answers skims 10, Qwen reads 1": {
+  "what it reads": 0.5833333333333334,
+  "the surer of the two": 0.5907407407407408
+ },
+ "SmolLM2 answers skims 2, Qwen reads 2": {
+  "what it reads": 0.562962962962963,
+  "the surer of the two": 0.5666666666666667
+ },
+ "SmolLM2 answers skims 3, Qwen reads 2": {
+  "what it reads": 0.5777777777777777,
+  "the surer of the two": 0.5814814814814815
+ },
+ "SmolLM2 answers skims 5, Qwen reads 2": {
+  "what it reads": 0.5888888888888889,
+  "the surer of the two": 0.5925925925925926
+ },
+ "SmolLM2 answers skims 7, Qwen reads 2": {
+  "what it reads": 0.5888888888888889,
+  "the surer of the two": 0.5888888888888889
+ },
+ "SmolLM2 answers skims 10, Qwen reads 2": {
+  "what it reads": 0.5925925925925926,
+  "the surer of the two": 0.5981481481481481
+ },
+ "SmolLM2 answers skims 3, Qwen reads 3": {
+  "what it reads": 0.5777777777777777,
+  "the surer of the two": 0.5814814814814815
+ },
+ "SmolLM2 answers skims 5, Qwen reads 3": {
+  "what it reads": 0.587037037037037,
+  "the surer of the two": 0.5925925925925926
+ },
+ "SmolLM2 answers skims 7, Qwen reads 3": {
+  "what it reads": 0.6018518518518519,
+  "the surer of the two": 0.5981481481481481
+ },
+ "SmolLM2 answers skims 10, Qwen reads 3": {
+  "what it reads": 0.6074074074074074,
+  "the surer of the two": 0.5962962962962963
+ }
+}

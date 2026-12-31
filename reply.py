@@ -34,6 +34,7 @@ from want import VOCABULARIES, chip
 NAME, SIGNS, PLACE, SHORT, ASK, ALL = WAYS = ("the name", "the name and signs", "the name and the 24 signs that find the text", "names and six English words", "the name and the question", "the question and the whole first text")
 EVERYTHING = "everything as text, there and back, and the reader answers"
 OWN = "its own question"   # (alone.py: nobody has asked it; the whole question, what is known, and the words that it points at itself)
+OWN_STEP = "its own question and the step"   # (the same, and "Step: 1 of 2": at which step of its plan it is)
 NOTHING, LONGEST = "nothing", 320          # what is right behind a wrong text; so many pieces of a text at most (one in a hundred is longer)
 MIND, PARTS, WIDE, KINDS = 256, 16, 4, 256 # of the reader's state: so many of its strongest directions; so many signs, of so many numbers each, and so many kinds of each sign
 
@@ -191,8 +192,8 @@ class Answerer:
             if self.put is None or h.shape[1] == 1:
                 return None
             rows, spots, z = self.put
-            self.kept[l] = h
-            if z is None:   # (only looking)
+            if z is None:   # (only looking; otherwise nothing is kept: behind this state hangs all that was calculated before it, and after a step with too little memory none of that could be freed)
+                self.kept[l] = h
                 return None
             if l in self.into:
                 h = h.index_put((rows, spots), h[rows, spots] + (z @ self.felt[f"{l}"] + self.felt[f"{l} always"]).to(h.dtype))
@@ -237,8 +238,9 @@ class Answerer:
     def said(self, way, x, side):
         """What stands behind the text. Signs have no piece of their own: -1 and -2 are places for what the ears hear."""
         name = self.tok.decode(self.enc(x["beside"] if way == SIGNS and "beside" in x else x["name"])[:48])   # (beside its signs may stand more than names: all the words that the asker points at)
-        if way == OWN:
-            return self.enc(f"\nQuestion: {x['whole']}\nKnown: {'; '.join(x['known']) or 'nothing yet'}\nAbout: {self.tok.decode(self.enc(x['short'])[:96])}\nAnswer:")
+        if way in (OWN, OWN_STEP):
+            now = len(x["known"]) + 1
+            return self.enc(f"\nQuestion: {x['whole']}\nKnown: {'; '.join(x['known']) or 'nothing yet'}" + (f"\nStep: {now} of {max(now, x['of'])}" if way == OWN_STEP else "") + f"\nAbout: {self.tok.decode(self.enc(x['short'])[:96])}\nAnswer:")
         if way == ALL:
             return self.enc(f"\nKnown: {self.tok.decode(self.cut(self.first[side][x['start']]))}\nQuestion: {x['q']}\nAnswer:")
         if way == PLACE or way == SIGNS and not self.into:

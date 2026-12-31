@@ -1,0 +1,4 @@
+{"step": 0, "watched": {"its own question and the step": {"word for word": 0.455, "nothing, behind the right passage": 0.125, "behind a wrong one": 0.75}}}
+{"step": 500, "loss": {"its own question and the step": 0.27578786034317715}, "watched": {"its own question and the step": {"word for word": 0.5, "nothing, behind the right passage": 0.095, "behind a wrong one": 0.855}}}
+{"step": 1000, "loss": {"its own question and the step": 0.24148466163182458}, "watched": {"its own question and the step": {"word for word": 0.5, "nothing, behind the right passage": 0.135, "behind a wrong one": 0.93}}}
+{"step": 1500, "loss": {"its own question and the step": 0.19528579642891478}, "watched": {"its own question and the step": {"word for word": 0.525, "nothing, behind the right passage": 0.12, "behind a wrong one": 0.91}}}

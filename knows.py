@@ -22,6 +22,13 @@ from what it has learned in alone.py, and to feel the signs it begins with a str
 practice with the words alone stands beside it.
 
     python3 -I knows.py --out runs/self --learn --who Q --start runs/alone --says runs/knows --steps 1500
+
+31 December, a rival that costs nothing. Both know how many steps a plan has, but nobody has told SmolLM2 at which one it is. With the whole question in front of it and only words beside it, it often gives the last answer at the first step
+already, or at the last one something that would lead on. Is that all that the signs prevent? So with --step it is told ("Step: 1 of 2", in the line above the words), in all three ways alike, and practises that. The words alone without the
+step stand beside them, to see what the further practice is worth.
+
+    python3 -I knows.py --out runs/step --learn --step --start runs/knows --says runs/knows --steps 1000
+    python3 -I threads.py --out runs/threads-step-words --knows runs/step --step --with-words --modes plan --width 1 --ways words
 """
 import argparse, gc, json, math, random, re, sys, time
 from bisect import bisect
@@ -35,7 +42,10 @@ from converse import DONE, Asker
 from reply import NOTHING, PARTS, SIGNS, WIDE, Answerer, Signs
 from want import DEPTHS
 
-WHOLE_SIGNS, WHOLE_WORDS, WHOLE_ASK = KNOWING = ("the whole question, the words and signs", "the whole question and the words", "the whole question and a sentence")
+WHOLE_SIGNS, WHOLE_WORDS, WHOLE_ASK, STEP_SIGNS, STEP_WORDS, STEP_ASK = KNOWING = ("the whole question, the words and signs", "the whole question and the words", "the whole question and a sentence",
+                                                                                   "the whole question, the step, the words and signs", "the whole question, the step and the words", "the whole question, the step and a sentence")
+STEPS = {WHOLE_SIGNS: STEP_SIGNS, WHOLE_WORDS: STEP_WORDS, WHOLE_ASK: STEP_ASK}   # (the same, and it is told at which step of the plan it is)
+FEELING, PLAIN = (WHOLE_SIGNS, STEP_SIGNS), (WHOLE_WORDS, WHOLE_ASK, STEP_WORDS, STEP_ASK)
 SHARED = 99   # (in a row: what the ways without signs that know the question begin with)
 
 
@@ -79,7 +89,7 @@ class Knowing(Answerer):
 
     def felt_by(self, some, spot):
         import torch
-        those = [(r, x, way == WHOLE_SIGNS) for r, way, x in some if way in (SIGNS, WHOLE_SIGNS)]
+        those = [(r, x, way in FEELING) for r, way, x in some if way in (SIGNS, *FEELING)]
         on_dev = lambda v: torch.tensor(v, device=self.dev)
         return (on_dev([r for r, *_ in those]), on_dev([spot] * len(those)), self.signs(None, z=torch.stack([x["numbers"] for _, x, _ in those]).float().to(self.dev))[0], on_dev([k for *_, k in those])) if those else None
 
@@ -87,14 +97,15 @@ class Knowing(Answerer):
         if way not in KNOWING:
             return super().said(way, x, side)
         cut = lambda t, n: self.tok.decode(self.enc(t)[:n])
-        return self.enc(f"\nQuestion: {x['whole']}\nKnown: {'; '.join(x['known']) or 'nothing yet'}\nAbout: " + (f"{cut(x['name'], 48)}; {x['q']}" if way == WHOLE_ASK else cut(x["short"], 96)) + "\nAnswer:")
+        now = len(x["known"]) + 1
+        return self.enc(f"\nQuestion: {x['whole']}\nKnown: {'; '.join(x['known']) or 'nothing yet'}" + (f"\nStep: {now} of {max(now, x['of'])}" if way in STEPS.values() else "") + "\nAbout: " + (f"{cut(x['name'], 48)}; {x['q']}" if way in (WHOLE_ASK, STEP_ASK) else cut(x["short"], 96)) + "\nAnswer:")
 
     def packed(self, part, side, drop=0.0):
         """As in reply.py: the text stands in a row once, behind it every way of asking with the answer, and none of them sees another. But what the ways without signs that know the question begin with (the question itself) stands
         there once, too."""
         import torch
         rows, block, place, at, goal, along, far, on_dev = [], [], [], [], [], [], 0.0, lambda v: torch.tensor(v, device=self.dev)
-        plain, feel = [way in (WHOLE_WORDS, WHOLE_ASK) for way in self.ways], [k for k, way in enumerate(self.ways) if way in (SIGNS, WHOLE_SIGNS)]
+        plain, feel = [way in PLAIN for way in self.ways], [k for k, way in enumerate(self.ways) if way in (SIGNS, *FEELING)]
         for r, (x, text, answer) in enumerate(part):
             ids, g, asks = self.cut(text), self.enc(f" {answer}") + [self.eos], [self.said(way, x, side) for way in self.ways]
             n, knowing = len(ids), [a for shares, a in zip(plain, asks) if shares]
@@ -116,7 +127,7 @@ class Knowing(Answerer):
         on = torch.ones(w, w, dtype=torch.bool, device=self.dev).tril() & ((b[:, None] == 0) | (b[:, None] == b[:, :, None]) | (b[:, None] == SHARED) & knows[:, :, None])
         if feel:   # it stays there until the way back is done
             (z, far), ends = self.signs(None, z=torch.stack([x["numbers"] for x, *_ in part]).float().to(self.dev)), {(r, k): j for r, j, k in reversed(at)}
-            self.put = on_dev([r for _ in feel for r in range(len(part))]), on_dev([ends[r, k] for k in feel for r in range(len(part))]), z.repeat(len(feel), 1), on_dev([self.ways[k] == WHOLE_SIGNS for k in feel for _ in part])
+            self.put = on_dev([r for _ in feel for r in range(len(part))]), on_dev([ends[r, k] for k in feel for r in range(len(part))]), z.repeat(len(feel), 1), on_dev([self.ways[k] in FEELING for k in feel for _ in part])
             self.along = tuple(map(on_dev, zip(*along))) if self.through else None
         h = self.model.model(inputs_embeds=self.emb[ids], attention_mask=on[:, None], position_ids=p, use_cache=False).last_hidden_state
         i, j, k = self.at = tuple(on_dev(v) for v in zip(*at))
@@ -218,7 +229,7 @@ def learn(args, out):
     begin = log[-1]["step"] if log else 0
     rng.seed(begin)
     state = {"who": args.who, **torch.load((out if begin else Path(args.start)) / "answerer.pt")}
-    B = reader(args, state if state["signs"] else {**state, "signs": torch.load(Path(args.numbers) / "answerer.pt")["signs"]})
+    B = reader(args, state if state["signs"] else {**state, "signs": torch.load(Path(args.numbers) / "answerer.pt")["signs"]}, (STEP_SIGNS, STEP_WORDS, *(() if args.who == "Q" else (STEP_ASK,)), WHOLE_WORDS) if args.step else ())
     dev, B.grid, many, none = B.dev, 32, len(B.ways), B.enc(f" {NOTHING}")[0]
     whole = numbers_of(SimpleNamespace(out=args.numbers, speaks=args.numbers, many_whole=args.many_whole), B, dev)
     if args.few:
@@ -226,7 +237,7 @@ def learn(args, out):
     size = said["rest"]["wanted"].float().std(0).to(dev)
     if B.new:
         some = rng.sample(rest, min(len(rest), args.straight))
-        B.begin([({"q": x["ask"], "name": x["now"][0], "short": x["now"][1], "beside": x["now"][1], "numbers": x["now"][2], "whole": x["q"], "known": x["known"]}, x["passage"], x["a"]) for x in sorted(some, key=lambda x: len(x["passage"]))])
+        B.begin([({"q": x["ask"], "name": x["now"][0], "short": x["now"][1], "beside": x["now"][1], "numbers": x["now"][2], "whole": x["q"], "known": x["known"], "of": x["long"]}, x["passage"], x["a"]) for x in sorted(some, key=lambda x: len(x["passage"]))])
     B.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     groups = [{"params": list(B.learned.values()), "lr": args.lr}, {"params": list(B.felt.values()), "lr": args.lr_ear}]
     opt = torch.optim.AdamW(groups, weight_decay=0.01)
@@ -255,7 +266,7 @@ def learn(args, out):
                     part, rows = order[c:c + 8], []
                     for i in part:
                         x, (names, words, wanted) = watch[i], watch[i]["now"]
-                        rows.append(({"q": x["ask"], "name": names, "short": words, "beside": words, "numbers": wanted, "whole": x["q"], "known": x["known"]}, lost[i] if astray else x["passage"], x["a"]))
+                        rows.append(({"q": x["ask"], "name": names, "short": words, "beside": words, "numbers": wanted, "whole": x["q"], "known": x["known"], "of": x["long"]}, lost[i] if astray else x["passage"], x["a"]))
                     s, goal, i, k, _ = B.packed(rows, "practice")
                     first = torch.ones(len(i), dtype=torch.bool, device=dev)
                     first[1:] = (i[1:] != i[:-1]) | (k[1:] != k[:-1])
@@ -291,11 +302,14 @@ def learn(args, out):
         a = max(0, min(a, b - 40))
         _, i, t = shelf[wrong][min(len(shelf[wrong]) - 1, rng.randrange(a, max(b, a + 40)))]
         x = whole[i]
-        return {"q": x["q"], "name": x["name"], "short": x["short"], "beside": x["short"], "numbers": x["numbers"].to(dev), "whole": x["q"], "known": []}, t, NOTHING if wrong else x["gold"]
+        return {"q": x["q"], "name": x["name"], "short": x["short"], "beside": x["short"], "numbers": x["numbers"].to(dev), "whole": x["q"], "known": [], "of": 1}, t, NOTHING if wrong else x["gold"]
     now_at = look()
     log = log or [{"step": 0, "watched": now_at}]
     print(f"{len(rest)} turns and {len(whole)} whole questions to learn from, {args.steps} steps, {sum(v.numel() for g in groups for v in g['params']):,} numbers; {len(watch)} watched\n  {f'at step {begin}, from where it goes on' if begin else 'before'}, word for word: {tell(now_at)}; {(time.time() - t0) / 60:.1f} minutes", flush=True)
     mean, hands, left_out, t0 = dict(log[-1].get("loss", {})), deal(), 0, time.time()
+
+    def keep():
+        torch.save({"who": args.who, "lora": {n: v.detach().cpu() for n, v in B.learned.items()}, "signs": B.signs.state(), "felt": {n: v.detach().cpu() for n, v in B.felt.items()}, "ears": {}}, out / "answerer.pt")
 
     def practise():
         """One step's reading and its way back. All that it makes lives only in here: when the memory does not suffice, nothing of it may stay."""
@@ -310,7 +324,7 @@ def learn(args, out):
                 if known and rng.random() < args.nothing:   # (in a plan nobody asks again when there was nothing: it goes on without)
                     known[rng.randrange(len(known))] = NOTHING
                 short, z = blurred(words, x), x["now"][2].float().to(dev)   # (with new questions its signs are less exact, too)
-                rows.append(({"q": asks, "name": blurred(names, x), "short": short, "beside": short, "numbers": z + args.noise * size * torch.randn_like(z), "whole": x["q"], "known": known}, text or x["passage"], NOTHING if text else x["a"]))
+                rows.append(({"q": asks, "name": blurred(names, x), "short": short, "beside": short, "numbers": z + args.noise * size * torch.randn_like(z), "whole": x["q"], "known": known, "of": x["long"]}, text or x["passage"], NOTHING if text else x["a"]))
             rows += [beside(n) for _ in range(args.whole)]
             long = max(pieces(t) + sum(len(B.said(way, x, "practice")) for way in B.ways) + len(B.ways) * len(B.enc(f" {a}")) for x, t, a in rows)
             B.model.train(long * len(rows) > args.plain)   # (there is no dropout in it; "train" means only that the steps are not kept but taken again on the way back)
@@ -326,6 +340,7 @@ def learn(args, out):
             practise()
         except RuntimeError as e:
             if "out of memory" not in str(e) or left_out >= 40:
+                keep()   # (what it has learned until here is not lost; but the log does not end with "done", and no test begins with it: gpu_lock.py --after)
                 raise
             short_of = True
         if short_of:   # this step is left out (only here, where the error and all that it holds is gone, can its memory be freed)
@@ -347,7 +362,7 @@ def learn(args, out):
         if step % args.look == 0 or step == begin + args.steps:
             log.append({"step": step, "loss": dict(mean), "watched": look()})
             print(f"  after {step} steps, word for word: {tell(log[-1]['watched'])}", flush=True)
-            torch.save({"who": args.who, "lora": {n: v.detach().cpu() for n, v in B.learned.items()}, "signs": B.signs.state(), "felt": {n: v.detach().cpu() for n, v in B.felt.items()}, "ears": {}}, out / "answerer.pt")
+            keep()
             (out / "log.jsonl").write_text("".join(json.dumps(x) + "\n" for x in log))
     print("done", flush=True)
 
@@ -358,6 +373,7 @@ def main():
     p.add_argument("--gather", action="store_true")
     p.add_argument("--learn", action="store_true")
     p.add_argument("--go-on", action="store_true", help="with --learn: from what lies in --out, --steps more; the optimizer begins anew, and the change grows smaller and smaller towards the end")
+    p.add_argument("--step", action="store_true", help="with --learn: it is told as well at which step of the plan it is (then with --start runs/knows)")
     p.add_argument("--says", default="", help="where says.pt lies (--gather), if not in --out")
     p.add_argument("--run", default="runs/converse-3", help="the asker, and the questions (converse.py)")
     p.add_argument("--who", default="S", choices=("S", "Q"), help="who reads: SmolLM2, or Qwen itself")

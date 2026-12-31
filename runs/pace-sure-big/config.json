@@ -1,0 +1,17 @@
+{
+ "out": "runs/pace-sure-big",
+ "converse": "runs/converse-big-3",
+ "speaks": "runs/one-look-big",
+ "alone": "",
+ "knows": "",
+ "sure": "runs/threads-big-names-and-signs,runs/threads-big-a-sentence,runs/threads-big-words",
+ "ways": "a sentence;words;names and signs",
+ "with_words": true,
+ "together": false,
+ "library": false,
+ "many": 30,
+ "rounds": 3,
+ "most": 5,
+ "finish": false,
+ "cpu": false
+}

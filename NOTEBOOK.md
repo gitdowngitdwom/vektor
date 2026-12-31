@@ -4199,7 +4199,293 @@ The right answer is among the offers more often, and it is not taken: -1.3 point
 
 - No finding turns around. Two that were just beyond chance are not any more: what the signs add when both know the question, and the lead of the lone Qwen.
 - The questions that people wrote (HotpotQA) are independent: 6 of their 1,194 passages occur twice. The lead of the signs there stays as it was (+6.3, 2.3 to 10.3), and so do the tests with 300 questions about two libraries.
+
+**The signs still help when both know the question (`threads.py --run runs/converse-other --knows runs/knows`; runs/threads-knows-other-*, 31 December, early morning).** With MuSiQue's 600 questions, which share steps, that had stayed open (+3.5, -0.1 to 7.3). So the same test with the 600 questions of HotpotQA. People wrote them, they are independent of each other, Qwen has never practised asking on them, and how sure SmolLM2 is of an answer comes from the tables of the other test. **(Taken back three hours later, and most of that taken back again in the evening. See "What the words had been missing" and "Is it only the place in the plan?" below.)**
+
+| whole plans, the surest answers, people's questions | only Qwen knows the question | both know it |
+| --- | ---: | ---: |
+| words | 19.5% | 37.2% |
+| **words and signs** | 34.0% | **43.3%** |
+| an English sentence | 27.7% | (follows) |
+| one Qwen, all by itself | | **48.3%** |
+
+- **Yes: +6.2 points (2.7 to 9.7).** Over both sets of questions together +4.8 (2.4 to 7.3).
+- **What I wrote last night is only half true.** "The question helps the words a lot, and the signs hardly" holds for MuSiQue (+1.7). Here it helps the signs, too: +9.3 (6.2 to 12.7), and the words +17.7 (14.0 to 21.5).
+- **The lone Qwen stays ahead of the two,** here clearly: +5.0 (1.2 to 9.0). From the same words and the same question it makes 11.2 points more than SmolLM2. So it is the better reader of these texts, and the signs make up for about half of that.
+
+**Where do they help? In understanding, not in finding (`where_signs_help.py`; runs/where-signs-help).** From what was written down about every step of these runs, without any model:
+
+| both know the question: words and signs / words | people's questions, the last step | MuSiQue, the first step |
+| --- | ---: | ---: |
+| has read the passage that it needs | 77.3 / 76.2%: +1.2 (-1.8 to 4.3) | 87.8 / 85.8%: +2.0 (-0.4 to 4.8) |
+| **right where both ways have read it** | 54.8 / 49.3%: **+5.5 (1.7 to 9.4)** | 75.4 / 71.1%: **+4.3 (1.0 to 7.9)** |
+| says a number when one is wanted (a year, a date, a height) | 92.2 / 78.9%: **+13.3 (7.2 to 19.9)** | at the end 86.8 / 79.2%: **+7.6 (0.7 to 14.4)** |
+
+- "What is the height of the tallest mountain from which the Glen River flows?" In the second step the words are "What height County Down". SmolLM2, which has the whole question in front of it, says "Mourne Mountains"; with the signs beside them "850 m". "... a plaza that was named a National Historic Landmark in what year?" The words: first "1963", then "Dealey Plaza". With the signs: first "Dealey Plaza", then "1993".
+- So the signs say which part of the question is due now, and what kind of answer is wanted. I found the numbers by looking at people's questions, so that is not a test of the idea; MuSiQue had no part in it and confirms it. What it does not confirm: that most of the gain comes from there. With people's questions it does (+13.9 when a number is wanted, 7.2 to 20.5; +3.2 when none is, -0.7 to 7.1), with MuSiQue it does not (+1.0 and +4.7).
+- When SmolLM2 does not know the question it is the same against the English sentence: a number when one is wanted +16.9 (9.6 to 24.1) and +11.2 (3.3 to 18.6). Qwen's sentences often lose what kind of answer is wanted.
+
+**What the words had been missing (`threads.py --last question`; runs/threads-knows-other-last-words, 31 December, 7:45).** While writing this up I read the answers of the words alone. "Who directed the 2015 South Korean drama film starring Hwang Jung-min?": first "Veteran", then, asked about "Veteran", "South Korea". SmolLM2 has the whole question in front of it, but nobody has told it that this was the last step and that the question itself is due now. The signs may have told it just that. In a plan both know where it ends, so this hint costs nothing. The test: the words as before, and at the last step SmolLM2 hears the question itself instead of the words (a form that it knows from its practice; nothing was practised for this).
+
+| both know the question, people's questions | right at the end | a number when one is wanted |
+| --- | ---: | ---: |
+| words | 37.2% | 78.9% |
+| words and signs | 43.3% | 92.2% |
+| **words, and at the last step the question itself** | **45.0%** | **92.8%** |
+| one Qwen, all by itself | 48.3% | |
+
+- **So the signs do not help when both know the question and SmolLM2 knows where in the plan it is. (In the evening: too hasty. To be told where it is does not help SmolLM2 at all, and to hear the question itself again helps on these questions only. See the next block.)** Against words and signs +1.7 (-2.0 to 5.3), against the words alone +7.8 (5.0 to 10.7). What the block above calls "understanding what is wanted now" was one bit here. (On MuSiQue the signs had helped at the first step, too. Whether "step 1 of 3" does that as well, the fair test has to show.)
+- **The lone Qwen is not surely ahead any more** (+3.3, -0.7 to 7.3). It has not been told either at which step it is, so it may gain from that as well.
+- What stays: to somebody who does not know the question the signs hand it over (the swap test below, and 34.0 against 27.7% in English).
+- A fair test follows: "Step: 1 of 2" in the message, practised for 1,000 steps, with the words, with words and signs and with a sentence alike (`knows.py --step`, jobs/step-mac.sh). The same for the lone Qwen (jobs/self-mac.sh).
+
+**Is it only the place in the plan? (`knows.py --step`, `threads.py --step`, `threads.py --last question`; runs/step, runs/threads-step-*, runs/threads-knows-last-*, 31 December, evening)** This morning's guess was: beside the words the signs say just one thing, that the last step has come. So SmolLM2 was told that in words ("Step: 2 of 2", in the line above the words) and practised for 1,000 steps to make use of it, with the words alone, with words and signs, and with an English sentence alike. And the rule of this morning, to say the question itself again at the last step, was tried on the other set, too, and beside the signs.
+
+| both know the question | put together from single ones (MuSiQue) | people's questions | both |
+| --- | ---: | ---: | ---: |
+| words | 31.0% | 37.2% | 34.1% |
+| words, and which step it is | 31.7% | 36.7% | 34.2% |
+| words, and at the last step the question itself | 28.7% | 45.0% | 36.8% |
+| words and signs | 34.5% | 43.3% | 38.9% |
+| **words and signs, and which step it is** | **35.0%** | 43.0% | 39.0% |
+| **words and signs, and at the last step the question itself** | 32.8% | **46.8%** | **39.8%** |
+| an English sentence, and which step it is | (follows) | (follows) | |
+
+- **No. The number of the step helps nobody** (+0.1 over both sets, -1.6 to 1.8, for the words as for words and signs), **and the signs stay ahead of the words:** +3.3 (-1.1 to 7.8) and +6.3 (3.0 to 9.7), over both sets +4.8 (2.1 to 7.6). With half a point for half-right answers +6.1 (3.5 to 8.7).
+- **So this morning's correction went too far.** "That was one bit" does not hold: SmolLM2 has this bit now and does nothing with it. What helps the words at the last step of people's questions is to hear the whole question again as that what is asked now. *There* it does as much as the signs do (words and signs against it: -2.0, -5.8 to 1.7).
+- **But that rule is no replacement for the signs.** On the questions that were put together it costs rather than helps: words -2.3 (-5.3 to 0.5; with half points -3.5, -6.5 to -0.6), words and signs -1.7 (-5.7 to 2.4). A question made of three or four facts is harder to read than a few words for the last of them.
+- **And the signs help before the last step, too.** When both ways hear the question itself at the last step, the signs can speak only before it. Words and signs are still ahead: +4.2 (1.1 to 7.5) on MuSiQue, +1.8 (-1.2 to 4.8) on people's questions, which have only one step before the last, over both +3.0 (0.8 to 5.2). This is the best that either way reaches over both sets.
+- **Where they help is as before.** The passage with the answer is found as often (the last step of people's questions: +1.7, -1.5 to 4.8). But where both ways have read it, SmolLM2 is right more often with the signs: +6.1 (2.4 to 9.8) at the last step of people's questions; at the first step of MuSiQue +3.9 (0.8 to 7.2), and +4.9 (1.4 to 8.6) in the test with the question itself at the end (`where_signs_help.py`).
+- What it comes to: when both know the question, signs are worth 3 to 5 points in 100 questions. When only one knows it, 8 to 14.
+
+**Swapped: whose question does SmolLM2 answer? (`swap.py`; runs/swap)** Until now the control was a stranger's signs. With them SmolLM2 gives wrong answers, which shows that the signs matter, but not that they say what they should. (The page said "it answers the other question"; nobody had measured that.) SQuAD's dev set has paragraphs about which people asked several questions. From each of 300 paragraphs come two with different answers. Qwen has only the question, SmolLM2 has the paragraph and has to say something.
+
+| what SmolLM2 hears | answers this question | answers the other one | both of a pair right |
+| --- | ---: | ---: | ---: |
+| the title alone (the same message for both) | 13.0% | 13.0% | (0) |
+| **the title and the signs** (only the signs are different) | **44.8%** | 5.8% | 19.7% |
+| the words that Qwen points at | 39.0% | 6.7% | 15.7% |
+| **these words and the signs** | **66.0%** | 3.2% | 44.7% |
+| the title and the question in English | 78.7% | 1.5% | 61.7% |
+| **the words of one question, the signs of the other** | 17.3% | **35.5%** | 5.7% |
+| it knows the question: words | 78.7% | 1.2% | 60.7% |
+| it knows the question: words and signs | 78.8% | 1.3% | 62.3% |
+| it knows one question and hears its words, but the signs of the other | 45.0% | 16.5% | 22.7% |
+
+- **The signs carry the question.** Behind the same title they bring 31.8 points (27.8 to 36.0). In eight pairs Qwen points at exactly the same words for both questions. "Office Western Medicine": who founded it, and when? With the signs SmolLM2 says "Jesus the Interpreter" to one and "1263" to the other; with the words alone "1263" to both.
+- **When words and signs contradict each other, it believes the signs,** twice as often (+18.2, 12.2 to 24.2). Even with the question itself in front of it the signs of another one draw it away: 45.0 instead of 78.8% answer the question that it can read.
+- **With a question of one step that it knows, the signs have nothing to add** (+0.2, -2.5 to 3.0). That fits: they say which part is due now, and here there is only one.
+- My first try (six pairs) let the wrong one speak: the Qwen that plans conversations, which has never practised single questions. Its signs hardly helped. The numbers above are those of the Qwen from together.py.
+**A leak that had been there all the time (`onelook.py`, `reply.py`, 31 December, 4:27).** The bigger Qwen had practised asking all night, without a single step left out. Then it was to practise together with SmolLM2, and from step 17 on every step had too little memory, until the job gave up. Two things. The bigger Qwen kept every step of its reading in memory; now it takes them twice, as SmolLM2 does when the rows are long. And a step without enough memory was never freed: the hook that adds the signs to SmolLM2's state remembered the state it had last seen, "for whoever wants to look inside", and behind that state hangs everything that was calculated before it, in both models. In a test with a step that fails on purpose 803 tensors stay alive with the old line and none with the new one. With the small Qwen there had always been enough room to go on, so nobody noticed. A step that fits gives the same losses as before. 4.1 GB are in use now instead of 7.2.
 - All ranges above this block that belong to MuSiQue's 600 questions are the old ones. In the paper they are corrected.
+
+**A bigger Qwen asks (`converse.py --who R`, `onelook.py`; runs/converse-big, runs/one-look-big, runs/threads-big-*, runs/pace-sure-big, 31 December).** Qwen2.5-1.5B learned what the small one had learned: to point, to write and to say when it is done, on the same questions (4,522 steps, six hours on the Mac), then 1,000 steps together with SmolLM2. SmolLM2 and the search stayed the same. I had expected some of the ten points that a perfect asker would bring.
+
+| 600 questions about a folder, the surest answers | the small Qwen asks | the bigger one asks | | seconds, small / big |
+| --- | ---: | ---: | ---: | ---: |
+| words | 24.7% | 25.8% | +1.2 (-2.3 to 4.7) | 1.58 / 1.57 |
+| a sentence in English | 30.7% | 31.2% | +0.5 (-2.8 to 4.0) | 2.01 / 2.75 |
+| **words and signs** | 32.8% | **33.5%** | +0.7 (-3.8 to 5.2) | 1.53 / 1.52 |
+| one small Qwen, all by itself | 35.5% | | | 1.49 |
+
+- **It asks no better.** In practice it had looked better: it finds the right passage first more often (23.7 against 16.3% after its first practice), its sentences are closer to the due ones, and SmolLM2 understood its signs in 56% of the watched turns instead of 49%. Over whole plans nothing of that is left.
+- **What does change is what writing costs.** Words and signs come from one look, 0.38 seconds instead of 0.13. The sentences of a plan take the bigger Qwen 1.49 seconds instead of 0.55. So the plan in words and signs is 1.81 times as fast now (1.70 to 1.94; with the small one it was 1.31), and 2.12 times when SmolLM2 still has the folder in mind (1.97 to 2.30), and at least as good (+2.3, -2.2 to 7.1). The words alone are just as fast: it is looking instead of writing that saves the time, not the signs. (The two columns of seconds were measured on different days; SmolLM2's part took 1.31 seconds then and 1.06 now. Compare within a column.)
+- **Why?** I read the first plans side by side. They are nearly the same, sentence for sentence, and they fail in the same places. "Who does the performer of Don't Be Cruel play in The Wire?": both ask for the performer, both then ask what Bobby Brown plays, and SmolLM2 reads "Detective Jimmy McNulty" out of a passage that says "a Western District uniformed officer". A plan of two to four steps is not hard enough for more to be gained by three times the numbers. Reading is.
+- **So the big one sits in the wrong place.** If a big model takes part, it should answer, not ask. But then it has to read, and reading is what makes it expensive. That leads to the next block.
+
+**The one that thinks never reads (`borrow.py`; 31 December, 8:00).** SmolLM2 has read all passages. Qwen has the question, makes its plan from one look and answers at every step, with the whole question in front of it, exactly as the lone Qwen of alone.py does. But where the passage stood, there are now as many empty pieces as SmolLM2 has pieces of it, and in every layer their keys and values are what the maps from the first half of this project (soup-book) make of SmolLM2's states. No word of a passage reaches Qwen. It has practised reading with texts only, never with such a memory.
+
+| the first 24 of people's questions, nothing practised | right at the end |
+| --- | ---: |
+| it reads the passages itself | 41.7% |
+| SmolLM2's memory in their place | 0% |
+| the same, and "Message:" in front of it | 25.0% |
+| the same, with the whole front that the maps had learned with (some 80 pieces) | 25.0% |
+
+- **It works at the first try, if something stands in front.** Without it every answer is stammering ("Hole Hole Hole Hole"): attention needs a first piece to rest on, and an empty one has none.
+- "Mickey Mouse", then "Walt Disney". "Charles Dickens", then "1843". "Delhi", then "320" years. All of it out of another model's memory.
+- 24 questions are few. So now Qwen practises with such memories (1,500 steps), and beside it the one that reads gets the same further practice (jobs/borrow-mac.sh).
+- For the small Qwen this saves nothing: SmolLM2 needs as long for a passage as Qwen does. It is meant for big ones. For Qwen2.5-7B a passage costs about twenty times as much as for SmolLM2.
+
+**What went wrong first, and what became of it (31 December, 9:00 to 11:00).**
+
+- *The first practice stopped half way* (680 of 1,500 steps, 40 of them left out for lack of memory), and the program that started it said that all was well; the test then ran with a state from step 500. That state gets 50.9% of the single steps of the 600 plans right, where the one that reads gets 58.0% and SmolLM2, if it answers itself, 53.1%. Now a practice keeps its state before it gives up, and no test begins before its practice has said "done" (`gpu_lock.py --after`).
+- *Why the memory did not suffice:* the card keeps memory for every size that it has ever seen, and here every passage had its own. Now all goes in blocks of a few sizes. The answers are the same (32 of 32 on the CPU, the way back differs by less than a ten-thousandth).
+- *Nobody has to compute anything for the passages.* At first empty pieces went through all layers of Qwen, only so that their keys and values could be replaced. Now the memory is handed over as Qwen's finished working memory. Neither in the tests nor in practice does it compute more than the question and the answer, however long the passage is. So a bigger model can practise on texts here that it could never have read on this Mac.
+- *The maps must not learn as a whole.* With all ten million numbers of the maps learning along (5e-5) the error was higher than with maps that stay as they are, and the distance grew: 0.391 against 0.349 after 100 steps, 0.481 against 0.346 after 225. The best maps are the mean of several long trainings, that is, without the noise of single steps; and this brings the noise back. Now they learn small additions (rank 16), as both models do.
+
+**A whole folder in mind (`solo.py --memory`, `jobs/folder-mac.sh`).** If a passage costs the one that thinks nothing, it can have all 20 at once. Before any practice, the first questions of twelve watched chains, the right passage among others, right of 12:
+
+| passages in mind | 1 | 4 | 8 | 12 | all 20 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SmolLM2's memory of them | 11 | 5 | 3 | 1 | 0 |
+| the same, and SmolLM2 knew the question while it read | 9 | 5 | 1 | 1 | 0 |
+| Qwen reads them itself | 10 | 7 | 7 | 6 | 5 |
+
+One borrowed passage is as good as one that it has read. In a crowd the memory drowns, much sooner than text does. The maps have only ever seen one passage at a time. Whether practice helps, and whether it helps that SmolLM2 knows the question while it reads, is tried now, with the same questions in the same order as the Qwen that read its folders itself (29.2%).
+
+*(That practice was stopped the same day at step 85: every third step had to be left out for lack of memory, folders of 20 passages, four at once, were too much. It comes back only if there is a reason to; see below.)* Two more things looked at on the way:
+
+- *Where it looks when it answers.* With 20 passages as text Qwen looks little at them in its early layers (4 to 15: 7 to 15% of its attention) and much in the late ones (16 to 23: 38 to 74%), and there up to 27% of that goes to the right one. With 20 passages in memory it is distracted early (17 to 34%), and at the end the right one gets no more than chance (4.6%).
+- *Two dials do not help.* Letting it look only from a later layer on helps a little in a crowd (from layer 8: 16, 9 and 4 of 24 with 1, 4 and all passages; from the first: 21, 7 and 0) and costs a third with one passage. Sharpening its attention and turning the memory down, the same in all layers (as in APE), did nothing with 20 passages (0 of 6).
+
+**After practice: it knows where, but not exactly what (31 December, noon; `jobs/borrow-mac.sh`, runs/borrowed).** 1,500 steps with SmolLM2's memories, small additions to the maps learning along, no step left out. Then whole plans, the surest answers:
+
+| right at the end | the 600 put together from single questions | the 600 that people wrote |
+| --- | ---: | ---: |
+| Qwen reads the passages itself | **35.5%** | **48.3%** |
+| Qwen never reads, SmolLM2's memory in their place | 27.7% (-7.8, -12.6 to -3.1) | 38.2% (-10.2, -13.8 to -6.5) |
+| the same, and what it says has to stand there (`quote.py`, below) | 30.3% (-5.2, -9.7 to -0.6) | 43.2% (-5.2, -8.8 to -1.5) |
+| Qwen has read the whole folder at once and answers once (runs/solo) | 29.2% | 40.3% |
+| SmolLM2, which has read them, answers itself: it knows the question and gets words (on the right also: for the last step the question itself) | 31.0% | 45.0% |
+
+It works, and it does not pay: a memory that another one answers from is worth no more than the reader's own answer, as long as both are of the same size. Where does it get lost? In the plans of the first set, as long as everything before was right:
+
+| | Qwen reads | Qwen remembers | SmolLM2 answers (words) |
+| --- | ---: | ---: | ---: |
+| the surest answer of the first step comes from the right passage | 68.7% | 71.8% | 67.7% |
+| from the right passage the right answer | 73.7% | 66.6% | 71.1% |
+| the same at the last step | 68.5% | 54.4% | 62.5% |
+| wrong answers from the right passage that do not stand in it at all | 3% | **33%** | 5% |
+
+- **It finds the right passage as often as the one that reads** (+3.2 points, 0.3 to 6.1, on the first set; -1.0, -4.0 to 2.0, on the second).
+- **But it cannot spell what it has never seen.** "Samuel Bryan" for Samuel Brannan, "Matt Landis" for Matt Bennett, "Outagami County", "Parmatra River", "Tito Balbi" for Titian. The sense crosses, the letters of rare names do not.
+- *So what it says has to stand there (`quote.py`).* The text is at hand, only nobody has read it to the thinker. Now only those pieces may follow that go on with something that stands in the passage, and the end may come only behind a whole word. 99.6% of all right answers can be said like that. It costs no reading and needs no practice. On 540 single steps of the watched questions: 55.2% instead of 53.3%, the one that reads gets
+  58.0%. In whole plans it counts more: 30.3% instead of 27.7% (+2.7, 0.8 to 4.7), and on people's questions 43.2% instead of 38.2% (+5.0, 2.8 to 7.2). That is a third to a half of what was lost, and SmolLM2's own answers are no longer ahead (45.0%; -1.8, -5.8 to 2.2). In the other two thirds
+  of the cases it says something that does stand there, but is wrong.
+- *And it is not for nothing.* For every passage that it goes through in mind the thinker has to go through its question again: 55 pieces, and a passage here has only 138. Counted in pieces that the thinker computes, for one step: read three passages 605, remember three 190, remember ten 632.
+- *Nor does it travel well.* SmolLM2's memory of one passage, as Qwen needs it, is 1.7 MB. The passage itself is 573 bytes. Memories are something for two models on one machine.
+
+**A finger instead of a memory (31 December, afternoon; `skim.py`, `threads.py --looks-up`, `jobs/skim-mac.sh`).** If the memory is good for finding and bad for reading off, then it should only find, and the thinker should look there itself. People do that: they remember where something stood and look it up. And then the next question is whether the memory is needed for that at all. SmolLM2 has read the passages,
+it knows the question, and it knows how sure it is of its answers. So it can just as well point. For the 540 single steps of the watched questions (180 questions; all that is before them is right), each of them offers its answers from the ten best passages:
+
+| the surest answer from so many passages | 1 | 3 | 5 | 10 |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen reads them all | 50.6% | 57.8% | 59.3% | 59.1% |
+| Qwen has them in mind (SmolLM2's memory) | 49.3% | 55.0% | 55.9% | 55.7% |
+| SmolLM2 answers | 48.5% | 54.1% | 55.6% | 56.1% |
+
+| then Qwen reads only one of them, and the surer of the two is believed | after skimming 3 | 5 | 10 |
+| --- | ---: | ---: | ---: |
+| the first one of the search | 50.6% | | |
+| the one that the memory points at | 55.7% | 57.8% | 58.3% |
+| the one that SmolLM2 points at | 56.1% | 58.1% | **59.1%** |
+
+- **SmolLM2's finger is as good as SmolLM2's memory**, and nothing but the number of a passage has to be sent. The maps, the additions and the 1.7 MB per passage are not needed for this.
+- **And Qwen does not even have to read the whole passage.** SmolLM2's answer says where in the passage it is. The title and two sentences around that place, never practised (SmolLM2 has skimmed ten; against Qwen that reads the first three itself):
+
+| Qwen looks at | pieces that it reads, with its question | right (the surer of the two) | against reading three |
+| --- | ---: | ---: | ---: |
+| three passages, chosen by the search: it does everything itself | 543 | 57.8% | |
+| one passage | 179 | 59.1% | +1.3 (-1.7 to 4.4) |
+| two sentences at one place | **124** | 58.5% | +0.7 (-1.9 to 3.4) |
+| two sentences at each of two places | 246 | **60.2%** | +2.4 (-0.4 to 5.3) |
+| two sentences at each of three places | 368 | 60.0% | +2.2 (-0.7 to 5.1) |
+| the same three places in one view | 267 | 57.2% | -0.6 (-3.5 to 2.4) |
+
+- *What is known about this:* that a small model can read for a big one is not new. In Minions (Narayan et al. 2025, https://arxiv.org/abs/2502.15964) one on the device reads long documents for one in the cloud, in sentences, for a sixth of the cost and with 97.9% of the quality; in Speculative RAG (Wang et al. 2024, https://arxiv.org/abs/2407.08223) a small one drafts answers that a big one checks; choosing sentences for a
+  reader is what RECOMP (Xu et al. 2023, https://arxiv.org/abs/2310.04408) and Provence (Chirkova et al. 2025, https://arxiv.org/abs/2501.16214) do; pointing at a place in the input as an answer is as old as pointer networks (Vinyals et al. 2015, https://arxiv.org/abs/1506.03134). What we have not found is the two together: signs that the asker's state gives away go one way, a finger comes back, and nobody
+  writes a sentence.
+- **Could something simpler point just as well (`reranks.py`)?** There are ready-made models that do nothing but judge how well a passage goes with a question: MiniLM with 22.7 million numbers, a sixteenth of SmolLM2, and bge-reranker-base with 278 million, three quarters of it. They get the same ten passages, put them in order, and Qwen reads the first one (the first two):
+
+| who picks from ten passages | Qwen reads one | two |
+| --- | ---: | ---: |
+| the search alone | 50.6% | 56.3% |
+| MiniLM, with the sentence that Qwen writes for this step | 51.7% | 55.7% |
+| MiniLM, with the words that Qwen points at | 54.3% | 58.7% |
+| bge-reranker, with these words | 55.0% | 58.1% |
+| **SmolLM2's finger** | **58.3%** | **59.3%** |
+| (MiniLM, with the sentence that is due: no asker could say it better) | 61.1% | 64.3% |
+| (bge-reranker, with that sentence) | 62.8% | 62.2% |
+
+  When Qwen reads only one passage, SmolLM2's finger is ahead of MiniLM by 4.1 points (1.7 to 6.5) and of bge-reranker by 3.3 (0.7 to 6.0); when it reads two, hardly (+0.6, -1.1 to 2.2, and +1.1, -0.9 to 3.2). They get worse when they get more of the question, SmolLM2 does not: it has practised to find in a long question what is asked for now. **But the last two rows say where most is to be gained: not in reading, in asking.** Whoever hears exactly what is due picks the right passage much more often.
+- *For the small Qwen this saves nothing yet.* SmolLM2 is three quarters of its size, and it has to go through five or ten passages. It should pay with a bigger thinker: that is what the night to 1 January is for (jobs/big-points-mac.sh, Qwen2.5-1.5B). And these are single steps with everything before them right; for whole plans see below.
+
+**In whole plans (`jobs/points-mac.sh`; 16:30).** SmolLM2 skims five passages at every step and points at two places, Qwen reads two sentences at each, and the surest answer of the two goes on:
+
+| right at the end | put together from single questions | written by people |
+| --- | ---: | ---: |
+| **SmolLM2 points, Qwen looks there** | **39.5%** (2, 3, 4 steps: 52.0, 37.5, 29.0) | **49.0%** |
+| one Qwen by itself, it reads three passages | 35.5% | 47.5% |
+| one Qwen by itself, it reads five passages | 37.5% | 47.3% |
+| SmolLM2 answers itself: words and signs, it knows the question | 34.5% | 43.3% |
+| SmolLM2 answers itself: words, the question, and for the last step the question itself | 31.0% (without that last step) | 45.0% |
+| the plan in English, SmolLM2 answers | 30.7% | 27.7% |
+
+- Against the lone Qwen +4.0 points (-0.2 to 8.2) and +1.5 (-1.8 to 4.8); against what the two could do before +5.0 (0.9 to 9.0) and +5.7 (2.3 to 9.0). **For the first time since the lone Qwen has been in the race the two are not behind it**, and Qwen reads half as much (246 pieces per step instead of 543).
+- *Fair or not?* SmolLM2 goes through five passages here, the lone Qwen through three. So the lone Qwen got five, too. That helps it on the first set (+2.0, 0.0 to 4.1), and the two are still level with it: +2.0 (-2.2 to 6.2), +1.7 (-1.8 to 5.2), over both sets +1.8 (-0.9 to 4.6). For that Qwen reads some 905 pieces per step by itself, and 246 when SmolLM2 points.
+- *Together they know better when they are right.* Of the 60 answers of each set that they are surest of, 85% are right; with the lone Qwen 67%, with three passages or with five. (120 answers are few. Seen afterwards, to be looked at again with the next runs.) **(Looked at again at 23:00, and it is not so. The measure was the product of all steps and of how likely the plan ends there, and that suits the lone Qwen badly. The best measure for each of them is simply how sure the last step is: with it 83% of the 120 surest are right for the finger, 88% for the nod, 85 and 88% for the lone Qwen. They all know it equally well. See "Who knows when it is right?" below.)**
+- *Counted less strictly it is the same.* We count an answer as right if an accepted one stands in it word for word. That is hard on short answers: "Nick Clegg" is wrong where "Deputy Prime Minister Nick Clegg" is asked for, "United States" where only "U.S." is accepted. Of the last steps that were asked well and still answered wrong, about a third are like this. If what is half right counts half (F1, as is usual for these questions; `ranges.py --half`): the two with a finger
+  43.6 and 56.1, the lone Qwen 39.5 and 55.6 with three passages, 41.2 and 55.5 with five (+1.5 over both sets, -1.3 to 4.3), the plan in English 35.8 and 34.5.
+- *Step by step they are exactly level*: as long as everything before was right, the next step is right in 58.7% (the lone Qwen: 58.9%). The two are ahead at the end because they get there more often although something on the way was wrong.
+
+**A nod instead of an answer (`nods.py`, `threads.py --nods`).** When Qwen looks where SmolLM2 points, it still writes an answer of its own, piece by piece. For a big model that is the slow part: every piece is one more pass through all of its layers. But SmolLM2 has answers already. In 65% of the single steps one of its two surest is right. So Qwen could just look at the places, once, with these answers behind its own question, and what comes out is how likely it
+would have said the same: a nod, or a shake of the head. Nothing practised for this:
+
+| 540 single steps, SmolLM2 has skimmed five passages | one of these is right | chosen with Qwen's nod |
+| --- | ---: | ---: |
+| its surest answer | 55.6% | 55.6% |
+| its two surest answers | 65.4% | **59.3%** |
+| its three surest | 68.1% | 58.7% |
+| its six surest | 71.1% | 58.5% |
+
+As good as if Qwen writes (58.1 to 60.2%), as good as if it reads three passages by itself (57.8%). **In whole plans it holds, too:** 38.5% of the 600 questions put together from single ones end right, level with Qwen writing answers of its own (39.5%; -1.0, -4.1 to 2.1), and with the lone Qwen that reads five passages at every step (37.5%; +1.0, -3.5 to 5.5). On the questions that people wrote it is 46.5%, against 49.0% when Qwen writes (-2.5, -5.3 to 0.3) and 47.3% for the lone Qwen (-0.8, -4.7 to 3.2); if what is half right counts half, all three are level (55.9, 56.1, 55.5). "instrument Ray Barretto": SmolLM2 says "conga" (46% sure) and "drums" (42%), both from the same two sentences about a record; Qwen nods at the first (99%) and not at the second (0%). With that the bigger model would never write a word, not when it asks and not when it answers.
+
+**What is lost in asking.** The words that Qwen points at for a step, held against those that were due (the 540 single steps, all that is before them right; ten passages; how well the words agree: F1):
+
+| Qwen points at | of all steps | the right passage is among ten | SmolLM2's surest answer is right | Qwen reads all ten, right |
+| --- | ---: | ---: | ---: | ---: |
+| exactly the words that are due | 30% | 100% | 73% | 75% |
+| mostly these | 46% | 99% | 57% | 61% |
+| some of them | 21% | 94% | 36% | 41% |
+| none of them | 4% | 45% | 10% | 5% |
+
+The passage is nearly always there. What is missing is what to look for in it. That agrees with the ready-made rankers above, which got from 54 to 61% when they heard what was really due, and with what goes wrong when the right answer is on the table and another one is taken: a year where a country was due, the end of the question where its middle was. First steps end right in 78%, those in between in 47%, last ones in 43%. (Part of this is not Qwen's fault: some
+questions have two branches, and which of them comes first is a matter of taste; here only one order counts as right.) A better asker is worth up to 15 points per step.
+
+That holds for the long questions, not for the short ones. By the number of steps, and which of them it is:
+
+| | words that are exactly or mostly the due ones | SmolLM2 right | Qwen reads ten, right |
+| --- | --- | --- | --- |
+| two steps: first, last | 88, 97% | 85, 53% | 80, 62% |
+| three: first, second, last | 80, 73, 93% | 73, 60, 38% | 77, 68, 38% |
+| four: first to last | 78, 52, 32, 88% | 75, 52, 30, 38% | 73, 62, 35, 37% |
+
+With two steps Qwen asks well, and what fails is the last answer (a third of these only because we count so strictly, see above). With four it loses its way in the middle, mostly where a second branch of the question begins. So a big model should ask, above all when a question is long, and it should have a say in the last answer. Reading the passages it can leave to SmolLM2.
+
+**Who knows when it is right? (31 December, 23:00, from the stored answers; no new run.)** In the afternoon I wrote that the two know better than the lone Qwen when they are right. As a measure I had taken the product of how sure every step is and how likely the plan ends there. Now several measures, for every way of working:
+
+| of the 60 surest answers of either set are right: MuSiQue / people's questions (area under the curve) | SmolLM2 points, Qwen answers | Qwen nods | Qwen by itself, three passages | five |
+| --- | ---: | ---: | ---: | ---: |
+| all steps, and that the plan ends there | 92 / 78% (0.73, 0.74) | 92 / 75% (0.77, 0.76) | 70 / 65% (0.73, 0.71) | 65 / 68% (0.70, 0.71) |
+| all steps | 90 / 82% (0.72, 0.76) | 92 / 75% (0.76, 0.76) | 85 / 70% (0.72, 0.71) | 85 / 72% (0.68, 0.71) |
+| the least sure step | 87 / 80% (0.72, 0.75) | 87 / 77% (0.76, 0.76) | 82 / 65% (0.70, 0.69) | 82 / 68% (0.66, 0.69) |
+| **the last step alone** | 85 / 82% (0.77, 0.77) | 90 / 85% (0.80, 0.78) | 85 / 85% (0.76, 0.76) | 87 / 88% (0.74, 0.78) |
+
+- **The last step alone tells best,** for every way and on both sets. If something went wrong before, the last step finds nothing that fits, and it shows.
+- **So nobody is ahead in knowing.** With 85 against 67% I had measured the lone Qwen with a ruler that did not suit it. It was on the page for five hours.
+
+**Two opinions.** The two ways often fail on different questions. Let both go to the end, each by itself, and take the answer whose last step was surer:
+
+| right at the end | put together from single questions | written by people | both |
+| --- | ---: | ---: | ---: |
+| Qwen by itself, five passages | 37.5% | 47.3% | 42.4% |
+| SmolLM2 points, Qwen answers | 39.5% | 49.0% | 44.3% |
+| two opinions of Qwen: three passages, and five | 38.8% | 49.7% | 44.2% |
+| two opinions of Qwen: words and signs with five passages, and sentences with three | 40.7% | (follows) | |
+| **one opinion each: SmolLM2 points and Qwen answers; Qwen by itself, five passages** | **41.3%** | **53.8%** | **47.6%** |
+| one of these two is right | 48.0% | 57.8% | 52.9% |
+
+- That is 5.2 points more than the lone Qwen (3.3 to 7.1), 3.3 more than the two with a finger (1.6 to 5.2), and 3.3 more than two opinions of the lone Qwen that differ only in how much it reads (1.5 to 5.2). It costs the work of both.
+- *Is it the second model, or just a second opinion?* On the first set a Qwen that asks itself in sentences is as good a second opinion (40.7%). For the second set that is still missing. And I found the measure by looking at these very questions. So this needs questions that nobody has looked at (`fresh.py`: 600 others of each kind, chosen so that they share fewer steps; the 600 old ones of MuSiQue say as much as 81 independent questions would, the new ones as much as 199).
+
+**The exam (written down on 1 January, 0:20, before any of it has run; `fresh.py`, `jobs/fresh-mac.sh`).** Since 29 December we have looked at the same 1,200 questions again and again and chosen by them: how many passages are skimmed, how many places are looked at, the question itself at the last step, the last step as the measure. Whoever looks often enough finds something. So here are 600 new questions of each kind that no test has used. Nothing is learned from them, and nothing will be changed after the first look. What I expect, over both sets together:
+
+1. *Both know the question, and SmolLM2 hears it again at the last step:* words and signs are ahead of the words (so far +3.0, 0.8 to 5.2).
+2. *SmolLM2 points, Qwen looks there and answers:* level with the Qwen that reads five passages by itself, within 3 points (so far +1.8, -0.9 to 4.6).
+3. *Qwen only nods:* level with it, too (so far +0.1, -2.9 to 3.0).
+4. *How sure the last step is:* of the 60 surest answers of each set at least 80% are right, for each of these three ways, and none of them is clearly better at it.
+5. *Two opinions,* one of the two together and one of the lone Qwen, and the surer last step counts: ahead of the better one of them (so far +3.3, 1.6 to 5.2). Whether it is more than a second opinion of the same Qwen brings, I do not know; on MuSiQue it was not.
 
 **Can SmolLM2 read their signs? (`reads.py`; runs/reads)** So far it holds a message against its texts like a key against locks. Here it takes in each of its best six texts with the message behind it, as if the signs were words, and its state at the end says whether this is the text that is looked for. Learned from 3,000 practice questions: a small addition to the words of a message,
 for signs one vector each (at first the words that a sign had stood for, on average), and what the state at the end means. Four ways of saying it stand behind the same texts. 400 watched questions among all 27,357 texts; names are the pointed words here:

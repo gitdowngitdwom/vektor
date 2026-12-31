@@ -395,11 +395,24 @@ def ask(args, out):
         return {**more, "done or not": float(np.mean([(g["done"] > 0.5) == (x["ask"] == DONE) for g, x in zip(got, watch)])), **{f"exactly the right {k}": v for k, v in right.items()}, f"the right passage first of {len(T):,}": float(np.mean(hit))}
     print(f"{len(rest)} turns to learn from, {steps} steps of {args.batch}; {len(watch)} watched", flush=True)
     mean, pile, log = {}, [], []
-    if args.start:
+    at, begun = None, 0
+    if args.resume_every:
+        from goes_on import keep_all, kept_all, put_back
+        at = kept_all(out / "resume.pt", vars(args))
+    if args.start and not at:
         log.append({"step": 0, "loss": {}, "watched": look()})
         print("  before: " + ", ".join(f"{k} {v:.3f}" if k.startswith("loss") else f"{k} {v:.1%}" for k, v in log[0]["watched"].items()) + f"; {(time.time() - t0) / 60:.1f} minutes", flush=True)
         t0 = time.time()
     left_out = 0
+    if at:   # (it was interrupted: everything goes back to where it was)
+        put_back(A.learned, at["learned"]), put_back({k: A.x[k] for k in (*old, "loud")}, at["x"])
+        if at["both"]:   # (the signs had begun)
+            put_back(later, at["x"])
+            A.x |= {**later, **{k: at["x"][k].to(dev) for k in ("usual", "wide")}}
+            both = {k: v.to(dev) for k, v in at["both"].items()}
+        opt.load_state_dict(at["opt"]), sched.load_state_dict(at["sched"]), rng.setstate(at["rng"])
+        mean, pile, log, left_out, begun = at["mean"], at["pile"], at["log"], at["left_out"], at["step"]
+        print(f"  goes on after step {begun}", flush=True)
 
     def practise():
         """One step's reading and its way back. All that it makes lives only in here: when the memory does not suffice, nothing of it may stay."""
@@ -423,7 +436,7 @@ def ask(args, out):
             (sum(v * (args.point if k == "pointing" else 1.0) for k, v in loss.items()) / args.parts_of).backward()
             for k, v in loss.items():
                 mean[k] = v.item() if k not in mean else 0.99 * mean[k] + 0.01 * v.item()
-    for step in range(1, steps + 1):
+    for step in range(begun + 1, steps + 1):
         opt.zero_grad()
         if args.signs_after and step == args.signs_after + 1:
             both = begin()
@@ -449,13 +462,15 @@ def ask(args, out):
         if step % 5 == 0 and dev.type == "mps":
             torch.mps.empty_cache()
         if step % 50 == 0:
-            print(f"step {step} of {steps}: " + ", ".join(f"{k} {v:.3f}" for k, v in mean.items()) + f"; {(time.time() - t0) / step:.2f} s per step" + (f"; {torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest" if dev.type == "mps" else ""), flush=True)
+            print(f"step {step} of {steps}: " + ", ".join(f"{k} {v:.3f}" for k, v in mean.items()) + f"; {(time.time() - t0) / (step - begun):.2f} s per step" + (f"; {torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest" if dev.type == "mps" else ""), flush=True)
         if step % args.look == 0 or step == steps:
             told = look()
             log.append({"step": step, "loss": dict(mean), "watched": told})
             print(f"  after {step} steps: " + ", ".join(f"{k} {v:.3f}" if k.startswith("loss") else f"{k} {v:.1%}" for k, v in told.items()), flush=True)
             torch.save(A.kept(), out / "asker.pt")
             (out / "log.jsonl").write_text("".join(json.dumps(x) + "\n" for x in log))
+        if args.resume_every and (step % args.resume_every == 0 or step == steps):
+            keep_all(out / "resume.pt", vars(args), step=step, learned={k: v.detach().cpu() for k, v in A.learned.items()}, x={k: v.detach().cpu() for k, v in A.x.items()}, both={k: v.cpu() for k, v in both.items()}, opt=opt.state_dict(), sched=sched.state_dict(), rng=rng.getstate(), mean=mean, pile=pile, log=log, left_out=left_out)
     print("done", flush=True)
 
 
@@ -1017,6 +1032,7 @@ def main():
     p.add_argument("--rank", type=int, default=16)
     p.add_argument("--rounds", type=int, default=1, help="so many times through all turns")
     p.add_argument("--steps", type=int, default=0, help="or so many steps")
+    p.add_argument("--resume-every", type=int, default=0, help="with --ask: save everything every so many steps, and go on from there after an interruption (goes_on.py)")
     p.add_argument("--batch", type=int, default=32, help="turns per step (--know: 16 is enough)")
     p.add_argument("--lr", type=float, default=3e-4)
     p.add_argument("--drop", type=float, default=0.1)
@@ -1044,7 +1060,7 @@ def main():
     p.add_argument("--quick", action="store_true", help="with --ask: keep every step in memory instead of taking it twice")
     p.add_argument("--plain", type=int, default=0, help="with --ask: up to about so many pieces at once every step is kept in memory, with more it is taken twice")
     p.add_argument("--parts-of", type=int, default=2, help="with --ask: every step in so many parts")
-    p.add_argument("--who", default="Q", choices=("Q", "R"), help="with --ask, from nothing: the asker, Qwen2.5-0.5B or its sister three times as big; with --reads: the one that reads")
+    p.add_argument("--who", default="Q", choices=("Q", "R", "U"), help="with --ask, from nothing: the asker, Qwen2.5-0.5B, or its sisters three and fourteen times as big; with --reads: the one that reads")
     p.add_argument("--signs-after", type=int, default=0, help="with --ask --teach: the signs begin after so many steps")
     p.add_argument("--plans", type=float, default=0.0, help="with --ask: so often a later turn, or the last look, comes as it would stand in a plan")
     p.add_argument("--seed", type=int, default=0, help="with --ask: the order of the turns")

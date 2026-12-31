@@ -75,7 +75,7 @@ def spelled(k, ids):
     return torch.cat([k.float().cpu(), torch.tensor(ids, dtype=torch.float32)[:, None]], 1)
 
 
-VOCABULARIES = {"S": "HuggingFaceTB/SmolLM2-360M-Instruct", "Q": "Qwen/Qwen2.5-0.5B-Instruct", "R": "Qwen/Qwen2.5-1.5B-Instruct"}
+VOCABULARIES = {"S": "HuggingFaceTB/SmolLM2-360M-Instruct", "Q": "Qwen/Qwen2.5-0.5B-Instruct", "R": "Qwen/Qwen2.5-1.5B-Instruct", "U": "Qwen/Qwen2.5-7B-Instruct"}   # (Qwen has 0.5 billion numbers; R and U are its bigger sisters, U only on a rented card)
 SPELLING = {}   # the two models' tables of word vectors, loaded once per device
 
 

@@ -5,6 +5,8 @@
     python3 gpu_lock.py --status                          # who holds the GPU now
     python3 gpu_lock.py --slots 2                         # allow up to 2 jobs at once (kept in .gpu.slots)
     python3 gpu_lock.py --front -- python3 -u smoke.py    # jump the queue: only for jobs of a few minutes
+    python3 gpu_lock.py --next -- python3 -u test.py ...  # before all of these, too (and --now: before those)
+    python3 gpu_lock.py --after runs/a.log -- python3 -u test.py ...    # when its turn comes, it runs only if that log ends with "done" (exit 76 otherwise): no test of a practice that has stopped half way
 
 The Mac has 16 GB shared between the CPU, the GPU and every open app. Too many model jobs at once
 push it into swap and every job slows down tenfold, so every command that loads Qwen or SmolLM2 goes
@@ -148,13 +150,16 @@ def main():
         SLOTS_FILE.write_text(str(int(args[1])))
         print(f"up to {n_slots()} jobs at once")
         return 0
-    timeout, front = None, False
-    if args[:1] == ["--front"]:
-        front, args = True, args[1:]
+    timeout, front, after = None, "", []
+    while "--after" in args[:args.index("--") if "--" in args else 0]:
+        i = args.index("--after")
+        after, args = after + [Path(args[i + 1])], args[:i] + args[i + 2:]
     if args[:1] == ["--timeout"]:
         timeout, args = float(args[1]), args[2:]
-    if args[:1] == ["--front"]:
-        front, args = True, args[1:]
+    if args[:1] in (["--front"], ["--next"], ["--now"]):
+        front, args = {"--front": "0", "--next": "00", "--now": "000"}[args[0]], args[1:]
+    if args[:1] == ["--timeout"]:
+        timeout, args = float(args[1]), args[2:]
     if args[:1] == ["--"]:
         args = args[1:]
     if not args:
@@ -162,7 +167,7 @@ def main():
         return 2
     t0, said, got = time.time(), False, None
     QUEUE.mkdir(exist_ok=True)
-    ticket = QUEUE / f"{'0' if front else ''}{time.time_ns()}-{os.getpid()}"   # '0...' sorts before every normal ticket
+    ticket = QUEUE / f"{front}{time.time_ns()}-{os.getpid()}"   # '0...' sorts before every normal ticket, '00...' before these, and so on
     ticket.write_text(" ".join(args)[:300])
     try:
         while True:
@@ -181,6 +186,11 @@ def main():
     finally:
         ticket.unlink(missing_ok=True)
     slot, f = got
+    undone = [str(p) for p in after if not p.exists() or p.read_text(errors="replace").replace("\r", "\n").strip().split("\n")[-1].strip() != "done"]
+    if undone:
+        print(f"gpu_lock: not started, because this has not come to its end: {', '.join(undone)}", file=sys.stderr, flush=True)
+        fcntl.flock(f, fcntl.LOCK_UN)
+        return 76
     if said:
         print(f"gpu_lock: got GPU slot {slot} after {(time.time() - t0) / 60:.1f} min", file=sys.stderr, flush=True)
     env = dict(os.environ, HF_HUB_OFFLINE="1", GPU_SLOT=str(slot))

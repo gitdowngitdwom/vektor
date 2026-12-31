@@ -208,7 +208,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True)
     p.add_argument("--sender", default="Q", choices=["Q", "S", "L"], help="who reads the paragraph: Qwen, SmolLM2 or LFM2")
-    p.add_argument("--receiver", default="S", choices=["Q", "S", "R"], help="who answers from the sender's memory")
+    p.add_argument("--receiver", default="S", choices=["Q", "S", "R", "U"], help="who answers from the sender's memory (R and U: Qwen2.5-1.5B and 7B)")
     p.add_argument("--maps", help="score these maps (comma-separated files); with --train-steps, start from the first")
     p.add_argument("--fit", type=int, default=0, help="fit new maps in closed form on this many train paragraphs")
     p.add_argument("--wide", default="", help="with --fit: each layer's map reads the sender at several depths, e.g. 1,near-5,near,near+5; "

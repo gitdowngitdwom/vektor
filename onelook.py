@@ -78,6 +78,7 @@ def main():
     p.add_argument("--whole", type=int, default=1, help="and so many whole questions")
     p.add_argument("--gather-steps", type=int, default=4, help="so many times per step")
     p.add_argument("--plain", type=int, default=1100, help="up to about so many pieces at once SmolLM2 keeps every step of its reading in memory; with more it takes the steps twice, which is slower, but fits")
+    p.add_argument("--again", action="store_true", help="the asker, too, takes the steps of its reading twice, instead of keeping them in memory (always so with an asker bigger than the small Qwen)")
     p.add_argument("--many-whole", type=int, default=8000)
     p.add_argument("--composed", type=float, default=0.5, help="this share of the questions of chains.py is among the turns, too (0: none)")
     p.add_argument("--further", type=float, default=0.33, help="and this share of the further chains (0: none)")
@@ -262,7 +263,7 @@ def main():
                 mean[w] = v if w not in mean else 0.99 * mean[w] + 0.01 * v
     for step in range(start + 1, steps + 1):
         opt.zero_grad()
-        A.model.eval()
+        A.model.train(args.again or A.who != "Q")   # (no dropout in it, either)
         short_of = False
         try:
             practise()
@@ -271,7 +272,7 @@ def main():
                 raise
             short_of = True
         if short_of:   # this step is left out (only here, where the error and all that it holds is gone, can its memory be freed)
-            lost_steps, A.now, B.put = lost_steps + 1, {}, None
+            lost_steps, A.now, B.put, B.along = lost_steps + 1, {}, None, None
             opt.zero_grad()
             gc.collect()
             if dev.type == "mps":

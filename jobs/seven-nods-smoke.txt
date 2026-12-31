@@ -1,0 +1,20 @@
+# every step of jobs/seven-nods.txt once, small (some ten minutes): does it run, does it fit, how long does a step of the practice take?
+
+# The 7-billion Qwen learns to ask from one look (what the 1.5-billion one has practised; practising together with SmolLM2 changed nothing for that one, so it is left out)
+links.py --out runs/smoke-converse-seven converse/chains.pt converse/first.pt converse-2/composed.pt converse-2/further.pt converse-2/goals.pt && converse.py --out runs/smoke-converse-seven --ask --who U --teach runs/together-three --plans 0.5 --further --composed --longer --nothing 0.2 --point 3 --plain 4000 --parts-of 4 --steps 8 --look 4 --signs-after 2 --resume-every 3 && links.py --out runs/smoke-converse-seven-3 converse/chains.pt converse/places.pt converse/knower.pt converse/results.json smoke-converse-seven/asker.pt && links.py --out runs/smoke-converse-other-seven converse-other/chains.pt converse-other/places.pt converse/knower.pt converse/results.json smoke-converse-seven/asker.pt
+
+# It practises to read by itself and to look where SmolLM2 points, half and half, as the 1.5-billion one did (jobs/big-points-mac.sh)
+alone.py --out runs/smoke-seven-alone --who U --run runs/smoke-converse-seven-3 --step --one-way --plain 4000 --places 1:0,1:2 --pointed runs/pointed --start '' --steps 6 --look 3 --watched 24 --resume-every 3
+
+# 1. It asks in words and signs, SmolLM2 skims five passages, it nods. 2. It does everything by itself, from three passages at every step. 3. As 1, but it asks in English
+threads.py --out runs/smoke-threads-seven-nods --run runs/smoke-converse-seven-3 --quotes --with-words --modes plan --width 1 --ways 'names and signs' --knows runs/knows --beside runs/smoke-seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows --few 6
+threads.py --out runs/smoke-threads-seven-nods-other --run runs/smoke-converse-other-seven --quotes --with-words --modes plan --width 1 --ways 'names and signs' --knows runs/knows --beside runs/smoke-seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows --sure runs/smoke-threads-seven-nods --few 6
+threads.py --out runs/smoke-threads-seven-alone --run runs/smoke-converse-seven-3 --quotes --with-words --modes plan --width 1 --ways 'names and signs' --alone runs/smoke-seven-alone --step --passages 3 --few 6
+threads.py --out runs/smoke-threads-seven-alone-other --run runs/smoke-converse-other-seven --quotes --with-words --modes plan --width 1 --ways 'names and signs' --alone runs/smoke-seven-alone --step --passages 3 --sure runs/smoke-threads-seven-alone --few 6
+threads.py --out runs/smoke-threads-seven-nods-sentence --run runs/smoke-converse-seven-3 --quotes --with-words --modes plan --width 1 --ways 'a sentence' --knows runs/knows --beside runs/smoke-seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows-sentence --few 6
+threads.py --out runs/smoke-threads-seven-nods-sentence-other --run runs/smoke-converse-other-seven --quotes --with-words --modes plan --width 1 --ways 'a sentence' --knows runs/knows --beside runs/smoke-seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows-sentence --sure runs/smoke-threads-seven-nods-sentence --few 6
+
+# With the stopwatch, all on the same card (nothing else may run there)
+pace_sure.py --out runs/smoke-pace-seven-nods --converse runs/smoke-converse-seven-3 --quotes --with-words --ways 'names and signs' --knows runs/knows --beside runs/smoke-seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows --sure runs/smoke-threads-seven-nods --many 3 --rounds 2
+pace_sure.py --out runs/smoke-pace-seven-alone --converse runs/smoke-converse-seven-3 --quotes --with-words --ways 'names and signs' --alone runs/smoke-seven-alone --step --passages 3 --sure runs/smoke-threads-seven-alone --many 3 --rounds 2
+pace_sure.py --out runs/smoke-pace-seven-nods-sentence --converse runs/smoke-converse-seven-3 --quotes --with-words --ways 'a sentence' --knows runs/knows --beside runs/smoke-seven-alone --passages 5 --nods 2 --around 2 --trusts runs/ten-knows-sentence --sure runs/smoke-threads-seven-nods-sentence --many 3 --rounds 2

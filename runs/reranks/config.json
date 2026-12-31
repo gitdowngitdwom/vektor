@@ -1,0 +1,8 @@
+{
+ "reads": "runs/ten-reads",
+ "finger": "runs/ten-knows",
+ "run": "runs/converse-3",
+ "models": "MiniLM,bge-reranker",
+ "many": "3,5,10",
+ "out": "runs/reranks"
+}

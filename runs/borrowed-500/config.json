@@ -1,0 +1,32 @@
+{
+ "learn": {
+  "out": "runs/borrowed",
+  "run": "runs/converse-3",
+  "who": "Q",
+  "start": "runs/alone",
+  "first": "runs/converse",
+  "wrote": "runs/one-look/sentences.pt",
+  "more": "runs/converse-2",
+  "questions": "runs/together-three",
+  "step": true,
+  "memory": "S:Q:runs/soup-book/maps-trained.pt",
+  "maps_learn": 0.0,
+  "front": "Message:",
+  "steps": 1500,
+  "turns": 3,
+  "whole": 1,
+  "gather_steps": 4,
+  "plain": 1100,
+  "composed": 0.5,
+  "further": 0.33,
+  "many_whole": 8000,
+  "lr": 0.0002,
+  "astray": 0.35,
+  "nothing": 0.1,
+  "blur": 0.35,
+  "look": 500,
+  "watched": 200,
+  "few": 0,
+  "cpu": false
+ }
+}

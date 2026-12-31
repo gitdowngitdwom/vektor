@@ -1,0 +1,6 @@
+{
+ "skimmed": "runs/ten-knows",
+ "reads": "runs/alone",
+ "ways": "1:0,2:0,3:0,1:2,2:2,3:2,2:2:one,3:2:one,3:0:one,5:2:one,3:1:one,5:1:one",
+ "first": 10
+}

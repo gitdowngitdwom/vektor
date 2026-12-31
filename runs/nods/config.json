@@ -1,0 +1,12 @@
+{
+ "says": "runs/ten-knows",
+ "reads": "runs/ten-reads",
+ "nods": "runs/alone",
+ "run": "runs/converse-3",
+ "first": "5,10",
+ "most": 6,
+ "around": 2,
+ "out": "runs/try-nods",
+ "few": 0,
+ "cpu": true
+}

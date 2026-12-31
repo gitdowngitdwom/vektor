@@ -78,7 +78,7 @@ that Qwen writes, 43 bytes, it finds 95.4%: 3.4 points more than names and Engli
 stand. That finds 91.3% in the same 43 bytes, level with English in 91. (A ready-made search model still helps to look up the names; without it 86.0%.)
 
 **Can the other one just answer?** SmolLM2 has read the text, so it need not send it. It only has to know what is wanted. Told the name alone, it is right in 15% of the 300 questions. With 16 more bytes from Qwen's inner state it is 58%. SmolLM2 does not read those bytes, it
-feels them: they are added to its own inner state just before it answers. "Who did a new permanent member of So You Think You Can Dance play in High School Musical?" With the name alone it says "1988", with the signs "Gabriella Montez". And with the signs of another question it answers that other question. As words in the message such signs had done nothing. And it has to be a thought: the vector that a ready-made search model gives the question, sent the same way, helps hardly at all.
+feels them: they are added to its own inner state just before it answers. "Who did a new permanent member of So You Think You Can Dance play in High School Musical?" With the name alone it says "1988", with the signs "Gabriella Montez". And when it hears the words of one question and the signs of another one about the same paragraph, it answers the one that the signs belong to twice as often (36 against 17%). As words in the message such signs had done nothing. And it has to be a thought: the vector that a ready-made search model gives the question, sent the same way, helps hardly at all.
 
 | What Qwen sends | Bytes there / back | Right answers |
 | --- | --- | --- |

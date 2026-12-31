@@ -29,13 +29,13 @@ keep = modal.Volume.from_name("vektor", create_if_missing=True)
 
 
 @app.function(gpu=GPU, volumes={"/keep": keep}, timeout=24 * 3600, cpu=float(os.environ.get("VEKTOR_CPU", 2)), memory=int(os.environ.get("VEKTOR_GB", 16)) * 1024)
-def work(commands, at_once, hours, batch):
+def work(commands, at_once, hours, batch, more=()):
     """Runs every command, at most at_once at a time; logs, maps and results land in the volume's runs/. After `hours` whatever still runs is stopped.
     Modal can take a card away at any moment and starts this function again on another one: commands of this batch that are done are then
     skipped, and trainings go on from their last saved step (real.py --resume-every)."""
     from huggingface_hub import snapshot_download
     os.environ["HF_HOME"] = "/keep/hf"
-    for m in MODELS:
+    for m in (*MODELS, *more):
         snapshot_download(m, cache_dir="/keep/hf/hub", ignore_patterns=["onnx/*", "*.onnx*", "openvino/*", "*.h5", "*.ot", "pytorch_model.bin", "*.gguf", "runs/*"])
     shutil.copytree("/lab", "/work")
     Path("/keep/runs").mkdir(exist_ok=True)
@@ -81,7 +81,7 @@ def work(commands, at_once, hours, batch):
 
 
 @app.local_entrypoint()
-def main(jobs: str, at_once: int = 2, hours: float = 1.0):
+def main(jobs: str, at_once: int = 2, hours: float = 1.0, more: str = ""):   # more: further models, with commas between them
     commands = [c.strip() for c in Path(jobs).read_text().splitlines() if c.strip() and not c.startswith("#")]
     print(f"{len(commands)} jobs on one {GPU}, {at_once} at a time, {hours} hours at most")
-    print("failed:", work.remote(commands, at_once, hours, time.strftime("%Y%m%d-%H%M%S")) or "none")
+    print("failed:", work.remote(commands, at_once, hours, time.strftime("%Y%m%d-%H%M%S"), [m for m in more.split(",") if m]) or "none")

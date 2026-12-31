@@ -1,0 +1,31 @@
+{
+ "learn": {
+  "out": "runs/folder",
+  "learn": true,
+  "test": false,
+  "pace": false,
+  "converse": "runs/converse",
+  "name": "",
+  "who": "Q",
+  "memory": "S:Q:runs/soup-book/maps-trained.pt",
+  "maps_learn": 0.0002,
+  "front": "Message:",
+  "asked": false,
+  "start": "",
+  "micro": 4,
+  "plain": false,
+  "library": 0,
+  "search": "",
+  "rank": 16,
+  "questions": 6000,
+  "steps": 1000,
+  "batch": 4,
+  "lr": 0.0002,
+  "keep": 1300,
+  "look": 250,
+  "every": 3,
+  "most": 48,
+  "few": 0,
+  "cpu": false
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "out": "runs/pointed",
+ "run": "runs/converse-3",
+ "more": "runs/converse-2",
+ "knows": "runs/knows",
+ "trusts": "runs/ten-knows",
+ "many": 3000,
+ "passages": 5,
+ "few": 0,
+ "cpu": true
+}

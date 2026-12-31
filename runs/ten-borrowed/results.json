@@ -1,0 +1,23 @@
+{
+ "odds": {
+  "names and signs, a plan": {
+   "fits, has something to say, likely first piece, likely words, only repeats, always": [
+    0.054297557787260656,
+    0.14846106301265205,
+    0.16306218012010737,
+    0.14383869348101022,
+    -1.9968981818177884,
+    -1.111090178543761
+   ],
+   "offers": 5894,
+   "right": 0.10858500169664065,
+   "sure of the right ones": 0.2996290881682256,
+   "sure of the wrong ones": 0.08531494397481558,
+   "one turn: the first that says something": 0.4888888888888889,
+   "one turn: the surest": 0.5611111111111111,
+   "one turn: any of them": 0.7592592592592593
+  }
+ },
+ "watched": {},
+ "test": {}
+}
