@@ -4900,6 +4900,158 @@ exam with six worked examples.
 
 What would count as a success in the end: that the big one is right as often as with the whole folder in front of it (38.8%), and has read none of it.
 
+*The first try (2 January, 11:49 to 13:59).* The maps in closed form, from 600 texts:
+
+| 404 questions about texts of other articles | right | half right counts half | until it knows the text |
+| --- | ---: | ---: | ---: |
+| it reads the text | 86.1% | 73.6% | 0.62 s |
+| **it takes over SmolLM2's memory, maps in closed form** | **30.0%** | 26.9% | **0.11 s** |
+| the memory of another text | 4.5% | 5.4% | 0.11 s |
+| nothing | 12.1% | 13.9% | |
+
+26 holds by half: with the memory it is right two and a half times as often as with nothing, but the maps explain only 58.4% of its keys and values (85% in the first layer, 37 to 58% from the seventeenth on; for the small Qwen it had been 76%). 28 holds: 18% of the time.
+
+Then an hour and a half of practice, and after it the big one was right in **none** of the 404 questions. It said "1", "19" or "19999999". The log had shown it from the start, and I had not looked: the right answers cost it 8.1 per piece before the first step, and with maps that answer 30% of the questions that cannot be. The reason (`memory_check` in the log of that day): behind every right answer our practice asks for the model's special end piece. We had taken that over from December. In front of this
+example, where an answer ends with an empty line, the big one never says it. Even with the text itself in front of it that one piece costs it 22.6, the answer 0.7 and the empty line 0.9. So nearly everything that it learned was to say a piece that it does not want to say, and for that it gave up what it had. This is a mistake of ours and says nothing about the idea.
+
+*What was wrong, and what practice looks like when it is right (14:00 to 14:30).* With the empty line as the end it got worse, too: after 30 steps the answers cost 8.0 instead of 3.1. The second mistake was the size of the steps. In every layer practice adds 128 directions to the map, the states of SmolLM2 that they read have a large part in common, and so all places of the memory moved the same way at once. Now every input of the addition has mean 0 and width 1, and what comes out counts in widths of that key or value.
+And since a memory has to hold the words themselves, the big one not only answers, it also has to say pieces of the text again (`--again`, 32 pieces from a sentence that it is given the beginning of): that is 29 pieces to learn from in a row, a question has four. Short trials of 30 steps, on texts and questions that are only watched; what a right piece costs:
+
+| after 30 steps of | answers, Wikipedia | answers, what SmolLM2 has found | the text again, Wikipedia | right, Wikipedia (60) | right, found (24) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| nothing: closed form | 2.59 | 4.16 | 1.38 | | |
+| 1e-4, answers | 2.10 | 2.78 | 3.22 | 7.5% | 4% |
+| 3e-5, answers | 0.73 | 1.20 | 1.31 | 52.5% | 29% |
+| **3e-5, answers and the text again** | **0.67** | **1.02** | **0.62** | 52.5% | 33% |
+
+(Every step takes 1.4 times as long with the text again.)
+
+*The practice (14:28 to 16:18).* 800 steps of two Wikipedia texts and three times what SmolLM2 has found, 8.2 seconds each, and 110 minutes in all. What a right piece costs, on texts and questions that are only watched:
+
+| steps | answers, Wikipedia | answers, found | the text again, Wikipedia | the text again, found |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 2.94 | 3.93 | 1.22 | 1.55 |
+| 100 | 0.65 | 0.96 | 0.18 | 0.23 |
+| 200 | 0.55 | 0.77 | 0.15 | 0.21 |
+| 400 | 0.50 | 0.70 | 0.10 | 0.18 |
+| 800 | 0.46 | 0.68 | 0.08 | 0.15 |
+
+0.08 per piece means: give it the first three pieces of a sentence that it has never read, and it says the rest nearly word for word. On average the keys and values have moved by a quarter of their own width for that.
+
+| 404 questions about texts of other articles | right | half right counts half | until it knows the text |
+| --- | ---: | ---: | ---: |
+| it reads the text | 86.1% | 73.6% | 0.62 s |
+| **it takes over SmolLM2's memory, after practice** | **76.5%** | **83.5%** | **0.12 s** |
+| the same, in closed form | 30.0% | 26.9% | 0.11 s |
+| the memory of another text, after practice | 17.1% | 23.0% | 0.11 s |
+| nothing | 12.1% | 13.9% | |
+
+(Half right counts half: there the memory is ahead, and that is no miracle. From the text it answers in whole sentences, and in practice it has learned to answer briefly.)
+
+And the exam, every fourth of the 1,200 new questions of several steps; what SmolLM2 has found stands in front of it, or it takes over SmolLM2's memory of it:
+
+| right (half right counts half) | put together | people's | both | seconds until the answer |
+| --- | ---: | ---: | ---: | ---: |
+| it reads what was found | 39.3 (36.2) | 50.7 (53.3) | 45.0 (44.8) | 1.93 |
+| **it reads nothing and takes over SmolLM2's memory of it** | **34.7 (47.0)** | **46.7 (58.8)** | **40.7 (52.9)** | **0.56** |
+| for comparison, with six worked examples: it reads what was found | 42.0 (50.6) | 54.7 (64.2) | 48.3 (57.4) | 2.13 |
+| for comparison, with six worked examples: it reads the whole folder | 28.7 (36.2) | 50.0 (60.8) | 39.3 (48.5) | 9.83 |
+
+27 does not hold, and for once in the good direction: 76.5% is more than 65, and it is not ten points behind the text (-9.7, -14.4 to -5.0). 28 holds: a fifth of the time. 29 holds: -4.3 points against the text (-10.9 to 2.3), in 0.56 instead of 1.93 seconds. And what we had called a success this morning is there: **it is right as often as with the whole folder in front of it (40.7 against 39.3%, +1.3, -4.7 to 7.6), and it has not read a single word.** SmolLM2 and the small Qwen have gone through the folder, SmolLM2 has read the few sentences that count, and the big one has thought about them.
+
+What this does not show yet: the maps have practised, the big one that reads has not. Whoever practises for two hours learns more than to remember, for instance how answers look here. The practised rival is still due (17 to 20).
+
+*Where it goes wrong: it knows what was said, but not always how it is spelled.* In 69 of the 404 questions only the text leads to the right answer (in 30 only the memory). Some of what it says from memory, in the exam too: "Wizeman's View" (Wiseman's View), "Fred O' Bannan" (Fred O'Bannion), "Helen Pitts Douglas" (Douglass), "Dyracchium" (Dyrrachium), "March 29, 2011" (March 11), "49.3" (48.8 percent), "400" (406). That is how we remember, too. But somebody in this team has the text in front of it.
+
+*Spelling (`--spelled`; written down at 16:35, before it has run).* SmolLM2 has the text, so it can see to it that the big one says only what stands there: with every piece of its answer the big one may only go on as the text goes on somewhere, from the beginning of one word to the end of another (constrained decoding as in GENRE; here over the few sentences that were found). Four ways side by side, and the likeliest answer wins. The big one still sees nothing of the text, and nothing is read for it. Whether the free or the spelled
+answer counts is decided by how likely both are; from where on is set with the 404 questions and with old questions, not with the exam. A first look without any model: if the answer from memory is replaced by the words of the text that look most like it, 76.5% become 80.0%. What I expect:
+
+33. *In the exam the memory gains at least two points by it,* and the text gains less than the memory (it can copy already).
+
+First where the rule is found (17:20). Right, and half right counts half, in brackets:
+
+| | 404 questions | old questions, put together (150) | old questions, people's (150) |
+| --- | ---: | ---: | ---: |
+| it reads, and answers freely | 86.1 (73.6) | 36.0 (31.6) | 54.7 (57.1) |
+| it reads, and says only what stands there | 92.1 (86.7) | 37.3 (43.6) | 54.0 (62.0) |
+| from memory, and answers freely | 76.5 (83.5) | 30.7 (37.4) | 50.7 (62.1) |
+| **from memory, and says only what stands there** | **81.7 (87.7)** | **34.7 (40.6)** | **55.3 (65.4)** |
+
+It helps the one that reads, too, because it can no longer answer in whole sentences. The rule, fixed before the exam has run: what stands there counts, unless it is more than e^6, about 400 times, less likely than what the big one says freely. (From 6 on nothing changes any more for the memory.)
+
+Then the exam (18:35), the same 300 new questions as above:
+
+| right (half right counts half) | put together | people's | both |
+| --- | ---: | ---: | ---: |
+| it reads what was found, and answers freely | 39.3 (36.2) | 50.7 (53.3) | 45.0 (44.8) |
+| it reads what was found, and says only what stands there | 42.0 (48.5) | 58.0 (64.9) | 50.0 (56.7) |
+| it remembers it, and answers freely | 34.7 (47.0) | 46.7 (58.8) | 40.7 (52.9) |
+| **it remembers it, and says only what stands there** | **40.7 (50.3)** | **54.0 (63.0)** | **47.3 (56.6)** |
+| for comparison, with six worked examples: it reads what was found | 42.0 (50.6) | 54.7 (64.2) | 48.3 (57.4) |
+| for comparison, with six worked examples: it reads the whole folder | 28.7 (36.2) | 50.0 (60.8) | 39.3 (48.5) |
+
+33 holds: +6.7 points for the memory (3.5 to 10.0), +5.0 for the text (1.4 to 8.6). **So the big one that has never read a word is right more often than with the whole folder in front of it (+8.0, 2.0 to 14.0), and about as often as when it reads what was found:** -1.0 (-6.8 to 4.7) against the reading with six worked examples, -2.7 (-8.9 to 3.3) against the reading with the same help for the spelling. To look at the same 300 questions a second time was not planned this morning; the next practice will be tested on 300 others.
+
+*Six worked examples in front (`--shots`; 16:45).* Whoever reads does better when six worked examples stand in front of the question than with the one short example of December (48.3 instead of 45.0% on these 300 questions, and more so if half right counts half). The big one that never reads may have the same: the examples are always the same ones, it reads them once and keeps them in mind. The words around the memory are then letter for letter those of the one that reads. The maps have not practised with them. First with old questions.
+
+They make it worse (17:17): 17.3 and 44.7% of the old questions, with the one short example it had been 30.7 and 50.7%. So the maps have not only learned to hand over a text, they have also learned which words stand around it. The six examples are of no use for a memory that has practised without them; what it practises with has to be what it is used with. (The next practice will therefore have the words with which the big one itself practises, study.py: then both can be put together.)
+
+*In the big one's own pieces (`--cuts big`; written down at 16:45, before it has run).* SmolLM2 and Qwen cut 7% of the pieces of a text differently, and those are names above all: " Dyrrachium" is " D|yr|rach|ium" for the one and " Dy|rr|ach|ium" for the other, " Douglass" is one piece for SmolLM2 and " Doug|lass" for Qwen. So far the memory has a place for every piece of SmolLM2's, and at such places the dictionary can only give a mixture of the big one's vectors. Now the memory gets a place for every piece that the big one itself would make of the text, with its own
+vector for it, and SmolLM2's states at the letters where it ends. In December that had brought LFM2 the numbers back (`--cuts reader`). It costs nothing, but the sender has to know how the listener cuts its words. The maps are fitted anew, from the same 600 texts.
+
+34. *In closed form they explain at least three points more* (58.4% so far), and with them the big one is right at least three points more often (30.0% so far).
+
+34 does not hold (17:41). The maps explain 60.1 instead of 58.4%: in the first layer everything now (99.7 instead of 85%), in the second 87 instead of 83%, and from the fifth on hardly more than before. With them the big one is right in 32.2 instead of 30.0% of the 404 questions (+2.2, -0.3 to 4.9). So how the names are cut is not what the closed form lacks. Whether practice gets further from there is another question: 30 steps each.
+
+After 30 steps, on texts and questions that are only watched (60 and 24 questions, so the shares are rough):
+
+| what it practises with | right, Wikipedia | right, found | right, whole folder (12) | seconds per step |
+| --- | ---: | ---: | ---: | ---: |
+| SmolLM2's pieces, one short example in front (this afternoon) | 52.5% | 33% | | 10.3 |
+| **the big one's own pieces**, the same example | 60.0% | 46% | | 10.5 |
+| own pieces, a chat as the big one itself practises (study.py) | 67.5% | 46% | | 16.5 |
+| own pieces, the chat, longer texts, new questions, and a whole folder in every step | 70.0% | 54% | 33% | 22.8 |
+| own pieces, a short chat: the task stands in front of the texts, only the question behind them | 57.5% | 46% | | 11.9 |
+
+So the own pieces do help when the maps practise. The chat costs time only because the same task stands behind every question; put in front of the texts it is read once. And even the memory of a whole folder can be learned: before the first step a right piece of an answer costs the big one 4.9 behind such a memory, after 15 steps 1.9.
+
+(While we were at it we found a mistake in the practice that is waiting for the one that reads: on the Mac it would have practised with the sentence "Always give an answer, even if you are not sure." and been tested without it. Now the one that reads and the one that remembers have the same words around their texts, letter for letter, in practice and in the test.)
+
+*The second practice (written down at 18:17, before its first step).* Everything at once that looked good: the big one's own pieces, the short chat, up to four paragraphs at once, one whole folder in every step (in chance order, every page read by itself), and 8,000 new questions for which no model has to search (`made.py`: two sentences around the answer of every step and around something in wrong passages, half of them longer than what our small ones bring; the first practice was weakest where the finds were long). 540 steps, about two hours. The test are 300 questions of the
+exam which no memory has answered before (every fourth, from the third on), and the rule for the spelling stays as it is.
+
+35. *From the memory of what was found it is right as often as when it reads what was found, with six worked examples in front of it* (48.0% of these 300): not below -3.
+36. *From the memory of the whole folder alone, without anybody searching, it is right as often as when it reads the whole folder, with six worked examples* (38.3% of these 300): not below -3, in less than half of the time.
+
+*(What came out follows. The expectations were written down before.)*
+
+**Who else has handed a memory on (looked up on 2 January, 18:20).** When the first numbers of the big one that never reads were there, we looked for relatives once more, and found closer ones than in December. They belong here, and they say what is new about ours and what is not:
+
+| | from whom to whom | how | what is left of the big one's own quality |
+| --- | --- | --- | --- |
+| [KV Prediction](https://arxiv.org/abs/2410.08391) (Horton et al., October 2024) | a smaller OpenELM to a bigger one: 450M to 1.1B, 1.1B to 3B | one linear map per layer, 70,000 steps on 64 H100 cards | 61% on TriviaQA at 2.4 times less work |
+| [Cross-Model KV Cache Transfer](https://arxiv.org/abs/2608.03893) (Heo et al., August 2026) | within Qwen3, Llama 3.1, Ministral 3, for instance 8B to 32B and 8B to 70B | closed form, no practice at all | 73 to 98% (two Ministral pairs 42 and 44%); other families are left for later |
+| [Can Cross-Model KV Cache Mappings Survive Longer Prompts?](https://neurips.cc/virtual/2026/173793) (Khare et al., NeurIPS 2026 workshop) | the same maps, two pairs of Qwen3 | closed form | with 4,000 to 8,000 pieces worse than the small one by itself, by up to 14.8 points |
+| [BridgeKV](https://arxiv.org/abs/2611.11761) (Behnam et al., November 2026) | the other way: the big one reads, a small one of its family answers | maps that have practised, and small additions to the small one | up to 80% of the distance to the big one |
+| [Translating KV Caches Between Hybrid-Attention Language Models](https://arxiv.org/abs/2611.12062) (Kvedaras and Rasymas, November 2026) | Kimi and Qwen models of 16 to 48 billion, both ways | closed form; to recall words exactly the identity of every piece has to go along | about all of it, and a needle in a long text is found in 99 instead of 9% |
+| **here** | **SmolLM2-360M to Qwen2.5-7B: other makers, other dictionaries, a twentieth of the size** | **closed form (35% is left), then two hours of practice on a Mac mini** | **89%** |
+
+So that a small model can read for a big one of its own family was known, and there it even goes without practice. That it also goes between strangers who do not even cut words alike, and with a reader that is twenty times as small, we have not found anywhere. Two things that we ran into ourselves stand there, too: such a memory fades with its length, and exact words need the identity of every piece (our dictionary of December, and today the big one's own pieces).
+
+**Sharp in the middle, dim all around (`big_memory.py --ways folder,eye,glance`; written down on 2 January at 14:35, while the maps still practise).** We see sharply only where we look, and everything else dimly, and the dim part tells us where to look next. The big one could have the same. SmolLM2 reads all the texts of a folder, each by itself, and the big one takes over its memory of all of them; that costs about a second, where reading the folder takes ten. Three ways to use it, on the same 300 questions:
+
+- *folder:* it has nothing but this memory.
+- *eye:* behind this memory it reads what SmolLM2 has found, as text.
+- *glance:* it takes in the question with this memory in mind, we see at which texts it looks while it does so, and the four at which it looks most it then reads as text. There is no search, no plan and no sign in this: SmolLM2 only reads, and the big one decides where to look. At which texts it looks is told by 16 of its heads, chosen with 150 practice questions.
+
+What I expect:
+
+30. *Eye: with everything dimly around it, it is right at least about as often as with the finds alone* (not below -2), and more often where something is missing among the finds.
+31. *Glance: all the right texts are among its four in at least half of the questions that were put together and in three quarters of people's questions.* That is less than what our two small ones find step by step (68 and 89% here), because nobody can look for the second step before knowing the first.
+32. *Folder: from the memory of the whole folder alone it is right at least five points less often than from the memory of what was found.*
+
+(Added at 18:36, before any of it has come out: this is tested with the maps of the second practice, which also learns from whole folders, and on the 300 questions of the exam that no memory has answered before. A first run at 16:25 was stopped after 25 practice questions, before it had told us anything. It had filled the 16 GB of the Mac, and every question took twelve seconds instead of two.)
+
 *(What came out follows. The expectations were written down before.)*
 
 **The rival that has practised (`study.py`, `jobs/study-mac.sh`, `jobs/study.txt`; what I expect written down on 2 January at 1:30, before any of these practice questions has been chosen).** All that we have said about the big one leans on one thing: it has practised nothing. With the whole folder in front of it, it takes an answer out of a text that has nothing to do with the question in 16% of the first 300 questions, with what SmolLM2 has found in 9% (-7.0, -11.4 to -2.5), and that is the whole difference between the two. One can learn not to do that.

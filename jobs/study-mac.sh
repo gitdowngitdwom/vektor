@@ -26,9 +26,9 @@ python3 -I study.py --as-in-tests runs/scout-study-0,runs/scout-study-1,runs/sco
 fi
 if [ $part = 4 ]; then
 for see in ${=SEE:-finds mixed}; do
-python3 -I study.py --learn runs/scout-study-0,runs/scout-study-1,runs/scout-study-2 --mlx --see $see --out runs/study-mac-$see --watch 20 --steps ${STEPS:-1300}
+python3 -I study.py --learn runs/scout-study-0,runs/scout-study-1,runs/scout-study-2 --mlx --see $see --out runs/study-mac-$see --watch 20 --steps ${STEPS:-1300} --short
 own=runs/study-mac-$see gpu study-mac-$see zsh -c "../mlx-env/bin/python -m mlx_lm lora -c runs/study-mac-$see/lora.yaml && echo done"
-own=practised.runs/study-mac-$see gpu study-mac-$see-reads --after runs/study-mac-$see.log zsh -c "for s in '' -other; do ../mlx-env/bin/python -I -u scout.py --read runs/scout-fresh\$s --every 4 --practised runs/study-mac-$see/adapter --see $see --name 7B || exit 1; done"
+own=practised.runs/study-mac-$see gpu study-mac-$see-reads --after runs/study-mac-$see.log zsh -c "for s in '' -other; do ../mlx-env/bin/python -I -u scout.py --read runs/scout-fresh\$s --every 4 --practised runs/study-mac-$see/adapter --see $see --short --name 7B || exit 1; done"
 done
 fi
 wait

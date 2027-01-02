@@ -1,0 +1,181 @@
+{
+ "config": {
+  "out": "runs/big-memory",
+  "model": "../qwen7b/four-bit",
+  "fit": 0,
+  "rels": "1e-3,1e-2",
+  "practise": 800,
+  "ask": false,
+  "maps": "",
+  "exam": "",
+  "every": 4,
+  "name": "",
+  "study": "runs/scout-study-0,runs/scout-study-1,runs/scout-study-2,runs/scout-study-3,runs/scout-study-4",
+  "finds": 3,
+  "ways": "text,memory,other,nothing",
+  "rank": 128,
+  "lr": 3e-05,
+  "clip": 1.0,
+  "texts": 2,
+  "rows": 4,
+  "again": 1,
+  "window": 32,
+  "weigh": 1.0,
+  "tell": 100,
+  "answers": 1000,
+  "watch_found": 40,
+  "test": 96,
+  "per": 5,
+  "watch": 16
+ },
+ "watched": [
+  [
+   0,
+   {
+    "Wikipedia": {
+     "answer": 2.935,
+     "end": 1.946,
+     "again": 1.22
+    },
+    "found": {
+     "answer": 3.929,
+     "end": 1.8,
+     "again": 1.551
+    },
+    "moved": 0.0
+   }
+  ],
+  [
+   100,
+   {
+    "Wikipedia": {
+     "answer": 0.645,
+     "end": 0.434,
+     "again": 0.184
+    },
+    "found": {
+     "answer": 0.959,
+     "end": 0.504,
+     "again": 0.229
+    },
+    "moved": 0.192
+   }
+  ],
+  [
+   200,
+   {
+    "Wikipedia": {
+     "answer": 0.546,
+     "end": 0.453,
+     "again": 0.149
+    },
+    "found": {
+     "answer": 0.766,
+     "end": 0.174,
+     "again": 0.209
+    },
+    "moved": 0.205
+   }
+  ],
+  [
+   300,
+   {
+    "Wikipedia": {
+     "answer": 0.529,
+     "end": 0.114,
+     "again": 0.104
+    },
+    "found": {
+     "answer": 0.729,
+     "end": 0.079,
+     "again": 0.179
+    },
+    "moved": 0.227
+   }
+  ],
+  [
+   400,
+   {
+    "Wikipedia": {
+     "answer": 0.498,
+     "end": 0.126,
+     "again": 0.099
+    },
+    "found": {
+     "answer": 0.696,
+     "end": 0.071,
+     "again": 0.176
+    },
+    "moved": 0.229
+   }
+  ],
+  [
+   500,
+   {
+    "Wikipedia": {
+     "answer": 0.472,
+     "end": 0.121,
+     "again": 0.087
+    },
+    "found": {
+     "answer": 0.694,
+     "end": 0.065,
+     "again": 0.171
+    },
+    "moved": 0.237
+   }
+  ],
+  [
+   600,
+   {
+    "Wikipedia": {
+     "answer": 0.467,
+     "end": 0.113,
+     "again": 0.087
+    },
+    "found": {
+     "answer": 0.679,
+     "end": 0.08,
+     "again": 0.16
+    },
+    "moved": 0.239
+   }
+  ],
+  [
+   700,
+   {
+    "Wikipedia": {
+     "answer": 0.453,
+     "end": 0.126,
+     "again": 0.084
+    },
+    "found": {
+     "answer": 0.685,
+     "end": 0.085,
+     "again": 0.156
+    },
+    "moved": 0.241
+   }
+  ],
+  [
+   800,
+   {
+    "Wikipedia": {
+     "answer": 0.457,
+     "end": 0.116,
+     "again": 0.082,
+     "right": 0.655
+    },
+    "found": {
+     "answer": 0.678,
+     "end": 0.079,
+     "again": 0.154,
+     "right": 0.6
+    },
+    "moved": 0.242
+   }
+  ]
+ ],
+ "kept step": 800,
+ "minutes": 109.67702153523763
+}

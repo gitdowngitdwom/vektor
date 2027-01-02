@@ -1,0 +1,22 @@
+{
+ "config": {
+  "many": 8000,
+  "like": "runs/scout-study-0,runs/scout-study-1,runs/scout-study-2,runs/scout-study-3,runs/scout-study-4",
+  "long": 2.5,
+  "out": "runs/scout-made"
+ },
+ "questions": 8000,
+ "different": 7741,
+ "kinds": {
+  "people, 2 steps": 4000,
+  "put together, 2 steps": 2323,
+  "put together, 3 steps": 1333,
+  "put together, 4 steps": 344
+ },
+ "everything found": 0.821,
+ "words": [
+  124,
+  228,
+  435
+ ]
+}

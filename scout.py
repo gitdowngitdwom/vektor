@@ -22,6 +22,7 @@ SEES = {"finds": "what SmolLM2 has found, two sentences each", "wide": "the same
         "counted-3": "the three passages that share the most words with the question", "counted-5": "the five passages that share the most words with the question", "nothing": "no text at all"}
 ASKS = "Question: {q}\n\nAnswer with a name, a number or a short phrase only, as it stands in the texts."
 SURE = " Always give an answer, even if you are not sure."
+SHORT = "Read these texts. Then answer the question with a name, a number or a short phrase only, as it stands in the texts. Always give an answer, even if you are not sure."   # the task in front of the texts, and behind them nothing but the question (--short)
 THINK = " First name, one after the other, the text that helps and what you learn from it. Then write \"Answer:\" and the answer: a name, a number or a short phrase only, as it stands in the texts. Always give an answer, even if you are not sure."
 
 
@@ -92,7 +93,7 @@ def chance(x):
     return random.Random(x["q"]).sample(x["folder"], len(x["folder"]))
 
 
-def shown(x, see, think=False):
+def shown(x, see, think=False, short=False):
     """What stands in front of the big one."""
     if see == "example without texts":
         return f"Question: {x['q']}\n\nAnswer with a name, a number or a short phrase only." + SURE
@@ -103,6 +104,8 @@ def shown(x, see, think=False):
     some = {"finds": lambda: [t for t, _ in x["finds"]], "wide": lambda: [*(t for t, _ in x["finds"]), *x["wide"]], "said": lambda: [f"{t} -> {' / '.join(a)}" for t, a in x["finds"]], "places": lambda: x["places"], "all": lambda: x["folder"], "mixed": lambda: chance(x), "sorted": lambda: [t for t in chance(x) if t not in x["ranked"][:5]] + x["ranked"][:5][::-1], "both": lambda: [*chance(x), *(t for t, _ in x["finds"])], "gold": lambda: x["right"], "counted-3": lambda: x["counted"][:3], "counted-5": lambda: x["counted"][:5],
             "ranked-3": lambda: x["ranked"][:3], "ranked-5": lambda: x["ranked"][:5], "ranked-20": lambda: x["ranked"][:20], "sentences-8": lambda: x["sentences"][:8], "seen": lambda: x["seen"]}[see]()
     first = "Somebody has gone through a folder for you, step by step. These are the places where they found something, and behind the arrow stands what they took from it. Not all of it is right." if see == "said" else "Read these texts and answer the question at the end."
+    if short:
+        return "\n\n".join([SHORT, *(f"[{i}] {t}" for i, t in enumerate(some, 1)), f"Question: {x['q']}"])
     return "\n\n".join([first, *(f"[{i}] {t}" for i, t in enumerate(some, 1)), f"Question: {x['q']}\n\n{THINK.strip()}" if think else ASKS.format(q=x["q"])])
 
 
@@ -183,7 +186,7 @@ def read(args):
     args.name += "-nods" * args.nods
 
     def pieces(text):
-        ids = tok.apply_chat_template([*before, {"role": "user", "content": text + SURE * (bool(before) and not args.think)}], add_generation_prompt=True, tokenize=True)
+        ids = tok.apply_chat_template([*before, {"role": "user", "content": text + SURE * (bool(before or args.practised) and not args.think and not args.short)}], add_generation_prompt=True, tokenize=True)
         return ids if isinstance(ids, list) else ids["input_ids"]
     kept = 0
     if before:
@@ -197,7 +200,7 @@ def read(args):
     for see in args.see.split(";"):
         out, begin = [], time.time()
         for i, x in enumerate(rows):
-            ids, said, sure, t = pieces(shown(x, see, args.think))[kept:], "", 0.0, time.time()
+            ids, said, sure, t = pieces(shown(x, see, args.think, args.short))[kept:], "", 0.0, time.time()
             for r in stream_generate(model, tok, prompt=ids, max_tokens=120 if args.think else args.most, prefill_step_size=1024, **({"prompt_cache": cache} if cache else {})):
                 said += r.text
                 sure += float(r.logprobs[r.token])
@@ -349,6 +352,7 @@ def main():
     p.add_argument("--shots", default="", help="where the worked examples go (runs/scout-shots.json)")
     p.add_argument("--folders", action="store_true", help="with --shots: the worked examples with their whole folders")
     p.add_argument("--with-shots", default="", help="with --read: these worked examples stand in front of every question")
+    p.add_argument("--short", action="store_true", help="the task stands in front of the texts and only the question behind them (as in study.py --short, big_memory.py --shots short)")
     p.add_argument("--think", action="store_true", help="with --read --with-shots: it writes down the steps first")
     p.add_argument("--nods", action="store_true", help="with --read: it also says how likely it finds each of SmolLM2's answers, in the same look")
     p.add_argument("--ranks", default="", help="what --make has written: a practised ranker chooses, too")

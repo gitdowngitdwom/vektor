@@ -16,6 +16,8 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
+    ("big-memory-own", "The same with a memory in the big one's own pieces, longer texts, whole folders and new questions", "right"),
+    ("big-memory", "2 January: the really big Qwen (7 billion numbers) never reads. SmolLM2 reads, and the big one takes over what SmolLM2 has in mind. After this practice it gets 76.5% of 404 questions right, when it reads itself 86%, with nothing 12%", "right"),
     ("people-both", "1 January: Qwen and SmolLM2 practise with questions that people wrote, and with both of their steps. After it 64% of 600 such questions end right, before it was 54%", "right"),
     ("people-alone", "The fair rival: the Qwen that does everything by itself gets the same practice. 63% right, before it was 52%. So both have gained as much", "right"),
     ("knows", "SmolLM2 gets to know the whole question, too, as the lone Qwen does. After this practice 34.5% of the 600 questions end right with words and signs (without the question 32.8%), and 31.0% with words alone (24.7%). The question helps the words a lot and the signs hardly: they have most of it in them already", "right"),
@@ -266,9 +268,33 @@ SPOKEN = {"people-both", "people-alone", "alone", "one-look-big", "converse-big"
 CHECK = {**{r: "the name and signs: word for word" for r in ("one-look-big", "one-look-words", "one-look", "together-three", "together-more")}, **{r: "exactly the right names" for r in ("converse", "converse-2", "converse-big")}, "solo": "right", "alone": "its own question: word for word", "people-both": "the whole question, the words and signs, people's questions, first step: word for word", "people-alone": "its own question, people's questions, first step: word for word"}   # what a run shows in the list
 
 
+MEMORIES = {"big-memory": "practised", "big-memory-own": "practised"}   # big_memory.py: the maps whose practice is shown
+
+
+def memories():
+    """What big_memory.py has written down about a practice, in the form of all others: what a right piece costs, on texts and questions that are only watched."""
+    for run, name in MEMORIES.items():
+        d = RUNS / run
+        if not (d / f"{name}.json").exists():
+            continue
+        z = json.loads((d / f"{name}.json").read_text())
+        say = {"answer": "the answers", "again": "the text again"}
+        (d / "log.jsonl").write_text("".join(json.dumps({"step": s, **{f"{a}, {k}, loss": w[k][c] for k in w if isinstance(w[k], dict) for c, a in say.items() if c in w[k]}}) + "\n" for s, w in z["watched"]))
+        (d / "config.json").write_text(json.dumps({"steps": z["config"]["practise"]}))
+        asked = d / f"asked-{name}.json"
+        if asked.exists():
+            (d / "metrics.json").write_text(json.dumps({"right": json.loads(asked.read_text())["right"]["memory"], "train_minutes": z["minutes"]}))
+
+
 # What stands in a waiting job, and what it does (the first line that fits counts)
 TONIGHT = []
 NIGHT = [
+    ("big_memory.py --heads", "SmolLM2 reads the whole folder, and the big one sees it dimly: at which pages does it look?"),
+    ("memory_trials", "Short trials before a long practice: how does the big one learn fastest from SmolLM2's memory?"),
+    ("big_memory.py --fit", "Maps from SmolLM2's mind to the big one's memory, in closed form"),
+    ("big_memory.py --practise", "The big one practises to remember what SmolLM2 has read"),
+    ("big_memory.py --ask", "404 questions about texts that the big one has never read"),
+    ("big_memory.py --exam", "The exam of the big one that never reads"),
     ("runs/scout-people --every 4 --with-shots runs/scout-shots.json --think", "A really big Qwen may think aloud: with what SmolLM2 has found, and with the whole folder (questions of two to four steps)"),
     ("runs/scout-people-other --every 4 --with-shots runs/scout-shots.json --think", "A really big Qwen may think aloud: with what SmolLM2 has found, and with the whole folder (questions that people wrote)"),
     ("steps.py --ranks runs/scout-people-other", "The usual way: the really big Qwen searches by itself, step by step, and takes notes (questions that people wrote)"),
@@ -384,6 +410,7 @@ def check_series(ev, run):
 
 
 def main():
+    memories()
     q = queue()
     running_out = {r["out"]: r for r in q if r["state"] == "running" and r["out"]}
     waiting_out = {r["out"] for r in q if r["state"] == "waiting" and r["out"]}

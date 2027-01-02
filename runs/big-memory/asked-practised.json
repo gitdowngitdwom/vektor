@@ -1,0 +1,5705 @@
+{
+ "config": {
+  "out": "runs/big-memory",
+  "model": "../qwen7b/four-bit",
+  "fit": 0,
+  "rels": "1e-3,1e-2",
+  "practise": 0,
+  "ask": true,
+  "maps": "practised",
+  "exam": "",
+  "every": 4,
+  "heads": "",
+  "first": 75,
+  "many": 16,
+  "read": 4,
+  "name": "",
+  "study": "",
+  "finds": 3,
+  "ways": "memory,other",
+  "rank": 128,
+  "lr": 3e-05,
+  "clip": 1.0,
+  "texts": 2,
+  "rows": 4,
+  "again": 0,
+  "window": 48,
+  "weigh": 1.0,
+  "tell": 100,
+  "answers": 500,
+  "watch_found": 60,
+  "test": 96,
+  "per": 5,
+  "watch": 24
+ },
+ "right": {
+  "memory": 0.7648514851485149,
+  "other": 0.1707920792079208
+ },
+ "f1": {
+  "memory": 0.8351260943040516,
+  "other": 0.22974392219441725
+ },
+ "each": {
+  "memory": [
+   {
+    "id": "571caac55efbb31900334dc9",
+    "answer": "a few drops",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1889800843782723
+   },
+   {
+    "id": "571caac55efbb31900334dc8",
+    "answer": "Raoul Pierre Pictet",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1889800843782723
+   },
+   {
+    "id": "571caac55efbb31900334dca",
+    "answer": "March 29, 1883",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1889800843782723
+   },
+   {
+    "id": "571caac55efbb31900334dc7",
+    "answer": "compressing and cooling",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1889800843782723
+   },
+   {
+    "id": "571caac55efbb31900334dc6",
+    "answer": "19th",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1889800843782723
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7de",
+    "answer": "1950s",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12105658417567611
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7dd",
+    "answer": "Fresno",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12105658417567611
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7df",
+    "answer": "State Route 99",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12105658417567611
+   },
+   {
+    "id": "57096b66200fba1400367fa9",
+    "answer": "digital terrestrial",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12016900023445487
+   },
+   {
+    "id": "57096b66200fba1400367fa8",
+    "answer": "March 2007",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.12016900023445487
+   },
+   {
+    "id": "57096b66200fba1400367fab",
+    "answer": "Premier League Football",
+    "right": false,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.12016900023445487
+   },
+   {
+    "id": "57096b66200fba1400367faa",
+    "answer": "Virgin Media",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12016900023445487
+   },
+   {
+    "id": "57096b66200fba1400367fa7",
+    "answer": "8 February 2007",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12016900023445487
+   },
+   {
+    "id": "5727c55bff5b5019007d94ce",
+    "answer": "James Bryant Conant",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11734850006178021
+   },
+   {
+    "id": "5727c55bff5b5019007d94cf",
+    "answer": "programs",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.11734850006178021
+   },
+   {
+    "id": "5727c55bff5b5019007d94d0",
+    "answer": "1945",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11734850006178021
+   },
+   {
+    "id": "57297781af94a219006aa4a6",
+    "answer": "the sum of divisors function",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16689774999395013
+   },
+   {
+    "id": "57297781af94a219006aa4a5",
+    "answer": "Euler's totient function",
+    "right": false,
+    "f1": 0.42857142857142855,
+    "seconds to take in": 0.16689774999395013
+   },
+   {
+    "id": "57297781af94a219006aa4a7",
+    "answer": "1",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16689774999395013
+   },
+   {
+    "id": "57297781af94a219006aa4a3",
+    "answer": "fundamental theorem of arithmetic",
+    "right": true,
+    "f1": 0.8888888888888888,
+    "seconds to take in": 0.16689774999395013
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f5",
+    "answer": "2012 Act",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12466816697269678
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f2",
+    "answer": "Scottish Parliament",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12466816697269678
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f1",
+    "answer": "Schedule 5",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12466816697269678
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f3",
+    "answer": "devolved",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.12466816697269678
+   },
+   {
+    "id": "5711607f2419e314009555ce",
+    "answer": "electric motors",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10419904114678502
+   },
+   {
+    "id": "5711607f2419e314009555d0",
+    "answer": "Advanced Steam movement",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10419904114678502
+   },
+   {
+    "id": "5711607f2419e314009555cf",
+    "answer": "steam turbine plant",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10419904114678502
+   },
+   {
+    "id": "5711607f2419e314009555cd",
+    "answer": "lower",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10419904114678502
+   },
+   {
+    "id": "5711607f2419e314009555d1",
+    "answer": "pollution",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10419904114678502
+   },
+   {
+    "id": "57261dab38643c19005ad038",
+    "answer": "Al-Qaeda",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.10645737498998642
+   },
+   {
+    "id": "57261dab38643c19005ad037",
+    "answer": "over 100 billion dollars",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10645737498998642
+   },
+   {
+    "id": "57261dab38643c19005ad03a",
+    "answer": "higher oil prices",
+    "right": false,
+    "f1": 0.3157894736842105,
+    "seconds to take in": 0.10645737498998642
+   },
+   {
+    "id": "57261dab38643c19005ad03b",
+    "answer": "Wahhabism",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10645737498998642
+   },
+   {
+    "id": "57261dab38643c19005ad039",
+    "answer": "Middle East",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10645737498998642
+   },
+   {
+    "id": "5729de24af94a219006aa68d",
+    "answer": "positive",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11572804115712643
+   },
+   {
+    "id": "5727ee372ca10214002d99ec",
+    "answer": "entrepreneurship rates",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11572804115712643
+   },
+   {
+    "id": "5727ee372ca10214002d99ef",
+    "answer": "opportunity",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11572804115712643
+   },
+   {
+    "id": "5727ee372ca10214002d99f0",
+    "answer": "opportunity-based",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11572804115712643
+   },
+   {
+    "id": "5727ee372ca10214002d99ee",
+    "answer": "survival needs",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11572804115712643
+   },
+   {
+    "id": "5733d4c8d058e614000b6354",
+    "answer": "six years",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1091747498139739
+   },
+   {
+    "id": "5733d4c8d058e614000b6356",
+    "answer": "Battle of Jumonville Glen",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1091747498139739
+   },
+   {
+    "id": "5733d4c8d058e614000b6355",
+    "answer": "1760",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1091747498139739
+   },
+   {
+    "id": "57263eaa38643c19005ad375",
+    "answer": "marine waters",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.19156720815226436
+   },
+   {
+    "id": "5725c0f289a1e219009abdf3",
+    "answer": "cilia",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.19156720815226436
+   },
+   {
+    "id": "5725c0f289a1e219009abdf6",
+    "answer": "'comb'",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.19156720815226436
+   },
+   {
+    "id": "57263eaa38643c19005ad371",
+    "answer": "comb jellies",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.19156720815226436
+   },
+   {
+    "id": "57293ca73f37b3190047815b",
+    "answer": "1989",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11745416698977351
+   },
+   {
+    "id": "57293ca73f37b3190047815d",
+    "answer": "the United Nations Environment Programme (UNEP)",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11745416698977351
+   },
+   {
+    "id": "57293ca73f37b3190047815e",
+    "answer": "UNDP",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11745416698977351
+   },
+   {
+    "id": "57302faa04bcaa1900d77315",
+    "answer": "incitement to terrorism",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12599504087120295
+   },
+   {
+    "id": "57302faa04bcaa1900d77313",
+    "answer": "2007",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12599504087120295
+   },
+   {
+    "id": "57302faa04bcaa1900d77311",
+    "answer": "over 900,000",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12599504087120295
+   },
+   {
+    "id": "57302faa04bcaa1900d77312",
+    "answer": "strong Islam",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.12599504087120295
+   },
+   {
+    "id": "57302faa04bcaa1900d77314",
+    "answer": "Londonistan",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12599504087120295
+   },
+   {
+    "id": "573766251c45671900574471",
+    "answer": "an intuitive understanding",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0820206250064075
+   },
+   {
+    "id": "573766251c45671900574473",
+    "answer": "Newtonian mechanics",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0820206250064075
+   },
+   {
+    "id": "573766251c45671900574472",
+    "answer": "precise operational definitions",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0820206250064075
+   },
+   {
+    "id": "573766251c45671900574474",
+    "answer": "experimentation",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0820206250064075
+   },
+   {
+    "id": "56e1ddfce3433e14004231d8",
+    "answer": "US$1,000,000",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10887458268553019
+   },
+   {
+    "id": "56e1ddfce3433e14004231d5",
+    "answer": "more efficient",
+    "right": false,
+    "f1": 0.8,
+    "seconds to take in": 0.10887458268553019
+   },
+   {
+    "id": "56e1ddfce3433e14004231d6",
+    "answer": "protein structure prediction",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10887458268553019
+   },
+   {
+    "id": "57281ab63acd2414000df495",
+    "answer": "white flight",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14029158279299736
+   },
+   {
+    "id": "57281ab63acd2414000df494",
+    "answer": "55.1%",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14029158279299736
+   },
+   {
+    "id": "57281ab63acd2414000df493",
+    "answer": "highways",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14029158279299736
+   },
+   {
+    "id": "57281ab63acd2414000df497",
+    "answer": "World War II",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14029158279299736
+   },
+   {
+    "id": "57281ab63acd2414000df496",
+    "answer": "Mayor W. Haydon Burns",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14029158279299736
+   },
+   {
+    "id": "5705edcd52bb8914006896ca",
+    "answer": "37\u00b0 9' 58.2\" north",
+    "right": false,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.13884308375418186
+   },
+   {
+    "id": "5705edcd52bb8914006896cc",
+    "answer": "ten",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13884308375418186
+   },
+   {
+    "id": "5705edcd52bb8914006896cb",
+    "answer": "11",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13884308375418186
+   },
+   {
+    "id": "5705edcd52bb8914006896ce",
+    "answer": "northern",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13884308375418186
+   },
+   {
+    "id": "5705edcd52bb8914006896cd",
+    "answer": "Tehachapi Mountains",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13884308375418186
+   },
+   {
+    "id": "5726378238643c19005ad314",
+    "answer": "packet switching",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11813816614449024
+   },
+   {
+    "id": "5726378238643c19005ad313",
+    "answer": "Donald Davies",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11813816614449024
+   },
+   {
+    "id": "572629c6271a42140099d6a4",
+    "answer": "packet switching",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11813816614449024
+   },
+   {
+    "id": "572629c6271a42140099d6a6",
+    "answer": "ARPANET",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11813816614449024
+   },
+   {
+    "id": "57287b4a4b864d1900164a29",
+    "answer": "Cambaluc",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13584233401343226
+   },
+   {
+    "id": "57287b4a4b864d1900164a2c",
+    "answer": "Persian traders",
+    "right": false,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.13584233401343226
+   },
+   {
+    "id": "57287b4a4b864d1900164a2a",
+    "answer": "The Travels of Marco Polo",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13584233401343226
+   },
+   {
+    "id": "57287b4a4b864d1900164a28",
+    "answer": "Marco Polo",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13584233401343226
+   },
+   {
+    "id": "57287b4a4b864d1900164a2b",
+    "answer": "Il milione",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13584233401343226
+   },
+   {
+    "id": "5728151b4b864d190016442a",
+    "answer": "governmental",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08673004107549787
+   },
+   {
+    "id": "5728151b4b864d190016442b",
+    "answer": "international organizations",
+    "right": false,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.08673004107549787
+   },
+   {
+    "id": "5728dc2d3acd2414000e0083",
+    "answer": "universities",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08673004107549787
+   },
+   {
+    "id": "5728dc2d3acd2414000e0080",
+    "answer": "Brownlee",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08673004107549787
+   },
+   {
+    "id": "5728dc2d3acd2414000e007f",
+    "answer": "it is only justified against governmental entities",
+    "right": true,
+    "f1": 0.8333333333333334,
+    "seconds to take in": 0.08673004107549787
+   },
+   {
+    "id": "570d47b8b3d812140066d62f",
+    "answer": "1,435 mm (4 ft 8 1\u20442",
+    "right": false,
+    "f1": 0.26666666666666666,
+    "seconds to take in": 0.11846387526020408
+   },
+   {
+    "id": "570d47b8b3d812140066d631",
+    "answer": "five",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11846387526020408
+   },
+   {
+    "id": "570d47b8b3d812140066d630",
+    "answer": "mountainous areas",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11846387526020408
+   },
+   {
+    "id": "570d47b8b3d812140066d62d",
+    "answer": "1,600 mm (5 ft 3 in) broad gauge",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11846387526020408
+   },
+   {
+    "id": "570d47b8b3d812140066d62e",
+    "answer": "1,435 mm (4 ft 8 1\u20442",
+    "right": true,
+    "f1": 0.8,
+    "seconds to take in": 0.11846387526020408
+   },
+   {
+    "id": "5726a09f708984140094cc39",
+    "answer": "since the 1950s",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1162155419588089
+   },
+   {
+    "id": "5726a09f708984140094cc3b",
+    "answer": "least onerous",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1162155419588089
+   },
+   {
+    "id": "5726a09f708984140094cc3a",
+    "answer": "Article 5",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1162155419588089
+   },
+   {
+    "id": "5729f69caf94a219006aa6f9",
+    "answer": "B cell",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13742258306592703
+   },
+   {
+    "id": "5729f69caf94a219006aa6fb",
+    "answer": "lymphokines",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13742258306592703
+   },
+   {
+    "id": "5729f69caf94a219006aa6fa",
+    "answer": "proteolysis",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13742258306592703
+   },
+   {
+    "id": "57274971708984140094dbbb",
+    "answer": "Presbyterian Church",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14362333388999104
+   },
+   {
+    "id": "57274971708984140094dbbc",
+    "answer": "Catholic",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14362333388999104
+   },
+   {
+    "id": "57274971708984140094dbbd",
+    "answer": "Huntris",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14362333388999104
+   },
+   {
+    "id": "57274971708984140094dbbe",
+    "answer": "girls",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14362333388999104
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe5",
+    "answer": "boudins",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12126366700977087
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe7",
+    "answer": "metamorphosed",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12126366700977087
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe4",
+    "answer": "thinner",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12126366700977087
+   },
+   {
+    "id": "57108c95b654c5140001f97a",
+    "answer": "New Paltz",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12039637519046664
+   },
+   {
+    "id": "57108c95b654c5140001f97d",
+    "answer": "Staten Island",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12039637519046664
+   },
+   {
+    "id": "57108c95b654c5140001f979",
+    "answer": "New Rochelle",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12039637519046664
+   },
+   {
+    "id": "572847ff3acd2414000df86c",
+    "answer": "two",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13212175015360117
+   },
+   {
+    "id": "572847ff3acd2414000df86d",
+    "answer": "social and political action",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13212175015360117
+   },
+   {
+    "id": "572847ff3acd2414000df86b",
+    "answer": "1967",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13212175015360117
+   },
+   {
+    "id": "572847ff3acd2414000df869",
+    "answer": "1962",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13212175015360117
+   },
+   {
+    "id": "572847ff3acd2414000df86a",
+    "answer": "off-campus rental policies",
+    "right": false,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.13212175015360117
+   },
+   {
+    "id": "572f57c704bcaa1900d7686e",
+    "answer": "Old Rhine",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11896904185414314
+   },
+   {
+    "id": "572fe4a304bcaa1900d76e56",
+    "answer": "a modern canalized section",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11896904185414314
+   },
+   {
+    "id": "572fe4a304bcaa1900d76e58",
+    "answer": "two arms",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11896904185414314
+   },
+   {
+    "id": "572f57c704bcaa1900d7686d",
+    "answer": "Lake Constance",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11896904185414314
+   },
+   {
+    "id": "572f57c704bcaa1900d76871",
+    "answer": "horse",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11896904185414314
+   },
+   {
+    "id": "5726e3c4dd62a815002e9408",
+    "answer": "hospitals and clinics",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08373545901849866
+   },
+   {
+    "id": "5726e3c4dd62a815002e9406",
+    "answer": "physicians",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08373545901849866
+   },
+   {
+    "id": "5726e3c4dd62a815002e9405",
+    "answer": "hospitals and clinics",
+    "right": false,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.08373545901849866
+   },
+   {
+    "id": "573330444776f4190066075c",
+    "answer": "democratic changes",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10451437486335635
+   },
+   {
+    "id": "573330444776f41900660759",
+    "answer": "anti-communist fervor",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10451437486335635
+   },
+   {
+    "id": "573330444776f41900660758",
+    "answer": "John Paul II",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10451437486335635
+   },
+   {
+    "id": "573330444776f4190066075a",
+    "answer": "less than a year",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10451437486335635
+   },
+   {
+    "id": "573330444776f4190066075b",
+    "answer": "Victory Square",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10451437486335635
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c2",
+    "answer": "1185",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08307287469506264
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c4",
+    "answer": "Adriatic",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08307287469506264
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c3",
+    "answer": "Dyracchium",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08307287469506264
+   },
+   {
+    "id": "572a09abaf94a219006aa75c",
+    "answer": "carbon",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.11569070816040039
+   },
+   {
+    "id": "572a09abaf94a219006aa75b",
+    "answer": "tree growth",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11569070816040039
+   },
+   {
+    "id": "572a09abaf94a219006aa75f",
+    "answer": "Synthetic aperture",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11569070816040039
+   },
+   {
+    "id": "572a09abaf94a219006aa75e",
+    "answer": "2006",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11569070816040039
+   },
+   {
+    "id": "572a09abaf94a219006aa75d",
+    "answer": "Tatianna Kuiplich",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11569070816040039
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c704",
+    "answer": "Isaiah Bowman",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.12054929090663791
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c705",
+    "answer": "1917",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12054929090663791
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c708",
+    "answer": "geographer",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.12054929090663791
+   },
+   {
+    "id": "5726577f708984140094c302",
+    "answer": "30 to 50 thousand",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16429587500169873
+   },
+   {
+    "id": "5726577f708984140094c304",
+    "answer": "two-thirds",
+    "right": false,
+    "f1": 0.4,
+    "seconds to take in": 0.16429587500169873
+   },
+   {
+    "id": "5726577f708984140094c301",
+    "answer": "1500\u20131850",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16429587500169873
+   },
+   {
+    "id": "572750e8dd62a815002e9af0",
+    "answer": "zoning and building code",
+    "right": false,
+    "f1": 0.8888888888888888,
+    "seconds to take in": 0.12407995807006955
+   },
+   {
+    "id": "572750e8dd62a815002e9af1",
+    "answer": "the owner",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12407995807006955
+   },
+   {
+    "id": "572750e8dd62a815002e9af4",
+    "answer": "an attorney",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12407995807006955
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15a",
+    "answer": "oxygen cycle",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10623958287760615
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15e",
+    "answer": "oxygen",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10623958287760615
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15b",
+    "answer": "biogeochemical",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10623958287760615
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15c",
+    "answer": "three",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10623958287760615
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15d",
+    "answer": "photosynthesis",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10623958287760615
+   },
+   {
+    "id": "5725d34aec44d21400f3d63a",
+    "answer": "BankAmericard",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10656650038436055
+   },
+   {
+    "id": "5725d34aec44d21400f3d63c",
+    "answer": "1976",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10656650038436055
+   },
+   {
+    "id": "5725d34aec44d21400f3d63d",
+    "answer": "Visa",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.10656650038436055
+   },
+   {
+    "id": "5725d34aec44d21400f3d63b",
+    "answer": "revolve a balance",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10656650038436055
+   },
+   {
+    "id": "5725d34aec44d21400f3d639",
+    "answer": "BankAmericard",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10656650038436055
+   },
+   {
+    "id": "57096c95200fba1400367fbd",
+    "answer": "VideoGuard UK",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13851929176598787
+   },
+   {
+    "id": "57096c95200fba1400367fbc",
+    "answer": "a monthly subscription",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13851929176598787
+   },
+   {
+    "id": "57096c95200fba1400367fbb",
+    "answer": "free-to-air",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13851929176598787
+   },
+   {
+    "id": "57096c95200fba1400367fbe",
+    "answer": "9.7/10.6 GHz",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.13851929176598787
+   },
+   {
+    "id": "57096c95200fba1400367fbf",
+    "answer": "Sky",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13851929176598787
+   },
+   {
+    "id": "5727cc15ff5b5019007d9578",
+    "answer": "Longwood Medical and Academic Area",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12301958398893476
+   },
+   {
+    "id": "5727cc15ff5b5019007d9576",
+    "answer": "Allston",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12301958398893476
+   },
+   {
+    "id": "5727cc15ff5b5019007d9577",
+    "answer": "John W. W. W. W. W. W. W. W",
+    "right": false,
+    "f1": 0.3076923076923077,
+    "seconds to take in": 0.12301958398893476
+   },
+   {
+    "id": "572985011d04691400779502",
+    "answer": "Chebyshev",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11497349990531802
+   },
+   {
+    "id": "572985011d04691400779505",
+    "answer": "Wilson's theorem",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11497349990531802
+   },
+   {
+    "id": "572985011d04691400779501",
+    "answer": "floor function",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11497349990531802
+   },
+   {
+    "id": "572fb42904bcaa1900d76c19",
+    "answer": "a vote clerk",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16959091601893306
+   },
+   {
+    "id": "572fb42904bcaa1900d76c17",
+    "answer": "secret",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16959091601893306
+   },
+   {
+    "id": "572fb42904bcaa1900d76c15",
+    "answer": "MSP",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16959091601893306
+   },
+   {
+    "id": "572fb42904bcaa1900d76c16",
+    "answer": "Tessa Jowell",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16959091601893306
+   },
+   {
+    "id": "572fb42904bcaa1900d76c18",
+    "answer": "129",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16959091601893306
+   },
+   {
+    "id": "57113ba6b654c5140001fc21",
+    "answer": "the operators, who may then suppress the fire",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10674058320000768
+   },
+   {
+    "id": "57113ba6b654c5140001fc23",
+    "answer": "lower the temperature of the firebox crown",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10674058320000768
+   },
+   {
+    "id": "57113ba6b654c5140001fc20",
+    "answer": "the lead melts and the steam escapes",
+    "right": true,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.10674058320000768
+   },
+   {
+    "id": "57113ba6b654c5140001fc22",
+    "answer": "suppress the fire",
+    "right": false,
+    "f1": 0.8,
+    "seconds to take in": 0.10674058320000768
+   },
+   {
+    "id": "57113ba6b654c5140001fc1f",
+    "answer": "Lead fusible plugs",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10674058320000768
+   },
+   {
+    "id": "5725b76389a1e219009abd4c",
+    "answer": "oil was priced in dollars",
+    "right": false,
+    "f1": 0.09523809523809523,
+    "seconds to take in": 0.17001829203218222
+   },
+   {
+    "id": "5725b76389a1e219009abd4d",
+    "answer": "September 1971",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17001829203218222
+   },
+   {
+    "id": "5725b76389a1e219009abd4a",
+    "answer": "August 15, 1971",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17001829203218222
+   },
+   {
+    "id": "572a1ba46aef05140015528e",
+    "answer": "land and housing",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1041487087495625
+   },
+   {
+    "id": "572a1ba46aef051400155291",
+    "answer": "200",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1041487087495625
+   },
+   {
+    "id": "572a1ba46aef051400155290",
+    "answer": "extra-legal",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1041487087495625
+   },
+   {
+    "id": "572a1ba46aef051400155292",
+    "answer": "government land",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1041487087495625
+   },
+   {
+    "id": "5733cf61d058e614000b62e9",
+    "answer": "1754\u20131763",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12679150002077222
+   },
+   {
+    "id": "5733cf61d058e614000b62ec",
+    "answer": "2 million",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12679150002077222
+   },
+   {
+    "id": "5733cf61d058e614000b62eb",
+    "answer": "roughly 60,000",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.12679150002077222
+   },
+   {
+    "id": "5726431d271a42140099d7f9",
+    "answer": "Beroida",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14402724988758564
+   },
+   {
+    "id": "5725c69738643c19005accb9",
+    "answer": "other ctenophores",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14402724988758564
+   },
+   {
+    "id": "5726431d271a42140099d7f8",
+    "answer": "fish larvae",
+    "right": false,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.14402724988758564
+   },
+   {
+    "id": "5726431d271a42140099d7f6",
+    "answer": "planktonic plants",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14402724988758564
+   },
+   {
+    "id": "5726431d271a42140099d7f7",
+    "answer": "M. miliaris",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14402724988758564
+   },
+   {
+    "id": "57293e221d046914007791d5",
+    "answer": "substantially increasing",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.136332041118294
+   },
+   {
+    "id": "57293e221d046914007791d8",
+    "answer": "business as usual",
+    "right": false,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.136332041118294
+   },
+   {
+    "id": "57293e221d046914007791d7",
+    "answer": "over half",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.136332041118294
+   },
+   {
+    "id": "573011de04bcaa1900d770f9",
+    "answer": "Qutb",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11767608299851418
+   },
+   {
+    "id": "573011de04bcaa1900d770fc",
+    "answer": "splinter",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.11767608299851418
+   },
+   {
+    "id": "573011de04bcaa1900d770fd",
+    "answer": "1970s",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11767608299851418
+   },
+   {
+    "id": "573011de04bcaa1900d770fb",
+    "answer": "Brotherhood",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11767608299851418
+   },
+   {
+    "id": "573011de04bcaa1900d770fa",
+    "answer": "1966",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11767608299851418
+   },
+   {
+    "id": "573784fa1c45671900574483",
+    "answer": "Isaac Newton",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1385702919214964
+   },
+   {
+    "id": "573784fa1c45671900574487",
+    "answer": "force of gravity",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1385702919214964
+   },
+   {
+    "id": "573784fa1c45671900574484",
+    "answer": "Galileo",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1385702919214964
+   },
+   {
+    "id": "573784fa1c45671900574486",
+    "answer": "sea level",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1385702919214964
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a2",
+    "answer": "problem",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360383746214211
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a5",
+    "answer": "solution",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360383746214211
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a1",
+    "answer": "problem instance",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360383746214211
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a3",
+    "answer": "concrete",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360383746214211
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a4",
+    "answer": "instance",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360383746214211
+   },
+   {
+    "id": "57281940ff5b5019007d9d47",
+    "answer": "Hollywood",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11221066629514098
+   },
+   {
+    "id": "57281940ff5b5019007d9d45",
+    "answer": "silent film",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11221066629514098
+   },
+   {
+    "id": "57281940ff5b5019007d9d44",
+    "answer": "New York\u2013based filmmakers",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11221066629514098
+   },
+   {
+    "id": "570607f575f01819005e78b4",
+    "answer": "Los Angeles",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10242774989455938
+   },
+   {
+    "id": "570607f575f01819005e78b8",
+    "answer": "Riverside",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10242774989455938
+   },
+   {
+    "id": "570607f575f01819005e78b6",
+    "answer": "twelve",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10242774989455938
+   },
+   {
+    "id": "570607f575f01819005e78b5",
+    "answer": "San Diego",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10242774989455938
+   },
+   {
+    "id": "570607f575f01819005e78b7",
+    "answer": "100,000",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10242774989455938
+   },
+   {
+    "id": "57263677ec44d21400f3dc49",
+    "answer": "distributed adaptive message block switching",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1241030409000814
+   },
+   {
+    "id": "5726249538643c19005ad080",
+    "answer": "distributed adaptive message block switching",
+    "right": false,
+    "f1": 0.8333333333333334,
+    "seconds to take in": 0.1241030409000814
+   },
+   {
+    "id": "57263677ec44d21400f3dc4c",
+    "answer": "store and forward",
+    "right": false,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.1241030409000814
+   },
+   {
+    "id": "5728848cff5b5019007da299",
+    "answer": "privilege",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.11059383302927017
+   },
+   {
+    "id": "5728848cff5b5019007da298",
+    "answer": "Frederick W. Mote",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11059383302927017
+   },
+   {
+    "id": "5728848cff5b5019007da29a",
+    "answer": "well socially standing",
+    "right": false,
+    "f1": 0.75,
+    "seconds to take in": 0.11059383302927017
+   },
+   {
+    "id": "5728fb6a1d04691400778ef8",
+    "answer": "civil disobedience",
+    "right": false,
+    "f1": 0.8,
+    "seconds to take in": 0.1356192920356989
+   },
+   {
+    "id": "5728fb6a1d04691400778ef9",
+    "answer": "civil disobedience",
+    "right": false,
+    "f1": 0.8,
+    "seconds to take in": 0.1356192920356989
+   },
+   {
+    "id": "5728fb6a1d04691400778ef7",
+    "answer": "breaking the law",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.1356192920356989
+   },
+   {
+    "id": "5728fb6a1d04691400778ef5",
+    "answer": "punishment",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1356192920356989
+   },
+   {
+    "id": "570d35b7b3d812140066d54f",
+    "answer": "1,986 m",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1762351249344647
+   },
+   {
+    "id": "570d35b7b3d812140066d551",
+    "answer": "helmeted honeyeater",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1762351249344647
+   },
+   {
+    "id": "570d35b7b3d812140066d54d",
+    "answer": "almost 2,000 m",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1762351249344647
+   },
+   {
+    "id": "570d35b7b3d812140066d550",
+    "answer": "river",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.1762351249344647
+   },
+   {
+    "id": "570d35b7b3d812140066d54e",
+    "answer": "Mount Bogong",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1762351249344647
+   },
+   {
+    "id": "5726a34bf1498d1400e8e5a0",
+    "answer": "European Union law",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14140016725286841
+   },
+   {
+    "id": "5726a34bf1498d1400e8e59e",
+    "answer": "12 December 2007",
+    "right": true,
+    "f1": 0.5,
+    "seconds to take in": 0.14140016725286841
+   },
+   {
+    "id": "5726a34bf1498d1400e8e5a1",
+    "answer": "European Court of Justice",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14140016725286841
+   },
+   {
+    "id": "5729fc3d1d0469140077969d",
+    "answer": "T cells",
+    "right": false,
+    "f1": 0.8,
+    "seconds to take in": 0.10963370790705085
+   },
+   {
+    "id": "5729fc3d1d0469140077969f",
+    "answer": "viral",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10963370790705085
+   },
+   {
+    "id": "5729fc3d1d0469140077969e",
+    "answer": "MHC class I",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10963370790705085
+   },
+   {
+    "id": "5729fc3d1d046914007796a0",
+    "answer": "antibodies",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10963370790705085
+   },
+   {
+    "id": "57274f49f1498d1400e8f61e",
+    "answer": "Anglican",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1717428327538073
+   },
+   {
+    "id": "57274f49f1498d1400e8f61f",
+    "answer": "Wellington",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1717428327538073
+   },
+   {
+    "id": "57274f49f1498d1400e8f621",
+    "answer": "Christchurch",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1717428327538073
+   },
+   {
+    "id": "57274f49f1498d1400e8f620",
+    "answer": "Presbyterian",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1717428327538073
+   },
+   {
+    "id": "57274f49f1498d1400e8f622",
+    "answer": "Society of St Pius X",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1717428327538073
+   },
+   {
+    "id": "57266c015951b619008f7238",
+    "answer": "stratigraphic",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10744374990463257
+   },
+   {
+    "id": "57266c015951b619008f723b",
+    "answer": "fossil sequences",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10744374990463257
+   },
+   {
+    "id": "57266c015951b619008f7239",
+    "answer": "new absolute",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10744374990463257
+   },
+   {
+    "id": "57266c015951b619008f723a",
+    "answer": "one another",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10744374990463257
+   },
+   {
+    "id": "571114cfb654c5140001fb0c",
+    "answer": "closed their schools",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.11394299985840917
+   },
+   {
+    "id": "571114cfb654c5140001fb0d",
+    "answer": "dragonades",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11394299985840917
+   },
+   {
+    "id": "571114cfb654c5140001fb09",
+    "answer": "Louis XIV",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11394299985840917
+   },
+   {
+    "id": "572871bc4b864d1900164a05",
+    "answer": "Samuel Reshevsky",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10576387494802475
+   },
+   {
+    "id": "572871bc4b864d1900164a06",
+    "answer": "Samuel P. Huntington",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10576387494802475
+   },
+   {
+    "id": "572871bc4b864d1900164a04",
+    "answer": "David Graeber and Donald Johanson",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10576387494802475
+   },
+   {
+    "id": "572ff890a23a5019007fcbcd",
+    "answer": "Delta Works",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1242618327960372
+   },
+   {
+    "id": "572ff890a23a5019007fcbce",
+    "answer": "drainage channels",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1242618327960372
+   },
+   {
+    "id": "572ff890a23a5019007fcbcf",
+    "answer": "Delta Works",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.1242618327960372
+   },
+   {
+    "id": "572ff890a23a5019007fcbd0",
+    "answer": "second half of the 20th century",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1242618327960372
+   },
+   {
+    "id": "5726f635dd62a815002e9657",
+    "answer": "Austria",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10840379074215889
+   },
+   {
+    "id": "5726f635dd62a815002e9659",
+    "answer": "4 kilometres",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.10840379074215889
+   },
+   {
+    "id": "5726f635dd62a815002e9658",
+    "answer": "1.6 kilometres",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10840379074215889
+   },
+   {
+    "id": "57339902d058e614000b5e70",
+    "answer": "1816",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13786441693082452
+   },
+   {
+    "id": "57339902d058e614000b5e74",
+    "answer": "10,000 m2",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13786441693082452
+   },
+   {
+    "id": "57339902d058e614000b5e71",
+    "answer": "over two million",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13786441693082452
+   },
+   {
+    "id": "57339902d058e614000b5e73",
+    "answer": "Irena Bajerska",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13786441693082452
+   },
+   {
+    "id": "57339902d058e614000b5e72",
+    "answer": "architect",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13786441693082452
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e0",
+    "answer": "Edgar",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11124341702088714
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e3",
+    "answer": "son",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11124341702088714
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e1",
+    "answer": "Edgar",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11124341702088714
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e2",
+    "answer": "1072",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11124341702088714
+   },
+   {
+    "id": "572847dd4b864d19001648bc",
+    "answer": "poor soil",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17069166619330645
+   },
+   {
+    "id": "5725c95f38643c19005accf7",
+    "answer": "5 million",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17069166619330645
+   },
+   {
+    "id": "5729eb34af94a219006aa6cc",
+    "answer": "5 million",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17069166619330645
+   },
+   {
+    "id": "5729eb34af94a219006aa6cb",
+    "answer": "0.2 inhabitants",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17069166619330645
+   },
+   {
+    "id": "5725c95f38643c19005accf6",
+    "answer": "archaeological",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.17069166619330645
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60d",
+    "answer": "Africa",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10423474991694093
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60a",
+    "answer": "environmental determinism",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10423474991694093
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60e",
+    "answer": "orientalism and tropicality",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10423474991694093
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60c",
+    "answer": "less civilized",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10423474991694093
+   },
+   {
+    "id": "57264d58f1498d1400e8db7b",
+    "answer": "38\u201341 \u00b0C (100\u2013106",
+    "right": true,
+    "f1": 0.8,
+    "seconds to take in": 0.18282954208552837
+   },
+   {
+    "id": "57264d58f1498d1400e8db7d",
+    "answer": "90 percent",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.18282954208552837
+   },
+   {
+    "id": "57264d58f1498d1400e8db7a",
+    "answer": "30\u201375",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.18282954208552837
+   },
+   {
+    "id": "57264d58f1498d1400e8db7e",
+    "answer": "purple skin patches",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.18282954208552837
+   },
+   {
+    "id": "57264d58f1498d1400e8db7c",
+    "answer": "80 percent",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.18282954208552837
+   },
+   {
+    "id": "572755b7708984140094dc50",
+    "answer": "fewer than 100",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.14245266607031226
+   },
+   {
+    "id": "572755b7708984140094dc4f",
+    "answer": "667,000",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.14245266607031226
+   },
+   {
+    "id": "572755b7708984140094dc4d",
+    "answer": "$960 billion",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14245266607031226
+   },
+   {
+    "id": "572755b7708984140094dc51",
+    "answer": "82,000",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14245266607031226
+   },
+   {
+    "id": "572755b7708984140094dc4e",
+    "answer": "$68 billion",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.14245266607031226
+   },
+   {
+    "id": "571c3c47dd7acb1400e4c09d",
+    "answer": "mass",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14135562488809228
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94b",
+    "answer": "sunlight",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14135562488809228
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94a",
+    "answer": "photosynthesis",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14135562488809228
+   },
+   {
+    "id": "571c3c47dd7acb1400e4c09f",
+    "answer": "water",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14135562488809228
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94c",
+    "answer": "ozone",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14135562488809228
+   },
+   {
+    "id": "5725fabc89a1e219009ac128",
+    "answer": "427,652",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17079366696998477
+   },
+   {
+    "id": "5725fabc89a1e219009ac12b",
+    "answer": "about a third",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17079366696998477
+   },
+   {
+    "id": "5725fabc89a1e219009ac129",
+    "answer": "149,075",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.17079366696998477
+   },
+   {
+    "id": "5725fabc89a1e219009ac12a",
+    "answer": "8.4%",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17079366696998477
+   },
+   {
+    "id": "5725fabc89a1e219009ac12c",
+    "answer": "4,097.9 people per square mile",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.17079366696998477
+   },
+   {
+    "id": "57097d63ed30961900e841ff",
+    "answer": "BSkyB",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09860212542116642
+   },
+   {
+    "id": "57097d63ed30961900e841fd",
+    "answer": "Yes",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09860212542116642
+   },
+   {
+    "id": "57097d63ed30961900e841fc",
+    "answer": "\u00a330m",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09860212542116642
+   },
+   {
+    "id": "57097d63ed30961900e84200",
+    "answer": "carriage of their respective basic channels",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09860212542116642
+   },
+   {
+    "id": "57097d63ed30961900e841fe",
+    "answer": "Virgin Media",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09860212542116642
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebb",
+    "answer": "Thames River",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11614462500438094
+   },
+   {
+    "id": "5727dd2e4b864d1900163eba",
+    "answer": "23",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11614462500438094
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebc",
+    "answer": "Cornell",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11614462500438094
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebd",
+    "answer": "2003",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11614462500438094
+   },
+   {
+    "id": "57297547af94a219006aa45c",
+    "answer": "Christian Goldbach",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14441862516105175
+   },
+   {
+    "id": "57297547af94a219006aa45e",
+    "answer": "1006721",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14441862516105175
+   },
+   {
+    "id": "57297547af94a219006aa45b",
+    "answer": "1",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14441862516105175
+   },
+   {
+    "id": "57297547af94a219006aa45d",
+    "answer": "Leonhard Euler",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14441862516105175
+   },
+   {
+    "id": "572fadcbb2c2fd140056832d",
+    "answer": "32.1%",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12589158304035664
+   },
+   {
+    "id": "572fadcbb2c2fd1400568329",
+    "answer": "Edinburgh",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12589158304035664
+   },
+   {
+    "id": "572fadcbb2c2fd140056832a",
+    "answer": "40",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12589158304035664
+   },
+   {
+    "id": "572fadcbb2c2fd140056832b",
+    "answer": "failed",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12589158304035664
+   },
+   {
+    "id": "572fadcbb2c2fd140056832c",
+    "answer": "51.6%",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12589158304035664
+   },
+   {
+    "id": "57114667a58dae1900cd6d80",
+    "answer": "steam engine indicator",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1064725830219686
+   },
+   {
+    "id": "57114667a58dae1900cd6d82",
+    "answer": "Gustave Eiffel",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1064725830219686
+   },
+   {
+    "id": "57114667a58dae1900cd6d84",
+    "answer": "London Exhibition",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1064725830219686
+   },
+   {
+    "id": "57114667a58dae1900cd6d81",
+    "answer": "1851",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1064725830219686
+   },
+   {
+    "id": "57114667a58dae1900cd6d83",
+    "answer": "Charles Richard",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1064725830219686
+   },
+   {
+    "id": "57264efddd62a815002e8137",
+    "answer": "November 28, 1995",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12374087516218424
+   },
+   {
+    "id": "57264efddd62a815002e8135",
+    "answer": "Emergency Highway Energy Conservation Act",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12374087516218424
+   },
+   {
+    "id": "57264efddd62a815002e8134",
+    "answer": "55 mph",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12374087516218424
+   },
+   {
+    "id": "57264efddd62a815002e8138",
+    "answer": "1975",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12374087516218424
+   },
+   {
+    "id": "57264efddd62a815002e8136",
+    "answer": "Bill Clinton",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12374087516218424
+   },
+   {
+    "id": "572a05eb3f37b31900478653",
+    "answer": "2013",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12047104118391871
+   },
+   {
+    "id": "572a05eb3f37b31900478656",
+    "answer": "poverty",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12047104118391871
+   },
+   {
+    "id": "572a05eb3f37b31900478657",
+    "answer": "economic",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12047104118391871
+   },
+   {
+    "id": "572a05eb3f37b31900478655",
+    "answer": "negative",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12047104118391871
+   },
+   {
+    "id": "572a05eb3f37b31900478654",
+    "answer": "rising inequality",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12047104118391871
+   },
+   {
+    "id": "5733fb7bd058e614000b66ff",
+    "answer": "Major General James Abercrombie",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1291122087277472
+   },
+   {
+    "id": "5733fb7bd058e614000b6701",
+    "answer": "May 18, 1756",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1291122087277472
+   },
+   {
+    "id": "5733fb7bd058e614000b6700",
+    "answer": "Major General James Abercrombie",
+    "right": false,
+    "f1": 0.4444444444444444,
+    "seconds to take in": 0.1291122087277472
+   },
+   {
+    "id": "57265d86f1498d1400e8dd50",
+    "answer": "Nuda",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360549172386527
+   },
+   {
+    "id": "57265d86f1498d1400e8dd54",
+    "answer": "large pharynx",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360549172386527
+   },
+   {
+    "id": "57265d86f1498d1400e8dd53",
+    "answer": "tight closure",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.1360549172386527
+   },
+   {
+    "id": "57265d86f1498d1400e8dd51",
+    "answer": "Beroida",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360549172386527
+   },
+   {
+    "id": "57293f353f37b3190047819d",
+    "answer": "John Houghton",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10714358277618885
+   },
+   {
+    "id": "57293f353f37b3190047819e",
+    "answer": "co-chair of T",
+    "right": false,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.10714358277618885
+   },
+   {
+    "id": "57293f353f37b3190047819b",
+    "answer": "Richard Lindzen",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10714358277618885
+   },
+   {
+    "id": "57293f353f37b3190047819f",
+    "answer": "scientific evidence",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10714358277618885
+   },
+   {
+    "id": "57302a3aa23a5019007fced0",
+    "answer": "Pakistan",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10450758412480354
+   },
+   {
+    "id": "57302a3aa23a5019007fcecf",
+    "answer": "Deobandi movement",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10450758412480354
+   },
+   {
+    "id": "57302a3aa23a5019007fced2",
+    "answer": "an idealized and systematized version of conservative tribal village customs",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10450758412480354
+   },
+   {
+    "id": "57302a3aa23a5019007fced3",
+    "answer": "Wahhabism",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10450758412480354
+   },
+   {
+    "id": "57302a3aa23a5019007fced1",
+    "answer": "Islamic fundamentalist or neofundamentalist",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10450758412480354
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec3",
+    "answer": "static equilibrium",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1368369171395898
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec6",
+    "answer": "their respective lines of application must also be specified",
+    "right": true,
+    "f1": 0.7142857142857143,
+    "seconds to take in": 0.1368369171395898
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec7",
+    "answer": "parallelogram",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1368369171395898
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec4",
+    "answer": "magnitude and direction",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1368369171395898
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec5",
+    "answer": "net force",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1368369171395898
+   },
+   {
+    "id": "56e1b169cd28a01900c67a73",
+    "answer": "time and memory consumption",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0903118746355176
+   },
+   {
+    "id": "56e1b169cd28a01900c67a74",
+    "answer": "time and memory",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0903118746355176
+   },
+   {
+    "id": "56e1b169cd28a01900c67a72",
+    "answer": "random access machines",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0903118746355176
+   },
+   {
+    "id": "56e1b169cd28a01900c67a75",
+    "answer": "operate deterministically",
+    "right": true,
+    "f1": 0.8,
+    "seconds to take in": 0.0903118746355176
+   },
+   {
+    "id": "57282358ff5b5019007d9de0",
+    "answer": "extremely high humidity",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12739349994808435
+   },
+   {
+    "id": "57282358ff5b5019007d9de1",
+    "answer": "July",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12739349994808435
+   },
+   {
+    "id": "57282358ff5b5019007d9dde",
+    "answer": "104 \u00b0F",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12739349994808435
+   },
+   {
+    "id": "57282358ff5b5019007d9ddf",
+    "answer": "thunderstorms",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12739349994808435
+   },
+   {
+    "id": "5705eb3375f01819005e7764",
+    "answer": "Hollywood",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09002225007861853
+   },
+   {
+    "id": "5705eb3375f01819005e7765",
+    "answer": "Los Angeles",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09002225007861853
+   },
+   {
+    "id": "5705eb3375f01819005e7767",
+    "answer": "music",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09002225007861853
+   },
+   {
+    "id": "5705eb3375f01819005e7768",
+    "answer": "Sony",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09002225007861853
+   },
+   {
+    "id": "5705eb3375f01819005e7766",
+    "answer": "The Walt Disney Company",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09002225007861853
+   },
+   {
+    "id": "572863c72ca10214002da2d8",
+    "answer": "nephew",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.18242908315733075
+   },
+   {
+    "id": "572863c72ca10214002da2d4",
+    "answer": "Turkic and Mongolic",
+    "right": false,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.18242908315733075
+   },
+   {
+    "id": "572863c72ca10214002da2d6",
+    "answer": "\u00d6gedei Khan",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.18242908315733075
+   },
+   {
+    "id": "572863c72ca10214002da2d7",
+    "answer": "1251",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.18242908315733075
+   },
+   {
+    "id": "572863c72ca10214002da2d5",
+    "answer": "1206",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.18242908315733075
+   },
+   {
+    "id": "5728d4c03acd2414000dff9f",
+    "answer": "Egyptians",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1228173328563571
+   },
+   {
+    "id": "57271c235951b619008f860c",
+    "answer": "the Soweto Uprising",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1228173328563571
+   },
+   {
+    "id": "5728d4c03acd2414000dffa2",
+    "answer": "unfair laws",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1228173328563571
+   },
+   {
+    "id": "57271c235951b619008f860e",
+    "answer": "Ukraine",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1228173328563571
+   },
+   {
+    "id": "57271c235951b619008f860f",
+    "answer": "Georgia",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1228173328563571
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce3",
+    "answer": "Victoria's warmest regions",
+    "right": true,
+    "f1": 0.8,
+    "seconds to take in": 0.12574633304029703
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce6",
+    "answer": "48.8 \u00b0C",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12574633304029703
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce5",
+    "answer": "15 \u00b0C",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12574633304029703
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce7",
+    "answer": "7 February 2009",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12574633304029703
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce4",
+    "answer": "32 \u00b0C",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12574633304029703
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b1",
+    "answer": "30",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360435839742422
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5af",
+    "answer": "1997",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360435839742422
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5ae",
+    "answer": "Treaty of Amsterdam",
+    "right": false,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.1360435839742422
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b0",
+    "answer": "1989",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360435839742422
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b2",
+    "answer": "40",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1360435839742422
+   },
+   {
+    "id": "572900f73f37b31900477f6a",
+    "answer": "increased blood flow into tissue",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14071587519720197
+   },
+   {
+    "id": "572900f73f37b31900477f69",
+    "answer": "inflammation",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14071587519720197
+   },
+   {
+    "id": "572900f73f37b31900477f6c",
+    "answer": "prostaglandins",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14071587519720197
+   },
+   {
+    "id": "572900f73f37b31900477f6d",
+    "answer": "interferons",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14071587519720197
+   },
+   {
+    "id": "572900f73f37b31900477f6b",
+    "answer": "eicosanoids",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.14071587519720197
+   },
+   {
+    "id": "5727500f708984140094dc01",
+    "answer": "natural science",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1417166250757873
+   },
+   {
+    "id": "5727500f708984140094dc00",
+    "answer": "August 1992",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1417166250757873
+   },
+   {
+    "id": "5727500f708984140094dbfd",
+    "answer": "7.5%",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1417166250757873
+   },
+   {
+    "id": "5727500f708984140094dbfe",
+    "answer": "32%",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1417166250757873
+   },
+   {
+    "id": "5727500f708984140094dbff",
+    "answer": "80%",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1417166250757873
+   },
+   {
+    "id": "572665ff708984140094c4c5",
+    "answer": "key bed",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10238983295857906
+   },
+   {
+    "id": "572665ff708984140094c4c6",
+    "answer": "younger",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10238983295857906
+   },
+   {
+    "id": "572665ff708984140094c4c3",
+    "answer": "principle of cross-cutting relationships",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10238983295857906
+   },
+   {
+    "id": "572665ff708984140094c4c4",
+    "answer": "older",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10238983295857906
+   },
+   {
+    "id": "57111429b654c5140001fb03",
+    "answer": "25,000",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.1847492503002286
+   },
+   {
+    "id": "57111428b654c5140001fb02",
+    "answer": "3 October",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1847492503002286
+   },
+   {
+    "id": "57111428b654c5140001fb01",
+    "answer": "3,000",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.1847492503002286
+   },
+   {
+    "id": "57111428b654c5140001fb00",
+    "answer": "Catholics",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1847492503002286
+   },
+   {
+    "id": "57286d7d4b864d19001649e4",
+    "answer": "Alex Koenig",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11121166683733463
+   },
+   {
+    "id": "57286d7d4b864d19001649e2",
+    "answer": "Halo",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11121166683733463
+   },
+   {
+    "id": "57286d7d4b864d19001649e1",
+    "answer": "Alex Seropian",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11121166683733463
+   },
+   {
+    "id": "57286d7d4b864d19001649e3",
+    "answer": "Alex Koenig",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11121166683733463
+   },
+   {
+    "id": "57286d7d4b864d19001649e0",
+    "answer": "Philip Glass",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11121166683733463
+   }
+  ],
+  "other": [
+   {
+    "id": "571caac55efbb31900334dc9",
+    "answer": "100 grams",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12648649979382753
+   },
+   {
+    "id": "571caac55efbb31900334dc8",
+    "answer": "Louis Paul Cailletet",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12648649979382753
+   },
+   {
+    "id": "571caac55efbb31900334dca",
+    "answer": "1891",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12648649979382753
+   },
+   {
+    "id": "571caac55efbb31900334dc7",
+    "answer": "high-pressure compressors",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12648649979382753
+   },
+   {
+    "id": "571caac55efbb31900334dc6",
+    "answer": "19th",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12648649979382753
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7de",
+    "answer": "1956",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12249579187482595
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7dd",
+    "answer": "Miami",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12249579187482595
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7df",
+    "answer": "SR 99",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.12249579187482595
+   },
+   {
+    "id": "57096b66200fba1400367fa9",
+    "answer": "Xbox",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09533820813521743
+   },
+   {
+    "id": "57096b66200fba1400367fa8",
+    "answer": "2013",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09533820813521743
+   },
+   {
+    "id": "57096b66200fba1400367fab",
+    "answer": "Formula One",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09533820813521743
+   },
+   {
+    "id": "57096b66200fba1400367faa",
+    "answer": "NTL Broadband",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09533820813521743
+   },
+   {
+    "id": "57096b66200fba1400367fa7",
+    "answer": "2015",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09533820813521743
+   },
+   {
+    "id": "5727c55bff5b5019007d94ce",
+    "answer": "Robert M. White",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09529741620644927
+   },
+   {
+    "id": "5727c55bff5b5019007d94cf",
+    "answer": "by offering a scholarship",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09529741620644927
+   },
+   {
+    "id": "5727c55bff5b5019007d94d0",
+    "answer": "1960s",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09529741620644927
+   },
+   {
+    "id": "57297781af94a219006aa4a6",
+    "answer": "being a factor of itself",
+    "right": false,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.11427216697484255
+   },
+   {
+    "id": "57297781af94a219006aa4a5",
+    "answer": "they are divisible by 1 and themselves only.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11427216697484255
+   },
+   {
+    "id": "57297781af94a219006aa4a7",
+    "answer": "composite",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11427216697484255
+   },
+   {
+    "id": "57297781af94a219006aa4a3",
+    "answer": "Euclid's theorem",
+    "right": false,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.11427216697484255
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f5",
+    "answer": "the 1998 act",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.09537687478587031
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f2",
+    "answer": "the House of Commons",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09537687478587031
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f1",
+    "answer": "schedule",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.09537687478587031
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f3",
+    "answer": "because they are funded by the Scottish Parliament",
+    "right": false,
+    "f1": 0.3,
+    "seconds to take in": 0.09537687478587031
+   },
+   {
+    "id": "5711607f2419e314009555ce",
+    "answer": "electric motors",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12831625016406178
+   },
+   {
+    "id": "5711607f2419e314009555d0",
+    "answer": "Steam power",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.12831625016406178
+   },
+   {
+    "id": "5711607f2419e314009555cf",
+    "answer": "coal",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12831625016406178
+   },
+   {
+    "id": "5711607f2419e314009555cd",
+    "answer": "1000 to 1",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12831625016406178
+   },
+   {
+    "id": "5711607f2419e314009555d1",
+    "answer": "efficiency",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12831625016406178
+   },
+   {
+    "id": "57261dab38643c19005ad038",
+    "answer": "al-Qaeda",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.16125004179775715
+   },
+   {
+    "id": "57261dab38643c19005ad037",
+    "answer": "billions of dollars",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.16125004179775715
+   },
+   {
+    "id": "57261dab38643c19005ad03a",
+    "answer": "to build infrastructure",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16125004179775715
+   },
+   {
+    "id": "57261dab38643c19005ad03b",
+    "answer": "Wahhabism",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16125004179775715
+   },
+   {
+    "id": "57261dab38643c19005ad039",
+    "answer": "the south",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16125004179775715
+   },
+   {
+    "id": "5729de24af94a219006aa68d",
+    "answer": "positive",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1284615001641214
+   },
+   {
+    "id": "5727ee372ca10214002d99ec",
+    "answer": "poverty",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1284615001641214
+   },
+   {
+    "id": "5727ee372ca10214002d99ef",
+    "answer": "extrinsic",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1284615001641214
+   },
+   {
+    "id": "5727ee372ca10214002d99f0",
+    "answer": "innovation",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1284615001641214
+   },
+   {
+    "id": "5727ee372ca10214002d99ee",
+    "answer": "extrinsic",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1284615001641214
+   },
+   {
+    "id": "5733d4c8d058e614000b6354",
+    "answer": "1756 to 1763",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09432350005954504
+   },
+   {
+    "id": "5733d4c8d058e614000b6356",
+    "answer": "Fort Necessity",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09432350005954504
+   },
+   {
+    "id": "5733d4c8d058e614000b6355",
+    "answer": "1760",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09432350005954504
+   },
+   {
+    "id": "57263eaa38643c19005ad375",
+    "answer": "in the ocean",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15457141725346446
+   },
+   {
+    "id": "5725c0f289a1e219009abdf3",
+    "answer": "comb rows",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15457141725346446
+   },
+   {
+    "id": "5725c0f289a1e219009abdf6",
+    "answer": "comb rows",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15457141725346446
+   },
+   {
+    "id": "57263eaa38643c19005ad371",
+    "answer": "comb jellies",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15457141725346446
+   },
+   {
+    "id": "57293ca73f37b3190047815b",
+    "answer": "1994",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09225241700187325
+   },
+   {
+    "id": "57293ca73f37b3190047815d",
+    "answer": "the United Nations Environment Programme",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09225241700187325
+   },
+   {
+    "id": "57293ca73f37b3190047815e",
+    "answer": "the United Nations Environment Programme",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09225241700187325
+   },
+   {
+    "id": "57302faa04bcaa1900d77315",
+    "answer": "heresy",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10028008325025439
+   },
+   {
+    "id": "57302faa04bcaa1900d77313",
+    "answer": "2013",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10028008325025439
+   },
+   {
+    "id": "57302faa04bcaa1900d77311",
+    "answer": "300,000",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10028008325025439
+   },
+   {
+    "id": "57302faa04bcaa1900d77312",
+    "answer": "fundamentalist",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10028008325025439
+   },
+   {
+    "id": "57302faa04bcaa1900d77314",
+    "answer": "the sick man of Europe",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10028008325025439
+   },
+   {
+    "id": "573766251c45671900574471",
+    "answer": "a common language",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08836641628295183
+   },
+   {
+    "id": "573766251c45671900574473",
+    "answer": "Newton",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08836641628295183
+   },
+   {
+    "id": "573766251c45671900574472",
+    "answer": "force field analysis",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08836641628295183
+   },
+   {
+    "id": "573766251c45671900574474",
+    "answer": "by measuring the displacement of a reference mass under the influence of the force",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08836641628295183
+   },
+   {
+    "id": "56e1ddfce3433e14004231d8",
+    "answer": "\\$1,000,000",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11122562503442168
+   },
+   {
+    "id": "56e1ddfce3433e14004231d5",
+    "answer": "it would be more efficient",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.11122562503442168
+   },
+   {
+    "id": "56e1ddfce3433e14004231d6",
+    "answer": "the travelling salesman problem",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11122562503442168
+   },
+   {
+    "id": "57281ab63acd2414000df495",
+    "answer": "white flight",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.092612958047539
+   },
+   {
+    "id": "57281ab63acd2414000df494",
+    "answer": "11.1%",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.092612958047539
+   },
+   {
+    "id": "57281ab63acd2414000df493",
+    "answer": "the Great Depression",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.092612958047539
+   },
+   {
+    "id": "57281ab63acd2414000df497",
+    "answer": "the Great Depression",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.092612958047539
+   },
+   {
+    "id": "57281ab63acd2414000df496",
+    "answer": "Andrew Jackson",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.092612958047539
+   },
+   {
+    "id": "5705edcd52bb8914006896ca",
+    "answer": "37.5\u00b0 N",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12433920800685883
+   },
+   {
+    "id": "5705edcd52bb8914006896cc",
+    "answer": "11",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12433920800685883
+   },
+   {
+    "id": "5705edcd52bb8914006896cb",
+    "answer": "11.5",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12433920800685883
+   },
+   {
+    "id": "5705edcd52bb8914006896ce",
+    "answer": "Pacific Ocean",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12433920800685883
+   },
+   {
+    "id": "5705edcd52bb8914006896cd",
+    "answer": "the Tropic of Cancer",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12433920800685883
+   },
+   {
+    "id": "5726378238643c19005ad314",
+    "answer": "the System",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09547987533733249
+   },
+   {
+    "id": "5726378238643c19005ad313",
+    "answer": "Paul Baran",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09547987533733249
+   },
+   {
+    "id": "572629c6271a42140099d6a4",
+    "answer": "the Welsh system",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09547987533733249
+   },
+   {
+    "id": "572629c6271a42140099d6a6",
+    "answer": "to be used as a water supply",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09547987533733249
+   },
+   {
+    "id": "57287b4a4b864d1900164a29",
+    "answer": "Khanbaliq",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15982095804065466
+   },
+   {
+    "id": "57287b4a4b864d1900164a2c",
+    "answer": "Marco Polo's book",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15982095804065466
+   },
+   {
+    "id": "57287b4a4b864d1900164a2a",
+    "answer": "Travels of Marco Polo",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15982095804065466
+   },
+   {
+    "id": "57287b4a4b864d1900164a28",
+    "answer": "Marco Polo",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15982095804065466
+   },
+   {
+    "id": "57287b4a4b864d1900164a2b",
+    "answer": "Il Milione",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15982095804065466
+   },
+   {
+    "id": "5728151b4b864d190016442a",
+    "answer": "legislative",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.093815041705966
+   },
+   {
+    "id": "5728151b4b864d190016442b",
+    "answer": "unjust laws",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.093815041705966
+   },
+   {
+    "id": "5728dc2d3acd2414000e0083",
+    "answer": "schools",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.093815041705966
+   },
+   {
+    "id": "5728dc2d3acd2414000e0080",
+    "answer": "Noam Chomsky",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.093815041705966
+   },
+   {
+    "id": "5728dc2d3acd2414000e007f",
+    "answer": "it was a moral justification for domination of certain territories and peoples",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.093815041705966
+   },
+   {
+    "id": "570d47b8b3d812140066d62f",
+    "answer": "1,435 mm",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.16842387476935983
+   },
+   {
+    "id": "570d47b8b3d812140066d631",
+    "answer": "11",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16842387476935983
+   },
+   {
+    "id": "570d47b8b3d812140066d630",
+    "answer": "in the mountains",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16842387476935983
+   },
+   {
+    "id": "570d47b8b3d812140066d62d",
+    "answer": "1,435 mm",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.16842387476935983
+   },
+   {
+    "id": "570d47b8b3d812140066d62e",
+    "answer": "1,600 mm",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.16842387476935983
+   },
+   {
+    "id": "5726a09f708984140094cc39",
+    "answer": "since the 1970s",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.13137612491846085
+   },
+   {
+    "id": "5726a09f708984140094cc3b",
+    "answer": "the best",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13137612491846085
+   },
+   {
+    "id": "5726a09f708984140094cc3a",
+    "answer": "Article 50",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.13137612491846085
+   },
+   {
+    "id": "5729f69caf94a219006aa6f9",
+    "answer": "B cell",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13338787481188774
+   },
+   {
+    "id": "5729f69caf94a219006aa6fb",
+    "answer": "cytokines",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13338787481188774
+   },
+   {
+    "id": "5729f69caf94a219006aa6fa",
+    "answer": "proteolysis",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.13338787481188774
+   },
+   {
+    "id": "57274971708984140094dbbb",
+    "answer": "Roman Catholic",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16197654092684388
+   },
+   {
+    "id": "57274971708984140094dbbc",
+    "answer": "Catholic",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16197654092684388
+   },
+   {
+    "id": "57274971708984140094dbbd",
+    "answer": "in the city",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16197654092684388
+   },
+   {
+    "id": "57274971708984140094dbbe",
+    "answer": "girls",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16197654092684388
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe5",
+    "answer": "Boudin",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08919033268466592
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe7",
+    "answer": "folded",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08919033268466592
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe4",
+    "answer": "stretching",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08919033268466592
+   },
+   {
+    "id": "57108c95b654c5140001f97a",
+    "answer": "New Paltz",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10741166723892093
+   },
+   {
+    "id": "57108c95b654c5140001f97d",
+    "answer": "Brooklyn",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10741166723892093
+   },
+   {
+    "id": "57108c95b654c5140001f979",
+    "answer": "New Haven",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.10741166723892093
+   },
+   {
+    "id": "572847ff3acd2414000df86c",
+    "answer": "1,100",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12797012506052852
+   },
+   {
+    "id": "572847ff3acd2414000df86d",
+    "answer": "the policy of the Kelven Report",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12797012506052852
+   },
+   {
+    "id": "572847ff3acd2414000df86b",
+    "answer": "1953",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12797012506052852
+   },
+   {
+    "id": "572847ff3acd2414000df869",
+    "answer": "1968",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12797012506052852
+   },
+   {
+    "id": "572847ff3acd2414000df86a",
+    "answer": "the administration's decision to cancel the student union",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12797012506052852
+   },
+   {
+    "id": "572f57c704bcaa1900d7686e",
+    "answer": "the North Sea",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10997904231771827
+   },
+   {
+    "id": "572fe4a304bcaa1900d76e56",
+    "answer": "the North Sea Canal",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10997904231771827
+   },
+   {
+    "id": "572fe4a304bcaa1900d76e58",
+    "answer": "Danube",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10997904231771827
+   },
+   {
+    "id": "572f57c704bcaa1900d7686d",
+    "answer": "Lake Constance",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10997904231771827
+   },
+   {
+    "id": "572f57c704bcaa1900d76871",
+    "answer": "otter",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10997904231771827
+   },
+   {
+    "id": "5726e3c4dd62a815002e9408",
+    "answer": "inpatient and outpatient",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09409004217013717
+   },
+   {
+    "id": "5726e3c4dd62a815002e9406",
+    "answer": "physicians",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09409004217013717
+   },
+   {
+    "id": "5726e3c4dd62a815002e9405",
+    "answer": "19th century",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09409004217013717
+   },
+   {
+    "id": "573330444776f4190066075c",
+    "answer": "the subtext of John Paul II's words to be",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10753891663625836
+   },
+   {
+    "id": "573330444776f41900660759",
+    "answer": "the National Energy Act of 1978",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10753891663625836
+   },
+   {
+    "id": "573330444776f41900660758",
+    "answer": "John Paul II",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10753891663625836
+   },
+   {
+    "id": "573330444776f4190066075a",
+    "answer": "10 years",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10753891663625836
+   },
+   {
+    "id": "573330444776f4190066075b",
+    "answer": "Royal Castle",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10753891663625836
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c2",
+    "answer": "1081",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10584395891055465
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c4",
+    "answer": "Greece",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10584395891055465
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c3",
+    "answer": "Pearl Harbor",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10584395891055465
+   },
+   {
+    "id": "572a09abaf94a219006aa75c",
+    "answer": "carbon dioxide",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.11493462463840842
+   },
+   {
+    "id": "572a09abaf94a219006aa75b",
+    "answer": "stages of importance",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11493462463840842
+   },
+   {
+    "id": "572a09abaf94a219006aa75f",
+    "answer": "L-band",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11493462463840842
+   },
+   {
+    "id": "572a09abaf94a219006aa75e",
+    "answer": "1999",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11493462463840842
+   },
+   {
+    "id": "572a09abaf94a219006aa75d",
+    "answer": "Alfred Russel Wallace",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11493462463840842
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c704",
+    "answer": "Robert Stuart Niven",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12151358276605606
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c705",
+    "answer": "1918",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12151358276605606
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c708",
+    "answer": "The Berber",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12151358276605606
+   },
+   {
+    "id": "5726577f708984140094c302",
+    "answer": "100,000",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09498441684991121
+   },
+   {
+    "id": "5726577f708984140094c304",
+    "answer": "180,000",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09498441684991121
+   },
+   {
+    "id": "5726577f708984140094c301",
+    "answer": "1346 to 1353",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09498441684991121
+   },
+   {
+    "id": "572750e8dd62a815002e9af0",
+    "answer": "project management plan",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0963332918472588
+   },
+   {
+    "id": "572750e8dd62a815002e9af1",
+    "answer": "the public",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0963332918472588
+   },
+   {
+    "id": "572750e8dd62a815002e9af4",
+    "answer": "the landowner",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0963332918472588
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15a",
+    "answer": "photosynthesis",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12823587516322732
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15e",
+    "answer": "oxygen",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12823587516322732
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15b",
+    "answer": "biogeochemical",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12823587516322732
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15c",
+    "answer": "three",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12823587516322732
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15d",
+    "answer": "photosynthesis",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12823587516322732
+   },
+   {
+    "id": "5725d34aec44d21400f3d63a",
+    "answer": "Diners Club",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07225495809689164
+   },
+   {
+    "id": "5725d34aec44d21400f3d63c",
+    "answer": "1976",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.07225495809689164
+   },
+   {
+    "id": "5725d34aec44d21400f3d63d",
+    "answer": "Visa",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.07225495809689164
+   },
+   {
+    "id": "5725d34aec44d21400f3d63b",
+    "answer": "make purchases",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07225495809689164
+   },
+   {
+    "id": "5725d34aec44d21400f3d639",
+    "answer": "credit card",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07225495809689164
+   },
+   {
+    "id": "57096c95200fba1400367fbd",
+    "answer": "a key",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1135924169793725
+   },
+   {
+    "id": "57096c95200fba1400367fbc",
+    "answer": "a decoder",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1135924169793725
+   },
+   {
+    "id": "57096c95200fba1400367fbb",
+    "answer": "FTA",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1135924169793725
+   },
+   {
+    "id": "57096c95200fba1400367fbe",
+    "answer": "174 MHz",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1135924169793725
+   },
+   {
+    "id": "57096c95200fba1400367fbf",
+    "answer": "VideoGuard UK",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1135924169793725
+   },
+   {
+    "id": "5727cc15ff5b5019007d9578",
+    "answer": "Boston",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07577675022184849
+   },
+   {
+    "id": "5727cc15ff5b5019007d9576",
+    "answer": "southern California",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07577675022184849
+   },
+   {
+    "id": "5727cc15ff5b5019007d9577",
+    "answer": "The Longfellow Bridge",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.07577675022184849
+   },
+   {
+    "id": "572985011d04691400779502",
+    "answer": "Chebyshev",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16778758401051164
+   },
+   {
+    "id": "572985011d04691400779505",
+    "answer": "Euclid's theorem",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.16778758401051164
+   },
+   {
+    "id": "572985011d04691400779501",
+    "answer": "floor",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.16778758401051164
+   },
+   {
+    "id": "572fb42904bcaa1900d76c19",
+    "answer": "the House Sergeant at Arms",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11393341701477766
+   },
+   {
+    "id": "572fb42904bcaa1900d76c17",
+    "answer": "direct",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11393341701477766
+   },
+   {
+    "id": "572fb42904bcaa1900d76c15",
+    "answer": "the Speaker",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11393341701477766
+   },
+   {
+    "id": "572fb42904bcaa1900d76c16",
+    "answer": "Kenneth MacAskill",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11393341701477766
+   },
+   {
+    "id": "572fb42904bcaa1900d76c18",
+    "answer": "129",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11393341701477766
+   },
+   {
+    "id": "57113ba6b654c5140001fc21",
+    "answer": "it vaporizes",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11048391694203019
+   },
+   {
+    "id": "57113ba6b654c5140001fc23",
+    "answer": "raise the temperature of the water",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11048391694203019
+   },
+   {
+    "id": "57113ba6b654c5140001fc20",
+    "answer": "melt",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11048391694203019
+   },
+   {
+    "id": "57113ba6b654c5140001fc22",
+    "answer": "shut off the boiler",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11048391694203019
+   },
+   {
+    "id": "57113ba6b654c5140001fc1f",
+    "answer": "cinders",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11048391694203019
+   },
+   {
+    "id": "5725b76389a1e219009abd4c",
+    "answer": "the 1973 oil crisis",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12300045788288116
+   },
+   {
+    "id": "5725b76389a1e219009abd4d",
+    "answer": "1971",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.12300045788288116
+   },
+   {
+    "id": "5725b76389a1e219009abd4a",
+    "answer": "1973",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12300045788288116
+   },
+   {
+    "id": "572a1ba46aef05140015528e",
+    "answer": "informal property",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1280564172193408
+   },
+   {
+    "id": "572a1ba46aef051400155291",
+    "answer": "100",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1280564172193408
+   },
+   {
+    "id": "572a1ba46aef051400155290",
+    "answer": "state",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1280564172193408
+   },
+   {
+    "id": "572a1ba46aef051400155292",
+    "answer": "land",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.1280564172193408
+   },
+   {
+    "id": "5733cf61d058e614000b62e9",
+    "answer": "1754 to 1763",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12367245834320784
+   },
+   {
+    "id": "5733cf61d058e614000b62ec",
+    "answer": "1.5 million",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.12367245834320784
+   },
+   {
+    "id": "5733cf61d058e614000b62eb",
+    "answer": "1.5 million",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12367245834320784
+   },
+   {
+    "id": "5726431d271a42140099d7f9",
+    "answer": "introduced the sea lamprey",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08980325004085898
+   },
+   {
+    "id": "5725c69738643c19005accb9",
+    "answer": "fish",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08980325004085898
+   },
+   {
+    "id": "5726431d271a42140099d7f8",
+    "answer": "the collapse of the fishing industry",
+    "right": false,
+    "f1": 0.2222222222222222,
+    "seconds to take in": 0.08980325004085898
+   },
+   {
+    "id": "5726431d271a42140099d7f6",
+    "answer": "microscopic organisms",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08980325004085898
+   },
+   {
+    "id": "5726431d271a42140099d7f7",
+    "answer": "Mnemiopsis leidyi",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.08980325004085898
+   },
+   {
+    "id": "57293e221d046914007791d5",
+    "answer": "increasing them",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.17055445909500122
+   },
+   {
+    "id": "57293e221d046914007791d8",
+    "answer": "business as usual",
+    "right": false,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.17055445909500122
+   },
+   {
+    "id": "57293e221d046914007791d7",
+    "answer": "19",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.17055445909500122
+   },
+   {
+    "id": "573011de04bcaa1900d770f9",
+    "answer": "Roger Van Helsing",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09564524982124567
+   },
+   {
+    "id": "573011de04bcaa1900d770fc",
+    "answer": "Post-structuralism",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09564524982124567
+   },
+   {
+    "id": "573011de04bcaa1900d770fd",
+    "answer": "1973",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09564524982124567
+   },
+   {
+    "id": "573011de04bcaa1900d770fb",
+    "answer": "the Khilafah",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09564524982124567
+   },
+   {
+    "id": "573011de04bcaa1900d770fa",
+    "answer": "1882",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09564524982124567
+   },
+   {
+    "id": "573784fa1c45671900574483",
+    "answer": "Isaac Newton",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15917687490582466
+   },
+   {
+    "id": "573784fa1c45671900574487",
+    "answer": "its weight",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15917687490582466
+   },
+   {
+    "id": "573784fa1c45671900574484",
+    "answer": "Galileo Galilei",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.15917687490582466
+   },
+   {
+    "id": "573784fa1c45671900574486",
+    "answer": "Paris",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15917687490582466
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a2",
+    "answer": "decision problem",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.11354112485423684
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a5",
+    "answer": "solution",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11354112485423684
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a1",
+    "answer": "problem instance",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11354112485423684
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a3",
+    "answer": "concrete",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11354112485423684
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a4",
+    "answer": "constraint",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11354112485423684
+   },
+   {
+    "id": "57281940ff5b5019007d9d47",
+    "answer": "the Great Depression",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.111349374987185
+   },
+   {
+    "id": "57281940ff5b5019007d9d45",
+    "answer": "horror",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.111349374987185
+   },
+   {
+    "id": "57281940ff5b5019007d9d44",
+    "answer": "The Great Migration",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.111349374987185
+   },
+   {
+    "id": "570607f575f01819005e78b4",
+    "answer": "Los Angeles",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10943416692316532
+   },
+   {
+    "id": "570607f575f01819005e78b8",
+    "answer": "Riverside",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10943416692316532
+   },
+   {
+    "id": "570607f575f01819005e78b6",
+    "answer": "11",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10943416692316532
+   },
+   {
+    "id": "570607f575f01819005e78b5",
+    "answer": "1.3 million",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10943416692316532
+   },
+   {
+    "id": "570607f575f01819005e78b7",
+    "answer": "100,000",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10943416692316532
+   },
+   {
+    "id": "57263677ec44d21400f3dc49",
+    "answer": "packet switching",
+    "right": false,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.15804029069840908
+   },
+   {
+    "id": "5726249538643c19005ad080",
+    "answer": "the sieve of Eratosthenes",
+    "right": false,
+    "f1": 0.2,
+    "seconds to take in": 0.15804029069840908
+   },
+   {
+    "id": "57263677ec44d21400f3dc4c",
+    "answer": "sieve of Eratosthenes",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15804029069840908
+   },
+   {
+    "id": "5728848cff5b5019007da299",
+    "answer": "a form of social engineering",
+    "right": false,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.1152507090009749
+   },
+   {
+    "id": "5728848cff5b5019007da298",
+    "answer": "Marx",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1152507090009749
+   },
+   {
+    "id": "5728848cff5b5019007da29a",
+    "answer": "permanent residents",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1152507090009749
+   },
+   {
+    "id": "5728fb6a1d04691400778ef8",
+    "answer": "because it is illegal",
+    "right": false,
+    "f1": 0.16666666666666666,
+    "seconds to take in": 0.09642841713503003
+   },
+   {
+    "id": "5728fb6a1d04691400778ef9",
+    "answer": "fear of punishment",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09642841713503003
+   },
+   {
+    "id": "5728fb6a1d04691400778ef7",
+    "answer": "lack of evidence",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09642841713503003
+   },
+   {
+    "id": "5728fb6a1d04691400778ef5",
+    "answer": "violence",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09642841713503003
+   },
+   {
+    "id": "570d35b7b3d812140066d54f",
+    "answer": "1,986 metres",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.09722433285787702
+   },
+   {
+    "id": "570d35b7b3d812140066d551",
+    "answer": "the Victoria state bird",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09722433285787702
+   },
+   {
+    "id": "570d35b7b3d812140066d54d",
+    "answer": "3000 metres",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09722433285787702
+   },
+   {
+    "id": "570d35b7b3d812140066d550",
+    "answer": "fractals",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09722433285787702
+   },
+   {
+    "id": "570d35b7b3d812140066d54e",
+    "answer": "Mount Arapiles",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.09722433285787702
+   },
+   {
+    "id": "5726a34bf1498d1400e8e5a0",
+    "answer": "the Lisbon treaty",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10544629115611315
+   },
+   {
+    "id": "5726a34bf1498d1400e8e59e",
+    "answer": "2007",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10544629115611315
+   },
+   {
+    "id": "5726a34bf1498d1400e8e5a1",
+    "answer": "the European Union",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.10544629115611315
+   },
+   {
+    "id": "5729fc3d1d0469140077969d",
+    "answer": "T cells",
+    "right": false,
+    "f1": 0.8,
+    "seconds to take in": 0.09792370768263936
+   },
+   {
+    "id": "5729fc3d1d0469140077969f",
+    "answer": "viral",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09792370768263936
+   },
+   {
+    "id": "5729fc3d1d0469140077969e",
+    "answer": "MHC",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.09792370768263936
+   },
+   {
+    "id": "5729fc3d1d046914007796a0",
+    "answer": "antibodies",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09792370768263936
+   },
+   {
+    "id": "57274f49f1498d1400e8f61e",
+    "answer": "Anglican",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.18641637498512864
+   },
+   {
+    "id": "57274f49f1498d1400e8f61f",
+    "answer": "Wellington, New Zealand",
+    "right": true,
+    "f1": 0.5,
+    "seconds to take in": 0.18641637498512864
+   },
+   {
+    "id": "57274f49f1498d1400e8f621",
+    "answer": "Nelson",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.18641637498512864
+   },
+   {
+    "id": "57274f49f1498d1400e8f620",
+    "answer": "Church of Scotland",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.18641637498512864
+   },
+   {
+    "id": "57274f49f1498d1400e8f622",
+    "answer": "The Society of Jesus",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.18641637498512864
+   },
+   {
+    "id": "57266c015951b619008f7238",
+    "answer": "relative",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10585562512278557
+   },
+   {
+    "id": "57266c015951b619008f723b",
+    "answer": "the oldest rocks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10585562512278557
+   },
+   {
+    "id": "57266c015951b619008f7239",
+    "answer": "absolute",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.10585562512278557
+   },
+   {
+    "id": "57266c015951b619008f723a",
+    "answer": "other rocks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10585562512278557
+   },
+   {
+    "id": "571114cfb654c5140001fb0c",
+    "answer": "ban",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11433229176327586
+   },
+   {
+    "id": "571114cfb654c5140001fb0d",
+    "answer": "razzia",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11433229176327586
+   },
+   {
+    "id": "571114cfb654c5140001fb09",
+    "answer": "Charles I",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11433229176327586
+   },
+   {
+    "id": "572871bc4b864d1900164a05",
+    "answer": "Bobby Fischer",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07395191583782434
+   },
+   {
+    "id": "572871bc4b864d1900164a06",
+    "answer": "Henry Kissinger",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07395191583782434
+   },
+   {
+    "id": "572871bc4b864d1900164a04",
+    "answer": "anthropologists",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07395191583782434
+   },
+   {
+    "id": "572ff890a23a5019007fcbcd",
+    "answer": "channelization",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09651654167100787
+   },
+   {
+    "id": "572ff890a23a5019007fcbce",
+    "answer": "lakes",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09651654167100787
+   },
+   {
+    "id": "572ff890a23a5019007fcbcf",
+    "answer": "the North Sea",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09651654167100787
+   },
+   {
+    "id": "572ff890a23a5019007fcbd0",
+    "answer": "1889",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09651654167100787
+   },
+   {
+    "id": "5726f635dd62a815002e9657",
+    "answer": "Canada",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1286065001040697
+   },
+   {
+    "id": "5726f635dd62a815002e9659",
+    "answer": "1000 meters",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1286065001040697
+   },
+   {
+    "id": "5726f635dd62a815002e9658",
+    "answer": "1000 feet",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1286065001040697
+   },
+   {
+    "id": "57339902d058e614000b5e70",
+    "answer": "1889",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12859979225322604
+   },
+   {
+    "id": "57339902d058e614000b5e74",
+    "answer": "1.1 acre",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12859979225322604
+   },
+   {
+    "id": "57339902d058e614000b5e71",
+    "answer": "1.1 million",
+    "right": false,
+    "f1": 0.4,
+    "seconds to take in": 0.12859979225322604
+   },
+   {
+    "id": "57339902d058e614000b5e73",
+    "answer": "Frederick Law Olmsted",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12859979225322604
+   },
+   {
+    "id": "57339902d058e614000b5e72",
+    "answer": "professor",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12859979225322604
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e0",
+    "answer": "John",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10911204060539603
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e3",
+    "answer": "Lawrence",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10911204060539603
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e1",
+    "answer": "John",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10911204060539603
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e2",
+    "answer": "1174",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10911204060539603
+   },
+   {
+    "id": "572847dd4b864d19001648bc",
+    "answer": "the lack of roads",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12947816587984562
+   },
+   {
+    "id": "5725c95f38643c19005accf7",
+    "answer": "5 million",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12947816587984562
+   },
+   {
+    "id": "5729eb34af94a219006aa6cc",
+    "answer": "10 million",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.12947816587984562
+   },
+   {
+    "id": "5729eb34af94a219006aa6cb",
+    "answer": "1000",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12947816587984562
+   },
+   {
+    "id": "5725c95f38643c19005accf6",
+    "answer": "the presence of large numbers of stone tools",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12947816587984562
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60d",
+    "answer": "Africa",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.07377845840528607
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60a",
+    "answer": "civil disobedience",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07377845840528607
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60e",
+    "answer": "climatic determinism and geologic determinism",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.07377845840528607
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60c",
+    "answer": "savages",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07377845840528607
+   },
+   {
+    "id": "57264d58f1498d1400e8db7b",
+    "answer": "103.5 to 104.5 \u00b0F",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.10858920775353909
+   },
+   {
+    "id": "57264d58f1498d1400e8db7d",
+    "answer": "100% if untreated",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10858920775353909
+   },
+   {
+    "id": "57264d58f1498d1400e8db7a",
+    "answer": "30 to 75",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10858920775353909
+   },
+   {
+    "id": "57264d58f1498d1400e8db7e",
+    "answer": "blackened skin",
+    "right": false,
+    "f1": 0.4,
+    "seconds to take in": 0.10858920775353909
+   },
+   {
+    "id": "57264d58f1498d1400e8db7c",
+    "answer": "60% to 90% within 8 days",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10858920775353909
+   },
+   {
+    "id": "572755b7708984140094dc50",
+    "answer": "11.1",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10551612498238683
+   },
+   {
+    "id": "572755b7708984140094dc4f",
+    "answer": "1.3 million",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10551612498238683
+   },
+   {
+    "id": "572755b7708984140094dc4d",
+    "answer": "1.13 trillion",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10551612498238683
+   },
+   {
+    "id": "572755b7708984140094dc51",
+    "answer": "1.3 million",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10551612498238683
+   },
+   {
+    "id": "572755b7708984140094dc4e",
+    "answer": "75",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10551612498238683
+   },
+   {
+    "id": "571c3c47dd7acb1400e4c09d",
+    "answer": "cells",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12725920882076025
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94b",
+    "answer": "light energy",
+    "right": false,
+    "f1": 0.4,
+    "seconds to take in": 0.12725920882076025
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94a",
+    "answer": "the electron transport chain",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12725920882076025
+   },
+   {
+    "id": "571c3c47dd7acb1400e4c09f",
+    "answer": "water",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12725920882076025
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94c",
+    "answer": "ozone",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12725920882076025
+   },
+   {
+    "id": "5725fabc89a1e219009ac128",
+    "answer": "431,873",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13247587531805038
+   },
+   {
+    "id": "5725fabc89a1e219009ac12b",
+    "answer": "1.5 million",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13247587531805038
+   },
+   {
+    "id": "5725fabc89a1e219009ac129",
+    "answer": "101,364",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13247587531805038
+   },
+   {
+    "id": "5725fabc89a1e219009ac12a",
+    "answer": "13.1%",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13247587531805038
+   },
+   {
+    "id": "5725fabc89a1e219009ac12c",
+    "answer": "1,003.3",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13247587531805038
+   },
+   {
+    "id": "57097d63ed30961900e841ff",
+    "answer": "BT",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11241354094818234
+   },
+   {
+    "id": "57097d63ed30961900e841fd",
+    "answer": "no",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11241354094818234
+   },
+   {
+    "id": "57097d63ed30961900e841fc",
+    "answer": "1000 pounds",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11241354094818234
+   },
+   {
+    "id": "57097d63ed30961900e84200",
+    "answer": "the constitutionality of the Civil Rights Act of 1875",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.11241354094818234
+   },
+   {
+    "id": "57097d63ed30961900e841fe",
+    "answer": "Virgin Media",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11241354094818234
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebb",
+    "answer": "Long Island Sound",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10754550015553832
+   },
+   {
+    "id": "5727dd2e4b864d1900163eba",
+    "answer": "111",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10754550015553832
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebc",
+    "answer": "Yale",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10754550015553832
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebd",
+    "answer": "1931",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10754550015553832
+   },
+   {
+    "id": "57297547af94a219006aa45c",
+    "answer": "Leonhard Euler",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12540891580283642
+   },
+   {
+    "id": "57297547af94a219006aa45e",
+    "answer": "10,000",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12540891580283642
+   },
+   {
+    "id": "57297547af94a219006aa45b",
+    "answer": "one",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12540891580283642
+   },
+   {
+    "id": "57297547af94a219006aa45d",
+    "answer": "Leonhard Euler",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12540891580283642
+   },
+   {
+    "id": "572fadcbb2c2fd140056832d",
+    "answer": "41.9%",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10838279128074646
+   },
+   {
+    "id": "572fadcbb2c2fd1400568329",
+    "answer": "Edinburgh",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10838279128074646
+   },
+   {
+    "id": "572fadcbb2c2fd140056832a",
+    "answer": "40",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10838279128074646
+   },
+   {
+    "id": "572fadcbb2c2fd140056832b",
+    "answer": "it failed",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.10838279128074646
+   },
+   {
+    "id": "572fadcbb2c2fd140056832c",
+    "answer": "32.9",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10838279128074646
+   },
+   {
+    "id": "57114667a58dae1900cd6d80",
+    "answer": "stethoscope",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07455591717734933
+   },
+   {
+    "id": "57114667a58dae1900cd6d82",
+    "answer": "James Watt",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07455591717734933
+   },
+   {
+    "id": "57114667a58dae1900cd6d84",
+    "answer": "the Royal Society",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07455591717734933
+   },
+   {
+    "id": "57114667a58dae1900cd6d81",
+    "answer": "1725",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07455591717734933
+   },
+   {
+    "id": "57114667a58dae1900cd6d83",
+    "answer": "James Watt",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07455591717734933
+   },
+   {
+    "id": "57264efddd62a815002e8137",
+    "answer": "1956",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09629662474617362
+   },
+   {
+    "id": "57264efddd62a815002e8135",
+    "answer": "the 1973 energy crisis",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.09629662474617362
+   },
+   {
+    "id": "57264efddd62a815002e8134",
+    "answer": "112 km/h",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09629662474617362
+   },
+   {
+    "id": "57264efddd62a815002e8138",
+    "answer": "1977",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09629662474617362
+   },
+   {
+    "id": "57264efddd62a815002e8136",
+    "answer": "Jimmy Carter",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09629662474617362
+   },
+   {
+    "id": "572a05eb3f37b31900478653",
+    "answer": "2013",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.07248695800080895
+   },
+   {
+    "id": "572a05eb3f37b31900478656",
+    "answer": "lack of success",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07248695800080895
+   },
+   {
+    "id": "572a05eb3f37b31900478657",
+    "answer": "inclusive",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07248695800080895
+   },
+   {
+    "id": "572a05eb3f37b31900478655",
+    "answer": "hampers",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07248695800080895
+   },
+   {
+    "id": "572a05eb3f37b31900478654",
+    "answer": "income inequality",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.07248695800080895
+   },
+   {
+    "id": "5733fb7bd058e614000b66ff",
+    "answer": "James Abercrombie",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.10787816671654582
+   },
+   {
+    "id": "5733fb7bd058e614000b6701",
+    "answer": "18 January 1793",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.10787816671654582
+   },
+   {
+    "id": "5733fb7bd058e614000b6700",
+    "answer": "Louis-Joseph de Montcalm",
+    "right": false,
+    "f1": 0.75,
+    "seconds to take in": 0.10787816671654582
+   },
+   {
+    "id": "57265d86f1498d1400e8dd50",
+    "answer": "Pacific sea cucumber",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1119643752463162
+   },
+   {
+    "id": "57265d86f1498d1400e8dd54",
+    "answer": "a pair of large, muscular tentacles",
+    "right": false,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.1119643752463162
+   },
+   {
+    "id": "57265d86f1498d1400e8dd53",
+    "answer": "it runs",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1119643752463162
+   },
+   {
+    "id": "57265d86f1498d1400e8dd51",
+    "answer": "Molluscs",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1119643752463162
+   },
+   {
+    "id": "57293f353f37b3190047819d",
+    "answer": "Richard Lindzen",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1566884582862258
+   },
+   {
+    "id": "57293f353f37b3190047819e",
+    "answer": "editor",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1566884582862258
+   },
+   {
+    "id": "57293f353f37b3190047819b",
+    "answer": "Michael Mann",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1566884582862258
+   },
+   {
+    "id": "57293f353f37b3190047819f",
+    "answer": "a new SPM",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1566884582862258
+   },
+   {
+    "id": "57302a3aa23a5019007fced0",
+    "answer": "the Enlightenment",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11243141675367951
+   },
+   {
+    "id": "57302a3aa23a5019007fcecf",
+    "answer": "the Ottoman Empire",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11243141675367951
+   },
+   {
+    "id": "57302a3aa23a5019007fced2",
+    "answer": "strict Islamic law",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11243141675367951
+   },
+   {
+    "id": "57302a3aa23a5019007fced3",
+    "answer": "the Pashtun ethnic group",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11243141675367951
+   },
+   {
+    "id": "57302a3aa23a5019007fced1",
+    "answer": "a political party",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11243141675367951
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec3",
+    "answer": "in the air",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09672087524086237
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec6",
+    "answer": "torques",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09672087524086237
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec7",
+    "answer": "vector",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09672087524086237
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec4",
+    "answer": "conservation",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09672087524086237
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec5",
+    "answer": "net force",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09672087524086237
+   },
+   {
+    "id": "56e1b169cd28a01900c67a73",
+    "answer": "number of states",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0929020419716835
+   },
+   {
+    "id": "56e1b169cd28a01900c67a74",
+    "answer": "water and electricity",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.0929020419716835
+   },
+   {
+    "id": "56e1b169cd28a01900c67a72",
+    "answer": "two-way infinite",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0929020419716835
+   },
+   {
+    "id": "56e1b169cd28a01900c67a75",
+    "answer": "they are Turing equivalent",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0929020419716835
+   },
+   {
+    "id": "57282358ff5b5019007d9de0",
+    "answer": "sea breeze",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12750924983993173
+   },
+   {
+    "id": "57282358ff5b5019007d9de1",
+    "answer": "July",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12750924983993173
+   },
+   {
+    "id": "57282358ff5b5019007d9dde",
+    "answer": "109 \u00b0F",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.12750924983993173
+   },
+   {
+    "id": "57282358ff5b5019007d9ddf",
+    "answer": "high temperatures",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12750924983993173
+   },
+   {
+    "id": "5705eb3375f01819005e7764",
+    "answer": "Hollywood",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10732512501999736
+   },
+   {
+    "id": "5705eb3375f01819005e7765",
+    "answer": "Los Angeles",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10732512501999736
+   },
+   {
+    "id": "5705eb3375f01819005e7767",
+    "answer": "the film industry",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10732512501999736
+   },
+   {
+    "id": "5705eb3375f01819005e7768",
+    "answer": "Sony",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10732512501999736
+   },
+   {
+    "id": "5705eb3375f01819005e7766",
+    "answer": "The Walt Disney Company",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10732512501999736
+   },
+   {
+    "id": "572863c72ca10214002da2d8",
+    "answer": "son",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0977473328821361
+   },
+   {
+    "id": "572863c72ca10214002da2d4",
+    "answer": "Mongol tribes",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.0977473328821361
+   },
+   {
+    "id": "572863c72ca10214002da2d6",
+    "answer": "Jochi",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0977473328821361
+   },
+   {
+    "id": "572863c72ca10214002da2d7",
+    "answer": "1259",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0977473328821361
+   },
+   {
+    "id": "572863c72ca10214002da2d5",
+    "answer": "1206",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0977473328821361
+   },
+   {
+    "id": "5728d4c03acd2414000dff9f",
+    "answer": "Thoreau",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1563600837253034
+   },
+   {
+    "id": "57271c235951b619008f860c",
+    "answer": "the Defiance Campaign",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1563600837253034
+   },
+   {
+    "id": "5728d4c03acd2414000dffa2",
+    "answer": "unjust laws",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.1563600837253034
+   },
+   {
+    "id": "57271c235951b619008f860e",
+    "answer": "Ukraine",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1563600837253034
+   },
+   {
+    "id": "57271c235951b619008f860f",
+    "answer": "Tbilisi",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1563600837253034
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce3",
+    "answer": "Mediterranean",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09448104118928313
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce6",
+    "answer": "31.9 \u00b0C",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.09448104118928313
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce5",
+    "answer": "10 to 15 degrees Celsius",
+    "right": false,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.09448104118928313
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce7",
+    "answer": "1939",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09448104118928313
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce4",
+    "answer": "30 degrees Celsius",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09448104118928313
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b1",
+    "answer": "10",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.158655040897429
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5af",
+    "answer": "1997",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.158655040897429
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5ae",
+    "answer": "Maastricht Treaty",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.158655040897429
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b0",
+    "answer": "1971",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.158655040897429
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b2",
+    "answer": "11",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.158655040897429
+   },
+   {
+    "id": "572900f73f37b31900477f6a",
+    "answer": "immune response",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09447454195469618
+   },
+   {
+    "id": "572900f73f37b31900477f69",
+    "answer": "inflammation",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09447454195469618
+   },
+   {
+    "id": "572900f73f37b31900477f6c",
+    "answer": "prostaglandins",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09447454195469618
+   },
+   {
+    "id": "572900f73f37b31900477f6d",
+    "answer": "chemokines",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09447454195469618
+   },
+   {
+    "id": "572900f73f37b31900477f6b",
+    "answer": "cytokines",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.09447454195469618
+   },
+   {
+    "id": "5727500f708984140094dc01",
+    "answer": "Civics",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11392116686329246
+   },
+   {
+    "id": "5727500f708984140094dc00",
+    "answer": "January 1918",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11392116686329246
+   },
+   {
+    "id": "5727500f708984140094dbfd",
+    "answer": "11.1% of primary school students",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11392116686329246
+   },
+   {
+    "id": "5727500f708984140094dbfe",
+    "answer": "11.1% of secondary school students",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11392116686329246
+   },
+   {
+    "id": "5727500f708984140094dbff",
+    "answer": "11.1% of tertiary education",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11392116686329246
+   },
+   {
+    "id": "572665ff708984140094c4c5",
+    "answer": "the dip of the fault plane",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12907137535512447
+   },
+   {
+    "id": "572665ff708984140094c4c6",
+    "answer": "younger",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12907137535512447
+   },
+   {
+    "id": "572665ff708984140094c4c3",
+    "answer": "superposition",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12907137535512447
+   },
+   {
+    "id": "572665ff708984140094c4c4",
+    "answer": "older",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12907137535512447
+   },
+   {
+    "id": "57111429b654c5140001fb03",
+    "answer": "300",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12729366682469845
+   },
+   {
+    "id": "57111428b654c5140001fb02",
+    "answer": "1998",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12729366682469845
+   },
+   {
+    "id": "57111428b654c5140001fb01",
+    "answer": "300",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12729366682469845
+   },
+   {
+    "id": "57111428b654c5140001fb00",
+    "answer": "the Catholic League",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12729366682469845
+   },
+   {
+    "id": "57286d7d4b864d19001649e4",
+    "answer": "George Carlin",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10881649982184172
+   },
+   {
+    "id": "57286d7d4b864d19001649e2",
+    "answer": "The Legend of Zelda",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10881649982184172
+   },
+   {
+    "id": "57286d7d4b864d19001649e1",
+    "answer": "John Romero",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10881649982184172
+   },
+   {
+    "id": "57286d7d4b864d19001649e3",
+    "answer": "John Travolta",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10881649982184172
+   },
+   {
+    "id": "57286d7d4b864d19001649e0",
+    "answer": "John Cage",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10881649982184172
+   }
+  ]
+ }
+}

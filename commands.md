@@ -152,3 +152,9 @@ for n in 1 2 3; do zsh jobs/study-mac.sh $n; done      # 3,000 questions for the
 zsh jobs/study-mac.sh 4      # it practises on the Mac, a night long (or on a rented card: jobs/study-put.sh, jobs/study.txt)
 zsh jobs/study-put.sh list      # and what goes to a rented card for that; the commands stand in there
 for n in 1 2 3; do zsh jobs/memory-mac.sh $n; done      # it never reads: SmolLM2 reads, and it takes over what SmolLM2 has in mind (big_memory.py)
+zsh jobs/memory-mac.sh 5; zsh jobs/memory-mac.sh 6      # and SmolLM2, who has the text in front of it, sees to the spelling (--spelled)
+zsh jobs/memory-mac.sh 7      # the same with six worked examples in front that the maps have not practised with: worse
+zsh jobs/memory-mac.sh 8      # the maps anew, for a memory in the pieces that the big one would make of the text itself (--cuts big)
+python3 -I made.py --many 8000 --out runs/scout-made      # 8,000 questions of several steps, and what somebody could have found for them (no model)
+for n in 9 10 11 4; do zsh jobs/memory-mac.sh $n; done      # the second practice, with longer texts and whole folders; its tests; it says pages again that it has never read; and the memory of a whole folder around what it reads, or to choose what it reads
+python3 -I exam_big.py --memory; python3 -I exam_big.py --spelled; python3 -I exam_big.py --second; python3 -I exam_big.py --eye own      # does what was written down hold?

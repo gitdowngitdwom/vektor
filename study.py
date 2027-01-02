@@ -105,10 +105,10 @@ def ready(args, dev):
     return AutoTokenizer.from_pretrained(args.model), (model if dev.type == "cuda" else model.to(dev)).eval()
 
 
-def front(tok, text, before=()):
+def front(tok, text, before=(), short=False):
     """Exactly what stands in front of it in scout.py, in its own pieces."""
     from scout import SURE
-    ids = tok.apply_chat_template([*before, {"role": "user", "content": text + SURE}], add_generation_prompt=True, tokenize=True)
+    ids = tok.apply_chat_template([*before, {"role": "user", "content": text + SURE * (not short)}], add_generation_prompt=True, tokenize=True)
     return list(ids if isinstance(ids, list) else ids["input_ids"])
 
 
@@ -162,7 +162,7 @@ def for_mlx(args):
     rows, out = [x for _, some in seen_all(args.learn) for x in some][:args.watch + args.steps if args.steps else None], Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for name, some in (("valid", rows[:args.watch]), ("train", rows[args.watch:])):
-        (out / f"{name}.jsonl").write_text("".join(json.dumps({"messages": [{"role": "user", "content": shown(x, args.see) + SURE}, {"role": "assistant", "content": x["gold"][0].strip(" .")}]}, ensure_ascii=False) + "\n" for x in some))
+        (out / f"{name}.jsonl").write_text("".join(json.dumps({"messages": [{"role": "user", "content": shown(x, args.see, short=args.short) + SURE * (not args.short)}, {"role": "assistant", "content": x["gold"][0].strip(" .")}]}, ensure_ascii=False) + "\n" for x in some))
     many = len(rows) - args.watch
     (out / "lora.yaml").write_text(f"""model: ../qwen7b/four-bit
 train: true
@@ -209,7 +209,7 @@ def learn(args):
     rows = [x for _, some in seen_all(args.learn) for x in some]
     jobs = []
     for x in rows:
-        ids, a = front(tok, shown(x, args.see)), tok(x["gold"][0].strip(" ."), add_special_tokens=False)["input_ids"] + [tok.encode("<|im_end|>", add_special_tokens=False)[0]]
+        ids, a = front(tok, shown(x, args.see, short=args.short), short=args.short), tok(x["gold"][0].strip(" ."), add_special_tokens=False)["input_ids"] + [tok.encode("<|im_end|>", add_special_tokens=False)[0]]
         jobs.append((ids + a, len(a)))
     watch, rest = list(range(args.watch)), list(range(args.watch, len(rows)))
     order = rng.sample(rest, len(rest))
@@ -294,7 +294,7 @@ def read(args):
     for d, rows in seen_all(args.read, args.every):
         for see in args.see.split(";"):
             begin = time.time()
-            said = answers(model, tok, dev, [front(tok, shown(x, see), before)[len(kept):] for x in rows], kept, args.most, args.room)
+            said = answers(model, tok, dev, [front(tok, shown(x, see, short=args.short), before, args.short)[len(kept):] for x in rows], kept, args.most, args.room)
             (Path(d) / f"said{f'-every{args.every}' * (args.every > 1)}-{name}-{see}.jsonl").write_text("".join(json.dumps({"q": x["q"], **y}, ensure_ascii=False) + "\n" for x, y in zip(rows, said)))
             g = np.array([grade(y["answer"], x["gold"]) for x, y in zip(rows, said)], float)
             print(f"{d}: {name}, {SEES[see]}: right {g[:, 0].mean():.1%}, half right counts half {g[:, 1].mean():.1%}; {np.mean([y['pieces'] for y in said]):.0f} pieces; {(time.time() - begin) / 60:.1f} minutes", flush=True)
@@ -310,6 +310,7 @@ def main():
     p.add_argument("--as-in-tests", default="", help="what scout.py --make has written for the practice questions: take places away until as much is missing as in the tests")
     p.add_argument("--like", default="runs/scout-people", help="with --as-in-tests: these tests")
     p.add_argument("--learn", default="", help="what scout.py --make has written for the practice questions, with commas between")
+    p.add_argument("--short", action="store_true", help="the task stands in front of the texts and only the question behind them (scout.py --short)")
     p.add_argument("--mlx", action="store_true", help="with --learn: only write the practice down for mlx_lm")
     p.add_argument("--layers", type=int, default=8, help="with --mlx: only so many of its last layers practise (of 28)")
     p.add_argument("--read", default="", help="and for the tests")

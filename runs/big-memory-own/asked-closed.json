@@ -1,0 +1,5714 @@
+{
+ "config": {
+  "out": "runs/big-memory-own",
+  "model": "../qwen7b/four-bit",
+  "fit": 0,
+  "cuts": "big",
+  "rels": "1e-3,1e-2",
+  "practise": 0,
+  "ask": true,
+  "shots": "",
+  "practised": "",
+  "maps": "",
+  "exam": "",
+  "every": 4,
+  "offset": 0,
+  "heads": "",
+  "first": 75,
+  "many": 16,
+  "spelled": 0,
+  "read": 4,
+  "name": "",
+  "study": "",
+  "finds": 3,
+  "folders": 0,
+  "watch_folders": 16,
+  "start": "",
+  "ways": "memory,other",
+  "rank": 128,
+  "lr": 3e-05,
+  "clip": 1.0,
+  "texts": 2,
+  "rows": 4,
+  "join": 1,
+  "again": 0,
+  "window": 48,
+  "weigh": 1.0,
+  "tell": 100,
+  "answers": 500,
+  "watch_found": 60,
+  "test": 96,
+  "per": 5,
+  "watch": 24
+ },
+ "right": {
+  "memory": 0.3217821782178218,
+  "other": 0.039603960396039604
+ },
+ "f1": {
+  "memory": 0.27326165248450807,
+  "other": 0.058083878459678606
+ },
+ "each": {
+  "memory": [
+   {
+    "id": "571caac55efbb31900334dc9",
+    "answer": "The early French experimenters did not produce a minor amount of liquid oxygen. The",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.21567183313891292
+   },
+   {
+    "id": "571caac55efbb31900334dc8",
+    "answer": "The message does not mention any specific scientist who told the French Academy of Sciences about",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.21567183313891292
+   },
+   {
+    "id": "571caac55efbb31900334dca",
+    "answer": "March 2, 1877",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.21567183313891292
+   },
+   {
+    "id": "571caac55efbb31900334dc7",
+    "answer": "Scientists were not able to liquefy air using the methods described in the given text",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.21567183313891292
+   },
+   {
+    "id": "571caac55efbb31900334dc6",
+    "answer": "19th century",
+    "right": true,
+    "f1": 0.8,
+    "seconds to take in": 0.21567183313891292
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7de",
+    "answer": "1956",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09984858287498355
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7dd",
+    "answer": "The message does not provide information about the largest city not connected to an interstate highway",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09984858287498355
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7df",
+    "answer": "State Route 99, also known as SR 99, has been",
+    "right": true,
+    "f1": 0.46153846153846156,
+    "seconds to take in": 0.09984858287498355
+   },
+   {
+    "id": "57096b66200fba1400367fa9",
+    "answer": "The message does not specify that Sentanta Sports was planning on launching on a particular",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09822725038975477
+   },
+   {
+    "id": "57096b66200fba1400367fa8",
+    "answer": "The message does not provide a specific date for when Setanta Sports said it would",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09822725038975477
+   },
+   {
+    "id": "57096b66200fba1400367fab",
+    "answer": "The message does not provide information about BSkyB's sport portfolio. It only",
+    "right": false,
+    "f1": 0.09523809523809523,
+    "seconds to take in": 0.09822725038975477
+   },
+   {
+    "id": "57096b66200fba1400367faa",
+    "answer": "The message does not mention NTL's services being rebranded. Instead,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09822725038975477
+   },
+   {
+    "id": "57096b66200fba1400367fa7",
+    "answer": "BSkyB did not announce the intention to replace its free-to-air digital channels",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09822725038975477
+   },
+   {
+    "id": "5727c55bff5b5019007d94ce",
+    "answer": "James Bryant Conant",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09381404193118215
+   },
+   {
+    "id": "5727c55bff5b5019007d94cf",
+    "answer": "The school was able to bring aboard the best talented students by offering them an opportunity",
+    "right": false,
+    "f1": 0.19047619047619047,
+    "seconds to take in": 0.09381404193118215
+   },
+   {
+    "id": "5727c55bff5b5019007d94d0",
+    "answer": "1945",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09381404193118215
+   },
+   {
+    "id": "57297781af94a219006aa4a6",
+    "answer": "Another function that primes have that the number 1 does not is that primes are",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.14425516594201326
+   },
+   {
+    "id": "57297781af94a219006aa4a5",
+    "answer": "Prime numbers have the property that they can only be divided by 1 and themselves",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14425516594201326
+   },
+   {
+    "id": "57297781af94a219006aa4a7",
+    "answer": "If 1 were considered a prime number, the Sieve of Eratost",
+    "right": true,
+    "f1": 0.3076923076923077,
+    "seconds to take in": 0.14425516594201326
+   },
+   {
+    "id": "57297781af94a219006aa4a3",
+    "answer": "Euclid's theorem would be invalid if the number 1 were considered prime,",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.14425516594201326
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f5",
+    "answer": "2012 Act",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1004653749987483
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f2",
+    "answer": "If a matter is not specifically reserved, it is devolved to the Scottish Parliament",
+    "right": true,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.1004653749987483
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f1",
+    "answer": "They are not stated in the Scotland Act. Reserved matters are not explicitly stated in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1004653749987483
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f3",
+    "answer": "The police and fire services do not specifically fall under the purview of the Scottish",
+    "right": false,
+    "f1": 0.26666666666666666,
+    "seconds to take in": 0.1004653749987483
+   },
+   {
+    "id": "5711607f2419e314009555ce",
+    "answer": "Electric motors have superseded steam in some areas, but the primary focus of the",
+    "right": true,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.07804879173636436
+   },
+   {
+    "id": "5711607f2419e314009555d0",
+    "answer": "Advanced Steam movement or Advanced Steam movement (referenced as the Advanced Steam movement in",
+    "right": true,
+    "f1": 0.375,
+    "seconds to take in": 0.07804879173636436
+   },
+   {
+    "id": "5711607f2419e314009555cf",
+    "answer": "The passage does not explicitly state which plants create most electric power. However, based",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07804879173636436
+   },
+   {
+    "id": "5711607f2419e314009555cd",
+    "answer": "The message does not provide a specific comparison of the power-to-weight ratio between a",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07804879173636436
+   },
+   {
+    "id": "5711607f2419e314009555d1",
+    "answer": "Pollution",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.07804879173636436
+   },
+   {
+    "id": "57261dab38643c19005ad038",
+    "answer": "The message does not mention any group benefiting from the funds distributed by the al-H",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08110933424904943
+   },
+   {
+    "id": "57261dab38643c19005ad037",
+    "answer": "The message does not provide a specific amount that Saudi Arabia spent on spreading Wahhab",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08110933424904943
+   },
+   {
+    "id": "57261dab38643c19005ad03a",
+    "answer": "higher oil prices",
+    "right": false,
+    "f1": 0.3157894736842105,
+    "seconds to take in": 0.08110933424904943
+   },
+   {
+    "id": "57261dab38643c19005ad03b",
+    "answer": "A fundamentalist interpretation of Islam is called Wahhabism or Salafism,",
+    "right": true,
+    "f1": 0.2,
+    "seconds to take in": 0.08110933424904943
+   },
+   {
+    "id": "57261dab38643c19005ad039",
+    "answer": "Middle East",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08110933424904943
+   },
+   {
+    "id": "5729de24af94a219006aa68d",
+    "answer": "opportunity-based entrepreneurship is expected to have a positive impact on economic growth",
+    "right": true,
+    "f1": 0.16666666666666666,
+    "seconds to take in": 0.08987458283081651
+   },
+   {
+    "id": "5727ee372ca10214002d99ec",
+    "answer": "Entrepreneurship",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.08987458283081651
+   },
+   {
+    "id": "5727ee372ca10214002d99ef",
+    "answer": "Achievement and self-determination are considered psychological motivators",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08987458283081651
+   },
+   {
+    "id": "5727ee372ca10214002d99f0",
+    "answer": "The type of entrepreneurship that leads to advancements in technology is driven by opportunity, which",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.08987458283081651
+   },
+   {
+    "id": "5727ee372ca10214002d99ee",
+    "answer": "Food and shelter are considered basic needs or survival motivators",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08987458283081651
+   },
+   {
+    "id": "5733d4c8d058e614000b6354",
+    "answer": "The information provided does not specify the duration of the Seven Years' War. However",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.08279066625982523
+   },
+   {
+    "id": "5733d4c8d058e614000b6356",
+    "answer": "The message does not provide information about the first battle in 1754",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.08279066625982523
+   },
+   {
+    "id": "5733d4c8d058e614000b6355",
+    "answer": "The message does not provide information about the capture of Montreal. The message talks about",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08279066625982523
+   },
+   {
+    "id": "57263eaa38643c19005ad375",
+    "answer": "Ctenophores, also known as comb jellies, are not mentioned",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16178716579452157
+   },
+   {
+    "id": "5725c0f289a1e219009abdf3",
+    "answer": "The message provided does not mention ctenophores or any swimming mechanism for them",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.16178716579452157
+   },
+   {
+    "id": "5725c0f289a1e219009abdf6",
+    "answer": "The most distinctive feature of ctenophora, also known as comb jell",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.16178716579452157
+   },
+   {
+    "id": "57263eaa38643c19005ad371",
+    "answer": "Ctenophora are commonly known as comb jellies or sea jell",
+    "right": true,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.16178716579452157
+   },
+   {
+    "id": "57293ca73f37b3190047815b",
+    "answer": "1989",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09270570892840624
+   },
+   {
+    "id": "57293ca73f37b3190047815d",
+    "answer": "The IPCC's Secretary is funded through the IPCC's funding, which comes from the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09270570892840624
+   },
+   {
+    "id": "57293ca73f37b3190047815e",
+    "answer": "The IPCC's Deputy Secretary is not directly funded by a specific organization mentioned in the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09270570892840624
+   },
+   {
+    "id": "57302faa04bcaa1900d77315",
+    "answer": "Abu Hamza al-Masri was not mentioned in the given text. However",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10125512490049005
+   },
+   {
+    "id": "57302faa04bcaa1900d77313",
+    "answer": "The message provided does not mention a Channel 4 documentary called \"Undercover Mosque",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10125512490049005
+   },
+   {
+    "id": "57302faa04bcaa1900d77311",
+    "answer": "over 900000",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10125512490049005
+   },
+   {
+    "id": "57302faa04bcaa1900d77312",
+    "answer": "Some of the Muslims in London have a strong Islamist or Islamist-leaning outlook, often",
+    "right": true,
+    "f1": 0.4,
+    "seconds to take in": 0.10125512490049005
+   },
+   {
+    "id": "57302faa04bcaa1900d77314",
+    "answer": "The perceived British policy of being hands off of its Muslim population has not resulted in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10125512490049005
+   },
+   {
+    "id": "573766251c45671900574471",
+    "answer": "an intuitive understanding",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.06013954197987914
+   },
+   {
+    "id": "573766251c45671900574473",
+    "answer": "precise operational definitions that are consistent with a standard measurement",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.06013954197987914
+   },
+   {
+    "id": "573766251c45671900574472",
+    "answer": "precise operational definitions",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.06013954197987914
+   },
+   {
+    "id": "573766251c45671900574474",
+    "answer": "Through experimentation and observation, we can determine the measurements of forces by conducting precise tests",
+    "right": true,
+    "f1": 0.25,
+    "seconds to take in": 0.06013954197987914
+   },
+   {
+    "id": "56e1ddfce3433e14004231d8",
+    "answer": "The message does not mention any prize for finding a solution to P=NP.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08321999991312623
+   },
+   {
+    "id": "56e1ddfce3433e14004231d5",
+    "answer": "If P were ultimately proven to be equal to NP, it would imply that every",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.08321999991312623
+   },
+   {
+    "id": "56e1ddfce3433e14004231d6",
+    "answer": "If P were equal to NP, it would have a significant impact on many problems",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08321999991312623
+   },
+   {
+    "id": "57281ab63acd2414000df495",
+    "answer": "The term \"white flight\" referred to middle class citizens leaving the suburbs",
+    "right": true,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.11190495826303959
+   },
+   {
+    "id": "57281ab63acd2414000df494",
+    "answer": "55.4",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11190495826303959
+   },
+   {
+    "id": "57281ab63acd2414000df493",
+    "answer": "The construction of highways led residents to quieter suburban housing",
+    "right": true,
+    "f1": 0.5,
+    "seconds to take in": 0.11190495826303959
+   },
+   {
+    "id": "57281ab63acd2414000df497",
+    "answer": "World War II",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11190495826303959
+   },
+   {
+    "id": "57281ab63acd2414000df496",
+    "answer": "Mayor W. Haydon Burns",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11190495826303959
+   },
+   {
+    "id": "5705edcd52bb8914006896ca",
+    "answer": "37.0\u00b0 north",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11100637493655086
+   },
+   {
+    "id": "5705edcd52bb8914006896cc",
+    "answer": "The term \"southern\" California usually does not refer to a specific number",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11100637493655086
+   },
+   {
+    "id": "5705edcd52bb8914006896cb",
+    "answer": "11",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11100637493655086
+   },
+   {
+    "id": "5705edcd52bb8914006896ce",
+    "answer": "Point Conception is not mentioned in the given text, but based on the information",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11100637493655086
+   },
+   {
+    "id": "5705edcd52bb8914006896cd",
+    "answer": "The other definition of southern California uses the Tehachapi Mountains as a landmark instead",
+    "right": true,
+    "f1": 0.3076923076923077,
+    "seconds to take in": 0.11100637493655086
+   },
+   {
+    "id": "5726378238643c19005ad314",
+    "answer": "Davies called the system \"packet switching",
+    "right": true,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.09090970829129219
+   },
+   {
+    "id": "5726378238643c19005ad313",
+    "answer": "Donald Davies developed the same technology as Baran",
+    "right": true,
+    "f1": 0.4444444444444444,
+    "seconds to take in": 0.09090970829129219
+   },
+   {
+    "id": "572629c6271a42140099d6a4",
+    "answer": "Davies called his system \"packet switching",
+    "right": true,
+    "f1": 0.5,
+    "seconds to take in": 0.09090970829129219
+   },
+   {
+    "id": "572629c6271a42140099d6a6",
+    "answer": "The system was suggested for use in developing a nationwide network, specifically the packet switching",
+    "right": false,
+    "f1": 0.26666666666666666,
+    "seconds to take in": 0.09090970829129219
+   },
+   {
+    "id": "57287b4a4b864d1900164a29",
+    "answer": "The passage does not explicitly mention what Polo called the Yuan capital. However, based",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11493645887821913
+   },
+   {
+    "id": "57287b4a4b864d1900164a2c",
+    "answer": "Some suspected that Polo learned about China from Persian traders instead of by actually visiting it",
+    "right": false,
+    "f1": 0.19047619047619047,
+    "seconds to take in": 0.11493645887821913
+   },
+   {
+    "id": "57287b4a4b864d1900164a2a",
+    "answer": "The book did not have an English title as it was not written by Marco Polo",
+    "right": false,
+    "f1": 0.2222222222222222,
+    "seconds to take in": 0.11493645887821913
+   },
+   {
+    "id": "57287b4a4b864d1900164a28",
+    "answer": "Marco Polo",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11493645887821913
+   },
+   {
+    "id": "57287b4a4b864d1900164a2b",
+    "answer": "Il Milione",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11493645887821913
+   },
+   {
+    "id": "5728151b4b864d190016442a",
+    "answer": "Brownlee does not specifically justify civil disobedience toward a particular branch of the government",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.06080575007945299
+   },
+   {
+    "id": "5728151b4b864d190016442b",
+    "answer": "Browlee does not apply that civil disobedience is okay regarding. The message provided",
+    "right": false,
+    "f1": 0.08333333333333333,
+    "seconds to take in": 0.06080575007945299
+   },
+   {
+    "id": "5728dc2d3acd2414000e0083",
+    "answer": "banks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.06080575007945299
+   },
+   {
+    "id": "5728dc2d3acd2414000e0080",
+    "answer": "The message does not explicitly mention public companies. However, it does discuss civil disobed",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.06080575007945299
+   },
+   {
+    "id": "5728dc2d3acd2414000e007f",
+    "answer": "Some theories claim that civil disobedience is only justified against governmental entities",
+    "right": true,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.06080575007945299
+   },
+   {
+    "id": "570d47b8b3d812140066d62f",
+    "answer": "732",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09143270784989
+   },
+   {
+    "id": "570d47b8b3d812140066d631",
+    "answer": "The message does not specify the exact number of narrow gauge rail lines that were previously",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09143270784989
+   },
+   {
+    "id": "570d47b8b3d812140066d630",
+    "answer": "The message does not provide specific information about where the narrow gauge rail lines were built",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09143270784989
+   },
+   {
+    "id": "570d47b8b3d812140066d62d",
+    "answer": "The gauge of the Victorian rail lines varies, but some of them use the",
+    "right": false,
+    "f1": 0.10526315789473684,
+    "seconds to take in": 0.09143270784989
+   },
+   {
+    "id": "570d47b8b3d812140066d62e",
+    "answer": "1,400 mm (4 ft 7 21\u2044",
+    "right": false,
+    "f1": 0.4,
+    "seconds to take in": 0.09143270784989
+   },
+   {
+    "id": "5726a09f708984140094cc39",
+    "answer": "Since the 1950s",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0892404168844223
+   },
+   {
+    "id": "5726a09f708984140094cc3b",
+    "answer": "When there is a choice between several measures, the least onerous or the",
+    "right": true,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.0892404168844223
+   },
+   {
+    "id": "5726a09f708984140094cc3a",
+    "answer": "The principle of proportionality is recognized in the European Union's treaties, but it",
+    "right": false,
+    "f1": 0.14814814814814814,
+    "seconds to take in": 0.0892404168844223
+   },
+   {
+    "id": "5729f69caf94a219006aa6f9",
+    "answer": "B cell",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11092987516894937
+   },
+   {
+    "id": "5729f69caf94a219006aa6fb",
+    "answer": "The matching helper T cell releases cytokines when it binds with the MHC:",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11092987516894937
+   },
+   {
+    "id": "5729f69caf94a219006aa6fa",
+    "answer": "The message provided does not describe the process of processing an antigen/antibody",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11092987516894937
+   },
+   {
+    "id": "57274971708984140094dbbb",
+    "answer": "Catholic Church",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.11317370785400271
+   },
+   {
+    "id": "57274971708984140094dbbc",
+    "answer": "Catholic",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11317370785400271
+   },
+   {
+    "id": "57274971708984140094dbbd",
+    "answer": "The message provided does not contain any information about the location of St Aloysius",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11317370785400271
+   },
+   {
+    "id": "57274971708984140094dbbe",
+    "answer": "The message provided does not contain any information about Loreto Normanhurst or its",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11317370785400271
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe5",
+    "answer": "boudins",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10141016636043787
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe7",
+    "answer": "Rocks that are at a depth where they are ductilely stretched are also often",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10141016636043787
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe4",
+    "answer": "This statement is not accurate. The process described in the message does not cause the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10141016636043787
+   },
+   {
+    "id": "57108c95b654c5140001f97a",
+    "answer": "The information provided does not mention any Huguenots settling in upstate New",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.09470975026488304
+   },
+   {
+    "id": "57108c95b654c5140001f97d",
+    "answer": "The message provided does not mention a neighborhood called Huguenot in any borough",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09470975026488304
+   },
+   {
+    "id": "57108c95b654c5140001f979",
+    "answer": "The message does not mention any city north of New York that was settled by H",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.09470975026488304
+   },
+   {
+    "id": "572847ff3acd2414000df86c",
+    "answer": "2",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1072208327241242
+   },
+   {
+    "id": "572847ff3acd2414000df86d",
+    "answer": "The message does not mention a \"Kelven Report.\" Instead, it refers to",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1072208327241242
+   },
+   {
+    "id": "572847ff3acd2414000df86b",
+    "answer": "1967",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1072208327241242
+   },
+   {
+    "id": "572847ff3acd2414000df869",
+    "answer": "1962",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1072208327241242
+   },
+   {
+    "id": "572847ff3acd2414000df86a",
+    "answer": "The students decided to occupy President George's office in protest due to the university's",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.1072208327241242
+   },
+   {
+    "id": "572f57c704bcaa1900d7686e",
+    "answer": "The delta in the Rhine is not delimited in the west by the information provided",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0944564170204103
+   },
+   {
+    "id": "572fe4a304bcaa1900d76e56",
+    "answer": "The answer is not explicitly provided in the given text. However, based on the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0944564170204103
+   },
+   {
+    "id": "572fe4a304bcaa1900d76e58",
+    "answer": "The message does not mention the Rhine branching off to form anything in Austria.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0944564170204103
+   },
+   {
+    "id": "572f57c704bcaa1900d7686d",
+    "answer": "The message does not mention the Rhine forming an inland delta into a lake.",
+    "right": false,
+    "f1": 0.16666666666666666,
+    "seconds to take in": 0.0944564170204103
+   },
+   {
+    "id": "572f57c704bcaa1900d76871",
+    "answer": "The message does not mention any animal that the Rhine's islands are named after",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0944564170204103
+   },
+   {
+    "id": "5726e3c4dd62a815002e9408",
+    "answer": "The relevant information to answer the question is not present in the given text. However",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.061473459005355835
+   },
+   {
+    "id": "5726e3c4dd62a815002e9406",
+    "answer": "The message does not provide a specific answer to who clinical pharmacists work with much",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.061473459005355835
+   },
+   {
+    "id": "5726e3c4dd62a815002e9405",
+    "answer": "The origin of clinical pharmacy is not explicitly mentioned in the given text. However,",
+    "right": false,
+    "f1": 0.19047619047619047,
+    "seconds to take in": 0.061473459005355835
+   },
+   {
+    "id": "573330444776f4190066075c",
+    "answer": "The Polish citizens did not understand the subtext of John Paul II's words,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08131891628727317
+   },
+   {
+    "id": "573330444776f41900660759",
+    "answer": "John Paul II's visits in 1979 and 198",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08131891628727317
+   },
+   {
+    "id": "573330444776f41900660758",
+    "answer": "The message does not explicitly state that John Paul II was a native of Poland.",
+    "right": true,
+    "f1": 0.375,
+    "seconds to take in": 0.08131891628727317
+   },
+   {
+    "id": "573330444776f4190066075a",
+    "answer": "The provided information does not specify the exact year John Paul II became pope or how",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.08131891628727317
+   },
+   {
+    "id": "573330444776f4190066075b",
+    "answer": "Victory Square",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08131891628727317
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c2",
+    "answer": "The given text does not specify that the Normans attacked Dyrrachium.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05883799958974123
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c4",
+    "answer": "The message you provided does not mention Dyrrachium. Instead, it talks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05883799958974123
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c3",
+    "answer": "The message does not mention a specific naval base. It talks about the city of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05883799958974123
+   },
+   {
+    "id": "572a09abaf94a219006aa75c",
+    "answer": "carbon",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.09328624978661537
+   },
+   {
+    "id": "572a09abaf94a219006aa75b",
+    "answer": "The stages of tree growth within the Amazon forest are important to mapping aspects of the",
+    "right": true,
+    "f1": 0.26666666666666666,
+    "seconds to take in": 0.09328624978661537
+   },
+   {
+    "id": "572a09abaf94a219006aa75f",
+    "answer": "The type of radar used to classify trees into four categories is called \"Synthetic",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.09328624978661537
+   },
+   {
+    "id": "572a09abaf94a219006aa75e",
+    "answer": "2006",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09328624978661537
+   },
+   {
+    "id": "572a09abaf94a219006aa75d",
+    "answer": "In 2006, researcher Kuplich organized the trees of the",
+    "right": false,
+    "f1": 0.2222222222222222,
+    "seconds to take in": 0.09328624978661537
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c704",
+    "answer": "The given information does not mention the director of the American Geographical Society in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09743137517943978
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c705",
+    "answer": "1917",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09743137517943978
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c708",
+    "answer": "Isaiah Bowman did not have a nickname as mentioned in the given text. He was",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09743137517943978
+   },
+   {
+    "id": "5726577f708984140094c302",
+    "answer": "The given text does not provide any specific information about the number of people lost in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14671225007623434
+   },
+   {
+    "id": "5726577f708984140094c304",
+    "answer": "The message does not provide a specific number of people who have died of the plague",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.14671225007623434
+   },
+   {
+    "id": "5726577f708984140094c301",
+    "answer": "The plague, specifically the Black Death, was present in Islamic countries between 1",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.14671225007623434
+   },
+   {
+    "id": "572750e8dd62a815002e9af0",
+    "answer": "The project must adhere to zoning regulations",
+    "right": false,
+    "f1": 0.18181818181818182,
+    "seconds to take in": 0.10261995811015368
+   },
+   {
+    "id": "572750e8dd62a815002e9af1",
+    "answer": "the owner",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10261995811015368
+   },
+   {
+    "id": "572750e8dd62a815002e9af4",
+    "answer": "An attorney may seek changes or exemptions in the law that governs the land where",
+    "right": true,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.10261995811015368
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15a",
+    "answer": "The high levels of oxygen on Earth are produced primarily through the process of photosynthesis",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.08289804123342037
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15e",
+    "answer": "Photosynthesis releases oxygen into the Earth's atmosphere",
+    "right": true,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.08289804123342037
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15b",
+    "answer": "The oxygen cycle is a biogeochemical cycle",
+    "right": true,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.08289804123342037
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15c",
+    "answer": "3",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08289804123342037
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15d",
+    "answer": "The process primarily responsible for the planet's oxygen content is photosynthesis, which is",
+    "right": true,
+    "f1": 0.16666666666666666,
+    "seconds to take in": 0.08289804123342037
+   },
+   {
+    "id": "5725d34aec44d21400f3d63a",
+    "answer": "The given information does not mention the name of the first successful credit card. However",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07774300035089254
+   },
+   {
+    "id": "5725d34aec44d21400f3d63c",
+    "answer": "1976",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.07774300035089254
+   },
+   {
+    "id": "5725d34aec44d21400f3d63d",
+    "answer": "Visa",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.07774300035089254
+   },
+   {
+    "id": "5725d34aec44d21400f3d63b",
+    "answer": "The message does not specify what the BankAmericard allowed customers to do that they",
+    "right": false,
+    "f1": 0.20689655172413793,
+    "seconds to take in": 0.07774300035089254
+   },
+   {
+    "id": "5725d34aec44d21400f3d639",
+    "answer": "Bank of America did not introduce a new product called BankAmericard in 1",
+    "right": true,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.07774300035089254
+   },
+   {
+    "id": "57096c95200fba1400367fbd",
+    "answer": "To view encrypted content, a receiver needs to be equipped with a decoder or a",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10722841694951057
+   },
+   {
+    "id": "57096c95200fba1400367fbc",
+    "answer": "Some encrypted broadcasts require a subscription to view",
+    "right": false,
+    "f1": 0.2222222222222222,
+    "seconds to take in": 0.10722841694951057
+   },
+   {
+    "id": "57096c95200fba1400367fbb",
+    "answer": "The question does not have a direct answer within the given message. However, free",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10722841694951057
+   },
+   {
+    "id": "57096c95200fba1400367fbe",
+    "answer": "9. 7/10. 7 GHz",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.10722841694951057
+   },
+   {
+    "id": "57096c95200fba1400367fbf",
+    "answer": "VideoGuard UK is not mentioned in the given text. However, based on the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10722841694951057
+   },
+   {
+    "id": "5727cc15ff5b5019007d9578",
+    "answer": "The message does not mention Harvard. The text describes the location of the Harvard-aff",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09292908292263746
+   },
+   {
+    "id": "5727cc15ff5b5019007d9576",
+    "answer": "The message does not mention Harvard Stadium. The information provided is about the location of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09292908292263746
+   },
+   {
+    "id": "5727cc15ff5b5019007d9577",
+    "answer": "The message does not mention any bridge that joins parts of the campus of the Charles",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.09292908292263746
+   },
+   {
+    "id": "572985011d04691400779502",
+    "answer": "chebyshev",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08270174963399768
+   },
+   {
+    "id": "572985011d04691400779505",
+    "answer": "Wilson's theorem",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08270174963399768
+   },
+   {
+    "id": "572985011d04691400779501",
+    "answer": "floor",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08270174963399768
+   },
+   {
+    "id": "572fb42904bcaa1900d76c19",
+    "answer": "The parliamentary clerks are responsible for operating the electronic voting equipment and chamber clocks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12817999999970198
+   },
+   {
+    "id": "572fb42904bcaa1900d76c17",
+    "answer": "secret",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12817999999970198
+   },
+   {
+    "id": "572fb42904bcaa1900d76c15",
+    "answer": "The Presiding Officer, also known as the Presiding Officer of the Scottish Parliament",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12817999999970198
+   },
+   {
+    "id": "572fb42904bcaa1900d76c16",
+    "answer": "The information provided does not specify the current Speaker of the Scottish Parliament. The description",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12817999999970198
+   },
+   {
+    "id": "572fb42904bcaa1900d76c18",
+    "answer": "The message provided does not specify the exact number of MSPs (Members of the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12817999999970198
+   },
+   {
+    "id": "57113ba6b654c5140001fc21",
+    "answer": "The given message does not mention anything about lead melting. Instead, it describes how",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07848950009793043
+   },
+   {
+    "id": "57113ba6b654c5140001fc23",
+    "answer": "The escape of steam is unlikely to accomplish significantly lowering the temperature of the boiler in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07848950009793043
+   },
+   {
+    "id": "57113ba6b654c5140001fc20",
+    "answer": "The given passage does not mention lead fusible plugs or what happens to them if",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.07848950009793043
+   },
+   {
+    "id": "57113ba6b654c5140001fc22",
+    "answer": "If the operators are warned by the escape of steam, they may then take action",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07848950009793043
+   },
+   {
+    "id": "57113ba6b654c5140001fc1f",
+    "answer": "Lead-free fusible plugs are sometimes present in the boiler's firebox crown",
+    "right": false,
+    "f1": 0.3076923076923077,
+    "seconds to take in": 0.07848950009793043
+   },
+   {
+    "id": "5725b76389a1e219009abd4c",
+    "answer": "There was no depreciation of the industrialized nations' dollars mentioned in the message.",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.1470824577845633
+   },
+   {
+    "id": "5725b76389a1e219009abd4d",
+    "answer": "Oil started getting priced in terms of gold in September 1971,",
+    "right": true,
+    "f1": 0.42857142857142855,
+    "seconds to take in": 0.1470824577845633
+   },
+   {
+    "id": "5725b76389a1e219009abd4a",
+    "answer": "1971",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.1470824577845633
+   },
+   {
+    "id": "572a1ba46aef05140015528e",
+    "answer": "Land and housing are held outside the formal legal ownership registration system in many developing countries",
+    "right": true,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.0837894999422133
+   },
+   {
+    "id": "572a1ba46aef051400155291",
+    "answer": "20",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0837894999422133
+   },
+   {
+    "id": "572a1ba46aef051400155290",
+    "answer": "The excessive bureaucratic red tape is one of the reasons for extra-legal or informal",
+    "right": true,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.0837894999422133
+   },
+   {
+    "id": "572a1ba46aef051400155292",
+    "answer": "It can sometimes take up to 14 years to get permission to build on",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0837894999422133
+   },
+   {
+    "id": "5733cf61d058e614000b62e9",
+    "answer": "1754 to 1763",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10515691572800279
+   },
+   {
+    "id": "5733cf61d058e614000b62ec",
+    "answer": "The message does not provide a specific number for the population of the British North American",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10515691572800279
+   },
+   {
+    "id": "5733cf61d058e614000b62eb",
+    "answer": "The message does not provide a specific number for the population of the French North American",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10515691572800279
+   },
+   {
+    "id": "5726431d271a42140099d7f9",
+    "answer": "The information provided does not mention any specific action taken to counteract the overpopulation",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11840349994599819
+   },
+   {
+    "id": "5725c69738643c19005accb9",
+    "answer": "The question appears to be incorrectly formulated, as there is no organism named \"B",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11840349994599819
+   },
+   {
+    "id": "5726431d271a42140099d7f8",
+    "answer": "The introduction of mnemiopsis into The Black Sea was not mentioned in the given",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11840349994599819
+   },
+   {
+    "id": "5726431d271a42140099d7f6",
+    "answer": "Phytoplankton are not mentioned in the given text, but in general,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11840349994599819
+   },
+   {
+    "id": "5726431d271a42140099d7f7",
+    "answer": "The message does not mention any ctenophore being introduced into the Black Sea",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11840349994599819
+   },
+   {
+    "id": "57293e221d046914007791d5",
+    "answer": "The WG I Summary for Policymakers report says that human activities are causing an",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11076412489637733
+   },
+   {
+    "id": "57293e221d046914007791d8",
+    "answer": "The scenario in which we do not change our greenhouse gas creation practices is often referred",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.11076412489637733
+   },
+   {
+    "id": "57293e221d046914007791d7",
+    "answer": "The greenhouse effect that is due to carbon dioxide (CO2) is not quant",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11076412489637733
+   },
+   {
+    "id": "573011de04bcaa1900d770f9",
+    "answer": "The ideas of the person whose name is mentioned at the beginning of the message,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0876948325894773
+   },
+   {
+    "id": "573011de04bcaa1900d770fc",
+    "answer": "The Brotherhood's movements pursued a more radical direction",
+    "right": false,
+    "f1": 0.2,
+    "seconds to take in": 0.0876948325894773
+   },
+   {
+    "id": "573011de04bcaa1900d770fd",
+    "answer": "1970s",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0876948325894773
+   },
+   {
+    "id": "573011de04bcaa1900d770fb",
+    "answer": "The question is not directly related to the provided message. The message talks about the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0876948325894773
+   },
+   {
+    "id": "573011de04bcaa1900d770fa",
+    "answer": "The message does not provide any information about Qutb's execution. It mentions",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0876948325894773
+   },
+   {
+    "id": "573784fa1c45671900574483",
+    "answer": "Isaac Newton identified gravity as a force",
+    "right": true,
+    "f1": 0.5,
+    "seconds to take in": 0.10908758407458663
+   },
+   {
+    "id": "573784fa1c45671900574487",
+    "answer": "An object's weight is proportional to its mass at the surface of the Earth.",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.10908758407458663
+   },
+   {
+    "id": "573784fa1c45671900574484",
+    "answer": "Galileo Galilei",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.10908758407458663
+   },
+   {
+    "id": "573784fa1c45671900574486",
+    "answer": "The standard acceleration due to gravity (g) on the surface of the Earth is",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10908758407458663
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a2",
+    "answer": "problem",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1038817916996777
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a5",
+    "answer": "solution",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1038817916996777
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a1",
+    "answer": "The name given to the input string of a computational problem is not explicitly mentioned in",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.1038817916996777
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a3",
+    "answer": "concrete",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1038817916996777
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a4",
+    "answer": "instance",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1038817916996777
+   },
+   {
+    "id": "57281940ff5b5019007d9d47",
+    "answer": "The emergence of Hollywood as a major film production center likely brought the downfall of Jacksonville",
+    "right": true,
+    "f1": 0.375,
+    "seconds to take in": 0.07863095821812749
+   },
+   {
+    "id": "57281940ff5b5019007d9d45",
+    "answer": "The message does not specify the type of movies produced in Jacksonville's 30",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07863095821812749
+   },
+   {
+    "id": "57281940ff5b5019007d9d44",
+    "answer": "In the 1910s, filmmakers and movie enthusiasts were drawn to",
+    "right": true,
+    "f1": 0.2,
+    "seconds to take in": 0.07863095821812749
+   },
+   {
+    "id": "570607f575f01819005e78b4",
+    "answer": "The message provided does not specify the largest city in California. However, based on",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08028020802885294
+   },
+   {
+    "id": "570607f575f01819005e78b8",
+    "answer": "Riverside",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08028020802885294
+   },
+   {
+    "id": "570607f575f01819005e78b6",
+    "answer": "2",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08028020802885294
+   },
+   {
+    "id": "570607f575f01819005e78b5",
+    "answer": "The message provided does not specify the population of the second largest city in California.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08028020802885294
+   },
+   {
+    "id": "570607f575f01819005e78b7",
+    "answer": "The message provided does not specify a particular number of cities in southern California that have",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08028020802885294
+   },
+   {
+    "id": "57263677ec44d21400f3dc49",
+    "answer": "The concept of distributed, packet-switched computer networks was developed by Baran while",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.10085500031709671
+   },
+   {
+    "id": "5726249538643c19005ad080",
+    "answer": "The concept of distributed adaptive message switching was developed for the Air Force",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.10085500031709671
+   },
+   {
+    "id": "57263677ec44d21400f3dc4c",
+    "answer": "The delivery message used was \"decentralized network with message blocks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10085500031709671
+   },
+   {
+    "id": "5728848cff5b5019007da299",
+    "answer": "Mote likely thought the Yuan class system represented a complex social structure where the term",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08202416682615876
+   },
+   {
+    "id": "5728848cff5b5019007da298",
+    "answer": "The message does not attribute the view that the Yuan's social class system shouldn't",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08202416682615876
+   },
+   {
+    "id": "5728848cff5b5019007da29a",
+    "answer": "There were many Chinese with unexpected social status, as the passage mentions that there were",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08202416682615876
+   },
+   {
+    "id": "5728fb6a1d04691400778ef8",
+    "answer": "Someone should not commit a crime when they are protesting because it can lead to legal",
+    "right": false,
+    "f1": 0.10526315789473684,
+    "seconds to take in": 0.11239875014871359
+   },
+   {
+    "id": "5728fb6a1d04691400778ef9",
+    "answer": "Someone might avoid committing crimes while protesting to maintain their integrity, stay within legal boundaries",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11239875014871359
+   },
+   {
+    "id": "5728fb6a1d04691400778ef7",
+    "answer": "one main reason that civil disobedience is not recognized is that it is often viewed",
+    "right": false,
+    "f1": 0.17391304347826086,
+    "seconds to take in": 0.11239875014871359
+   },
+   {
+    "id": "5728fb6a1d04691400778ef5",
+    "answer": "Civil disobedience should avoid undermining the law or causing harm to others while asserting one",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.11239875014871359
+   },
+   {
+    "id": "570d35b7b3d812140066d54f",
+    "answer": "The message provided does not contain any information about the height of Mount Bogong in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15359595883637667
+   },
+   {
+    "id": "570d35b7b3d812140066d551",
+    "answer": "The message provided does not mention any specific state bird for Victoria. The text describes",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15359595883637667
+   },
+   {
+    "id": "570d35b7b3d812140066d54d",
+    "answer": "The message does not provide specific information about the height of Victoria's alpine regions",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15359595883637667
+   },
+   {
+    "id": "570d35b7b3d812140066d550",
+    "answer": "Victoria contains numbers of topographically diverse areas including wet, dry, mountainous,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15359595883637667
+   },
+   {
+    "id": "570d35b7b3d812140066d54e",
+    "answer": "The message provided does not mention any specific peak or mountain in Victoria, so there",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15359595883637667
+   },
+   {
+    "id": "5726a34bf1498d1400e8e5a0",
+    "answer": "European Union law",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11336724972352386
+   },
+   {
+    "id": "5726a34bf1498d1400e8e59e",
+    "answer": "The Lisbon Treaty was established in 2007",
+    "right": true,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.11336724972352386
+   },
+   {
+    "id": "5726a34bf1498d1400e8e5a1",
+    "answer": "European Court of Justice",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11336724972352386
+   },
+   {
+    "id": "5729fc3d1d0469140077969d",
+    "answer": "T cells, specifically killer T cells, help to destroy abnormal cells in tumors.",
+    "right": true,
+    "f1": 0.375,
+    "seconds to take in": 0.07977120811119676
+   },
+   {
+    "id": "5729fc3d1d0469140077969f",
+    "answer": "Tumor antigens are complexed with MHC class I molecules in the same",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.07977120811119676
+   },
+   {
+    "id": "5729fc3d1d0469140077969e",
+    "answer": "MHC molecules",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.07977120811119676
+   },
+   {
+    "id": "5729fc3d1d046914007796a0",
+    "answer": "The immune system does not directly produce molecules for tumor destruction by the complement system as",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07977120811119676
+   },
+   {
+    "id": "57274f49f1498d1400e8f61e",
+    "answer": "The message does not provide information about the Diocesan School for Girls in Auckland",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1391891660168767
+   },
+   {
+    "id": "57274f49f1498d1400e8f61f",
+    "answer": "The message provided does not contain any information about Samuel Marsden Collegiate School.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1391891660168767
+   },
+   {
+    "id": "57274f49f1498d1400e8f621",
+    "answer": "The message does not provide information about the location of Rangi Ruru Girls'",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1391891660168767
+   },
+   {
+    "id": "57274f49f1498d1400e8f620",
+    "answer": "The message does not mention Saint Kentigern College, so there is no denomination",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1391891660168767
+   },
+   {
+    "id": "57274f49f1498d1400e8f622",
+    "answer": "The message does not provide information about St Dominic's College in Wanganui or",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.1391891660168767
+   },
+   {
+    "id": "57266c015951b619008f7238",
+    "answer": "In the past, geologists used fossil correlation and stratigraphic correlation to date",
+    "right": true,
+    "f1": 0.3076923076923077,
+    "seconds to take in": 0.07992533314973116
+   },
+   {
+    "id": "57266c015951b619008f723b",
+    "answer": "rocks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07992533314973116
+   },
+   {
+    "id": "57266c015951b619008f7239",
+    "answer": "It is now possible to convert old relative ages into absolute ages using isotopic dating",
+    "right": true,
+    "f1": 0.23529411764705882,
+    "seconds to take in": 0.07992533314973116
+   },
+   {
+    "id": "57266c015951b619008f723a",
+    "answer": "Previous to isotopic dating, sections of rocks had to be dated using fossils and",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.07992533314973116
+   },
+   {
+    "id": "571114cfb654c5140001fb0c",
+    "answer": "The message does not provide specific information about the king's actions regarding Huguen",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08234870806336403
+   },
+   {
+    "id": "571114cfb654c5140001fb0d",
+    "answer": "The practice of occupying and looting Huguenot homes was not explicitly mentioned",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08234870806336403
+   },
+   {
+    "id": "571114cfb654c5140001fb09",
+    "answer": "The message does not specify who became king in 1643. It",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08234870806336403
+   },
+   {
+    "id": "572871bc4b864d1900164a05",
+    "answer": "The message provided does not mention any chess grandmaster who is also a university al",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07521979184821248
+   },
+   {
+    "id": "572871bc4b864d1900164a06",
+    "answer": "The message does not provide a specific conservative international relations scholar who is also a university",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07521979184821248
+   },
+   {
+    "id": "572871bc4b864d1900164a04",
+    "answer": "The message does not mention any specific anthropologists who are also university alumni members.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07521979184821248
+   },
+   {
+    "id": "572ff890a23a5019007fcbcd",
+    "answer": "The term for closing off rivers that are no longer connected is not explicitly mentioned in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10089029232040048
+   },
+   {
+    "id": "572ff890a23a5019007fcbce",
+    "answer": "The message does not specify what closed rivers serve as after they close. However,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10089029232040048
+   },
+   {
+    "id": "572ff890a23a5019007fcbcf",
+    "answer": "The construction of the Delta Works changed the Rhine's delta. The Delta Works",
+    "right": true,
+    "f1": 0.6153846153846154,
+    "seconds to take in": 0.10089029232040048
+   },
+   {
+    "id": "572ff890a23a5019007fcbd0",
+    "answer": "The construction that changed the Rhine's Delta refers to the Delta Works, a",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10089029232040048
+   },
+   {
+    "id": "5726f635dd62a815002e9657",
+    "answer": "Austria",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0768879996612668
+   },
+   {
+    "id": "5726f635dd62a815002e9659",
+    "answer": "4 kilometers",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0768879996612668
+   },
+   {
+    "id": "5726f635dd62a815002e9658",
+    "answer": "The minimum distance between a patient's home and the nearest pharmacy that allows a physician",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0768879996612668
+   },
+   {
+    "id": "57339902d058e614000b5e70",
+    "answer": "The University Library was not \"founded\" in a specific year as it evolved",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10802229214459658
+   },
+   {
+    "id": "57339902d058e614000b5e74",
+    "answer": "10,000 m\u00b2",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.10802229214459658
+   },
+   {
+    "id": "57339902d058e614000b5e71",
+    "answer": "over 2 million",
+    "right": false,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.10802229214459658
+   },
+   {
+    "id": "57339902d058e614000b5e73",
+    "answer": "The message does not provide specific information about the designer of the garden for the University",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10802229214459658
+   },
+   {
+    "id": "57339902d058e614000b5e72",
+    "answer": "The given text does not mention a person named Zbigniew Badowski or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10802229214459658
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e0",
+    "answer": "The message does not mention Margaret or her brother, so it is not possible to",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08003095770254731
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e3",
+    "answer": "Edgar's son, Duncan",
+    "right": true,
+    "f1": 0.5,
+    "seconds to take in": 0.08003095770254731
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e1",
+    "answer": "The message does not mention Margaret or her husband, so it is not possible to",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08003095770254731
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e2",
+    "answer": "1072",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08003095770254731
+   },
+   {
+    "id": "572847dd4b864d19001648bc",
+    "answer": "poor soil",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15165875013917685
+   },
+   {
+    "id": "5725c95f38643c19005accf7",
+    "answer": "5 million",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15165875013917685
+   },
+   {
+    "id": "5729eb34af94a219006aa6cc",
+    "answer": "The message does not provide a specific number of people believed to have lived in the",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.15165875013917685
+   },
+   {
+    "id": "5729eb34af94a219006aa6cb",
+    "answer": "0.2 inhabitants per square kilometre",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15165875013917685
+   },
+   {
+    "id": "5725c95f38643c19005accf6",
+    "answer": "Recent anthropological findings suggested that the region was densely populated",
+    "right": true,
+    "f1": 0.36363636363636365,
+    "seconds to take in": 0.15165875013917685
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60d",
+    "answer": "Africa",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08127416716888547
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60a",
+    "answer": "The concept of environmental determinism served as a justification for imposing imperialistic policies on",
+    "right": true,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.08127416716888547
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60e",
+    "answer": "The two forms of environmental determinism mentioned in the text are \"orientalism",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.08127416716888547
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60c",
+    "answer": "less civilized",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08127416716888547
+   },
+   {
+    "id": "57264d58f1498d1400e8db7b",
+    "answer": "The message does not provide a specific temperature for plague fevers. However, it",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15504350000992417
+   },
+   {
+    "id": "57264d58f1498d1400e8db7d",
+    "answer": "The mortality rate of pneumonic plague can be as high as 50-",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15504350000992417
+   },
+   {
+    "id": "57264d58f1498d1400e8db7a",
+    "answer": "30-80",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15504350000992417
+   },
+   {
+    "id": "57264d58f1498d1400e8db7e",
+    "answer": "The skin-related symptom that appears from pneumonic plague is the development of hemorrhagic",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15504350000992417
+   },
+   {
+    "id": "57264d58f1498d1400e8db7c",
+    "answer": "80 percent",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15504350000992417
+   },
+   {
+    "id": "572755b7708984140094dc50",
+    "answer": "The information provided does not specify the number of employees that an average contractor hires.",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.11573287518694997
+   },
+   {
+    "id": "572755b7708984140094dc4f",
+    "answer": "The message does not provide a specific number of firms existing in 200",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.11573287518694997
+   },
+   {
+    "id": "572755b7708984140094dc4d",
+    "answer": "$960 billion",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.11573287518694997
+   },
+   {
+    "id": "572755b7708984140094dc51",
+    "answer": "The message does not provide the exact number of women employed in construction in 2",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.11573287518694997
+   },
+   {
+    "id": "572755b7708984140094dc4e",
+    "answer": "$964 billion",
+    "right": false,
+    "f1": 0.5,
+    "seconds to take in": 0.11573287518694997
+   },
+   {
+    "id": "571c3c47dd7acb1400e4c09d",
+    "answer": "Many major classes of organic molecules in living things, such as proteins, carbohydrates,",
+    "right": true,
+    "f1": 0.26666666666666666,
+    "seconds to take in": 0.1364786671474576
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94b",
+    "answer": "Sunlight",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1364786671474576
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94a",
+    "answer": "Oxygen is not released in cellular respiration; rather, it is consumed during the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1364786671474576
+   },
+   {
+    "id": "571c3c47dd7acb1400e4c09f",
+    "answer": "Photosynthesis does not directly get oxygen from the Eiffel Tower or any specific",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1364786671474576
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94c",
+    "answer": "The ozone layer helps the biosphere from UV (ultraviolet) radiation.",
+    "right": true,
+    "f1": 0.4,
+    "seconds to take in": 0.1364786671474576
+   },
+   {
+    "id": "5725fabc89a1e219009ac128",
+    "answer": "The message provided does not contain the population data for the year 200",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14851370826363564
+   },
+   {
+    "id": "5725fabc89a1e219009ac12b",
+    "answer": "The message provided does not give a specific number or percentage of the Asian population that",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14851370826363564
+   },
+   {
+    "id": "5725fabc89a1e219009ac129",
+    "answer": "The message provided does not give a specific number of housing units for the year",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14851370826363564
+   },
+   {
+    "id": "5725fabc89a1e219009ac12a",
+    "answer": "8",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14851370826363564
+   },
+   {
+    "id": "5725fabc89a1e219009ac12c",
+    "answer": "The message provided does not contain the population density for the year 200",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14851370826363564
+   },
+   {
+    "id": "57097d63ed30961900e841ff",
+    "answer": "Both BSkyB and Virgin Media agreed to terminate high court proceedings",
+    "right": true,
+    "f1": 0.16666666666666666,
+    "seconds to take in": 0.0733555001206696
+   },
+   {
+    "id": "57097d63ed30961900e841fd",
+    "answer": "No, the new deal does not explicitly include Video on Demand and High Definition.",
+    "right": true,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.0733555001206696
+   },
+   {
+    "id": "57097d63ed30961900e841fc",
+    "answer": "\u00a330m",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0733555001206696
+   },
+   {
+    "id": "57097d63ed30961900e84200",
+    "answer": "The high court proceedings were not explicitly mentioned in the given text. However, based",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0733555001206696
+   },
+   {
+    "id": "57097d63ed30961900e841fe",
+    "answer": "The message does not mention any high court proceedings with BSkyB being terminated by",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0733555001206696
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebb",
+    "answer": "The message does not mention the Harvard-Yale Regatta or specify the body of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08986258413642645
+   },
+   {
+    "id": "5727dd2e4b864d1900163eba",
+    "answer": "The message provided does not contain any information about the Harvard-Yale Regatta or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08986258413642645
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebc",
+    "answer": "The passage provided does not mention the Harvard Crimson hockey team or its primary rival.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08986258413642645
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebd",
+    "answer": "The message does not provide a specific year for Harvard winning an Intercollegiate",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08986258413642645
+   },
+   {
+    "id": "57297547af94a219006aa45c",
+    "answer": "The given passage does not mention any specific individual who included 1 as the first",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12929291697219014
+   },
+   {
+    "id": "57297547af94a219006aa45e",
+    "answer": "The message does not mention a list of prime numbers created by Derrick Norman Lehmer",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12929291697219014
+   },
+   {
+    "id": "57297547af94a219006aa45b",
+    "answer": "1",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12929291697219014
+   },
+   {
+    "id": "57297547af94a219006aa45d",
+    "answer": "Leonhard Euler",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.12929291697219014
+   },
+   {
+    "id": "572fadcbb2c2fd140056832d",
+    "answer": "32.1",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09589783288538456
+   },
+   {
+    "id": "572fadcbb2c2fd1400568329",
+    "answer": "Edinburgh",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09589783288538456
+   },
+   {
+    "id": "572fadcbb2c2fd140056832a",
+    "answer": "40",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09589783288538456
+   },
+   {
+    "id": "572fadcbb2c2fd140056832b",
+    "answer": "In 1979, the attempt to establish a devolved Scottish Assembly",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09589783288538456
+   },
+   {
+    "id": "572fadcbb2c2fd140056832c",
+    "answer": "51.6",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09589783288538456
+   },
+   {
+    "id": "57114667a58dae1900cd6d80",
+    "answer": "The steam engine performance was not typically examined using a specific instrument as described. However",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.0780700002796948
+   },
+   {
+    "id": "57114667a58dae1900cd6d82",
+    "answer": "The most successful steam engine indicator was developed by Charles Richard and his company",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.0780700002796948
+   },
+   {
+    "id": "57114667a58dae1900cd6d84",
+    "answer": "London Exhibition",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0780700002796948
+   },
+   {
+    "id": "57114667a58dae1900cd6d81",
+    "answer": "1851",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0780700002796948
+   },
+   {
+    "id": "57114667a58dae1900cd6d83",
+    "answer": "The information provided does not specify who developed a successful steam engine indicator for Charles Porter",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.0780700002796948
+   },
+   {
+    "id": "57264efddd62a815002e8137",
+    "answer": "1974",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0922994171269238
+   },
+   {
+    "id": "57264efddd62a815002e8135",
+    "answer": "The Emergency Highway Energy Conservation Act of 1974",
+    "right": true,
+    "f1": 0.8333333333333334,
+    "seconds to take in": 0.0922994171269238
+   },
+   {
+    "id": "57264efddd62a815002e8134",
+    "answer": "5 mph or 8 km/h",
+    "right": false,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.0922994171269238
+   },
+   {
+    "id": "57264efddd62a815002e8138",
+    "answer": "The question is based on an incorrect premise. The passage mentions the creation of the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0922994171269238
+   },
+   {
+    "id": "57264efddd62a815002e8136",
+    "answer": "The Emergency Energy Conservation Act was not explicitly mentioned in the given text, but based",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0922994171269238
+   },
+   {
+    "id": "572a05eb3f37b31900478653",
+    "answer": "2013",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08969445805996656
+   },
+   {
+    "id": "572a05eb3f37b31900478656",
+    "answer": "One factor in eroding self-esteem is social and economic conditions that lead to poverty",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08969445805996656
+   },
+   {
+    "id": "572a05eb3f37b31900478657",
+    "answer": "Policies which reduce the inequality associated effects of unemployment support economic growth",
+    "right": true,
+    "f1": 0.16666666666666666,
+    "seconds to take in": 0.08969445805996656
+   },
+   {
+    "id": "572a05eb3f37b31900478655",
+    "answer": "Persistent unemployment can have a negative effect on long-term economic growth. It can lead",
+    "right": true,
+    "f1": 0.26666666666666666,
+    "seconds to take in": 0.08969445805996656
+   },
+   {
+    "id": "572a05eb3f37b31900478654",
+    "answer": "The most important problem in the United States and elsewhere, according to the given text",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08969445805996656
+   },
+   {
+    "id": "5733fb7bd058e614000b66ff",
+    "answer": "The message does not provide the name of the person appointed as second in command to",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1013497500680387
+   },
+   {
+    "id": "5733fb7bd058e614000b6701",
+    "answer": "The passage states that England did not formally declare war on France, but rather that",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1013497500680387
+   },
+   {
+    "id": "5733fb7bd058e614000b6700",
+    "answer": "The message does not specify who led the reinforcements in New France in 17",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1013497500680387
+   },
+   {
+    "id": "57265d86f1498d1400e8dd50",
+    "answer": "Beroida are known by the other name of Nudibranchia",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11339004104956985
+   },
+   {
+    "id": "57265d86f1498d1400e8dd54",
+    "answer": "The Beroida have no feeding appendages; they have a large, muscular",
+    "right": false,
+    "f1": 0.18181818181818182,
+    "seconds to take in": 0.11339004104956985
+   },
+   {
+    "id": "57265d86f1498d1400e8dd53",
+    "answer": "The Beroid, also known as Beroida or Beroida generatrix",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11339004104956985
+   },
+   {
+    "id": "57265d86f1498d1400e8dd51",
+    "answer": "The group that has no feeding appendages is the Beroida, which is",
+    "right": true,
+    "f1": 0.18181818181818182,
+    "seconds to take in": 0.11339004104956985
+   },
+   {
+    "id": "57293f353f37b3190047819d",
+    "answer": "John Houghton responded to Lindzen's criticisms",
+    "right": true,
+    "f1": 0.5,
+    "seconds to take in": 0.08098954195156693
+   },
+   {
+    "id": "57293f353f37b3190047819e",
+    "answer": "John Houghton was a lead author of the Intergovernmental Panel on",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.08098954195156693
+   },
+   {
+    "id": "57293f353f37b3190047819b",
+    "answer": "The message does not mention any specific IPCC author criticizing the TAR (Third Assessment Report",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08098954195156693
+   },
+   {
+    "id": "57293f353f37b3190047819f",
+    "answer": "John Houghton, a co-author of the IPCC reports, did not specify",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08098954195156693
+   },
+   {
+    "id": "57302a3aa23a5019007fced0",
+    "answer": "Pakistan",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.07962458301335573
+   },
+   {
+    "id": "57302a3aa23a5019007fcecf",
+    "answer": "The question is not directly answered by the given message. However, the message states",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07962458301335573
+   },
+   {
+    "id": "57302a3aa23a5019007fced2",
+    "answer": "The Taliban wanted to subject the entire country to their interpretation of Sharia law, which",
+    "right": true,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.07962458301335573
+   },
+   {
+    "id": "57302a3aa23a5019007fced3",
+    "answer": "The Taliban's ideology was influenced by various factors, including the Deobandi and",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07962458301335573
+   },
+   {
+    "id": "57302a3aa23a5019007fced1",
+    "answer": "The Taliban could be more accurately described as being neofundamentalist or extremist",
+    "right": true,
+    "f1": 0.26666666666666666,
+    "seconds to take in": 0.07962458301335573
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec3",
+    "answer": "forces were first measured historically in conditions of static equilibrium where several forces canceled each other",
+    "right": true,
+    "f1": 0.4,
+    "seconds to take in": 0.11677954206243157
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec6",
+    "answer": "When forces are acting on an extended body, you need to account for the effects",
+    "right": false,
+    "f1": 0.3157894736842105,
+    "seconds to take in": 0.11677954206243157
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec7",
+    "answer": "The geometric shape used in equations to determine net force is a vector. Vectors",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11677954206243157
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec4",
+    "answer": "forces are additive quantities with regard to vector addition. When forces act on an object",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11677954206243157
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec5",
+    "answer": "The resultant force when two forces act on a particle is called the \"resultant",
+    "right": false,
+    "f1": 0.375,
+    "seconds to take in": 0.11677954206243157
+   },
+   {
+    "id": "56e1b169cd28a01900c67a73",
+    "answer": "The measurement that is left unaffected by conversion between machine models is the fundamental principle of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.059069667011499405
+   },
+   {
+    "id": "56e1b169cd28a01900c67a74",
+    "answer": "time and memory",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.059069667011499405
+   },
+   {
+    "id": "56e1b169cd28a01900c67a72",
+    "answer": "An example of a machine model that deviates from a generally accepted multi-tape",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.059069667011499405
+   },
+   {
+    "id": "56e1b169cd28a01900c67a75",
+    "answer": "The commonality that alternate machine models, such as random access machines, share with",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.059069667011499405
+   },
+   {
+    "id": "57282358ff5b5019007d9de0",
+    "answer": "Jacksonville's summer storms are primarily driven by land heating, but another contributing factor is",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10004979185760021
+   },
+   {
+    "id": "57282358ff5b5019007d9de1",
+    "answer": "The information provided does not specify Jacksonville's hottest month. However, based on the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10004979185760021
+   },
+   {
+    "id": "57282358ff5b5019007d9dde",
+    "answer": "The message provided does not contain Jacksonville's hottest recorded temperature. The information given is",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10004979185760021
+   },
+   {
+    "id": "57282358ff5b5019007d9ddf",
+    "answer": "A common occurrence during summer days is the rapid heating of the land, which can",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10004979185760021
+   },
+   {
+    "id": "5705eb3375f01819005e7764",
+    "answer": "Hollywood",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.061041709035634995
+   },
+   {
+    "id": "5705eb3375f01819005e7765",
+    "answer": "Los Angeles",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.061041709035634995
+   },
+   {
+    "id": "5705eb3375f01819005e7767",
+    "answer": "The music industry is centered in Los Angeles",
+    "right": true,
+    "f1": 0.25,
+    "seconds to take in": 0.061041709035634995
+   },
+   {
+    "id": "5705eb3375f01819005e7768",
+    "answer": "Sony",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.061041709035634995
+   },
+   {
+    "id": "5705eb3375f01819005e7766",
+    "answer": "ABC is owned by Disney",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.061041709035634995
+   },
+   {
+    "id": "572863c72ca10214002da2d8",
+    "answer": "Kublai Khan was the grandson of Ogedei Khan",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15411020768806338
+   },
+   {
+    "id": "572863c72ca10214002da2d4",
+    "answer": "The message does not mention Genghis Khan or the tribes he united. Instead",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.15411020768806338
+   },
+   {
+    "id": "572863c72ca10214002da2d6",
+    "answer": "The given text does not specify Genghis Khan's third son. The text",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15411020768806338
+   },
+   {
+    "id": "572863c72ca10214002da2d7",
+    "answer": "The message provided does not mention Mongke Khan. The information given is about the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15411020768806338
+   },
+   {
+    "id": "572863c72ca10214002da2d5",
+    "answer": "Genghis Khan became Great Khan in 1206",
+    "right": true,
+    "f1": 0.25,
+    "seconds to take in": 0.15411020768806338
+   },
+   {
+    "id": "5728d4c03acd2414000dff9f",
+    "answer": "Egyptians",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10008041607216
+   },
+   {
+    "id": "57271c235951b619008f860c",
+    "answer": "The question does not match the message provided. The message talks about civil disobedience",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10008041607216
+   },
+   {
+    "id": "5728d4c03acd2414000dffa2",
+    "answer": "Civil disobedience protests against what the protesters perceive as unfair or unjust laws, policies",
+    "right": false,
+    "f1": 0.26666666666666666,
+    "seconds to take in": 0.10008041607216
+   },
+   {
+    "id": "57271c235951b619008f860e",
+    "answer": "Ukraine",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10008041607216
+   },
+   {
+    "id": "57271c235951b619008f860f",
+    "answer": "The message does not mention a \"Rose Revolution\" in 2003",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10008041607216
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce3",
+    "answer": "The message does not provide specific information about the weather type of Mallee and upper",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0964228748343885
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce6",
+    "answer": "The given information does not provide Victoria's highest monthly temperature. It mentions the highest",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0964228748343885
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce5",
+    "answer": "The given information does not provide specific details about the lowest temperatures or cold weather in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0964228748343885
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce7",
+    "answer": "7 February 2009",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0964228748343885
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce4",
+    "answer": "The average temperatures exceed 33\u00b0C (91.4\u00b0F) in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0964228748343885
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b1",
+    "answer": "30",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10759300040081143
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5af",
+    "answer": "The information provided does not specify the year the Treaty of Amsterdam was created. The",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10759300040081143
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5ae",
+    "answer": "The information provided does not mention a \"Social Chapter\" within a specific treaty.",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.10759300040081143
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b0",
+    "answer": "1989",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10759300040081143
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b2",
+    "answer": "40",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.10759300040081143
+   },
+   {
+    "id": "572900f73f37b31900477f6a",
+    "answer": "The symptoms of inflammation are caused by the body's immune response to infection or injury",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11548712477087975
+   },
+   {
+    "id": "572900f73f37b31900477f69",
+    "answer": "Infection is first responded to by the immune system through the production of inflammation,",
+    "right": true,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.11548712477087975
+   },
+   {
+    "id": "572900f73f37b31900477f6c",
+    "answer": "Prostaglandins and thromboxanes",
+    "right": true,
+    "f1": 0.5,
+    "seconds to take in": 0.11548712477087975
+   },
+   {
+    "id": "572900f73f37b31900477f6d",
+    "answer": "The message does not mention any specific cytokines responsible for communication between white blood cells",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11548712477087975
+   },
+   {
+    "id": "572900f73f37b31900477f6b",
+    "answer": "Injured or infected cells release signaling molecules called cytokines, which trigger inflammation",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.11548712477087975
+   },
+   {
+    "id": "5727500f708984140094dc01",
+    "answer": "natural science",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1064690831117332
+   },
+   {
+    "id": "5727500f708984140094dc00",
+    "answer": "The information provided does not specify the exact month and year when the revised Manual of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1064690831117332
+   },
+   {
+    "id": "5727500f708984140094dbfd",
+    "answer": "The message provided does not contain the specific percentage of Filipino primary school students who are",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1064690831117332
+   },
+   {
+    "id": "5727500f708984140094dbfe",
+    "answer": "The given passage does not provide the specific percentage of secondary school students who attend private",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1064690831117332
+   },
+   {
+    "id": "5727500f708984140094dbff",
+    "answer": "The message does not provide the specific percentage of Filipino tertiary education that takes place in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1064690831117332
+   },
+   {
+    "id": "572665ff708984140094c4c5",
+    "answer": "The key to determining whether a fault is a normal fault or a thrust fault lies",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.0767315411940217
+   },
+   {
+    "id": "572665ff708984140094c4c6",
+    "answer": "older",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0767315411940217
+   },
+   {
+    "id": "572665ff708984140094c4c3",
+    "answer": "The principle of cross-cutting relationships pertains to the formation of faults and the",
+    "right": true,
+    "f1": 0.5714285714285714,
+    "seconds to take in": 0.0767315411940217
+   },
+   {
+    "id": "572665ff708984140094c4c4",
+    "answer": "older",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0767315411940217
+   },
+   {
+    "id": "57111429b654c5140001fb03",
+    "answer": "The message does not provide a specific number of Parisian Protestants killed by September",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1557183749973774
+   },
+   {
+    "id": "57111428b654c5140001fb02",
+    "answer": "1573",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1557183749973774
+   },
+   {
+    "id": "57111428b654c5140001fb01",
+    "answer": "The given text does not specify the number of Huguenots killed in T",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1557183749973774
+   },
+   {
+    "id": "57111428b654c5140001fb00",
+    "answer": "Catholics killed thousands of Huguenots during the St. Bartholomew",
+    "right": true,
+    "f1": 0.2222222222222222,
+    "seconds to take in": 0.1557183749973774
+   },
+   {
+    "id": "57286d7d4b864d19001649e4",
+    "answer": "The information provided does not mention any comedian who is also a university graduate. The",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07973758410662413
+   },
+   {
+    "id": "57286d7d4b864d19001649e2",
+    "answer": "There is no mention of Alex Seropian or any video game series in the given",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07973758410662413
+   },
+   {
+    "id": "57286d7d4b864d19001649e1",
+    "answer": "The information provided does not mention a Bungie Inc. founder who is also",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07973758410662413
+   },
+   {
+    "id": "57286d7d4b864d19001649e3",
+    "answer": "The message provided does not mention any specific American actor who is also a university graduate",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07973758410662413
+   },
+   {
+    "id": "57286d7d4b864d19001649e0",
+    "answer": "The message does not specify a minimalist composer who is also a university graduate. It",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07973758410662413
+   }
+  ],
+  "other": [
+   {
+    "id": "571caac55efbb31900334dc9",
+    "answer": "The message does not mention any production of liquid oxygen by early French experimenters.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11870308360084891
+   },
+   {
+    "id": "571caac55efbb31900334dc8",
+    "answer": "Jean Antoine Cailletet",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11870308360084891
+   },
+   {
+    "id": "571caac55efbb31900334dca",
+    "answer": "This message does not contain any information about the liquefaction of oxygen. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11870308360084891
+   },
+   {
+    "id": "571caac55efbb31900334dc7",
+    "answer": "The process of liquefying air was achieved through a series of scientific advancements and",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.11870308360084891
+   },
+   {
+    "id": "571caac55efbb31900334dc6",
+    "answer": "19th century",
+    "right": true,
+    "f1": 0.8,
+    "seconds to take in": 0.11870308360084891
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7de",
+    "answer": "The information provided does not contain a specific year for the creation of the Interstate Highway",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1047870833426714
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7dd",
+    "answer": "To answer the question \"Which is the largest city not connected to an interstate highway",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1047870833426714
+   },
+   {
+    "id": "5725fe63ec44d21400f3d7df",
+    "answer": "The message provided does not contain any information about State Routes or their potential upgrade to",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.1047870833426714
+   },
+   {
+    "id": "57096b66200fba1400367fa9",
+    "answer": "The given message does not mention any platform that Sentanta Sports was planning on launching",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07613883400335908
+   },
+   {
+    "id": "57096b66200fba1400367fa8",
+    "answer": "The message does not provide any information about Setanta Sports or when they said they",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07613883400335908
+   },
+   {
+    "id": "57096b66200fba1400367fab",
+    "answer": "The given message does not provide any information about BSkyB's sport portfolio.",
+    "right": false,
+    "f1": 0.09523809523809523,
+    "seconds to take in": 0.07613883400335908
+   },
+   {
+    "id": "57096b66200fba1400367faa",
+    "answer": "The message does not mention NTL or any rebranding of services, so",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07613883400335908
+   },
+   {
+    "id": "57096b66200fba1400367fa7",
+    "answer": "The message does not provide any information about BSkyB or its intentions regarding free",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07613883400335908
+   },
+   {
+    "id": "5727c55bff5b5019007d94ce",
+    "answer": "The given message does not contain any information about a school or a person who led",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0756633342243731
+   },
+   {
+    "id": "5727c55bff5b5019007d94cf",
+    "answer": "The message does not provide any information about how a school was able to bring aboard",
+    "right": false,
+    "f1": 0.09090909090909091,
+    "seconds to take in": 0.0756633342243731
+   },
+   {
+    "id": "5727c55bff5b5019007d94d0",
+    "answer": "The message provided does not contain any information about Harvard releasing an important document about education",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0756633342243731
+   },
+   {
+    "id": "57297781af94a219006aa4a6",
+    "answer": "Primes cannot be divided evenly by any number other than one and itself, while",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09973933268338442
+   },
+   {
+    "id": "57297781af94a219006aa4a5",
+    "answer": "Prime numbers have the function of being divisible only by 1 and themselves, whereas",
+    "right": false,
+    "f1": 0.23529411764705882,
+    "seconds to take in": 0.09973933268338442
+   },
+   {
+    "id": "57297781af94a219006aa4a7",
+    "answer": "If 1 were considered a prime number, the Sieve of Eratost",
+    "right": true,
+    "f1": 0.3076923076923077,
+    "seconds to take in": 0.09973933268338442
+   },
+   {
+    "id": "57297781af94a219006aa4a3",
+    "answer": "Euclid's theorem on the infinitude of primes would be invalid if the number",
+    "right": false,
+    "f1": 0.375,
+    "seconds to take in": 0.09973933268338442
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f5",
+    "answer": "The question is not related to the message provided. The message discusses the concept of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07825541589409113
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f2",
+    "answer": "If a matter is not specifically reserved, it is devolved to the lower or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07825541589409113
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f1",
+    "answer": "The Scotland Act does not specify reserved matters; reserved matters are listed in the Scotland",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07825541589409113
+   },
+   {
+    "id": "572fcb6da23a5019007fc9f3",
+    "answer": "Police and fire services do not fall under the purview of the Scottish Parliament.",
+    "right": false,
+    "f1": 0.24,
+    "seconds to take in": 0.07825541589409113
+   },
+   {
+    "id": "5711607f2419e314009555ce",
+    "answer": "The message provided does not contain any information about machines that have superseded steam in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11225774977356195
+   },
+   {
+    "id": "5711607f2419e314009555d0",
+    "answer": "The question is not related to the given message. The message discusses the concept of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11225774977356195
+   },
+   {
+    "id": "5711607f2419e314009555cf",
+    "answer": "The message provided does not contain any information about plants creating electric power. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11225774977356195
+   },
+   {
+    "id": "5711607f2419e314009555cd",
+    "answer": "The message provided does not contain any information about the power-to-weight ratio of steam",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11225774977356195
+   },
+   {
+    "id": "5711607f2419e314009555d1",
+    "answer": "The message provided does not mention anything about fuel sources or the development of the Advanced",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.11225774977356195
+   },
+   {
+    "id": "57261dab38643c19005ad038",
+    "answer": "The message does not mention any group that benefited from the funds distributed by the al",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14996929233893752
+   },
+   {
+    "id": "57261dab38643c19005ad037",
+    "answer": "The given message does not contain any information about Saudi Arabia spending on spreading Wahhab",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14996929233893752
+   },
+   {
+    "id": "57261dab38643c19005ad03a",
+    "answer": "The given message does not contain any information about underdeveloped nations receiving aid from",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14996929233893752
+   },
+   {
+    "id": "57261dab38643c19005ad03b",
+    "answer": "The question is not related to the given message about the geographical and environmental features of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14996929233893752
+   },
+   {
+    "id": "57261dab38643c19005ad039",
+    "answer": "The given message does not contain any information about the purchase of arms or political tension",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14996929233893752
+   },
+   {
+    "id": "5729de24af94a219006aa68d",
+    "answer": "The given message does not provide any information about the impact of opportunity-based entrepreneurship on",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1117409160360694
+   },
+   {
+    "id": "5727ee372ca10214002d99ec",
+    "answer": "The question does not provide a specific answer. However, based on the information given",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1117409160360694
+   },
+   {
+    "id": "5727ee372ca10214002d99ef",
+    "answer": "psychological",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1117409160360694
+   },
+   {
+    "id": "5727ee372ca10214002d99f0",
+    "answer": "The information provided does not mention any specific type of entrepreneurship that leads to advancements in",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.1117409160360694
+   },
+   {
+    "id": "5727ee372ca10214002d99ee",
+    "answer": "unearned",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1117409160360694
+   },
+   {
+    "id": "5733d4c8d058e614000b6354",
+    "answer": "The provided message does not contain any information about the duration of the Seven Years'",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.07667870819568634
+   },
+   {
+    "id": "5733d4c8d058e614000b6356",
+    "answer": "The first battle in 1754 was the Battle of Jumon",
+    "right": false,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.07667870819568634
+   },
+   {
+    "id": "5733d4c8d058e614000b6355",
+    "answer": "The message provided does not contain any information about Montreal being captured or any related historical",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07667870819568634
+   },
+   {
+    "id": "57263eaa38643c19005ad375",
+    "answer": "The message provided does not contain any information about where ctenophores live.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1411574580706656
+   },
+   {
+    "id": "5725c0f289a1e219009abdf3",
+    "answer": "The given text does not provide any information about ctenophores or how they",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1411574580706656
+   },
+   {
+    "id": "5725c0f289a1e219009abdf6",
+    "answer": "The most distinctive feature of ctenophora is their comb-like rows of c",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.1411574580706656
+   },
+   {
+    "id": "57263eaa38643c19005ad371",
+    "answer": "Ctenophora are commonly known as sea gooseberries or comb jellies",
+    "right": true,
+    "f1": 0.3333333333333333,
+    "seconds to take in": 0.1411574580706656
+   },
+   {
+    "id": "57293ca73f37b3190047815b",
+    "answer": "The provided message does not contain any information about the IPCC Trust Fund or its founding",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07611749973148108
+   },
+   {
+    "id": "57293ca73f37b3190047815d",
+    "answer": "The IPCC is not funded by a single entity, but rather by the contributions of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07611749973148108
+   },
+   {
+    "id": "57293ca73f37b3190047815e",
+    "answer": "The IPCC is not funded by a single entity, but rather by contributions from governments",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07611749973148108
+   },
+   {
+    "id": "57302faa04bcaa1900d77315",
+    "answer": "Abu Hamaz al-Masri was not mentioned in the given text, so",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08159929187968373
+   },
+   {
+    "id": "57302faa04bcaa1900d77313",
+    "answer": "The information provided does not contain any details about the airing of the Channel 4",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08159929187968373
+   },
+   {
+    "id": "57302faa04bcaa1900d77311",
+    "answer": "The answer provided does not match the information given in the message. The message talks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08159929187968373
+   },
+   {
+    "id": "57302faa04bcaa1900d77312",
+    "answer": "The given message does not provide any information about the outlook of some of the Muslims",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.08159929187968373
+   },
+   {
+    "id": "57302faa04bcaa1900d77314",
+    "answer": "The message provided does not contain any information about a derogatory term for London related",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08159929187968373
+   },
+   {
+    "id": "573766251c45671900574471",
+    "answer": "The message provided does not contain any information about pushing and pulling perceptions or how they",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07216412527486682
+   },
+   {
+    "id": "573766251c45671900574473",
+    "answer": "This message does not provide any information about a conceptual definition of force. The message",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07216412527486682
+   },
+   {
+    "id": "573766251c45671900574472",
+    "answer": "This message does not contain any information about quantifying intuitive understanding of forces. The",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07216412527486682
+   },
+   {
+    "id": "573766251c45671900574474",
+    "answer": "The message provided does not contain any information about how laboratory measurements of forces are determined",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07216412527486682
+   },
+   {
+    "id": "56e1ddfce3433e14004231d8",
+    "answer": "The prize offered for finding a solution to P=NP is not specified in the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09757708292454481
+   },
+   {
+    "id": "56e1ddfce3433e14004231d5",
+    "answer": "If P were ultimately proven to be equal to NP, it would imply that every",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.09757708292454481
+   },
+   {
+    "id": "56e1ddfce3433e14004231d6",
+    "answer": "A particular problem in biology that would benefit from determining that P = NP is the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09757708292454481
+   },
+   {
+    "id": "57281ab63acd2414000df495",
+    "answer": "This message does not mention any term related to middle class citizens leaving the suburbs.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07452837470918894
+   },
+   {
+    "id": "57281ab63acd2414000df494",
+    "answer": "The given information does not provide the white population of Jacksonville as of 20",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07452837470918894
+   },
+   {
+    "id": "57281ab63acd2414000df493",
+    "answer": "The information provided does not specify what drove residents to quieter suburban housing. The text",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07452837470918894
+   },
+   {
+    "id": "57281ab63acd2414000df497",
+    "answer": "The message provided does not mention any major world event that led to Jacksonville suffering and",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.07452837470918894
+   },
+   {
+    "id": "57281ab63acd2414000df496",
+    "answer": "The information provided does not mention any specific person responsible for the new building projects in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07452837470918894
+   },
+   {
+    "id": "5705edcd52bb8914006896ca",
+    "answer": "The message provided does not contain any information about California's north-south midway point",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10817145928740501
+   },
+   {
+    "id": "5705edcd52bb8914006896cc",
+    "answer": "8",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10817145928740501
+   },
+   {
+    "id": "5705edcd52bb8914006896cb",
+    "answer": "The information provided does not contain any details about the location of the north-south",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10817145928740501
+   },
+   {
+    "id": "5705edcd52bb8914006896ce",
+    "answer": "Point Conception is an example of a landmark among the northern boundary of southern California",
+    "right": true,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.10817145928740501
+   },
+   {
+    "id": "5705edcd52bb8914006896cd",
+    "answer": "The University of Southern California",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10817145928740501
+   },
+   {
+    "id": "5726378238643c19005ad314",
+    "answer": "The question does not provide enough context to determine what Davies called the system. The",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07614520890638232
+   },
+   {
+    "id": "5726378238643c19005ad313",
+    "answer": "No answer provided in the message",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07614520890638232
+   },
+   {
+    "id": "572629c6271a42140099d6a4",
+    "answer": "The Norman Conquest",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07614520890638232
+   },
+   {
+    "id": "572629c6271a42140099d6a6",
+    "answer": "The message does not mention any suggestion for a system's use. It provides historical",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.07614520890638232
+   },
+   {
+    "id": "57287b4a4b864d1900164a29",
+    "answer": "The question is not related to the message provided. The message discusses the history and",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15106183383613825
+   },
+   {
+    "id": "57287b4a4b864d1900164a2c",
+    "answer": "The message does not provide any information about how some suspected that Polo learned about China",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15106183383613825
+   },
+   {
+    "id": "57287b4a4b864d1900164a2a",
+    "answer": "The answer is not provided in the given message. The message talks about the Amazon",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15106183383613825
+   },
+   {
+    "id": "57287b4a4b864d1900164a28",
+    "answer": "The message provided does not contain any information about the first known European to visit China",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15106183383613825
+   },
+   {
+    "id": "57287b4a4b864d1900164a2b",
+    "answer": "The Italian title of Polo's book was \"Il Milione",
+    "right": true,
+    "f1": 0.4,
+    "seconds to take in": 0.15106183383613825
+   },
+   {
+    "id": "5728151b4b864d190016442a",
+    "answer": "The answer is not provided in the given text. The text discusses the concept of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07759433379396796
+   },
+   {
+    "id": "5728151b4b864d190016442b",
+    "answer": "Browlee does not apply civil disobedience as okay regarding a specific topic or issue",
+    "right": false,
+    "f1": 0.07407407407407407,
+    "seconds to take in": 0.07759433379396796
+   },
+   {
+    "id": "5728dc2d3acd2414000e0083",
+    "answer": "The question provided does not align with the information given in the message. The message",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07759433379396796
+   },
+   {
+    "id": "5728dc2d3acd2414000e0080",
+    "answer": "The given message does not mention public companies or civil disobedience. Therefore, the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07759433379396796
+   },
+   {
+    "id": "5728dc2d3acd2414000e007f",
+    "answer": "Some theories claim that civil disobedience is a form of political action where individuals break",
+    "right": false,
+    "f1": 0.34782608695652173,
+    "seconds to take in": 0.07759433379396796
+   },
+   {
+    "id": "570d47b8b3d812140066d62f",
+    "answer": "The message provided does not contain any information about rail lines or tourist lines. Therefore",
+    "right": false,
+    "f1": 0.08695652173913043,
+    "seconds to take in": 0.15626058401539922
+   },
+   {
+    "id": "570d47b8b3d812140066d631",
+    "answer": "The message provided does not contain any information about the number of narrow gauge rail lines",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15626058401539922
+   },
+   {
+    "id": "570d47b8b3d812140066d630",
+    "answer": "The given message does not contain any information about the narrow gauge rail lines in Victoria",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15626058401539922
+   },
+   {
+    "id": "570d47b8b3d812140066d62d",
+    "answer": "The message provided does not contain any information about the gauge of the Victorian rail lines",
+    "right": false,
+    "f1": 0.09523809523809523,
+    "seconds to take in": 0.15626058401539922
+   },
+   {
+    "id": "570d47b8b3d812140066d62e",
+    "answer": "The message provided is about the Eiffel Tower and the symptoms and characteristics of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15626058401539922
+   },
+   {
+    "id": "5726a09f708984140094cc39",
+    "answer": "The principle of proportionality has been recognized as one of the general principles of EU",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11423420812934637
+   },
+   {
+    "id": "5726a09f708984140094cc3b",
+    "answer": "There is no specific measure mentioned in the given text that must be adopted when there",
+    "right": false,
+    "f1": 0.3,
+    "seconds to take in": 0.11423420812934637
+   },
+   {
+    "id": "5726a09f708984140094cc3a",
+    "answer": "The principle of proportionality is recognized in the Treaty on the Functioning of the",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.11423420812934637
+   },
+   {
+    "id": "5729f69caf94a219006aa6f9",
+    "answer": "The message does not contain any information about cells identifying pathogens or antibodies. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13221270916983485
+   },
+   {
+    "id": "5729f69caf94a219006aa6fb",
+    "answer": "The given message does not contain any information about helper T cells binding to MHC",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13221270916983485
+   },
+   {
+    "id": "5729f69caf94a219006aa6fa",
+    "answer": "The message provided does not contain any information about the process by which the antigen/",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13221270916983485
+   },
+   {
+    "id": "57274971708984140094dbbb",
+    "answer": "Catholic",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14548579091206193
+   },
+   {
+    "id": "57274971708984140094dbbc",
+    "answer": "The information provided does not mention any denomination that operates St Joseph's College. There",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14548579091206193
+   },
+   {
+    "id": "57274971708984140094dbbd",
+    "answer": "The information provided does not contain any details about the location of St Aloysius",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14548579091206193
+   },
+   {
+    "id": "57274971708984140094dbbe",
+    "answer": "The message provided does not contain any information about Loreto Normanhurst or its",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14548579091206193
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe5",
+    "answer": "The information provided does not contain any mention of stretched rocks pinching into lenses.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07135104201734066
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe7",
+    "answer": "The message provided does not contain any information about rocks or their properties, so it",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07135104201734066
+   },
+   {
+    "id": "572671a5f1498d1400e8dfe4",
+    "answer": "This statement does not apply to the given context about the Eiffel Tower and",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07135104201734066
+   },
+   {
+    "id": "57108c95b654c5140001f97a",
+    "answer": "The message provided does not contain any information about a town in upstate New York",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.08788062492385507
+   },
+   {
+    "id": "57108c95b654c5140001f97d",
+    "answer": "The information provided does not mention a borough or neighborhood called Huguenot.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08788062492385507
+   },
+   {
+    "id": "57108c95b654c5140001f979",
+    "answer": "The message does not provide information about a city north of New York that was settled",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.08788062492385507
+   },
+   {
+    "id": "572847ff3acd2414000df86c",
+    "answer": "The message provided does not contain any information about the Kalven Report or its statement",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.13178399996832013
+   },
+   {
+    "id": "572847ff3acd2414000df86d",
+    "answer": "The given message does not contain any information about the Kelven Report or its policy",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13178399996832013
+   },
+   {
+    "id": "572847ff3acd2414000df86b",
+    "answer": "The given text does not mention the Kalven Report or provide any information about its",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13178399996832013
+   },
+   {
+    "id": "572847ff3acd2414000df869",
+    "answer": "The given text does not mention any year or students deciding to occupy the president's",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13178399996832013
+   },
+   {
+    "id": "572847ff3acd2414000df86a",
+    "answer": "The given message does not provide any information about a student occupying a president's office",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13178399996832013
+   },
+   {
+    "id": "572f57c704bcaa1900d7686e",
+    "answer": "The delta in the Rhine is delimited in the west by the North Sea",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09435604186728597
+   },
+   {
+    "id": "572fe4a304bcaa1900d76e56",
+    "answer": "The message provided does not contain any information about the delta of the Rhine or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09435604186728597
+   },
+   {
+    "id": "572fe4a304bcaa1900d76e58",
+    "answer": "The message does not provide any information about the Rhine branch forming in Austria.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09435604186728597
+   },
+   {
+    "id": "572f57c704bcaa1900d7686d",
+    "answer": "The message does not mention any lake formed by the Rhine. The message is",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.09435604186728597
+   },
+   {
+    "id": "572f57c704bcaa1900d76871",
+    "answer": "The message provided does not contain any information about an animal named for the Rhine",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09435604186728597
+   },
+   {
+    "id": "5726e3c4dd62a815002e9408",
+    "answer": "The given information does not provide any details about where clinical pharmacists work with patients",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07657783292233944
+   },
+   {
+    "id": "5726e3c4dd62a815002e9406",
+    "answer": "The given message does not provide any information about clinical pharmacists or their work relationships",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07657783292233944
+   },
+   {
+    "id": "5726e3c4dd62a815002e9405",
+    "answer": "The origin of clinical pharmacy is not directly related to the information provided about the steam",
+    "right": false,
+    "f1": 0.18181818181818182,
+    "seconds to take in": 0.07657783292233944
+   },
+   {
+    "id": "573330444776f4190066075c",
+    "answer": "The given message does not contain any information about Polish citizens understanding the subtext of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09177937498316169
+   },
+   {
+    "id": "573330444776f41900660759",
+    "answer": "The question does not match the provided message. The message talks about the implementation of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09177937498316169
+   },
+   {
+    "id": "573330444776f41900660758",
+    "answer": "The question is not related to the provided message. There is no information in the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09177937498316169
+   },
+   {
+    "id": "573330444776f4190066075a",
+    "answer": "The provided message does not contain any information about John Paul II or his tenure as",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09177937498316169
+   },
+   {
+    "id": "573330444776f4190066075b",
+    "answer": "The message does not provide any information about where Pope John Paul II celebrated Mass in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09177937498316169
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c2",
+    "answer": "The given text does not provide any information about the Normans attacking Dyrrach",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08776570810005069
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c4",
+    "answer": "The message provided does not contain any information about Dyrrachium's location.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08776570810005069
+   },
+   {
+    "id": "56de1563cffd8e1900b4b5c3",
+    "answer": "The message provided does not contain any information about a naval base. It discusses the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08776570810005069
+   },
+   {
+    "id": "572a09abaf94a219006aa75c",
+    "answer": "The classification of aspects of the Amazon forest is not directly related to mapping emissions.",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.10013916715979576
+   },
+   {
+    "id": "572a09abaf94a219006aa75b",
+    "answer": "The given message does not provide any information related to mapping aspects of the Amazon.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10013916715979576
+   },
+   {
+    "id": "572a09abaf94a219006aa75f",
+    "answer": "The message provided does not contain any information about radar being used to classify trees into",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.10013916715979576
+   },
+   {
+    "id": "572a09abaf94a219006aa75e",
+    "answer": "The message does not mention any individual suggesting to classify the trees of the Amazon into",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10013916715979576
+   },
+   {
+    "id": "572a09abaf94a219006aa75d",
+    "answer": "The message does not mention anyone organizing trees in the Amazon into categories. It provides",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10013916715979576
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c704",
+    "answer": "The given passage does not provide any information about the director of the American Geographical",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1084285001270473
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c705",
+    "answer": "The provided message does not contain any information about Isaiah Bowman or his appointment to President",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1084285001270473
+   },
+   {
+    "id": "5730b8ca8ab72b1400f9c708",
+    "answer": "The given passage does not provide any information about Isiah Bowman or any nickname he",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1084285001270473
+   },
+   {
+    "id": "5726577f708984140094c302",
+    "answer": "The given text does not provide any information about the number of people lost in Alg",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08009087527170777
+   },
+   {
+    "id": "5726577f708984140094c304",
+    "answer": "The provided message does not contain any information about the number of people who have died",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.08009087527170777
+   },
+   {
+    "id": "5726577f708984140094c301",
+    "answer": "The message provided does not contain any information about the plague in Islamic countries during specific",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08009087527170777
+   },
+   {
+    "id": "572750e8dd62a815002e9af0",
+    "answer": "The message does not provide any specific information about what a project must adhere to.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07681299978867173
+   },
+   {
+    "id": "572750e8dd62a815002e9af1",
+    "answer": "The question does not match the given message about the Taliban and the Eiffel",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07681299978867173
+   },
+   {
+    "id": "572750e8dd62a815002e9af4",
+    "answer": "This message does not mention any group or individual seeking changes or exemptions in the law",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07681299978867173
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15a",
+    "answer": "The message provided does not contain any information about what produces high levels of oxygen on",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.1117161251604557
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15e",
+    "answer": "Photosynthesis does not release anything into the Earth's atmosphere based on the information provided",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1117161251604557
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15b",
+    "answer": "The question is not related to the given message. The message discusses the concept of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1117161251604557
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15c",
+    "answer": "The message provided does not contain any information about oxygen storage in its cycle. Therefore",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1117161251604557
+   },
+   {
+    "id": "571ccc00dd7acb1400e4c15d",
+    "answer": "The message provided does not contain any information about the process responsible for the planet's",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1117161251604557
+   },
+   {
+    "id": "5725d34aec44d21400f3d63a",
+    "answer": "The message does not contain any information about the first successful credit card. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05476762540638447
+   },
+   {
+    "id": "5725d34aec44d21400f3d63c",
+    "answer": "The provided message does not contain any information about BankAmericard changing its name or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05476762540638447
+   },
+   {
+    "id": "5725d34aec44d21400f3d63d",
+    "answer": "The question is not related to the message provided. The message discusses the design and",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05476762540638447
+   },
+   {
+    "id": "5725d34aec44d21400f3d63b",
+    "answer": "The message does not mention the BankAmericard or any financial instruments. Therefore,",
+    "right": false,
+    "f1": 0.07407407407407407,
+    "seconds to take in": 0.05476762540638447
+   },
+   {
+    "id": "5725d34aec44d21400f3d639",
+    "answer": "The question provided does not contain any information about Bank of America introducing a new product",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05476762540638447
+   },
+   {
+    "id": "57096c95200fba1400367fbd",
+    "answer": "The message provided does not contain any information about receivers or viewing encrypted content. Therefore",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09943549986928701
+   },
+   {
+    "id": "57096c95200fba1400367fbc",
+    "answer": "The message provided does not mention anything about encrypted broadcasts or what is required to view",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09943549986928701
+   },
+   {
+    "id": "57096c95200fba1400367fbb",
+    "answer": "The question is not related to the given message. The message talks about the climate",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09943549986928701
+   },
+   {
+    "id": "57096c95200fba1400367fbe",
+    "answer": "The message provided does not contain any information about the universal band that digital receivers will",
+    "right": false,
+    "f1": 0.23529411764705882,
+    "seconds to take in": 0.09943549986928701
+   },
+   {
+    "id": "57096c95200fba1400367fbf",
+    "answer": "The question provided does not match the message given. The message talks about the E",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09943549986928701
+   },
+   {
+    "id": "5727cc15ff5b5019007d9578",
+    "answer": "The message provided does not contain any information about the location of Harvard Medical, Dental",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.05930470861494541
+   },
+   {
+    "id": "5727cc15ff5b5019007d9576",
+    "answer": "The provided text does not contain any information about the location of Harvard Stadium. The",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05930470861494541
+   },
+   {
+    "id": "5727cc15ff5b5019007d9577",
+    "answer": "The message does not mention any bridge that joins parts of a campus in the Charles",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.05930470861494541
+   },
+   {
+    "id": "572985011d04691400779502",
+    "answer": "The message provided does not contain any information about Bertrand's postulate or its",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15166366612538695
+   },
+   {
+    "id": "572985011d04691400779505",
+    "answer": "The question is not related to the Eiffel Tower or the history of the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15166366612538695
+   },
+   {
+    "id": "572985011d04691400779501",
+    "answer": "floor",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.15166366612538695
+   },
+   {
+    "id": "572fb42904bcaa1900d76c19",
+    "answer": "The message provided does not contain any information about who is responsible for operating the electronic",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10085966717451811
+   },
+   {
+    "id": "572fb42904bcaa1900d76c17",
+    "answer": "The message does not contain any information about a ballot used to elect the Presiding",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.10085966717451811
+   },
+   {
+    "id": "572fb42904bcaa1900d76c15",
+    "answer": "The question is not related to the message provided. The message talks about the history",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10085966717451811
+   },
+   {
+    "id": "572fb42904bcaa1900d76c16",
+    "answer": "The message provided does not contain any information about the current speaker of the Scottish Parliament",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10085966717451811
+   },
+   {
+    "id": "572fb42904bcaa1900d76c18",
+    "answer": "The message provided does not contain any information about the number of Members of the Scottish",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10085966717451811
+   },
+   {
+    "id": "57113ba6b654c5140001fc21",
+    "answer": "The question \"What happens after the lead melts?\" is not directly related to the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09515691688284278
+   },
+   {
+    "id": "57113ba6b654c5140001fc23",
+    "answer": "The escape of steam in all but the smallest boilers is unlikely to accomplish heating the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09515691688284278
+   },
+   {
+    "id": "57113ba6b654c5140001fc20",
+    "answer": "The information provided does not mention anything about lead fusible plugs or the effect of",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.09515691688284278
+   },
+   {
+    "id": "57113ba6b654c5140001fc22",
+    "answer": "The given message does not mention anything about operators, escape of steam, or any",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09515691688284278
+   },
+   {
+    "id": "57113ba6b654c5140001fc1f",
+    "answer": "The message provided does not contain any information about boilers or their firebox crowns",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09515691688284278
+   },
+   {
+    "id": "5725b76389a1e219009abd4c",
+    "answer": "There was no mention of a depreciation of the industrialized nations' dollars in the",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.10945570887997746
+   },
+   {
+    "id": "5725b76389a1e219009abd4d",
+    "answer": "The message does not provide any information about oil pricing in terms of gold. Therefore",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.10945570887997746
+   },
+   {
+    "id": "5725b76389a1e219009abd4a",
+    "answer": "The provided message does not contain any information about the United States withdrawing from the Bret",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10945570887997746
+   },
+   {
+    "id": "572a1ba46aef05140015528e",
+    "answer": "This message does not mention anything about holding assets outside the formal legal ownership registration system",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11553995776921511
+   },
+   {
+    "id": "572a1ba46aef051400155291",
+    "answer": "The message provided does not contain any information about the number of steps required to build",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11553995776921511
+   },
+   {
+    "id": "572a1ba46aef051400155290",
+    "answer": "Excessive bureaucratic red tape is not directly related to a specific type of ownership.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11553995776921511
+   },
+   {
+    "id": "572a1ba46aef051400155292",
+    "answer": "The message does not mention anything about getting permission to build on something taking up to",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11553995776921511
+   },
+   {
+    "id": "5733cf61d058e614000b62e9",
+    "answer": "The French and Indian War took place from 1754 to 1",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10497491667047143
+   },
+   {
+    "id": "5733cf61d058e614000b62ec",
+    "answer": "The message provided does not contain any information about the population of the British North American",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10497491667047143
+   },
+   {
+    "id": "5733cf61d058e614000b62eb",
+    "answer": "The message provided does not contain any information about the population of the French North American",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10497491667047143
+   },
+   {
+    "id": "5726431d271a42140099d7f9",
+    "answer": "(I couldn't find any information about the Black Sea and the Mnemiopsis",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07397524965927005
+   },
+   {
+    "id": "5725c69738643c19005accb9",
+    "answer": "The message provided does not contain any information about the Beroe or its diet",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07397524965927005
+   },
+   {
+    "id": "5726431d271a42140099d7f8",
+    "answer": "(blank",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07397524965927005
+   },
+   {
+    "id": "5726431d271a42140099d7f6",
+    "answer": "Phytoplankton are not directly related to the concept of cross-cutting relationships",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.07397524965927005
+   },
+   {
+    "id": "5726431d271a42140099d7f7",
+    "answer": "The question provided does not match the information given in the message. The message discusses",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07397524965927005
+   },
+   {
+    "id": "57293e221d046914007791d5",
+    "answer": "The message provided does not contain any information about the WG I Summary for Policym",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15409012511372566
+   },
+   {
+    "id": "57293e221d046914007791d8",
+    "answer": "business as usual",
+    "right": false,
+    "f1": 0.8571428571428571,
+    "seconds to take in": 0.15409012511372566
+   },
+   {
+    "id": "57293e221d046914007791d7",
+    "answer": "The message provided does not contain any information about the greenhouse effect or the contribution of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.15409012511372566
+   },
+   {
+    "id": "573011de04bcaa1900d770f9",
+    "answer": "The message does not mention any person whose ideas became increasingly radical during imprisonment. The",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07663366664201021
+   },
+   {
+    "id": "573011de04bcaa1900d770fc",
+    "answer": "The message provided does not mention any specific artistic movements that pursued a more radical direction",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.07663366664201021
+   },
+   {
+    "id": "573011de04bcaa1900d770fd",
+    "answer": "The information provided does not mention the Brotherhood or when they renounced violence as a",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07663366664201021
+   },
+   {
+    "id": "573011de04bcaa1900d770fb",
+    "answer": "The message does not mention any organization led by Hasan al-Hudaybi.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07663366664201021
+   },
+   {
+    "id": "573011de04bcaa1900d770fa",
+    "answer": "The message provided does not contain any information about Qutb or his execution.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07663366664201021
+   },
+   {
+    "id": "573784fa1c45671900574483",
+    "answer": "The information provided does not mention any identification of gravity as a force. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13984175026416779
+   },
+   {
+    "id": "573784fa1c45671900574487",
+    "answer": "This message does not contain any information about the object's mass being proportional to anything",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13984175026416779
+   },
+   {
+    "id": "573784fa1c45671900574484",
+    "answer": "Galileo Galilei",
+    "right": true,
+    "f1": 0.6666666666666666,
+    "seconds to take in": 0.13984175026416779
+   },
+   {
+    "id": "573784fa1c45671900574486",
+    "answer": "The message does not provide any information about the measurement of standard gravity on Earth.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.13984175026416779
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a2",
+    "answer": "This message does not contain any information related to computational complexity theory. The message is",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09901816677302122
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a5",
+    "answer": "The general term used to describe the output to any given input in a problem instance",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09901816677302122
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a1",
+    "answer": "The name given to the input string of a computational problem is not mentioned in the",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.09901816677302122
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a3",
+    "answer": "concrete",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09901816677302122
+   },
+   {
+    "id": "56e17a7ccd28a01900c679a4",
+    "answer": "This question does not have a specific answer related to the given message about the E",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09901816677302122
+   },
+   {
+    "id": "57281940ff5b5019007d9d47",
+    "answer": "The provided message does not mention anything about the downfall of Jacksonville filmmaking. Therefore",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.09619695786386728
+   },
+   {
+    "id": "57281940ff5b5019007d9d45",
+    "answer": "The given message does not provide any information about movies produced in Jacksonville's 3",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09619695786386728
+   },
+   {
+    "id": "57281940ff5b5019007d9d44",
+    "answer": "The given message does not provide any information about who was drawn to Jacksonville in the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09619695786386728
+   },
+   {
+    "id": "570607f575f01819005e78b4",
+    "answer": "The largest city in all of California is Los Angeles",
+    "right": true,
+    "f1": 0.36363636363636365,
+    "seconds to take in": 0.09251237520948052
+   },
+   {
+    "id": "570607f575f01819005e78b8",
+    "answer": "Riverside",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.09251237520948052
+   },
+   {
+    "id": "570607f575f01819005e78b6",
+    "answer": "The message provided does not contain any information about the number of cities in southern California",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09251237520948052
+   },
+   {
+    "id": "570607f575f01819005e78b5",
+    "answer": "The information provided does not contain the population of the second largest city in California.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09251237520948052
+   },
+   {
+    "id": "570607f575f01819005e78b7",
+    "answer": "The message provided does not contain any information about the number of cities in southern California",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09251237520948052
+   },
+   {
+    "id": "57263677ec44d21400f3dc49",
+    "answer": "The concept of packet switching was developed by Baran while researching at RAND",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.14419416710734367
+   },
+   {
+    "id": "5726249538643c19005ad080",
+    "answer": "The message does not mention anything about a development for the Air Force. It discusses",
+    "right": false,
+    "f1": 0.10526315789473684,
+    "seconds to take in": 0.14419416710734367
+   },
+   {
+    "id": "57263677ec44d21400f3dc4c",
+    "answer": "The Eiffel Tower was completed in 1889 for the World",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14419416710734367
+   },
+   {
+    "id": "5728848cff5b5019007da299",
+    "answer": "The given message does not mention Mote or the Yuan class system. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10020612506195903
+   },
+   {
+    "id": "5728848cff5b5019007da298",
+    "answer": "The message provided is about the Eiffel Tower and the devolved powers of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10020612506195903
+   },
+   {
+    "id": "5728848cff5b5019007da29a",
+    "answer": "The message does not mention any Chinese people or their status. Therefore, there is",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10020612506195903
+   },
+   {
+    "id": "5728fb6a1d04691400778ef8",
+    "answer": "The message does not provide a direct answer to the question \"Why should someone not",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.07604325003921986
+   },
+   {
+    "id": "5728fb6a1d04691400778ef9",
+    "answer": "The given passage does not provide any information about avoiding crimes while protesting. The passage",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.07604325003921986
+   },
+   {
+    "id": "5728fb6a1d04691400778ef7",
+    "answer": "Civil disobedience is not recognized as a legal defense because it is an intentional act",
+    "right": false,
+    "f1": 0.19047619047619047,
+    "seconds to take in": 0.07604325003921986
+   },
+   {
+    "id": "5728fb6a1d04691400778ef5",
+    "answer": "The instruction seems to be missing a specific question related to civil disobedience. Based",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.07604325003921986
+   },
+   {
+    "id": "570d35b7b3d812140066d54f",
+    "answer": "The message provided does not contain any information about the height of Victoria's Mount Bog",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08106795838102698
+   },
+   {
+    "id": "570d35b7b3d812140066d551",
+    "answer": "The Victoria state bird is not mentioned in the given text, so I cannot provide",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08106795838102698
+   },
+   {
+    "id": "570d35b7b3d812140066d54d",
+    "answer": "The message provided does not contain any information about Victoria's alpine regions or their",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08106795838102698
+   },
+   {
+    "id": "570d35b7b3d812140066d550",
+    "answer": "The given context does not provide any information about topological systems found in numbers in",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.08106795838102698
+   },
+   {
+    "id": "570d35b7b3d812140066d54e",
+    "answer": "The highest peak in Victoria is Mount Feathertop, which stands at",
+    "right": false,
+    "f1": 0.16666666666666666,
+    "seconds to take in": 0.08106795838102698
+   },
+   {
+    "id": "5726a34bf1498d1400e8e5a0",
+    "answer": "After the Lisbon Treaty, the Charter and the Convention now co-exist under the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08782254112884402
+   },
+   {
+    "id": "5726a34bf1498d1400e8e59e",
+    "answer": "The Lisbon Treaty was established in 2007",
+    "right": true,
+    "f1": 0.2857142857142857,
+    "seconds to take in": 0.08782254112884402
+   },
+   {
+    "id": "5726a34bf1498d1400e8e5a1",
+    "answer": "The Charter of Fundamental Rights of the European Union is not enforced by a single entity",
+    "right": false,
+    "f1": 0.23529411764705882,
+    "seconds to take in": 0.08782254112884402
+   },
+   {
+    "id": "5729fc3d1d0469140077969d",
+    "answer": "The question is not related to the given message. The correct answer to the question",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08121337508782744
+   },
+   {
+    "id": "5729fc3d1d0469140077969f",
+    "answer": "viral antigens",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.08121337508782744
+   },
+   {
+    "id": "5729fc3d1d0469140077969e",
+    "answer": "The message provided does not contain any information about tumor cells or molecules on their surface",
+    "right": false,
+    "f1": 0.10526315789473684,
+    "seconds to take in": 0.08121337508782744
+   },
+   {
+    "id": "5729fc3d1d046914007796a0",
+    "answer": "The given message does not contain any information about the immune system producing molecules for tumor",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08121337508782744
+   },
+   {
+    "id": "57274f49f1498d1400e8f61e",
+    "answer": "The given text does not provide any information about the Diocesan School for Girls",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1650638752616942
+   },
+   {
+    "id": "57274f49f1498d1400e8f61f",
+    "answer": "The message provided does not contain any information about Samuel Marsden Collegiate School or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1650638752616942
+   },
+   {
+    "id": "57274f49f1498d1400e8f621",
+    "answer": "The information provided does not mention Rangi Ruru Girls' School or any city",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1650638752616942
+   },
+   {
+    "id": "57274f49f1498d1400e8f620",
+    "answer": "The answer is not related to the given text about Ctenophores. Saint",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1650638752616942
+   },
+   {
+    "id": "57274f49f1498d1400e8f622",
+    "answer": "The information provided does not contain any details about St Dominic's College in Wangan",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.1650638752616942
+   },
+   {
+    "id": "57266c015951b619008f7238",
+    "answer": "The message does not mention any correlation method used to date rock formations. Therefore,",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.0895937499590218
+   },
+   {
+    "id": "57266c015951b619008f723b",
+    "answer": "The message provided does not contain any information about dating rocks or absolute isotopic dates",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0895937499590218
+   },
+   {
+    "id": "57266c015951b619008f7239",
+    "answer": "It is not possible to convert old relative ages into a specific type of age using",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.0895937499590218
+   },
+   {
+    "id": "57266c015951b619008f723a",
+    "answer": "Previous to isotopic dating, sections of rocks had to be dated using fossils and",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.0895937499590218
+   },
+   {
+    "id": "571114cfb654c5140001fb0c",
+    "answer": "The message does not mention anything about a king or Huguenot education.",
+    "right": false,
+    "f1": 0.15384615384615385,
+    "seconds to take in": 0.09953387500718236
+   },
+   {
+    "id": "571114cfb654c5140001fb0d",
+    "answer": "The message does not mention any practice of occupying and looting Huguenot",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09953387500718236
+   },
+   {
+    "id": "571114cfb654c5140001fb09",
+    "answer": "The message provided does not contain any information about who became king in 16",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09953387500718236
+   },
+   {
+    "id": "572871bc4b864d1900164a05",
+    "answer": "The message provided does not contain any information about a chess grandmaster or university alumni",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.057081041391938925
+   },
+   {
+    "id": "572871bc4b864d1900164a06",
+    "answer": "This response does not match the message provided. The message is about the concept of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.057081041391938925
+   },
+   {
+    "id": "572871bc4b864d1900164a04",
+    "answer": "The given statement does not provide any information about anthropologists or university alumni members.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.057081041391938925
+   },
+   {
+    "id": "572ff890a23a5019007fcbcd",
+    "answer": "The term for closing off rivers that are no longer connected is not directly related to",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07918995805084705
+   },
+   {
+    "id": "572ff890a23a5019007fcbce",
+    "answer": "The given statement does not provide any information about closed rivers or what they serve as",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07918995805084705
+   },
+   {
+    "id": "572ff890a23a5019007fcbcf",
+    "answer": "The question provided does not align with the information given about the Eiffel Tower",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07918995805084705
+   },
+   {
+    "id": "572ff890a23a5019007fcbd0",
+    "answer": "The construction you are referring to is likely the construction of the Maasvlakte",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.07918995805084705
+   },
+   {
+    "id": "5726f635dd62a815002e9657",
+    "answer": "The message does not provide information about another country that permits physicians to give out drugs",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11087529174983501
+   },
+   {
+    "id": "5726f635dd62a815002e9659",
+    "answer": "The message provided does not contain any information about the minimum distance between a patient's",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11087529174983501
+   },
+   {
+    "id": "5726f635dd62a815002e9658",
+    "answer": "The message provided does not contain any information about the minimum distance between a patient's",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11087529174983501
+   },
+   {
+    "id": "57339902d058e614000b5e70",
+    "answer": "The message provided does not contain any information about the founding of a University Library.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11107620829716325
+   },
+   {
+    "id": "57339902d058e614000b5e74",
+    "answer": "The given message does not provide any information about the area covered by the University Library",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11107620829716325
+   },
+   {
+    "id": "57339902d058e614000b5e71",
+    "answer": "The given text does not provide any information about the number of items in the University",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11107620829716325
+   },
+   {
+    "id": "57339902d058e614000b5e73",
+    "answer": "The information provided does not mention any designer of the garden for the University Library.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11107620829716325
+   },
+   {
+    "id": "57339902d058e614000b5e72",
+    "answer": "The given text does not provide any information about Zbigniew Badowski or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11107620829716325
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e0",
+    "answer": "The given text does not provide any information about a person named Margaret or her brother",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08934183372184634
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e3",
+    "answer": "The message does not mention any hostage. The text is about the development of packet",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08934183372184634
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e1",
+    "answer": "The given text does not provide any information about a person named Margaret or her husband",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08934183372184634
+   },
+   {
+    "id": "56de17f9cffd8e1900b4b5e2",
+    "answer": "The question is not related to the given message. The message discusses the development of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08934183372184634
+   },
+   {
+    "id": "572847dd4b864d19001648bc",
+    "answer": "The vast size and dense vegetation of the Amazon rainforest made people believe it couldn",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11401687515899539
+   },
+   {
+    "id": "5725c95f38643c19005accf7",
+    "answer": "The population of the Amazon region during AD 1500 is not precisely",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11401687515899539
+   },
+   {
+    "id": "5729eb34af94a219006aa6cc",
+    "answer": "The message provided does not contain any information about the population of the Amazon region in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11401687515899539
+   },
+   {
+    "id": "5729eb34af94a219006aa6cb",
+    "answer": "The message does not provide any information about the theorized maximum population density per square",
+    "right": false,
+    "f1": 0.2222222222222222,
+    "seconds to take in": 0.11401687515899539
+   },
+   {
+    "id": "5725c95f38643c19005accf6",
+    "answer": "The message provided does not contain any information about findings suggesting that a region was densely",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11401687515899539
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60d",
+    "answer": "Africa",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.058640374802052975
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60a",
+    "answer": "The message does not mention any justification for imposing imperialistic policies on certain peoples or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.058640374802052975
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60e",
+    "answer": "The answer provided does not match the question. The message talks about civil disobedience",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.058640374802052975
+   },
+   {
+    "id": "5730a0778ab72b1400f9c60c",
+    "answer": "The message provided does not contain any information about humans in tropical environments. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.058640374802052975
+   },
+   {
+    "id": "57264d58f1498d1400e8db7b",
+    "answer": "The message provided does not contain any information about plague fevers or their temperature.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08995812525972724
+   },
+   {
+    "id": "57264d58f1498d1400e8db7d",
+    "answer": "The question is not related to the given message. The message talks about the E",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.08995812525972724
+   },
+   {
+    "id": "57264d58f1498d1400e8db7a",
+    "answer": "The question is not related to the given message. The message talks about the E",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08995812525972724
+   },
+   {
+    "id": "57264d58f1498d1400e8db7e",
+    "answer": "The question is not related to the message provided. The message talks about the E",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08995812525972724
+   },
+   {
+    "id": "57264d58f1498d1400e8db7c",
+    "answer": "The given message does not contain any information about the plague or the percentage of untreated",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08995812525972724
+   },
+   {
+    "id": "572755b7708984140094dc50",
+    "answer": "The provided message does not contain any information about the average contractor hiring a certain number",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08849029103294015
+   },
+   {
+    "id": "572755b7708984140094dc4f",
+    "answer": "The given passage does not provide any information about the number of firms existing in",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.08849029103294015
+   },
+   {
+    "id": "572755b7708984140094dc4d",
+    "answer": "The given passage does not provide any information about the annual construction industry revenue in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08849029103294015
+   },
+   {
+    "id": "572755b7708984140094dc51",
+    "answer": "The given passage does not provide any information about the number of women employed in construction",
+    "right": false,
+    "f1": 0.125,
+    "seconds to take in": 0.08849029103294015
+   },
+   {
+    "id": "572755b7708984140094dc4e",
+    "answer": "The provided information does not contain any specific details about the revenue of private entities.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08849029103294015
+   },
+   {
+    "id": "571c3c47dd7acb1400e4c09d",
+    "answer": "This message does not mention oxygen. However, oxygen is a major component of living",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11119287507608533
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94b",
+    "answer": "Photosynthesis uses light energy to form oxygen from water",
+    "right": false,
+    "f1": 0.16666666666666666,
+    "seconds to take in": 0.11119287507608533
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94a",
+    "answer": "This question is not addressed in the given text. The text describes the process of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11119287507608533
+   },
+   {
+    "id": "571c3c47dd7acb1400e4c09f",
+    "answer": "Photosynthesis does not get oxygen from the Eiffel Tower. In fact,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11119287507608533
+   },
+   {
+    "id": "571a49de4faf5e1900b8a94c",
+    "answer": "The message provided does not mention anything about UV protection or the biosphere. Therefore",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11119287507608533
+   },
+   {
+    "id": "5725fabc89a1e219009ac128",
+    "answer": "The message provided does not contain any information about the population of Fresno in 2",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11523166671395302
+   },
+   {
+    "id": "5725fabc89a1e219009ac12b",
+    "answer": "The passage does not provide any information about the Hmong population in Asia, so",
+    "right": false,
+    "f1": 0.14285714285714285,
+    "seconds to take in": 0.11523166671395302
+   },
+   {
+    "id": "5725fabc89a1e219009ac129",
+    "answer": "The message provided does not contain any information about the number of housing units in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11523166671395302
+   },
+   {
+    "id": "5725fabc89a1e219009ac12a",
+    "answer": "The message provided does not contain any information about the percentage of Black or African-Americans",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11523166671395302
+   },
+   {
+    "id": "5725fabc89a1e219009ac12c",
+    "answer": "The given message does not contain any information about population density in the year 2",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11523166671395302
+   },
+   {
+    "id": "57097d63ed30961900e841ff",
+    "answer": "The provided message does not contain any information about a company agreeing to terminate high court",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0992699172347784
+   },
+   {
+    "id": "57097d63ed30961900e841fd",
+    "answer": "The given message does not provide any information about the New Deal or its inclusion of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0992699172347784
+   },
+   {
+    "id": "57097d63ed30961900e841fc",
+    "answer": "The given message does not contain any information about annual carriage fees for channels. Therefore",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0992699172347784
+   },
+   {
+    "id": "57097d63ed30961900e84200",
+    "answer": "The given message does not mention any high court proceedings. It provides information about the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0992699172347784
+   },
+   {
+    "id": "57097d63ed30961900e841fe",
+    "answer": "The message provided does not contain any information about a company agreeing to terminate high court",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0992699172347784
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebb",
+    "answer": "The message provided does not contain any information about the Harvard-Yale Regatta or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09302908414974809
+   },
+   {
+    "id": "5727dd2e4b864d1900163eba",
+    "answer": "The message provided does not contain any information about the Harvard-Yale Regatta or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09302908414974809
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebc",
+    "answer": "The primary rival of the Harvard Crimson hockey team is the Yale Hockey Team",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09302908414974809
+   },
+   {
+    "id": "5727dd2e4b864d1900163ebd",
+    "answer": "The given text does not provide any information about Harvard winning an Intercolleiate",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09302908414974809
+   },
+   {
+    "id": "57297547af94a219006aa45c",
+    "answer": "The question provided does not match the information given in the message. The message talks",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10819941619411111
+   },
+   {
+    "id": "57297547af94a219006aa45e",
+    "answer": "The message provided does not contain any information about Derrick Norman Lehmer's list of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10819941619411111
+   },
+   {
+    "id": "57297547af94a219006aa45b",
+    "answer": "The early Greeks did not regard zero as a true number",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10819941619411111
+   },
+   {
+    "id": "57297547af94a219006aa45d",
+    "answer": "The message provided does not contain any information about the mid-18th century",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10819941619411111
+   },
+   {
+    "id": "572fadcbb2c2fd140056832d",
+    "answer": "The given passage does not provide any information about the percentage of Scotland's voting population",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09230450028553605
+   },
+   {
+    "id": "572fadcbb2c2fd1400568329",
+    "answer": "The information provided does not mention an elected assembly being set up under the terms of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09230450028553605
+   },
+   {
+    "id": "572fadcbb2c2fd140056832a",
+    "answer": "The message provided does not contain any information about a Scottish electorate or a referendum.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09230450028553605
+   },
+   {
+    "id": "572fadcbb2c2fd140056832b",
+    "answer": "The message provided does not contain any information about the establishment of a devolved Scottish",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09230450028553605
+   },
+   {
+    "id": "572fadcbb2c2fd140056832c",
+    "answer": "The given message does not contain any information about a Scottish Assembly or voting percentages.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09230450028553605
+   },
+   {
+    "id": "57114667a58dae1900cd6d80",
+    "answer": "The message provided does not mention any instrument used to examine steam engine performance. The",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.05999849969521165
+   },
+   {
+    "id": "57114667a58dae1900cd6d82",
+    "answer": "The message does not mention any company that developed the most successful steam engine indicator.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05999849969521165
+   },
+   {
+    "id": "57114667a58dae1900cd6d84",
+    "answer": "The information provided does not mention the Charles Porter steam engine indicator or where it was",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05999849969521165
+   },
+   {
+    "id": "57114667a58dae1900cd6d81",
+    "answer": "The earliest recorded use of the steam engine indicator was in 1661",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05999849969521165
+   },
+   {
+    "id": "57114667a58dae1900cd6d83",
+    "answer": "The message does not mention anyone developing a successful steam engine indicator for Charles Porter.",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.05999849969521165
+   },
+   {
+    "id": "57264efddd62a815002e8137",
+    "answer": "The information provided does not contain any details about the National Highway Designation Act or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0784432920627296
+   },
+   {
+    "id": "57264efddd62a815002e8135",
+    "answer": "The message does not mention any law or speed limit. The message is about the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0784432920627296
+   },
+   {
+    "id": "57264efddd62a815002e8134",
+    "answer": "The message provided does not mention any speed limit set to reduce consumption. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0784432920627296
+   },
+   {
+    "id": "57264efddd62a815002e8138",
+    "answer": "The message provided does not contain any information about the creation of a cabinet-level Energy",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0784432920627296
+   },
+   {
+    "id": "57264efddd62a815002e8136",
+    "answer": "The given text does not mention any president ending the Emergency Energy Conservation Act. Therefore",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0784432920627296
+   },
+   {
+    "id": "572a05eb3f37b31900478653",
+    "answer": "The provided message does not contain any information about Robert J. Shiller winning an",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05582658387720585
+   },
+   {
+    "id": "572a05eb3f37b31900478656",
+    "answer": "The provided statement does not contain any factors that erode self-esteem. The text",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05582658387720585
+   },
+   {
+    "id": "572a05eb3f37b31900478657",
+    "answer": "The given message does not contain any information about policies reducing the inequality associated effects of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05582658387720585
+   },
+   {
+    "id": "572a05eb3f37b31900478655",
+    "answer": "The given message does not provide information about the effect of persistent unemployment on long-term",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.05582658387720585
+   },
+   {
+    "id": "572a05eb3f37b31900478654",
+    "answer": "The question does not provide enough context or information related to the given message about the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.05582658387720585
+   },
+   {
+    "id": "5733fb7bd058e614000b66ff",
+    "answer": "The message provided does not contain any information about Lor Loudoun or a second in",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.09157237503677607
+   },
+   {
+    "id": "5733fb7bd058e614000b6701",
+    "answer": "The provided message does not contain any information about England declaring war on France, so",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09157237503677607
+   },
+   {
+    "id": "5733fb7bd058e614000b6700",
+    "answer": "The message provided does not contain any information about the leader of New France reinforcements in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09157237503677607
+   },
+   {
+    "id": "57265d86f1498d1400e8dd50",
+    "answer": "The message provided does not contain any information about Beroida or any other name",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09914691699668765
+   },
+   {
+    "id": "57265d86f1498d1400e8dd54",
+    "answer": "The message provided does not contain any information about the Beroida or its feeding",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09914691699668765
+   },
+   {
+    "id": "57265d86f1498d1400e8dd53",
+    "answer": "The message does not mention anything about a beroe or its behavior when pursuing",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09914691699668765
+   },
+   {
+    "id": "57265d86f1498d1400e8dd51",
+    "answer": "The question does not align with the provided message. The message discusses the American Empire",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09914691699668765
+   },
+   {
+    "id": "57293f353f37b3190047819d",
+    "answer": "The message does not mention any response to Lindzen's criticisms. Therefore, the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14043658366426826
+   },
+   {
+    "id": "57293f353f37b3190047819e",
+    "answer": "Houghton's role is not mentioned in the given message, so there is",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14043658366426826
+   },
+   {
+    "id": "57293f353f37b3190047819b",
+    "answer": "The message does not mention any IPCC author criticizing the TAR (Third Assessment Report).",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14043658366426826
+   },
+   {
+    "id": "57293f353f37b3190047819f",
+    "answer": "The message does not mention Houghton or any changes to the SPM.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14043658366426826
+   },
+   {
+    "id": "57302a3aa23a5019007fced0",
+    "answer": "The message does not mention any support from governmental and religious groups. It provides information",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10094908298924565
+   },
+   {
+    "id": "57302a3aa23a5019007fcecf",
+    "answer": "The question is not related to the message provided. The message discusses the construction and",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10094908298924565
+   },
+   {
+    "id": "57302a3aa23a5019007fced2",
+    "answer": "The message does not mention the Taliban or any desire to subject the entire country to",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10094908298924565
+   },
+   {
+    "id": "57302a3aa23a5019007fced3",
+    "answer": "The given message does not provide any information about the Taliban's ideology or its influences",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10094908298924565
+   },
+   {
+    "id": "57302a3aa23a5019007fced1",
+    "answer": "The question does not align with the provided message, which discusses legal and construction-related",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10094908298924565
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec3",
+    "answer": "The question is not related to the given message about the oxygen cycle and the E",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08048487501218915
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec6",
+    "answer": "To account for motion effects when forces are acting on an extended body, you need",
+    "right": false,
+    "f1": 0.4,
+    "seconds to take in": 0.08048487501218915
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec7",
+    "answer": "The question is not related to the given message about the Eiffel Tower and",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08048487501218915
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec4",
+    "answer": "The message provided does not contain any information about forces or additive quantities. Therefore,",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08048487501218915
+   },
+   {
+    "id": "57376a1bc3c5551400e51ec5",
+    "answer": "The resultant force is not specifically named based on the number of forces acting on a",
+    "right": false,
+    "f1": 0.2222222222222222,
+    "seconds to take in": 0.08048487501218915
+   },
+   {
+    "id": "56e1b169cd28a01900c67a73",
+    "answer": "The measurement that would be left unaffected by conversion between machine models is the computational power",
+    "right": true,
+    "f1": 0.25,
+    "seconds to take in": 0.07452325010672212
+   },
+   {
+    "id": "56e1b169cd28a01900c67a74",
+    "answer": "The question does not provide enough context to determine which two resources commonly consumed by alternate",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07452325010672212
+   },
+   {
+    "id": "56e1b169cd28a01900c67a72",
+    "answer": "An example of a machine model that deviates from a generally accepted multi-tape",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07452325010672212
+   },
+   {
+    "id": "56e1b169cd28a01900c67a75",
+    "answer": "Turing completeness",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07452325010672212
+   },
+   {
+    "id": "57282358ff5b5019007d9de0",
+    "answer": "The message does not mention any other factors contributing to Jacksonville's summer storms besides land",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10746866604313254
+   },
+   {
+    "id": "57282358ff5b5019007d9de1",
+    "answer": "The provided message does not contain any information about Jacksonville's hottest month. The message",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10746866604313254
+   },
+   {
+    "id": "57282358ff5b5019007d9dde",
+    "answer": "The message provided does not contain any information about Jacksonville's hottest recorded temperature. Instead",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10746866604313254
+   },
+   {
+    "id": "57282358ff5b5019007d9ddf",
+    "answer": "The question does not match the given message. The message is about the Eiff",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.10746866604313254
+   },
+   {
+    "id": "5705eb3375f01819005e7764",
+    "answer": "The question is not related to the given message. The answer provided does not fit",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09158425033092499
+   },
+   {
+    "id": "5705eb3375f01819005e7765",
+    "answer": "The information provided does not mention the Hollywood district or its location. The text describes",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09158425033092499
+   },
+   {
+    "id": "5705eb3375f01819005e7767",
+    "answer": "The message provided does not mention any major industry centered in Los Angeles other than the",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.09158425033092499
+   },
+   {
+    "id": "5705eb3375f01819005e7768",
+    "answer": "The message provided does not contain any information about record companies or their operators. Therefore",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09158425033092499
+   },
+   {
+    "id": "5705eb3375f01819005e7766",
+    "answer": "The message does not provide any information about a company owning ABC. Therefore, it",
+    "right": false,
+    "f1": 0.13333333333333333,
+    "seconds to take in": 0.09158425033092499
+   },
+   {
+    "id": "572863c72ca10214002da2d8",
+    "answer": "Kublai Khan was the son of Ogedei Khan",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0826057088561356
+   },
+   {
+    "id": "572863c72ca10214002da2d4",
+    "answer": "Genghis Khan united the nomadic tribes of the steppes",
+    "right": false,
+    "f1": 0.18181818181818182,
+    "seconds to take in": 0.0826057088561356
+   },
+   {
+    "id": "572863c72ca10214002da2d6",
+    "answer": "The message provided does not contain any information about Genghis Khan's third son",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0826057088561356
+   },
+   {
+    "id": "572863c72ca10214002da2d7",
+    "answer": "1251",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.0826057088561356
+   },
+   {
+    "id": "572863c72ca10214002da2d5",
+    "answer": "The provided information does not contain any details about Genghis Khan becoming Great Khan",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.0826057088561356
+   },
+   {
+    "id": "5728d4c03acd2414000dff9f",
+    "answer": "The message provided does not contain any information about civil disobedience or the people who",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12495770771056414
+   },
+   {
+    "id": "57271c235951b619008f860c",
+    "answer": "The message provided does not contain any information about civil disobedience in South Africa.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12495770771056414
+   },
+   {
+    "id": "5728d4c03acd2414000dffa2",
+    "answer": "The given message does not mention civil disobedience or what it protests against. The",
+    "right": false,
+    "f1": 0.1111111111111111,
+    "seconds to take in": 0.12495770771056414
+   },
+   {
+    "id": "57271c235951b619008f860e",
+    "answer": "The information provided does not contain any details about the Orange Revolution. The Orange Revolution",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12495770771056414
+   },
+   {
+    "id": "57271c235951b619008f860f",
+    "answer": "The information provided does not mention the location of the 2003 Rose",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.12495770771056414
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce3",
+    "answer": "The message provided does not contain any information about the weather type of Mallee and",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07618554215878248
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce6",
+    "answer": "The provided message does not contain any information about Victoria's highest monthly temperature. Therefore",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07618554215878248
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce5",
+    "answer": "The given message does not contain any information about a region in Victoria or a winner",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07618554215878248
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce7",
+    "answer": "The information provided does not mention a heatwave or Hopetoun recording its highest",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07618554215878248
+   },
+   {
+    "id": "570d30fdfed7b91900d45ce4",
+    "answer": "The given message does not provide any information about average temperatures in the summer. Therefore",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07618554215878248
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b1",
+    "answer": "The message provided does not contain any information about the Social Charter or its general principles",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14429016690701246
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5af",
+    "answer": "The information provided does not mention the Treaty of Amsterdam or its creation year. The",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14429016690701246
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5ae",
+    "answer": "The message provided does not contain any information about the Social Chapter or a treaty related",
+    "right": false,
+    "f1": 0.11764705882352941,
+    "seconds to take in": 0.14429016690701246
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b0",
+    "answer": "The information provided does not mention the development of the Social Chapter or its basis.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14429016690701246
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5b2",
+    "answer": "The message provided does not contain any information about the Social Charter or any legislation it",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.14429016690701246
+   },
+   {
+    "id": "572900f73f37b31900477f6a",
+    "answer": "The information provided does not list any causes for the symptoms of inflammation. The text",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07683358294889331
+   },
+   {
+    "id": "572900f73f37b31900477f69",
+    "answer": "The response provided does not match the context of the question. The message discusses the",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07683358294889331
+   },
+   {
+    "id": "572900f73f37b31900477f6c",
+    "answer": "The message does not mention any compounds that result in fever and blood vessel dilation.",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07683358294889331
+   },
+   {
+    "id": "572900f73f37b31900477f6d",
+    "answer": "The question is not related to the message provided. The message discusses the concept of",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07683358294889331
+   },
+   {
+    "id": "572900f73f37b31900477f6b",
+    "answer": "The message provided does not mention any compounds released by injured or infected cells that trigger",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.07683358294889331
+   },
+   {
+    "id": "5727500f708984140094dc01",
+    "answer": "The message does not mention any subject replacing values education for fourth year students. It",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09774462506175041
+   },
+   {
+    "id": "5727500f708984140094dc00",
+    "answer": "The provided information does not specify the month and year the Manual of Regulations for Private",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09774462506175041
+   },
+   {
+    "id": "5727500f708984140094dbfd",
+    "answer": "The given passage does not contain any information about the percentage of Filipino primary school students",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09774462506175041
+   },
+   {
+    "id": "5727500f708984140094dbfe",
+    "answer": "The message provided does not contain any information about the percentage of secondary school students in",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09774462506175041
+   },
+   {
+    "id": "5727500f708984140094dbff",
+    "answer": "The given message does not contain any information about the percentage of Filipino tertiary education that",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.09774462506175041
+   },
+   {
+    "id": "572665ff708984140094c4c5",
+    "answer": "This message does not provide information about determining if a fault is a normal fault or",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1157204587943852
+   },
+   {
+    "id": "572665ff708984140094c4c6",
+    "answer": "older",
+    "right": true,
+    "f1": 1.0,
+    "seconds to take in": 0.1157204587943852
+   },
+   {
+    "id": "572665ff708984140094c4c3",
+    "answer": "The principle that relates to the formation of faults and the age of the sequences through",
+    "right": false,
+    "f1": 0.25,
+    "seconds to take in": 0.1157204587943852
+   },
+   {
+    "id": "572665ff708984140094c4c4",
+    "answer": "older",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.1157204587943852
+   },
+   {
+    "id": "57111429b654c5140001fb03",
+    "answer": "The given message does not contain any information about the number of Parisian Protestants",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11058333283290267
+   },
+   {
+    "id": "57111428b654c5140001fb02",
+    "answer": "The provided message does not contain any information about amnesty being granted to those responsible for",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11058333283290267
+   },
+   {
+    "id": "57111428b654c5140001fb01",
+    "answer": "The given text does not provide any information about the number of Huguenots",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11058333283290267
+   },
+   {
+    "id": "57111428b654c5140001fb00",
+    "answer": "The question does not match the given message. The message discusses the Eiffel",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.11058333283290267
+   },
+   {
+    "id": "57286d7d4b864d19001649e4",
+    "answer": "The given text does not provide any information about a comedian who is also a university",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08588812500238419
+   },
+   {
+    "id": "57286d7d4b864d19001649e2",
+    "answer": "The given message does not provide any information about a video game series made by Alex",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08588812500238419
+   },
+   {
+    "id": "57286d7d4b864d19001649e1",
+    "answer": "The information provided does not contain any details about the founder of Bungie Inc",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08588812500238419
+   },
+   {
+    "id": "57286d7d4b864d19001649e3",
+    "answer": "The message provided does not contain any information about an American actor who is also a",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08588812500238419
+   },
+   {
+    "id": "57286d7d4b864d19001649e0",
+    "answer": "The information provided does not contain any details about a minimalist composer or a university graduate",
+    "right": false,
+    "f1": 0.0,
+    "seconds to take in": 0.08588812500238419
+   }
+  ]
+ }
+}

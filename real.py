@@ -253,6 +253,7 @@ def main():
     p.add_argument("--average", type=float, default=0.0, help="score and keep a running average of the maps (0.998: over about 500 steps), calmer than those of any one step")
     p.add_argument("--resume-every", type=int, default=0, help="save everything every so many steps, and go on from there after an interruption (a rented card can be taken away at any time)")
     p.add_argument("--rows", type=int, default=4, help="questions that go through the reader together in training: 4 for the Mac's memory, 8 on a rented card (faster, same result)")
+    p.add_argument("--end-as-shown", action="store_true", help="in practice an answer ends with an empty line, as in the example, and not with the model's special end piece. That piece costs a big model so much there (Qwen2.5-7B 22.6, the empty line 0.9) that it learns nothing else")
     p.add_argument("--order", type=int, default=0, help="another order of the training texts, everything else the same: to repeat a run")
     args = p.parse_args()
     if args.sender == "L" and "text sender" in args.routes.split(","):
@@ -280,6 +281,7 @@ def main():
     RQ = RS if args.sender == args.receiver else Party(args.sender, 0.5, torch.bfloat16 if args.sender_bf16 else dtype)
     for R in {id(RS): RS, id(RQ): RQ}.values():
         R.demo_pre_ids = R.bos + R.ids(DEMO + PRE)
+    end_of = lambda R: R.ids("\n\n") if args.end_as_shown else [R.eos]   # what stands behind a right answer in practice
     dev, nQ, nS, D = RS.device, len(RQ.model.model.layers), len(RS.model.model.layers), RQ.dim
     kd = RS.model.model.layers[0].self_attn.k_proj.out_features
     sync = torch.mps.synchronize if dev.type == "mps" else (lambda: None)
@@ -558,7 +560,7 @@ def main():
 
         def batch_loss(exs, noise=0.0):
             """The reader's answer loss (each question's first accepted answer), each text read on its own through the maps."""
-            rows = [(e.get("texts") or [e["text"]], [(RS.ids(POST.format(q=q)), RS.ids(" " + g[0]) + [RS.eos]) for _, q, g in e["qs"]]) for e in exs]
+            rows = [(e.get("texts") or [e["text"]], [(RS.ids(POST.format(q=q)), RS.ids(" " + g[0]) + end_of(RS)) for _, q, g in e["qs"]]) for e in exs]
             kvs = []
             for ts, _ in rows:   # several memories lie side by side
                 each = [through(M, states(RQ, t, depths), noise) for t in ts]
@@ -651,7 +653,7 @@ def main():
             for e in exs:
                 read = [states(RQ, t, depths, 128) for t in e.get("texts") or [e["text"]]]
                 spot = lay(read, first)
-                qa = [(RS.ids(POST.format(q=q)), RS.ids(" " + g[0]) + [RS.eos]) for _, q, g in e["qs"]]
+                qa = [(RS.ids(POST.format(q=q)), RS.ids(" " + g[0]) + end_of(RS)) for _, q, g in e["qs"]]
                 for c in range(0, len(qa), args.rows):
                     part = qa[c:c + args.rows]
                     w = max(len(q) + len(a) for q, a in part)

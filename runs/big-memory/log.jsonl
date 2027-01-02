@@ -1,0 +1,9 @@
+{"step": 0, "the answers, Wikipedia, loss": 2.935, "the text again, Wikipedia, loss": 1.22, "the answers, found, loss": 3.929, "the text again, found, loss": 1.551}
+{"step": 100, "the answers, Wikipedia, loss": 0.645, "the text again, Wikipedia, loss": 0.184, "the answers, found, loss": 0.959, "the text again, found, loss": 0.229}
+{"step": 200, "the answers, Wikipedia, loss": 0.546, "the text again, Wikipedia, loss": 0.149, "the answers, found, loss": 0.766, "the text again, found, loss": 0.209}
+{"step": 300, "the answers, Wikipedia, loss": 0.529, "the text again, Wikipedia, loss": 0.104, "the answers, found, loss": 0.729, "the text again, found, loss": 0.179}
+{"step": 400, "the answers, Wikipedia, loss": 0.498, "the text again, Wikipedia, loss": 0.099, "the answers, found, loss": 0.696, "the text again, found, loss": 0.176}
+{"step": 500, "the answers, Wikipedia, loss": 0.472, "the text again, Wikipedia, loss": 0.087, "the answers, found, loss": 0.694, "the text again, found, loss": 0.171}
+{"step": 600, "the answers, Wikipedia, loss": 0.467, "the text again, Wikipedia, loss": 0.087, "the answers, found, loss": 0.679, "the text again, found, loss": 0.16}
+{"step": 700, "the answers, Wikipedia, loss": 0.453, "the text again, Wikipedia, loss": 0.084, "the answers, found, loss": 0.685, "the text again, found, loss": 0.156}
+{"step": 800, "the answers, Wikipedia, loss": 0.457, "the text again, Wikipedia, loss": 0.082, "the answers, found, loss": 0.678, "the text again, found, loss": 0.154}
