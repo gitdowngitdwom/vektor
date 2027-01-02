@@ -6,6 +6,7 @@
     python3 gpu_lock.py --slots 2                         # allow up to 2 jobs at once (kept in .gpu.slots)
     python3 gpu_lock.py --front -- python3 -u smoke.py    # jump the queue: only for jobs of a few minutes
     python3 gpu_lock.py --next -- python3 -u test.py ...  # before all of these, too (and --now: before those)
+    python3 gpu_lock.py --now --behind runs/a -- python3 ...    # right behind the last waiting job in whose command these letters stand (if there is none: at the end, as always); --before: right in front of the first one
     python3 gpu_lock.py --after runs/a.log -- python3 -u test.py ...    # when its turn comes, it runs only if that log ends with "done" (exit 76 otherwise): no test of a practice that has stopped half way
 
 The Mac has 16 GB shared between the CPU, the GPU and every open app. Too many model jobs at once
@@ -150,7 +151,11 @@ def main():
         SLOTS_FILE.write_text(str(int(args[1])))
         print(f"up to {n_slots()} jobs at once")
         return 0
-    timeout, front, after = None, "", []
+    timeout, front, after, beside = None, "", [], {}
+    for where in ("--behind", "--before"):
+        if where in args[:args.index("--") if "--" in args else 0]:
+            i = args.index(where)
+            beside[where], args = args[i + 1], args[:i] + args[i + 2:]
     while "--after" in args[:args.index("--") if "--" in args else 0]:
         i = args.index("--after")
         after, args = after + [Path(args[i + 1])], args[:i] + args[i + 2:]
@@ -167,7 +172,13 @@ def main():
         return 2
     t0, said, got = time.time(), False, None
     QUEUE.mkdir(exist_ok=True)
-    ticket = QUEUE / f"{front}{time.time_ns()}-{os.getpid()}"   # '0...' sorts before every normal ticket, '00...' before these, and so on
+    when = f"{front}{time.time_ns()}"   # '0...' sorts before every normal ticket, '00...' before these, and so on
+    for where, what in beside.items():
+        those = [t.name.split("-")[0] for t in waiting() if what in t.read_text()]
+        if those:
+            at, step = (those[-1], 1) if where == "--behind" else (those[0], -1)
+            when = str(int(at) + step).zfill(len(at))
+    ticket = QUEUE / f"{when}-{os.getpid()}"
     ticket.write_text(" ".join(args)[:300])
     try:
         while True:

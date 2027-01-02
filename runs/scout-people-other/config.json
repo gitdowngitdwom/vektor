@@ -1,0 +1,5 @@
+{
+ "make": "runs/threads-people-tree-other",
+ "side": "test",
+ "around": 2
+}

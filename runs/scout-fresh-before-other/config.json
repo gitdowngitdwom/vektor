@@ -1,0 +1,5 @@
+{
+ "make": "runs/threads-fresh-tree-other",
+ "side": "test",
+ "around": 2
+}

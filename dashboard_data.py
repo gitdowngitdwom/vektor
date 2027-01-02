@@ -16,6 +16,8 @@ MAX_POINTS = 80   # per training series
 
 # Newest first: (run folder, what it trains, the metrics.json key of its headline result)
 TRACKED = [
+    ("people-both", "1 January: Qwen and SmolLM2 practise with questions that people wrote, and with both of their steps. After it 64% of 600 such questions end right, before it was 54%", "right"),
+    ("people-alone", "The fair rival: the Qwen that does everything by itself gets the same practice. 63% right, before it was 52%. So both have gained as much", "right"),
     ("knows", "SmolLM2 gets to know the whole question, too, as the lone Qwen does. After this practice 34.5% of the 600 questions end right with words and signs (without the question 32.8%), and 31.0% with words alone (24.7%). The question helps the words a lot and the signs hardly: they have most of it in them already", "right"),
     ("alone", "The toughest rival: one Qwen that plans, searches, reads and answers all by itself, step by step. After this practice it gets 36% of the 600 questions right, the two together 33%. Among 21,100 texts it is 22% against 21%. One does at least as well as two", "right"),
     ("one-look-big", "A Qwen three times as big and SmolLM2 practise together", "right"),
@@ -258,63 +260,40 @@ METRIC = {"ce": "answer loss", "align": "alignment loss", "align_acc": "alignmen
           "ce_real": "answer loss, real words", "ce_made_up": "answer loss, made-up strings",
           "spell_loss": "spelling loss", "recon": "repeat loss", "qa": "answer loss", "msg_norm_vs_emb": "vector size / word size", "s_per_step": "seconds per step", "gpu_gib": "GPU memory in use (GiB)", "tensors_gib": "GPU memory in tensors (GiB)"}
 PAIR = re.compile(r"^[QSL]>[QSL]$")
-SPOKEN = {"alone", "one-look-big", "converse-big", "solo", "one-look-words", "one-look", "converse-2", "together-three", "together-more", "converse", "reply", "reply-reader", "thinker-long", "thinker", "reads", "rival-messages", "rival-bge", "writer"}   # they log looks at watched questions
+SPOKEN = {"people-both", "people-alone", "alone", "one-look-big", "converse-big", "solo", "one-look-words", "one-look", "converse-2", "together-three", "together-more", "converse", "reply", "reply-reader", "thinker-long", "thinker", "reads", "rival-messages", "rival-bge", "writer"}   # they log looks at watched questions
 
 
-CHECK = {**{r: "the name and signs: word for word" for r in ("one-look-big", "one-look-words", "one-look", "together-three", "together-more")}, **{r: "exactly the right names" for r in ("converse", "converse-2", "converse-big")}, "solo": "right", "alone": "its own question: word for word"}   # what a run shows in the list
+CHECK = {**{r: "the name and signs: word for word" for r in ("one-look-big", "one-look-words", "one-look", "together-three", "together-more")}, **{r: "exactly the right names" for r in ("converse", "converse-2", "converse-big")}, "solo": "right", "alone": "its own question: word for word", "people-both": "the whole question, the words and signs, people's questions, first step: word for word", "people-alone": "its own question, people's questions, first step: word for word"}   # what a run shows in the list
 
 
-# The night to 30 December: jobs/night-mac.sh hands the card one job after the other, so the queue itself never knows the next ones. (its log in runs/, what it does)
-TONIGHT = [
-    ("solo-learn", "The fair rival: Qwen alone practises to read all texts by itself"),
-    ("solo-test", "And its test on the same 600 questions"),
-    ("solo-pace-2", "And its time by the stopwatch"),
-    ("threads-words", "The surest answers for words alone, to compare"),
-    ("threads-library-names-and-signs", "All 21,100 texts instead of some 20: the two search again at every step, with words and signs"),
-    ("threads-library-a-sentence", "The same in English"),
-    ("solo-library", "Qwen alone reads the 20 best of all 21,100 texts"),
-    ("threads-library-words", "The two among all texts, with words alone"),
-    ("threads-others", "Does it matter what the signs say? The same words with the signs of another question"),
-    ("pace-library", "With the stopwatch: how long does a question take among all texts?"),
-    ("solo-pace-library", "And for Qwen alone with the 20 best"),
-    ("threads-none", "Does it matter what the signs say? The same words with signs that say nothing"),
-    ("converse-3-folder-words", "Words and signs step by step, to compare with the plan"),
-    ("threads-other-names-and-signs", "Whole plans for 600 questions that people wrote and that Qwen has never practised: words and signs"),
-    ("threads-other-a-sentence", "The same questions in English"),
-    ("threads-other-words", "The same questions with words alone"),
-    ("one-look-home", "Is anything forgotten? The questions about Wikipedia from before"),
-    ("one-look-elsewhere", "Is anything forgotten? Questions of other kinds, medical ones among them"),
-    ("alone-learn", "The toughest rival: one Qwen that plans, searches, reads and answers by itself. It practises, three hours"),
-    ("threads-alone-names-and-signs", "And its test on the 600 questions"),
-    ("threads-alone-a-sentence", "The same, with sentences that it writes for itself"),
-    ("threads-alone-library-names-and-signs", "And among all 21,100 texts"),
-    ("threads-alone-library-a-sentence", "The same, with sentences"),
-    ("pace-sure-alone", "And its time by the stopwatch"),
-    ("pace-library-alone", "And its time among all texts"),
-    ("knows-gather", "What Qwen says in every step of its practice, for the next one"),
-    ("knows-learn", "SmolLM2 practises with the whole question in front of it, as the lone Qwen has it, about three hours"),
-    ("knows-learn-2", "And goes on from step 1,000, more and more calmly"),
-    ("threads-knows-names-and-signs", "And its test on the 600 questions, with words and signs"),
-    ("threads-knows-words", "The same with words alone: do the signs still help when both know the question?"),
-    ("threads-knows-a-sentence", "The same in English"),
-    ("pace-sure-knows", "And its time by the stopwatch"),
-    ("threads-due-a-sentence", "How much is there to gain from asking better? Qwen says in every step exactly what is due, and SmolLM2 reads"),
-    ("threads-due-alone-a-sentence", "The same, and Qwen itself reads"),
-    ("converse-big-ask", "A Qwen three times as big learns to ask in the same signs, about six hours"),
-    ("one-look-big", "The big Qwen and SmolLM2 practise together"),
-    ("threads-big-names-and-signs", "The big Qwen asks: the 600 questions with words and signs"),
-    ("threads-big-a-sentence", "The same in English"),
-    ("threads-big-words", "The same with words alone"),
-    ("pace-sure-big", "And its time by the stopwatch"),
-    ("self-learn", "One Qwen by itself again. From its plan to its reading it now keeps not only words: it feels its own signs"),
-    ("threads-self-names-and-signs", "And its test on the 600 questions, with its signs"),
-    ("threads-self-words", "The same without them"),
-    ("converse-big-at-once", "The big Qwen with first answers, the whole plan at once"),
-    ("converse-big-folder", "The big Qwen step by step"),
-    ("goes-wrong-big", "Where do the steps of the big Qwen go wrong?"),
-    ("reads-big", "The big Qwen alone with all texts, as it was downloaded"),
-    ("threads-four-names-and-signs", "SmolLM2 follows four possible answers side by side, with words and signs"),
-    ("threads-four-a-sentence", "The same in English"),
+# What stands in a waiting job, and what it does (the first line that fits counts)
+TONIGHT = []
+NIGHT = [
+    ("runs/scout-people --every 4 --with-shots runs/scout-shots.json --think", "A really big Qwen may think aloud: with what SmolLM2 has found, and with the whole folder (questions of two to four steps)"),
+    ("runs/scout-people-other --every 4 --with-shots runs/scout-shots.json --think", "A really big Qwen may think aloud: with what SmolLM2 has found, and with the whole folder (questions that people wrote)"),
+    ("steps.py --ranks runs/scout-people-other", "The usual way: the really big Qwen searches by itself, step by step, and takes notes (questions that people wrote)"),
+    ("steps.py --ranks runs/scout-people", "The usual way: the really big Qwen searches by itself, step by step, and takes notes (questions of two to four steps)"),
+    ("steps.py --ranks runs/scout-fresh", "The big one's exam: it searches by itself, step by step"),
+    ("runs/scout-fresh", "The big one's exam: new questions"),
+    ("--name clock-7B", "By the stopwatch: the really big Qwen, with what was found and with the whole folder"),
+    ("pace_sure.py", "By the stopwatch: how long does a question take, and how much does each of them have to read?"),
+    ("threads-fresh-people-tree", "The exam after the practice: the two, 600 new questions"),
+    ("threads-fresh-people-alone-four", "The exam after the practice: the lone Qwen, 600 new questions"),
+    ("scout-wide", "The really big Qwen reads what was found, and a little more"),
+    ("scout-seven", "And the really big Qwen reads what was found with its own plan"),
+    ("threads-people-tree-offers", "SmolLM2 goes its trails once more, and everything that it would have said on the way is written down"),
+    ("joins.py --look", "The really big Qwen looks once at each of 7,000 questions"),
+    ("joins.py --learn", "Small maps learn to read from its states which words it points at and which signs it would send"),
+    ("threads-seven-tree", "SmolLM2 follows the plans of the really big Qwen"),
+    ("--see nothing", "What does the really big Qwen know by heart?"),
+    ("threads-big-alone-four", "The middle-sized Qwen does everything by itself, on four trails"),
+    ("study-mac-finds", "The really big Qwen practises with what was found"),
+    ("study-mac-mixed", "The really big Qwen practises with whole folders"),
+    ("threads-study", "SmolLM2 searches for the questions with which the really big Qwen will practise"),
+    ("scout-lone", "The lone small Qwen as the scout of the really big one"),
+    ("sentence", "Do the signs still matter when SmolLM2 follows four trails? The plan in English sentences"),
+    ("-words ", "Do the signs still matter when SmolLM2 follows four trails? The pointed words alone"),
+    ("who_nods.py", "The small Qwen plans, the middle-sized one only looks at the end"),
 ]
 
 
@@ -334,7 +313,7 @@ def queue():
         # gpu_lock keeps 300 characters of a command: a name cut off there stands for the one tracked run it begins
         whole = lambda o: o if o in tracked else (lambda m: m[0] if len(m) == 1 else o)([t for t in tracked if t.startswith(o)])
         outs = list(dict.fromkeys(whole(o) for o in outs))
-        about = (next((tracked[o] for o in outs if o in tracked), None)
+        about = (next((what for part, what in NIGHT if part in f"{cmd} "), None) or next((tracked[o] for o in outs if o in tracked), None)
                  or next((ABOUT[n] for n in names if n in ABOUT), None)
                  or next((ABOUT[n.split()[0]] for n in names if n.split()[0] in ABOUT), ""))
         rows.append({"position": len(rows) + 1, "state": state, "about": about,
@@ -426,7 +405,7 @@ def main():
             told = [m for m in re.finditer(r"^step (\d+) of (\d+): (.+?); ([\d.]+) s per step", console.read_text(errors="replace"), re.M)]
             if told:
                 total, pace = int(told[-1][2]), float(told[-1][4])
-                entries = [e for e in entries if "check" in e] + [{"step": int(m[1]), **({"loss": float(m[3])} if re.fullmatch(r"[\d.]+", m[3]) else {f"{k}, loss": float(v) for k, v in re.findall(r"([^,]+?) (\d+\.\d+)(?:, |$)", m[3])})} for m in told]
+                entries = [e for e in entries if "check" in e] + [{"step": int(m[1]), **({"loss": float(m[3])} if re.fullmatch(r"[\d.]+", m[3]) else {f"{k}, loss": float(v) for k, v in re.findall(r"(.+?) (\d+\.\d+)(?:, |$)", m[3])})} for m in told]
         train = [e for e in entries if "eval" not in e and "final" not in e and "check" not in e]
         checks = [e for e in entries if "eval" in e or "check" in e]
         metrics = json.loads((d / "metrics.json").read_text()) if (d / "metrics.json").exists() else None

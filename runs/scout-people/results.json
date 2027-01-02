@@ -1,0 +1,244 @@
+{
+ "every20": {
+  "questions": 30,
+  "groups": 28,
+  "right, word for word, half right counts half, pieces": {
+   "the two small ones": [
+    0.4333,
+    0.4333,
+    0.5415,
+    null
+   ],
+   "clock-7B-shots-all": [
+    0.2333,
+    0.2333,
+    0.3574,
+    2773.7
+   ],
+   "clock-7B-shots-finds": [
+    0.3667,
+    0.3333,
+    0.5298,
+    421.0
+   ]
+  },
+  "points against the whole folder (right), and their range": {
+   "the two small ones - clock-7B-shots-all": [
+    20.0,
+    0.0,
+    40.0
+   ],
+   "clock-7B-shots-finds - clock-7B-shots-all": [
+    13.33,
+    3.12,
+    26.67
+   ]
+  }
+ },
+ "every4": {
+  "questions": 150,
+  "groups": 94,
+  "right, word for word, half right counts half, pieces": {
+   "the two small ones": [
+    0.4133,
+    0.4,
+    0.4594,
+    null
+   ],
+   "7B-finds": [
+    0.36,
+    0.3133,
+    0.3934,
+    451.5
+   ],
+   "7B-said": [
+    0.3267,
+    0.28,
+    0.3786,
+    513.2
+   ],
+   "7B-shots-all": [
+    0.3333,
+    0.2933,
+    0.3833,
+    2694.9
+   ],
+   "7B-shots-finds": [
+    0.4067,
+    0.3733,
+    0.4769,
+    439.5
+   ],
+   "7B-shots-gold": [
+    0.4733,
+    0.4333,
+    0.5757,
+    485.5
+   ],
+   "7B-shots-nothing": [
+    0.0,
+    0.0,
+    0.0419,
+    55.8
+   ],
+   "7B-shots-ranked-5": [
+    0.2533,
+    0.2333,
+    0.3433,
+    808.4
+   ],
+   "7B-shots-seen": [
+    0.38,
+    0.3267,
+    0.4485,
+    1047.2
+   ],
+   "7B-shots-sentences-8": [
+    0.3267,
+    0.2733,
+    0.41,
+    448.4
+   ],
+   "7B-shots-thinks-all": [
+    0.3067,
+    0.2667,
+    0.3271,
+    2720.9
+   ],
+   "7B-shots-thinks-finds": [
+    0.4067,
+    0.3867,
+    0.4816,
+    465.5
+   ],
+   "7B-steps-itself": [
+    0.1467,
+    0.14,
+    0.1988,
+    1316.0
+   ]
+  },
+  "points against the whole folder (right), and their range": {
+   "the two small ones - 7B-shots-all": [
+    8.0,
+    -2.74,
+    19.58
+   ],
+   "7B-finds - 7B-shots-all": [
+    2.67,
+    -7.69,
+    12.41
+   ],
+   "7B-said - 7B-shots-all": [
+    -0.67,
+    -8.18,
+    7.3
+   ],
+   "7B-shots-finds - 7B-shots-all": [
+    7.33,
+    0.0,
+    15.15
+   ],
+   "7B-shots-gold - 7B-shots-all": [
+    14.0,
+    5.92,
+    22.46
+   ],
+   "7B-shots-nothing - 7B-shots-all": [
+    -33.33,
+    -42.36,
+    -24.31
+   ],
+   "7B-shots-ranked-5 - 7B-shots-all": [
+    -8.0,
+    -15.19,
+    -0.71
+   ],
+   "7B-shots-seen - 7B-shots-all": [
+    4.67,
+    -1.99,
+    11.28
+   ],
+   "7B-shots-sentences-8 - 7B-shots-all": [
+    -0.67,
+    -8.07,
+    7.04
+   ],
+   "7B-shots-thinks-all - 7B-shots-all": [
+    -2.67,
+    -10.24,
+    5.07
+   ],
+   "7B-shots-thinks-finds - 7B-shots-all": [
+    7.33,
+    -1.47,
+    16.33
+   ],
+   "7B-steps-itself - 7B-shots-all": [
+    -18.67,
+    -28.29,
+    -8.63
+   ],
+   "the two small ones - 7B-shots-thinks-all": [
+    10.67,
+    1.9,
+    20.0
+   ],
+   "7B-finds - 7B-shots-thinks-all": [
+    5.33,
+    -6.41,
+    16.44
+   ],
+   "7B-said - 7B-shots-thinks-all": [
+    2.0,
+    -7.01,
+    11.35
+   ],
+   "7B-shots-all - 7B-shots-thinks-all": [
+    2.67,
+    -5.07,
+    10.24
+   ],
+   "7B-shots-finds - 7B-shots-thinks-all": [
+    10.0,
+    0.69,
+    19.31
+   ],
+   "7B-shots-gold - 7B-shots-thinks-all": [
+    16.67,
+    6.29,
+    27.15
+   ],
+   "7B-shots-nothing - 7B-shots-thinks-all": [
+    -30.67,
+    -39.01,
+    -22.73
+   ],
+   "7B-shots-ranked-5 - 7B-shots-thinks-all": [
+    -5.33,
+    -13.16,
+    2.01
+   ],
+   "7B-shots-seen - 7B-shots-thinks-all": [
+    7.33,
+    -1.68,
+    16.22
+   ],
+   "7B-shots-sentences-8 - 7B-shots-thinks-all": [
+    2.0,
+    -6.94,
+    11.33
+   ],
+   "7B-shots-thinks-finds - 7B-shots-thinks-all": [
+    10.0,
+    0.65,
+    19.23
+   ],
+   "7B-steps-itself - 7B-shots-thinks-all": [
+    -16.0,
+    -25.16,
+    -6.36
+   ]
+  }
+ }
+}

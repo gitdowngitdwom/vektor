@@ -47,7 +47,7 @@ HALF = False   # (--half: an answer that is half right counts half, F1 with the 
 
 def half(run):
     from real import grade
-    f = [f for f in Path(run).glob("test-*-1.jsonl")]
+    f = [f for f in Path(run).glob("test-*-1.jsonl")] or [f for f in Path(run).glob("test-*-4.jsonl")]   # (one thread, or only four: a tree)
     assert len(f) == 1, f"{run}: {len(f)} files of answers"
     return np.array([grade(x["answer"], x["gold"])[1] for x in map(json.loads, f[0].read_text().splitlines())])
 
@@ -59,7 +59,7 @@ def each(run):
     run, _, way = run.partition(":")
     if Path(run).name.startswith("solo"):
         return np.array(json.loads((Path(run) / f"results{'-library' if way == 'library' else ''}.json").read_text())["each"])
-    said = {k: v["1 threads"]["each"] for k, v in json.loads((Path(run) / "results.json").read_text())["test"].items() if "1 threads" in v}
+    said = {k: (v["1 threads"] if "1 threads" in v else next(iter(v.values())))["each"] for k, v in json.loads((Path(run) / "results.json").read_text())["test"].items() if v}
     return np.array(said[f"{way}, a plan"] if way else next(iter(said.values())))
 
 

@@ -1,0 +1,9 @@
+{
+ "run": "runs/threads-big-tree-early-other",
+ "reads": "runs/big-alone",
+ "around": 0,
+ "side": "test",
+ "out": "runs/last-word-big-other",
+ "few": 0,
+ "cpu": false
+}

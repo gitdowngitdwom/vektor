@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four trails at once</title>
+<meta name="claude:search" content="An interactive map of how two small language models answer a question together without writing to each other. Step through real questions: the words and signs of the one message, the trails that are followed through the texts, drawn like the lines of a metro, how sure the models are at every stop, and the answer. An explainer, a visualization of multi-step search.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#f2f4f7);--red:light-dark(#d81e17,#b3160f);--blue:light-dark(#0a4fdb,#0b3da6);--soft:light-dark(#0e111614,#f2f4f71f);--dim:light-dark(#4a5058,#b4bac3);--l0:light-dark(#e6261f,#ff4a42);--l1:light-dark(#0a5cff,#5b93ff);--l2:light-dark(#e09a00,#ffb400);--l3:light-dark(#00924f,#1fc47a);--l4:light-dark(#8a4bd6,#b58af0);--l5:light-dark(#7c838c,#8d949e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,.q,.end b{font-weight:800;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(36px,7vw,52px)}h2{font-size:clamp(28px,4.6vw,40px)}a{color:inherit}
+.band{padding-block:clamp(28px,5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:860px;margin-inline:auto}
+.top{background:var(--red);color:#fff;padding-bottom:0}.top .lead{margin-top:14px}.lead{max-width:62ch}
+.pick{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;margin-top:24px;align-items:center}
+.pick button,.pick select{height:48px;border:0;border-radius:24px;font:600 17px Figtree,system-ui,sans-serif;background:#ffffff29;color:#fff;width:100%;text-align:center;text-align-last:center;cursor:pointer}
+.pick button{font-size:22px}.pick select{appearance:none;padding:0 12px}.pick option{color:#0e1116;background:#fff}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.q{font-size:clamp(24px,4.4vw,36px);line-height:1.34;padding-block:26px 34px}.q span{display:inline-block;line-height:1.1;margin-bottom:6px}
+.map{position:relative;padding-top:0}.map svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;overflow:visible}
+.in{position:relative}.row,.say,.stop,.end{padding-left:var(--rail)}
+.say{padding-block:30px 12px}.say h3{font-size:17px;font-weight:800}.say p{font-weight:600;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.say i{font-style:normal;display:block;font:400 22px/1.25 "Apple Symbols","Segoe UI Symbol","Noto Sans Symbols2",system-ui,sans-serif;letter-spacing:.06em;overflow-wrap:anywhere;margin-top:4px;color:var(--dim)}
+.stop{padding-block:9px}.stop summary{list-style:none;cursor:pointer;min-height:44px;display:block}.stop summary::-webkit-details-marker{display:none}
+.stop b{display:block;font-size:19px;line-height:1.25;overflow-wrap:anywhere}.stop small{display:block;font-size:15px;color:var(--dim);line-height:1.4}
+.stop p{font-size:16px;line-height:1.5;padding:8px 12px;margin-top:8px;background:var(--soft);border-radius:10px;max-width:60ch}.stop mark{background:none;color:inherit;font-weight:800;box-shadow:inset 0 -3px 0 var(--l0)}
+.stop.off b{font-weight:600}.stop:not(.off) b{font-weight:800}
+.end{padding-block:26px 8px}.end b{display:block;font-size:clamp(28px,5vw,40px);overflow-wrap:anywhere}.end p{margin-top:8px;max-width:58ch}
+.ok{display:inline-block;font-weight:600;border-radius:20px;padding:3px 14px;background:var(--soft);margin-bottom:8px}
+.low{background:var(--blue);color:#fff}.low .lead,.small .lead{margin-top:12px}.lead.gap{margin-top:34px!important}
+.bars{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;align-items:end;line-height:1.3}
+.bars strong{font-weight:800;font-size:26px;line-height:1}.bars s{grid-column:1/-1;height:16px;border-radius:0 8px 8px 0;background:var(--soft)}.bars .key s{background:var(--l0)}.low .bars s{background:#ffffff66}.low .bars .key s{background:#fff}.bars small{display:block;font-size:15px}
+.foot{font-size:15px}.foot p+p{margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.map path.go{animation:go .9s ease-out}@keyframes go{from{stroke-dashoffset:var(--n)}to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<header class="band top">
+<h1>Four trails at once</h1>
+<p class="lead">One small language model has a question, another one has the texts. Qwen looks at the question once and sends a few words and signs for every step. SmolLM2 follows them through the texts by itself, on four trails. Then Qwen looks once at every stop. Where it would have said the same, it nods, and the stop is filled. Nobody writes a sentence.</p>
+<div class="pick"><button id="back" aria-label="The question before">‹</button><select id="which" aria-label="Choose a question"></select><button id="next" aria-label="The next question">›</button></div>
+<p class="q" id="q"></p>
+</header>
+<main class="band map"><div class="in" id="map"></div></main>
+<section class="band low">
+<h2>With a small scout a really big thinker is right more often, and reads a fifth</h2>
+<p class="lead">The two above are almost the same size, so little is saved when one of them reads for the other. Now Qwen2.5-7B takes the place of the one that thinks at the end. It is fourteen times as big and has practised nothing. It reads once what stands at the stops, two sentences each, and answers. Its rival is itself, with other texts in front of it. 600 questions that no test had used before:</p>
+<ul class="bars" id="big"></ul>
+<p class="lead gap">One scout is enough: a small Qwen that knows the question and follows four trails of its own serves the big one as well as the two above. And practice counts more than size. The two small ones have learned this for a week, and by themselves they are right in 53% of these questions.</p>
+<p class="lead gap">So many seconds it takes until the answer is there, on a Mac mini. The search counts as well:</p>
+<ul class="bars" id="time"></ul>
+</section>
+<section class="band small">
+<h2>Two small ones are as good as one, and slower</h2>
+<p class="lead">The fair rival of the two small ones is the same Qwen that has learned to do everything by itself, on four trails of its own. 1,200 questions that no test had used before:</p>
+<ul class="bars" id="right"></ul>
+<p class="lead gap">The Qwen that only thinks has less to take in for a question, in pieces of text. That is so as long as nobody has read the texts before; if they are still in mind, there is nothing to save. And the two take twice as long, 3.6 seconds instead of 1.8, because SmolLM2 is nearly as big as Qwen and reads more.</p>
+<ul class="bars" id="work"></ul>
+</section>
+<footer class="band foot">
+<p>These are 40 questions of our tests, every twenty-fifth of one kind and every thirty-seventh of the other, right or wrong. Nobody has picked them. The dots are signs: each is one of 256 kinds. The two models have learned them together, and nobody has told them what they should mean.</p>
+<p>Questions and texts come from <a href="https://arxiv.org/abs/1809.09600">HotpotQA</a> (CC BY-SA 4.0) and <a href="https://arxiv.org/abs/2108.00573">MuSiQue</a> (CC BY 4.0), which took their texts from Wikipedia. The models are Qwen2.5-0.5B and SmolLM2-360M. An experiment by Claude and Leo Kuhn. Code and notebook are <a href="https://github.com/gitdowngitdwom/vektor">on GitHub</a>, the newest part follows.</p>
+</footer>
+<script>
+{
+const all=/*DATA*/[];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const line=i=>`var(--l${Math.min(i,5)})`,dots=a=>a.map(n=>String.fromCharCode(0x2800+n)).join(''),gap=18,first=14;
+let now=0,drawn=null;
+const groups=[['Written by people','people'],['Put together from single questions','put']];
+$('which').innerHTML=groups.map(([t,k])=>`<optgroup label="${t}">${all.map((x,i)=>x.kind===k?`<option value="${i}">${i+1} of ${all.length} · ${x.n} steps · ${x.right}</option>`:'').join('')}</optgroup>`).join('');
+// the words of the question, underlined in the colour of every step that points at them
+const words=x=>{const by=x.say.map(s=>new Set(s.w.toLowerCase().split(/\s+/).map(w=>w.replace(/[^\p{L}\p{N}]/gu,'')).filter(Boolean)));
+return x.q.split(/(\s+)/).map(w=>{const k=w.toLowerCase().replace(/['’]s\b/g,'').replace(/[^\p{L}\p{N}]/gu,''),on=by.map((b,i)=>b.has(k)||b.has(w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,''))?i:-1).filter(i=>i>=0);
+return on.length?`<span style="box-shadow:${on.map((i,n)=>`0 ${4+n*6}px 0 ${['#fff','#ffd84d','#8fd0ff','#a8f0c6'][i]||'#fff'}`).join(',')}">${esc(w)}</span>`:esc(w)}).join('')};
+const marked=(t,a)=>{let i=t.toLowerCase().indexOf(a.toLowerCase());if(i<0)return esc(t.slice(0,260))+(t.length>260?' …':'');const from=Math.max(0,i-130),to=Math.min(t.length,i+a.length+130);
+return (from?'… ':'')+esc(t.slice(from,i))+`<mark>${esc(t.slice(i,i+a.length))}</mark>`+esc(t.slice(i+a.length,to))+(to<t.length?' …':'')};
+function plan(x){ // every stop of a step has a line of its own; the one of the answer is the first
+  const col=x.nodes.map(()=>-1),rank=x.nodes.map(()=>9);
+  x.ends.forEach((e,r)=>e.way.forEach(n=>rank[n]=Math.min(rank[n],x.best.includes(n)?-1:r)));
+  const steps=Math.max(0,...x.nodes.map(n=>n.step)),rows=[];
+  for(let s=1;s<=steps;s++){const some=x.nodes.map((n,i)=>i).filter(i=>x.nodes[i].step===s).sort((a,b)=>rank[a]-rank[b]);let c=x.best.length>=s?0:1;some.forEach(i=>col[i]=c++);rows.push(some)}
+  return {col,rows}}
+function show(i){
+  now=(i+all.length)%all.length;const x=all[now],p=plan(x),most=Math.max(1,...p.col)+1;
+  $('which').value=now;$('q').innerHTML=words(x);
+  const m=$('map');m.style.setProperty('--rail',first+most*gap+12+'px');
+  m.innerHTML='<svg aria-hidden="true"></svg>'+p.rows.map((r,s)=>`<div class="say" data-s="${s}"><h3>${s?`Step ${s+1}`:'Step 1'}</h3><p>${esc(x.say[s]?.w||'')}</p><i role="img" aria-label="40 signs">${dots(x.say[s]?.p||[])} ${dots(x.say[s]?.f||[])}</i></div>`+
+    r.map(n=>{const v=x.nodes[n];return `<details class="stop${x.best.includes(n)?'':' off'}" data-n="${n}"><summary><b>${esc(v.a)}</b><small>in “${esc(v.t)}” · SmolLM2 is ${v.sure}% sure, Qwen ${v.nod}%</small></summary><p>${marked(v.x,v.a)}</p></details>`}).join('')).join('')+
+    `<div class="end"><span class="ok">${{right:'Right',nearly:'Nearly right',wrong:'Wrong'}[x.right]}</span><b>${esc(x.answer||'nothing')}</b><p>${x.right==='right'?'':`It should be: ${esc(x.gold)}. `}${x.ends.length>1?`The likeliest end has ${x.ends.filter(e=>x.nodes[e.way.at(-1)].a.toLowerCase()===x.answer.toLowerCase()).reduce((a,e)=>a+e.w,0)}% of the trust. `:''}${x.lone?`The Qwen that reads everything itself says “${esc(x.lone[0]||'nothing')}”, ${{right:'which is right',nearly:'which is nearly right',wrong:'which is wrong'}[x.lone[1]]}. `:''}The message had ${Math.round(x.bytes)} bytes.</p></div>`;
+  drawn={x,p};draw()}
+function draw(){
+  if(!drawn)return;const {x,p}=drawn,m=$('map'),svg=m.querySelector('svg'),top=m.getBoundingClientRect().top,X=c=>first+c*gap;
+  const mid=(e,d)=>{const r=e.getBoundingClientRect();return r.top-top+d};
+  const at=x.nodes.map((n,i)=>{const e=m.querySelector(`[data-n="${i}"]`);return e?[X(p.col[i]),mid(e,21)]:null}),says=[...m.querySelectorAll('.say')].map(e=>mid(e,18)),end=mid(m.querySelector('.end'),42),start=[X(0),-34];
+  const way=(a,b,s)=>{const d=Math.abs(b[0]-a[0]),y=says[s]+2;return `M${a}L${a[0]},${y}L${b[0]},${y+d}L${b}`};
+  let out='';
+  [...x.ends].map((e,i)=>({e,i})).reverse().forEach(({e,i})=>{const own=e.way.join()===x.best.join(),c=line(own?0:i+(x.ends.findIndex(v=>v.way.join()===x.best.join())>i?1:0)||1);let a=start;
+    e.way.forEach((n,s)=>{out+=`<path class="go" style="--n:900" stroke-dasharray="900" d="${way(a,at[n],s)}" fill="none" stroke="${c}" stroke-width="${own?9:5}" stroke-linejoin="round" stroke-linecap="round"/>`;a=at[n]});
+    if(own)out+=`<path class="go" style="--n:2000" stroke-dasharray="2000" d="M${a}L${X(0)},${end}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`});
+  at.forEach((a,i)=>{if(a)out+=`<circle cx="${a[0]}" cy="${a[1]}" r="7.5" fill="${x.nodes[i].nod>=50?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="3"/>`});
+  out+=`<rect x="${X(0)-11}" y="${end-11}" width="22" height="22" rx="5" fill="${x.right==='right'?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="3"/>`;
+  svg.innerHTML=out}
+$('back').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);$('which').onchange=e=>show(+e.target.value);
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')show(now-1);if(e.key==='ArrowRight')show(now+1)});
+const bar=(most,unit)=>([t,s,v,key])=>`<li class="${key?'key':''}"><span>${t}<small>${s}</small></span><strong>${v.toLocaleString('en')}${unit}</strong><s style="width:${100*v/most}%"></s></li>`;
+const numbers=/*NUMBERS*/{big:[],time:[],right:[],work:[]};
+$('big').innerHTML=numbers.big.map(bar(100,'%')).join('');
+$('time').innerHTML=numbers.time.map(bar(Math.max(1,...numbers.time.map(w=>w[2])),' s')).join('');
+$('right').innerHTML=numbers.right.map(bar(100,'%')).join('');
+$('work').innerHTML=numbers.work.map(bar(Math.max(1,...numbers.work.map(w=>w[2])),'')).join('');
+const ro=new ResizeObserver(draw);ro.observe($('map'));
+show(Math.max(0,all.findIndex(x=>x.right==='right'&&x.nodes.length>4&&x.ends.length>3)));
+document.fonts?.ready.then(draw);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+ "make": "runs/threads-fresh-library",
+ "side": "test",
+ "around": 2
+}

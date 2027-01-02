@@ -33,7 +33,8 @@ at the sentences around the place (--around), and answers, too. Nobody writes a 
 With --nods the second one does not even write an answer. It looks at the places of the first one's surest answers with these answers in front of it, once, and how likely it would have said the same is its nod (nods.py).
 
 With --at-end it does not nod at every step but once, when all is done. SmolLM2 follows its threads (--width) by itself, to the end of the plan: a small tree of answers. Then the other one looks at all of them at once, at every answer where it stands,
-with what was known before it, and the end with the best way there counts. So only one message goes there, the signs, and one comes back, the tree; and the one that thinks looks twice in all, at the question and at the tree.
+with what was known before it, and the end with the best way there counts. So only one message goes there, the signs, and one comes back, the tree; and the one that thinks looks twice in all, at the question and at the tree. --whole-way: for every end it
+also looks at all places of the way there at once, with the last answer behind its question. That decides nothing yet, it is written down for which_end.py.
 
 With --knows SmolLM2 has the whole question in front of every message, and what has been found so far (knows.py).
 
@@ -43,7 +44,7 @@ With --together SmolLM2 has its best passages in one view and answers once, with
 
 With --quotes an answer has to stand in the passage, word for word (quote.py).
 """
-import argparse, gc, json, math, re, sys, time
+import argparse, gc, json, math, os, re, sys, time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -76,24 +77,29 @@ def several(B, jobs, many, most=20):
     """What SmolLM2 says to every job (way, question, text), with each of its likeliest first pieces: [(answer, how likely it finds that there is nothing to say, the logarithm of how likely the first piece is, and of all, per
     piece)]. A text that several messages are about is read only once."""
     import torch
+    from room import share_heads, write
     from transformers import DynamicCache
+    share_heads()
     said, cut, about, out, none = [B.said(way, x, "test") for way, x, _ in jobs], {}, {}, [None] * len(jobs), B.enc(f" {NOTHING}")[0]
     for i, (_, _, t) in enumerate(jobs):
         cut[t] = cut.get(t) or B.cut(t)
         about.setdefault(t, []).append(i)
-    order, on_dev = sorted(cut, key=lambda t: len(cut[t])), lambda v: torch.tensor(v, device=B.dev)
+    on_dev = lambda v: torch.tensor(v, device=B.dev)
     quotes = getattr(B, "quotes", None)   # (quote.py: only what stands in the text may be said)
     heavy = getattr(B, "heavy", OWN in B.ways)   # (the whole question stands in every row, and questions are of all lengths. The card keeps memory for every size that it has ever seen, some thousands of them were too many: so few sizes, and small ones)
+    side = int(os.environ.get("ROWS", 16)) if heavy else 48   # (so many rows side by side at most)
+    order = sorted(((t, c) for t in cut for c in range(0, len(about[t]), side)), key=lambda v: len(cut[v[0]]))   # (a text that more messages are about than that is read again for the next ones: in a tree of four threads some passages of MuSiQue have a hundred of them)
     fill = lambda rows, w: (on_dev([[B.eos] * (w - len(x)) + x for x in rows]), on_dev([[0] * (w - len(x)) + [1] * len(x) for x in rows]))
     with torch.no_grad():
         for n in range(1000000):
             if not order:
                 break
-            texts = [order.pop()]   # (the longest first: if the card has too little memory, it shows at once)
-            rows, far = lambda some: sum(len(about[t]) for t in some), len(cut[texts[0]]) > 352   # (several texts in one view: fewer of them at once)
-            while order and len(texts) < 16 and rows((*texts, order[-1])) <= (16 if heavy else 48) and (not far or rows((*texts, order[-1])) * many * len(cut[texts[0]]) <= 16000):
-                texts.append(order.pop())
-            those = [(r, i) for r, t in enumerate(texts) for i in about[t]]
+            parts = [order.pop()]   # (the longest first: if the card has too little memory, it shows at once)
+            rows, far = lambda some: sum(len(about[t][c:c + side]) for t, c in some), len(cut[parts[0][0]]) > 352   # (several texts in one view: fewer of them at once)
+            while order and len(parts) < (side if heavy else 16) and rows((*parts, order[-1])) <= side and (not far or rows((*parts, order[-1])) * many * len(cut[parts[0][0]]) <= 16000):
+                parts.append(order.pop())
+            texts = [t for t, _ in parts]
+            those = [(r, i) for r, (t, c) in enumerate(parts) for i in about[t][c:c + side]]
             those, texts = those + [those[-1]] * (-len(those) % (4 if far else 16)), texts + [texts[-1]] * (2 ** math.ceil(math.log2(len(texts))) - len(texts))   # (few sizes: the card keeps memory for every one of them)
             B.put = B.along = None
             if hasattr(B, "remembers"):   # (borrow.py: another model has read these texts, and its memory stands in their place)
@@ -118,22 +124,24 @@ def several(B, jobs, many, most=20):
             B.put = B.along = None   # (what the signs say is added once)
             where = quotes.begin([jobs[i][2] for _, i in those]) if quotes else None
             silent, (v, k) = share[:, none].exp().tolist(), quotes.best(share, where, many) if quotes else share.topk(many, 1)
-            where = quotes.go([x for x in where for _ in range(many)], k.flatten().tolist()) if quotes else None
-            seen.batch_repeat_interleave(many)
-            on, at, got, each, alive = on.repeat_interleave(many, 0), at[:, -1:].repeat_interleave(many, 0), [k.flatten()], [v.flatten()], k.flatten() != B.eos
-            for j in range(most - 1):
-                if not alive.any():
-                    break
-                on = torch.cat([on, on[:, -1:]], 1)
-                share = B.model.lm_head(B.model.model(input_ids=got[-1][:, None], attention_mask=on, position_ids=at + j + 1, past_key_values=seen, use_cache=True).last_hidden_state[:, -1]).float().log_softmax(-1)
-                v, k = (x[:, 0] for x in quotes.best(share, where)) if quotes else share.max(-1)
-                got.append(torch.where(alive, k, B.eos)), each.append(torch.where(alive, v, 0.0))
-                alive = alive & (k != B.eos)
-                where = quotes.go(where, got[-1].tolist()) if quotes else None
-            got, each = torch.stack(got, 1).view(len(those), many, -1).tolist(), torch.stack(each, 1).view(len(those), many, -1).tolist()
+            begins, odds_ = k.flatten().tolist(), v.flatten().tolist()
+            where = quotes.go([x for x in where for _ in range(many)], begins) if quotes else None
+
+            def choose(share, rows):
+                """The next piece of these answers."""
+                if not quotes:
+                    return share.max(-1)
+                v, k = quotes.best(share, [where[r] if r is not None else over for r in rows])
+                for r, x in zip(rows, k[:, 0].tolist()):
+                    if r is not None:
+                        where[r] = quotes.go([where[r]], [x])[0]
+                return v[:, 0], k[:, 0]
+            over = (None, None), None, 0   # (for a row whose answer has ended: quote.py, may)
+            words, sure = write(B.model, seen, on, at[:, -1:], k.flatten(), many, most, B.eos, choose)
             for r, (_, i) in enumerate(those):
                 out[i] = []
-                for x, v in zip(got[r], each[r]):
+                for a in range(r * many, (r + 1) * many):
+                    x, v = [begins[a], *words[a]], [odds_[a], *sure[a]]
                     j = x.index(B.eos) + 1 if B.eos in x else len(x)
                     out[i].append((B.tok.decode(x[:j], skip_special_tokens=True).split("\n")[0].strip(" ."), silent[r], v[0], sum(v[:j]) / j))
             del seen
@@ -164,12 +172,14 @@ def main():
     p.add_argument("--alone", default="", help="a run of alone.py: Qwen reads and answers itself")
     p.add_argument("--memory", default="", help="with --alone: sender:receiver:maps. It reads no passage, another model's memory stands in the place of every one (borrow.py)")
     p.add_argument("--front", default="", help="with --memory: what stands in front of every memory")
+    p.add_argument("--says", default="", help="with --modes plan: what another model says to these questions after one look (joins.py), instead of the asker of --run")
     p.add_argument("--free", action="store_true", help="with --modes plan: the asker says everything first and then leaves the memory (always so with the big one)")
     p.add_argument("--due", action="store_true", help="with --modes plan: in every step it says what is due (the ceiling for every asker)")
     p.add_argument("--beside", default="", help="a run of alone.py: beside the one that answers Qwen reads the same passages, too, and whoever is surer is believed")
     p.add_argument("--looks-up", type=int, default=0, help="with --beside: that one reads only so many of the passages, those where the first one is surest of its answer")
     p.add_argument("--nods", type=int, default=0, help="with --beside: that one writes nothing. It only says how likely it would have given so many of the first one's surest answers, too (one pass)")
     p.add_argument("--at-end", type=int, default=0, help="with --nods and --modes plan: the first one follows its threads by itself, and that one nods only once, at the end, at all answers on the way to so many of the likeliest ends")
+    p.add_argument("--whole-way", action="store_true", help="with --at-end: and once more at all places of the way to every end, side by side in one view (for which_end.py)")
     p.add_argument("--trusts", default="", help="with --looks-up or --nods: how sure the first one is of an answer it has learned in this run, when it was alone with as many passages")
     p.add_argument("--around", type=int, default=0, help="with --looks-up or --nods: and there only the title and so many sentences around the answer (0: the whole passage)")
     p.add_argument("--one-view", action="store_true", help="with --looks-up: all these places in one view, one answer (two beginnings) from all of them")
@@ -193,6 +203,7 @@ def main():
     p.add_argument("--step", action="store_true", help="with --knows or --alone and --modes plan: it is told at which step of the plan it is, too (it has to have practised that: knows.py --step, alone.py --step)")
     p.add_argument("--last", default="", choices=("", "question"), help="with --knows and --modes plan: at the last step of the plan it hears the whole question instead of what Qwen says there (its passages are found as before)")
     p.add_argument("--quotes", action="store_true", help="an answer has to stand in the passage, word for word (quote.py)")
+    p.add_argument("--keep-ways", type=int, default=0, help="write down the ways to so many of the likeliest ends, too (the lone one goes through a folder for a big one: scout.py)")
     p.add_argument("--signs", default="own", choices=("own", "others", "none"), help="with --modes plan: the control. Every plan gets the signs of another question's plan, or signs that say nothing")
     p.add_argument("--few", type=int, default=0)
     p.add_argument("--cpu", action="store_true")
@@ -206,7 +217,14 @@ def main():
     (out / "config.json").write_text(json.dumps(vars(args), indent=1))
     z, kept = torch.load(run / "chains.pt"), torch.load(run / "places.pt")
     about = SimpleNamespace(**{**json.loads(Path("runs/converse/config.json").read_text())["converse"], "cpu": args.cpu, "ways": ";".join(WAYS)})
-    A, K = Asker(about, torch.load(run / "asker.pt")), Knower(about, torch.load(run / "knower.pt"))
+    K = Knower(about, torch.load(run / "knower.pt"))
+    if args.says:   # (somebody else has looked at all of these questions already: joins.py)
+        if args.modes != "plan":
+            raise SystemExit("--says: what is kept there are whole plans (--modes plan)")
+        kept_ = {k: {**v, "wanted": v["wanted"].float(), "sought": v["sought"].float()} for k, v in torch.load(args.says, weights_only=False).items()}
+        A = SimpleNamespace(who="Q", x={"wanted": None}, looks=lambda front: [kept_[q, len(known)] for q, known in front])
+    else:
+        A = Asker(about, torch.load(run / "asker.pt"))
     if "wanted" not in A.x:
         raise SystemExit("this asker does not say everything from one look")
     if args.modes != "plan" and (args.last or args.step) or args.last and not args.knows or args.step and not (args.knows or args.alone):
@@ -214,7 +232,7 @@ def main():
     points_ = bool(args.looks_up or args.nods)
     if points_ != bool(args.trusts) or points_ and not args.beside or args.looks_up and args.nods:
         raise SystemExit("--looks-up and --nods need --beside and --trusts, and only one of them can be")
-    if args.at_end and (not args.nods or args.modes != "plan" or args.show):
+    if args.whole_way and not args.at_end or args.at_end and (not args.nods or args.modes != "plan" or args.show):
         raise SystemExit("--at-end needs --nods and --modes plan")
     asked = lambda way: ASK if way == SENTENCE else (OWN_STEP if args.step else OWN) if args.alone else SHORT if way == WORDS else SIGNS
     if args.knows:
@@ -354,6 +372,7 @@ def main():
 
     def talk(way, S, width, sure, plan):
         """All conversations of one side, each in so many threads."""
+        ways_ = [[] for _ in S.chains]   # (--keep-ways)
         threads, ends, used = [[(1.0, [], [])] for _ in S.chains], [{} for _ in S.chains], np.zeros((len(S.chains), 5))   # used: messages, bytes there, answers, bytes back, steps of the asker
         if plan:   # all turns that there could be, side by side; what is sent goes as far as the first one in which Qwen believes that it knows
             all_ = messages(way, [(c["q"], ahead(n)) for c in S.chains for n in range(args.most + 1)])
@@ -372,6 +391,7 @@ def main():
                 if known and d > 0.01:
                     old = ends[i].get(norm(known[-1]), (0.0, "", []))
                     ends[i][norm(known[-1])] = old[0] + w * d * (0.01 if empty(known[-1]) else 1.0), known[-1], max(old[2], log, key=len)
+                    ways_[i].append((w * d * (0.01 if empty(known[-1]) else 1.0), log))
                 if 1 - d > 0.01:
                     go.append((i, w * (1 - d), known, log, x))
                     used[i] += [0 if plan else 1, 0 if plan else sent(way, x), 0, 0, 0]
@@ -387,14 +407,14 @@ def main():
                     old = new[i].get(key, (0.0,))
                     new[i][key] = max(old[0], w * q) if C else old[0] + w * q, [*known, a], [*log, {"says": words(way, x), "passage": t[0] if isinstance(t, tuple) else t, "answer": a, "sure": round(q, 3), "tried": sorted({j for t, *_ in some for j in (t if isinstance(t, tuple) else (t,))})}]
             threads = [sorted(n.values(), key=lambda v: -v[0])[:width] for n in new]
-            if B.dev.type == "mps":
-                print(f"  turn {turn + 1}: {len(go)} messages; {torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest", flush=True)
+            print(f"  turn {turn + 1}: {len(go)} messages; " + (f"{torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest; " if B.dev.type == "mps" else "") + f"{(time.time() - t0) / 60:.1f} minutes", flush=True)
         out = []
-        for c, e, u in zip(S.chains, ends, used):
+        for c, e, u, some in zip(S.chains, ends, used, ways_):
             best = max(e.values(), key=lambda v: v[0]) if e else (0.0, "", [])
             whole = sum(v[0] for v in e.values()) or 1.0
             u[3] += len(best[1].encode()) * plan   # (then only the last answer goes back)
-            out.append({"answer": best[1], "right": bool(grade(best[1], c["gold"])[0]), "sure": best[0] / whole, "weight": best[0], "log": best[2], "others": [(v[1], v[0] / whole) for v in sorted(e.values(), key=lambda v: -v[0])[1:4]], "used": u.tolist()})
+            out.append({"answer": best[1], "right": bool(grade(best[1], c["gold"])[0]), "sure": best[0] / whole, "weight": best[0], "log": best[2], "others": [(v[1], v[0] / whole) for v in sorted(e.values(), key=lambda v: -v[0])[1:4]], "used": u.tolist(),
+                        **({"ways": [{"weight": w, "log": log} for w, log in sorted(some, key=lambda v: -v[0])[:args.keep_ways]]} if args.keep_ways else {})})
         return out
 
     def tree(way, S, width, sure):
@@ -431,6 +451,7 @@ def main():
             for (i, w, goes, known, log, x), some in zip(go, got):
                 used[i, 2] += len(some)
                 say, at = {}, sorted({t for t, *_ in some})
+                offered = [(t, a, round(chance([*t_, w_], f), 4)) for t, a, f in some if not empty(a)]   # (everything that it would have said at this step: scout.py --wide)
                 for t, a, f in some:
                     if not empty(a):   # (the same answer from several passages counts together; it is looked at where the first one is surest of it)
                         q, old = chance([*t_, w_], f), say.get(norm(a), (0.0, 0.0))
@@ -438,10 +459,9 @@ def main():
                 for q, _, t, a, f in list(say.values()) or [(0.02, 0.0, some[0][0] if some else -1, NOTHING, None)]:
                     key = tuple(norm(k) for k in [*known, a])
                     if key not in new[i] or w * q > new[i][key][0]:
-                        new[i][key] = w * q, goes, [*known, a], [*log, {"says": words(way, x), "names": x["names"], "short": x["words"], "passage": t, "answer": a, "sure": q, "f": f, "tried": at}]
+                        new[i][key] = w * q, goes, [*known, a], [*log, {"says": words(way, x), "names": x["names"], "short": x["words"], "passage": t, "answer": a, "sure": q, "f": f, "tried": at, "offers": offered}]
             threads = [sorted(n.values(), key=lambda v: -v[0])[:width] for n in new]
-            if B.dev.type == "mps":
-                print(f"  turn {turn + 1}: {len(go)} messages; {torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest", flush=True)
+            print(f"  turn {turn + 1}: {len(go)} messages; " + (f"{torch.mps.current_allocated_memory() / 2**30:.2f} GB in use, {torch.mps.driver_allocated_memory() / 2**30:.2f} with the rest; " if B.dev.type == "mps" else "") + f"{(time.time() - t0) / 60:.1f} minutes", flush=True)
         ends, jobs, of = [sorted(some, key=lambda v: -v[0])[:args.at_end] for some in ends], [], {}
         for i, some in enumerate(ends):
             for *_, known, log in some:
@@ -453,16 +473,26 @@ def main():
         C.pieces = 0
         heard = nod(C, jobs, theirs_)
         print(f"  at the end: {len(jobs) / len(S.chains):.1f} answers per question to look at, {C.pieces / len(S.chains):.0f} pieces; {(time.time() - t0) / 60:.1f} minutes", flush=True)
+        if args.whole_way:
+            C.pieces, views_, whose_ = 0, [], []
+            for i, some in enumerate(ends):
+                for e, (*_, known, log) in enumerate(some):
+                    places = list(dict.fromkeys(around(S.texts[x["passage"]], [x["answer"]], args.around) if args.around else S.texts[x["passage"]] for x in log if x["f"] is not None))
+                    if log[-1]["f"] is not None:
+                        whose_.append((i, e))
+                        views_.append(({"name": "", "q": "", "short": log[-1]["short"], "whole": S.chains[i]["q"], "known": known[:-1], "of": steps_of[i]}, tuple(places), known[-1]))
+            ways_seen = dict(zip(whose_, nod(C, views_, theirs_)))
+            print(f"  and at {len(views_) / len(S.chains):.1f} whole ways, {C.pieces / len(S.chains):.0f} pieces; {(time.time() - t0) / 60:.1f} minutes", flush=True)
         out = []
         for i, (c, some, u) in enumerate(zip(S.chains, ends, used)):
             tell, itself, ways_, last_ = {}, {}, [], []
-            for w, goes, known, log in some:
+            for e, (w, goes, known, log) in enumerate(some):
                 own, both = [], []
                 for n, x in enumerate(log):
                     h = heard[of[i, tuple(norm(k) for k in known[:n + 1])]] if x["f"] is not None else None
                     own.append(x["sure"]), both.append(chance(sure, [*x["f"], *h, float(np.dot(t_, x["f"])) + w_]) if h else 0.02)
-                    ways_.append({"known": known[:n + 1], "f": x["f"], "nod": h, "sure": round(own[-1], 4), "with the nod": round(both[-1], 4)})
-                last_.append({"answer": known[-1], "right": bool(grade(known[-1], c["gold"])[0]), "by itself": w, "the plan ends there": goes, "steps": len(log)})   # (its steps stand in "tree", in this order)
+                    ways_.append({"known": known[:n + 1], "passage": x["passage"], "offers": x.get("offers", []), "f": x["f"], "nod": h, "sure": round(own[-1], 4), "with the nod": round(both[-1], 4)})
+                last_.append({"answer": known[-1], "right": bool(grade(known[-1], c["gold"])[0]), "by itself": w, "the plan ends there": goes, "steps": len(log), **({"way": ways_seen.get((i, e))} if args.whole_way else {})})   # (its steps stand in "tree", in this order)
                 for told_, v in ((itself, w), (tell, goes * math.prod(both))):
                     old = told_.get(norm(known[-1]), (0.0, "", [], []))
                     told_[norm(known[-1])] = old[0] + v, *((known[-1], log, both) if v > old[0] or not old[1] else old[1:])

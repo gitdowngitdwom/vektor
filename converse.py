@@ -220,7 +220,7 @@ class Asker:
         front, goal = [A.context(x["q"], x["known"]) for x in part], [enc(f" {x['ask']}") + enc("\n") + [A.eos] for x in part]
         h = A.states([f[1] + g[:-1] for f, g in zip(front, goal)], "wanted" in A.x)
         h, deep = h if "wanted" in A.x else (h, None)
-        at = [(r, len(f[1]) - 1 + j, t) for r, (f, g) in enumerate(zip(front, goal)) for j, t in enumerate(g)]
+        at = [(r, len(f[1]) - 1 + j, t if part[r]["ask"] else -100) for r, (f, g) in enumerate(zip(front, goal)) for j, t in enumerate(g)]   # (where nobody has written down a question for the step there is none to learn: success.py)
         i, j, t = (torch.tensor(v, device=dev) for v in zip(*at, *[(0, 0, -100)] * (-len(at) % 64)))   # (few sizes: these tables have 150,000 columns, and the card keeps one of every size; -100 does not count)
         end = torch.tensor([len(f[1]) - 1 for f in front], device=dev)
         m, s, done, place = A.reads(h, end)
@@ -229,7 +229,8 @@ class Asker:
         now = [r for r, x in enumerate(part) if x["ask"] != DONE]
         spots = [(r, p, f[3][w]) for r, f in enumerate(front) if part[r]["ask"] != DONE for p, w in enumerate(f[2]) if w >= 0]
         r, p = (torch.tensor([x[k] for x in spots], device=dev) for k in (0, 1))
-        want = torch.tensor([[float(front[a][0][u:v].lower() in part[a][k]) for a, _, (u, v) in spots] for k in ("names", "words")], device=dev)
+        due = lambda some, w: some.get(w, 0.0) if isinstance(some, dict) else float(w in some)   # (a list: these words are due; success.py knows how much every word is worth)
+        want = torch.tensor([[due(part[a][k], front[a][0][u:v].lower()) for a, _, (u, v) in spots] for k in ("names", "words")], device=dev)
         near, gold = A.x["loud"].exp() * place[now] @ T.T, torch.tensor([part[a]["text"] for a in now], device=dev)
         return {"sentence": F.cross_entropy(A.model.lm_head(h[i, j]).float(), t), "pointing": F.binary_cross_entropy_with_logits(s[:, r, p], want), "done": F.binary_cross_entropy_with_logits(done, torch.tensor([float(x["ask"] == DONE) for x in part], device=dev)),
                 "place": F.cross_entropy(near, gold, ignore_index=-1, reduction="sum") / max(1, sum(part[a]["text"] >= 0 for a in now)), **{k: (((says[k][some] - torch.stack([part[a][k] for a in some]).to(dev)) / wide) ** 2).mean() for k, wide in both.items() for some in [[a for a in now if k in part[a]]] if some}}

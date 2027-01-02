@@ -1,0 +1,339 @@
+{
+ "questions": 30,
+ "pieces computed for the plan, for every way": 229.4,
+ "SmolLM2 reads the folder once": 1.1709647111672288,
+ "the same last answer as in the test": {
+  "names and signs, read anew, a plan, 4 threads": 0.9333333333333333,
+  "names and signs, still in mind, a plan, 4 threads": 0.9333333333333333
+ },
+ "said": {
+  "names and signs, read anew, a plan, 4 threads": [
+   [
+    "What instrument is played by the person from The Blackout All-Stars?",
+    "vocal"
+   ],
+   [
+    "When was Q1 who was impeached in england for acts committed as governor general of india impeached?",
+    "1788"
+   ],
+   [
+    "How many people work in the school where Taylor Mokate was educated?",
+    "11,900"
+   ],
+   [
+    "Who was the artist who did a duet with Beyonce in the single \"Deja Vu\" talking about in the song \"Cry\"?",
+    "Bill Maher"
+   ],
+   [
+    "What was the last year of the Castle of Riddles publisher?",
+    "1986"
+   ],
+   [
+    "Who does the performer of Don't Be Cruel play in the wire?",
+    "Wallace"
+   ],
+   [
+    "What shares a border with the administrative territorial entity Radwanice, Polkowice County is located in?",
+    "Boles\u0142awiec County"
+   ],
+   [
+    "At the end of what year did the tribes from the place where the Rossen culture is located invade the Roman Empire?",
+    "9 AD"
+   ],
+   [
+    "The city that Psycho Donuts is located in is in which county?",
+    "Santa Clara County"
+   ],
+   [
+    "What is the name of the food safety system of the federal agency that regulates prescription drugs?",
+    "Food Safety Modernization Act"
+   ],
+   [
+    "What was the language from which the last name Sylvester originates during the era of the person crowned new Roman emperor in 800 A.D. later known as?",
+    "Medieval Latin"
+   ],
+   [
+    "Where did the arguer that Nadezhda Tkachenko's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+    "the Americans"
+   ],
+   [
+    "When is the opening day of the league that Jim Wilson plays for?",
+    "American League"
+   ],
+   [
+    "What was Nintendo's limit on games per developer per year for the platform with an abbreviated name that had the game Sunman?",
+    "five"
+   ],
+   [
+    "What's the PBS station located in the city contained within the county where Summit is also located?",
+    "KUAT-TV 6"
+   ],
+   [
+    "What mountain can you see from Portland in the state where Knob Mountain is located?",
+    "Tualatin Mountains"
+   ],
+   [
+    "When does the sport which has Jim Wilson's Cleveland team as a member start the regular season?",
+    "14 games"
+   ],
+   [
+    "What was the last year of the Governor post for the city which contains the basilica which is named after the saint who also has the Schleswig Cathedral dedicated to him?",
+    "1952"
+   ],
+   [
+    "How many times did plague occur in the place of death of the creator of Violante?",
+    "22"
+   ],
+   [
+    "How many Stations of the Cross happened in the city originating Christianity in Rome, Egypt, Judea and the country for Vasilopita?",
+    "fourteen"
+   ],
+   [
+    "Which county shares a border with the county where the city in which the original singer of All By Myself was born is located?",
+    "Cabarrus County"
+   ],
+   [
+    "How were people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Si Phan Don's country?",
+    "the Portuguese"
+   ],
+   [
+    "Normalization occurred in Country A that invaded Country B because the military branch was unprepared. Country B was the only communist country to have an embassy where?",
+    "Alfredo Stroessner"
+   ],
+   [
+    "University of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having James B. Simmons House has more national championships?",
+    "University of South Carolina"
+   ],
+   [
+    "What is the seat of the county sharing a border with the county with a town to which KRSU is licensed to broadcast?",
+    "Mesilla"
+   ],
+   [
+    "What day is the Feast held in the city where the headquarters of the only group larger than L\u00e5nga n\u00e4tter's record label is located?",
+    "July 15"
+   ],
+   [
+    "How long was the city where the Yongle emperor greeted the person the Ming court thought the representatives were sent by the capitol of Yaxing Coach's headquarters location?",
+    "21 years"
+   ],
+   [
+    "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+    "Castile and Catalonia"
+   ],
+   [
+    "When did the city where Hillcrest High School is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+    "1819"
+   ],
+   [
+    "When did the birthplace of Ah Via Musicom's performer become the capital of the state Knowles is from?",
+    "1839"
+   ]
+  ],
+  "names and signs, still in mind, a plan, 4 threads": [
+   [
+    "What instrument is played by the person from The Blackout All-Stars?",
+    "vocal"
+   ],
+   [
+    "When was Q1 who was impeached in england for acts committed as governor general of india impeached?",
+    "1788"
+   ],
+   [
+    "How many people work in the school where Taylor Mokate was educated?",
+    "11,900"
+   ],
+   [
+    "Who was the artist who did a duet with Beyonce in the single \"Deja Vu\" talking about in the song \"Cry\"?",
+    "Bill Maher"
+   ],
+   [
+    "What was the last year of the Castle of Riddles publisher?",
+    "1986"
+   ],
+   [
+    "Who does the performer of Don't Be Cruel play in the wire?",
+    "William Gant"
+   ],
+   [
+    "What shares a border with the administrative territorial entity Radwanice, Polkowice County is located in?",
+    "Boles\u0142awiec County"
+   ],
+   [
+    "At the end of what year did the tribes from the place where the Rossen culture is located invade the Roman Empire?",
+    "9 AD"
+   ],
+   [
+    "The city that Psycho Donuts is located in is in which county?",
+    "Santa Clara County"
+   ],
+   [
+    "What is the name of the food safety system of the federal agency that regulates prescription drugs?",
+    "Food Safety Modernization Act"
+   ],
+   [
+    "What was the language from which the last name Sylvester originates during the era of the person crowned new Roman emperor in 800 A.D. later known as?",
+    "Medieval Latin"
+   ],
+   [
+    "Where did the arguer that Nadezhda Tkachenko's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+    "the Americans"
+   ],
+   [
+    "When is the opening day of the league that Jim Wilson plays for?",
+    "American League"
+   ],
+   [
+    "What was Nintendo's limit on games per developer per year for the platform with an abbreviated name that had the game Sunman?",
+    "five"
+   ],
+   [
+    "What's the PBS station located in the city contained within the county where Summit is also located?",
+    "KUAT-TV 6"
+   ],
+   [
+    "What mountain can you see from Portland in the state where Knob Mountain is located?",
+    "Tualatin Mountains"
+   ],
+   [
+    "When does the sport which has Jim Wilson's Cleveland team as a member start the regular season?",
+    "14 games"
+   ],
+   [
+    "What was the last year of the Governor post for the city which contains the basilica which is named after the saint who also has the Schleswig Cathedral dedicated to him?",
+    "1952"
+   ],
+   [
+    "How many times did plague occur in the place of death of the creator of Violante?",
+    "22"
+   ],
+   [
+    "How many Stations of the Cross happened in the city originating Christianity in Rome, Egypt, Judea and the country for Vasilopita?",
+    "fourteen"
+   ],
+   [
+    "Which county shares a border with the county where the city in which the original singer of All By Myself was born is located?",
+    "Cabarrus County"
+   ],
+   [
+    "How were people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Si Phan Don's country?",
+    "the Portuguese"
+   ],
+   [
+    "Normalization occurred in Country A that invaded Country B because the military branch was unprepared. Country B was the only communist country to have an embassy where?",
+    "Alfredo Stroessner"
+   ],
+   [
+    "University of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having James B. Simmons House has more national championships?",
+    "University of South Carolina"
+   ],
+   [
+    "What is the seat of the county sharing a border with the county with a town to which KRSU is licensed to broadcast?",
+    "Somogy"
+   ],
+   [
+    "What day is the Feast held in the city where the headquarters of the only group larger than L\u00e5nga n\u00e4tter's record label is located?",
+    "July 15"
+   ],
+   [
+    "How long was the city where the Yongle emperor greeted the person the Ming court thought the representatives were sent by the capitol of Yaxing Coach's headquarters location?",
+    "21 years"
+   ],
+   [
+    "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+    "Castile and Catalonia"
+   ],
+   [
+    "When did the city where Hillcrest High School is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+    "1819"
+   ],
+   [
+    "When did the birthplace of Ah Via Musicom's performer become the capital of the state Knowles is from?",
+    "1839"
+   ]
+  ]
+ },
+ "ways": {
+  "names and signs, still in mind, a plan, 4 threads": {
+   "seconds": 1.4106743160480013,
+   "Qwen": 0.13904859508232523,
+   "finding": 0.1308429292946433,
+   "answering, still in mind": 1.1407827916710327,
+   "pieces computed for the answers": 1154.1,
+   "turns": 2.8,
+   "steps": 1.0,
+   "each": [
+    1.1575887070503086,
+    1.3069148326758295,
+    0.9731073114089668,
+    0.7902777909766883,
+    0.8694631878752261,
+    0.6266094166785479,
+    1.1928017712198198,
+    0.8217603750526905,
+    0.8366225420031697,
+    1.3271672292612493,
+    1.3967205628287047,
+    1.5832966885063797,
+    0.8725419179536402,
+    1.3747239380609244,
+    1.4185963955242187,
+    0.8399099996313453,
+    1.1400559584144503,
+    1.6177235424984246,
+    1.4421413952950388,
+    1.5221137064509094,
+    1.8389008736703545,
+    2.254491771804169,
+    1.927561417920515,
+    1.9661194388754666,
+    1.8262596658896655,
+    2.281640084926039,
+    2.345316541614011,
+    1.5576283743139356,
+    2.2654501057695597,
+    0.9467239372897893
+   ]
+  },
+  "names and signs, read anew, a plan, 4 threads": {
+   "seconds": 2.249223212362267,
+   "Qwen": 0.13817462640969705,
+   "finding": 0.13314731808689734,
+   "answering, read anew": 1.9779012678656727,
+   "pieces computed for the answers": 2748.4,
+   "turns": 2.8,
+   "steps": 1.0,
+   "each": [
+    1.7162340013310313,
+    2.134678290458396,
+    1.4978974584955722,
+    1.6121810828335583,
+    1.5697778752073646,
+    0.9764926033094525,
+    1.3805929168593138,
+    1.3802811668720096,
+    1.2788363541476429,
+    1.914020853349939,
+    2.2795304781757295,
+    2.830701666418463,
+    1.4785334998741746,
+    2.2979777078144252,
+    2.0369920623488724,
+    1.2549535213038325,
+    1.5673864164855331,
+    2.776988562894985,
+    2.091642144601792,
+    2.2171286647208035,
+    2.921543812379241,
+    3.2990153962746263,
+    2.7969463551416993,
+    2.767365186708048,
+    2.6189261039253324,
+    3.6002061050385237,
+    4.297708708560094,
+    2.228905083844438,
+    4.352048500441015,
+    2.301203791052103
+   ]
+  }
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "questions": 30,
+ "pieces computed for the plan, for every way": 223.6,
+ "SmolLM2 reads the folder once": 0.6383670110643531,
+ "the same last answer as in the test": {
+  "names and signs, read anew, a plan, 4 threads, one nod at the end": 0.9666666666666667,
+  "names and signs, still in mind, a plan, 4 threads, one nod at the end": 0.9666666666666667
+ },
+ "said": {
+  "names and signs, read anew, a plan, 4 threads, one nod at the end": [
+   [
+    "Who is the star of the 2003 comedy that has a single from Candycoatedwaterdrops on its soundtrack?",
+    "Jim Carrey"
+   ],
+   [
+    "Who directed the 2015 South Korean drama film starring Hwang Jung-min?",
+    "Park Hoon-jung"
+   ],
+   [
+    "The Detroit mayoral elections of 2009 took place to fill the vacancy created by a politician who was sentenced to what?",
+    "four months in jail"
+   ],
+   [
+    "The founder of the Ali Akbar College of Music was known for his virtuosity in what musical instrument?",
+    "sarod"
+   ],
+   [
+    "What is the nickname of the island that is 1,415 km further to the east-southeast of Tokyo?",
+    "Wake Atoll"
+   ],
+   [
+    "The vynil collectible Vinylmation are all shaped with the body of a cartoon character created by who ?",
+    "Walt Disney"
+   ],
+   [
+    "What type of radio stations played songs by the group who released the album Holiday Harmony?",
+    "pop/soft rock stations"
+   ],
+   [
+    "When was the novella written whose film adaptation was played during the Christmas season of \"Afternoon movie\" and contained the character of Ebenezer Scrooge?",
+    "1843"
+   ],
+   [
+    "How many episodes were in the 23rd season of a Fox network show which, in it's twenty-second season, aired it's twenty-first episode which was written by John Frink and directed by Bob Anderson.",
+    "22"
+   ],
+   [
+    "In what year was the narrator of \"Blackadder's Christmas Carol\" born?",
+    "1959"
+   ],
+   [
+    "The not-for-profit company which owns a Mark VI monorail was assisted in bond financing by whom?",
+    "Las Vegas Monorail Company"
+   ],
+   [
+    "How many novels are there in series of novels which were adapted for a 2015 BBC TV series in which Ruby Bentall plays a character called Verity ?",
+    "12"
+   ],
+   [
+    "What retailer did Albert Heijn start up that eventually merged with the Delhaize Group?",
+    "Koninklijke Ahold N.V"
+   ],
+   [
+    "How long did the state exist whose army ransacked and looted the city, Halebidu, twice in the 14th century ?",
+    "320 years"
+   ],
+   [
+    "An American physicist coined the term \"soft energy path\" in 1976. Today he is chairman and chief scientist of what?",
+    "Rocky Mountain Institute"
+   ],
+   [
+    "The city in which the Cloverdale Fairgrounds are located is a member municipality of which regional district?",
+    "Metro Vancouver regional district"
+   ],
+   [
+    "What ethnicity is this American professional baseball right fielder born in 1987 play, who graduated from Nova Southeastern University?",
+    "Houston Astros"
+   ],
+   [
+    "The Pollution Prevention Act of 1990 expanded a publicly available or private database?",
+    "The Toxics Release Inventory"
+   ],
+   [
+    "Who is the father of the king that defeated the The forces of Olaf and Constantine",
+    "\u00cdmar"
+   ],
+   [
+    "Which Democrat running for president in 2020 currently holds Maryland\u2019s 6th district in the US House of Representatives?",
+    "John Kevin Delaney"
+   ],
+   [
+    "The King who opened Newcastle Civic Center in 1968 was born in what year?",
+    "1903"
+   ],
+   [
+    "What nationality was the noble house that employed Frntisek Rint to organize the human bones interred at the Sedlec Ossuary?",
+    "Czech"
+   ],
+   [
+    "When was the brewery founded which has The Stag Inn Hastings as a tied house ?",
+    "1698"
+   ],
+   [
+    "Me and You and Everyone We Know was directed by an artist who also directed what 2011 film?",
+    "The Future"
+   ],
+   [
+    "What was Terry Owen's son's profession after retiring from football?",
+    "racehorse breeder and owner"
+   ],
+   [
+    "Graham Linehan was the creator of the Ash Atalla-produced sitcom for what UK channel?",
+    "BBC Two"
+   ],
+   [
+    "What objects were carried into battle by these naval ships for qhich the QF 6-pounder Hotchkiss were introduced to defend against?",
+    "torpedoes"
+   ],
+   [
+    "Many jack-in-the-boxes use an English nursery rhyme with a Roud Folk Song Index number of what?",
+    "6489"
+   ],
+   [
+    "Where was the university at which Barrie Ciliberti was a professor located?",
+    "Prince George's County"
+   ],
+   [
+    "Which soccer club's head coach was born August 1, 1973?",
+    "La Jolla Impact Select"
+   ]
+  ],
+  "names and signs, still in mind, a plan, 4 threads, one nod at the end": [
+   [
+    "Who is the star of the 2003 comedy that has a single from Candycoatedwaterdrops on its soundtrack?",
+    "Jim Carrey"
+   ],
+   [
+    "Who directed the 2015 South Korean drama film starring Hwang Jung-min?",
+    "Park Hoon-jung"
+   ],
+   [
+    "The Detroit mayoral elections of 2009 took place to fill the vacancy created by a politician who was sentenced to what?",
+    "four months in jail"
+   ],
+   [
+    "The founder of the Ali Akbar College of Music was known for his virtuosity in what musical instrument?",
+    "sarod"
+   ],
+   [
+    "What is the nickname of the island that is 1,415 km further to the east-southeast of Tokyo?",
+    "Wake Atoll"
+   ],
+   [
+    "The vynil collectible Vinylmation are all shaped with the body of a cartoon character created by who ?",
+    "Walt Disney"
+   ],
+   [
+    "What type of radio stations played songs by the group who released the album Holiday Harmony?",
+    "pop/soft rock stations"
+   ],
+   [
+    "When was the novella written whose film adaptation was played during the Christmas season of \"Afternoon movie\" and contained the character of Ebenezer Scrooge?",
+    "1843"
+   ],
+   [
+    "How many episodes were in the 23rd season of a Fox network show which, in it's twenty-second season, aired it's twenty-first episode which was written by John Frink and directed by Bob Anderson.",
+    "22"
+   ],
+   [
+    "In what year was the narrator of \"Blackadder's Christmas Carol\" born?",
+    "1959"
+   ],
+   [
+    "The not-for-profit company which owns a Mark VI monorail was assisted in bond financing by whom?",
+    "Las Vegas Monorail Company"
+   ],
+   [
+    "How many novels are there in series of novels which were adapted for a 2015 BBC TV series in which Ruby Bentall plays a character called Verity ?",
+    "12"
+   ],
+   [
+    "What retailer did Albert Heijn start up that eventually merged with the Delhaize Group?",
+    "Koninklijke Ahold N.V"
+   ],
+   [
+    "How long did the state exist whose army ransacked and looted the city, Halebidu, twice in the 14th century ?",
+    "320 years"
+   ],
+   [
+    "An American physicist coined the term \"soft energy path\" in 1976. Today he is chairman and chief scientist of what?",
+    "Rocky Mountain Institute"
+   ],
+   [
+    "The city in which the Cloverdale Fairgrounds are located is a member municipality of which regional district?",
+    "Metro Vancouver regional district"
+   ],
+   [
+    "What ethnicity is this American professional baseball right fielder born in 1987 play, who graduated from Nova Southeastern University?",
+    "Houston Astros"
+   ],
+   [
+    "The Pollution Prevention Act of 1990 expanded a publicly available or private database?",
+    "The Toxics Release Inventory"
+   ],
+   [
+    "Who is the father of the king that defeated the The forces of Olaf and Constantine",
+    "\u00cdmar"
+   ],
+   [
+    "Which Democrat running for president in 2020 currently holds Maryland\u2019s 6th district in the US House of Representatives?",
+    "John Kevin Delaney"
+   ],
+   [
+    "The King who opened Newcastle Civic Center in 1968 was born in what year?",
+    "1903"
+   ],
+   [
+    "What nationality was the noble house that employed Frntisek Rint to organize the human bones interred at the Sedlec Ossuary?",
+    "Czech"
+   ],
+   [
+    "When was the brewery founded which has The Stag Inn Hastings as a tied house ?",
+    "1698"
+   ],
+   [
+    "Me and You and Everyone We Know was directed by an artist who also directed what 2011 film?",
+    "The Future"
+   ],
+   [
+    "What was Terry Owen's son's profession after retiring from football?",
+    "racehorse breeder and owner"
+   ],
+   [
+    "Graham Linehan was the creator of the Ash Atalla-produced sitcom for what UK channel?",
+    "BBC Two"
+   ],
+   [
+    "What objects were carried into battle by these naval ships for qhich the QF 6-pounder Hotchkiss were introduced to defend against?",
+    "torpedoes"
+   ],
+   [
+    "Many jack-in-the-boxes use an English nursery rhyme with a Roud Folk Song Index number of what?",
+    "6489"
+   ],
+   [
+    "Where was the university at which Barrie Ciliberti was a professor located?",
+    "Prince George's County"
+   ],
+   [
+    "Which soccer club's head coach was born August 1, 1973?",
+    "La Jolla Impact Select"
+   ]
+  ]
+ },
+ "ways": {
+  "names and signs, still in mind, a plan, 4 threads, one nod at the end": {
+   "seconds": 1.7549402557235831,
+   "Qwen": 0.15338012996750575,
+   "finding": 0.09540803400644411,
+   "answering, still in mind": 1.5061520917496334,
+   "of that, Qwen looks there": 0.43271012365973244,
+   "pieces computed for the answers": 751.7666666666667,
+   "pieces computed by the one that skims": 1271.8,
+   "turns": 2.066666666666667,
+   "steps": 1.0,
+   "each": [
+    1.9849325220566243,
+    1.59271499956958,
+    2.0817807076964527,
+    1.709652541205287,
+    2.0063480839598924,
+    1.4856859794817865,
+    1.5963179585523903,
+    1.534835853613913,
+    1.634535460267216,
+    1.3134591875132173,
+    1.6360178960021585,
+    1.9342843124177307,
+    1.457688707858324,
+    3.1355462295468897,
+    1.5301879164762795,
+    1.5520805215928704,
+    1.8016948965378106,
+    1.873651561094448,
+    2.2078207288868725,
+    1.7936037089675665,
+    1.6058451663702726,
+    2.2977278113830835,
+    1.7433511051349342,
+    1.6401454599108547,
+    1.6785715422593057,
+    1.223738957894966,
+    2.077819833997637,
+    1.5843401465099305,
+    1.4368907085154206,
+    1.4969371664337814
+   ]
+  },
+  "names and signs, read anew, a plan, 4 threads, one nod at the end": {
+   "seconds": 2.6771677499404176,
+   "Qwen": 0.1479794166982174,
+   "finding": 0.09629371312912553,
+   "answering, read anew": 2.432894620113075,
+   "of that, Qwen looks there": 0.435961141763255,
+   "pieces computed for the answers": 751.2333333333333,
+   "pieces computed by the one that skims": 2905.366666666667,
+   "turns": 2.066666666666667,
+   "steps": 1.0,
+   "each": [
+    2.980812228983268,
+    2.167850832687691,
+    3.2332320406567305,
+    2.3115999777801335,
+    3.4216460410971195,
+    2.28361124987714,
+    2.3852948960848153,
+    2.1934671255294234,
+    2.468796562636271,
+    1.91436539683491,
+    2.6054146469105035,
+    2.9706221043597907,
+    1.8688706047832966,
+    4.991953061893582,
+    3.2160150837153196,
+    2.3266533534042537,
+    2.623187896097079,
+    3.1025888540316373,
+    3.639928499236703,
+    2.800657938234508,
+    2.1868137707933784,
+    3.4372297080699354,
+    3.02300877077505,
+    2.4173623961396515,
+    2.3790443339385092,
+    2.0917518748901784,
+    3.0765265829395503,
+    1.9736258550547063,
+    1.9081750828772783,
+    2.3149257279001176
+   ]
+  }
+ }
+}

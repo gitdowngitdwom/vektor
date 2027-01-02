@@ -1,0 +1,5 @@
+{
+ "make": "runs/threads-lone-scout-other",
+ "side": "test",
+ "around": 2
+}

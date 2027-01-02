@@ -29,6 +29,10 @@ step stand beside them, to see what the further practice is worth.
 
     python3 -I knows.py --out runs/step --learn --step --start runs/knows --says runs/knows --steps 1000
     python3 -I threads.py --out runs/threads-step-words --knows runs/step --step --with-words --modes plan --width 1 --ways words
+
+1 January 2027: with --people half of the turns are both steps of questions that people wrote (people.py). Here only SmolLM2 practises them, with what Qwen says there, which has not practised them; both together: onelook.py --people.
+
+    python3 -I knows.py --out runs/people-knows --learn --start runs/knows --says runs/knows --people runs/people --steps 1000
 """
 import argparse, gc, json, math, random, re, sys, time
 from bisect import bisect
@@ -225,6 +229,15 @@ def learn(args, out):
     rest = [x for x in rest if "now" in x]
     rest += [x for x in rest if "once" in x for _ in range({3: 1, 4: 3}.get(x["long"], 0))]   # (those of longer chains come more often)
     watch = [x for x in (watch[i] for i in sorted(random.Random(7).sample(range(len(watch)), min(len(watch), args.watched)))) if "now" in x]   # (the same as in onelook.py and alone.py)
+    if args.people:
+        from people import steps
+        need, theirs = args.steps * args.gather_steps * args.turns, steps(args.people, "practice")
+        mine = min(len(theirs), round(need * args.share))
+        rest = rng.sample(rest, min(len(rest), need - mine)) + rng.sample(theirs, mine)
+        watch += steps(args.people, "watched")
+        print(f"{mine} of {len(rest)} turns are steps of questions that people wrote", flush=True)
+        del theirs
+    whose = list(dict.fromkeys(x.get("whose", "") for x in watch))   # (--people: their steps are watched as well, each kind for itself)
     log = [json.loads(x) for x in (out / "log.jsonl").read_text().splitlines()] if args.go_on else []
     begin = log[-1]["step"] if log else 0
     rng.seed(begin)
@@ -246,8 +259,8 @@ def learn(args, out):
     lost = [pick.choice(x["hard"] or x["wrong"]) for x in watch]   # for the watched turns: one of the wrong passages, a hard one if there is any
 
     def blurred(said, x):
-        """With new questions Qwen points at exactly the right words less often than with those of its practice. So now and then a word is missing here, or one from the question too much."""
-        if rng.random() >= args.blur:
+        """With new questions Qwen points at exactly the right words less often than with those of its practice. So now and then a word is missing here, or one from the question too much. (People's questions are new to it: nothing has to be put in there.)"""
+        if "whose" in x or rng.random() >= args.blur:
             return said
         w, more = said.split(), [v for v in re.findall(r"[^\W_]{4,}", " ".join([x["q"], *x["known"]])) if v not in said]
         if len(w) > 1 and rng.random() < 0.6:
@@ -276,7 +289,8 @@ def learn(args, out):
                 if dev.type == "mps":
                     torch.mps.empty_cache()
         B.put = B.along = None
-        return {w: {"word for word": float(right[:, k].mean()), "nothing, behind the right passage": float(silent[0, :, k].mean()), "behind a wrong one": float(silent[1, :, k].mean())} for k, w in enumerate(B.ways)}
+        of = {g: [i for i, x in enumerate(watch) if x.get("whose", "") == g] for g in whose}
+        return {f"{w}, {g}" if g else w: {"word for word": float(right[i, k].mean()), "nothing, behind the right passage": float(silent[0, i, k].mean()), "behind a wrong one": float(silent[1, i, k].mean())} for g, i in of.items() for k, w in enumerate(B.ways)}
     tell = lambda told: "; ".join(f"{w}: {v['word for word']:.1%} (nothing: {v['nothing, behind the right passage']:.0%}, {v['behind a wrong one']:.0%})" for w, v in told.items())
 
     def pieces(t):
@@ -302,7 +316,8 @@ def learn(args, out):
         a = max(0, min(a, b - 40))
         _, i, t = shelf[wrong][min(len(shelf[wrong]) - 1, rng.randrange(a, max(b, a + 40)))]
         x = whole[i]
-        return {"q": x["q"], "name": x["name"], "short": x["short"], "beside": x["short"], "numbers": x["numbers"].to(dev), "whole": x["q"], "known": [], "of": 1}, t, NOTHING if wrong else x["gold"]
+        led = [x["name"]] if args.people and x["two"] else []   # (what had to be found first is known then)
+        return {"q": x["q"], "name": x["name"], "short": x["short"], "beside": x["short"], "numbers": x["numbers"].to(dev), "whole": x["q"], "known": led, "of": 1 + len(led)}, t, NOTHING if wrong else x["gold"]
     now_at = look()
     log = log or [{"step": 0, "watched": now_at}]
     print(f"{len(rest)} turns and {len(whole)} whole questions to learn from, {args.steps} steps, {sum(v.numel() for g in groups for v in g['params']):,} numbers; {len(watch)} watched\n  {f'at step {begin}, from where it goes on' if begin else 'before'}, word for word: {tell(now_at)}; {(time.time() - t0) / 60:.1f} minutes", flush=True)
@@ -324,7 +339,7 @@ def learn(args, out):
                 if known and rng.random() < args.nothing:   # (in a plan nobody asks again when there was nothing: it goes on without)
                     known[rng.randrange(len(known))] = NOTHING
                 short, z = blurred(words, x), x["now"][2].float().to(dev)   # (with new questions its signs are less exact, too)
-                rows.append(({"q": asks, "name": blurred(names, x), "short": short, "beside": short, "numbers": z + args.noise * size * torch.randn_like(z), "whole": x["q"], "known": known, "of": x["long"]}, text or x["passage"], NOTHING if text else x["a"]))
+                rows.append(({"q": asks, "name": blurred(names, x), "short": short, "beside": short, "numbers": z + (args.noise if "whose" not in x else 0) * size * torch.randn_like(z), "whole": x["q"], "known": known, "of": x["long"]}, text or x["passage"], NOTHING if text else x["a"]))
             rows += [beside(n) for _ in range(args.whole)]
             long = max(pieces(t) + sum(len(B.said(way, x, "practice")) for way in B.ways) + len(B.ways) * len(B.enc(f" {a}")) for x, t, a in rows)
             B.model.train(long * len(rows) > args.plain)   # (there is no dropout in it; "train" means only that the steps are not kept but taken again on the way back)
@@ -386,6 +401,8 @@ def main():
     p.add_argument("--composed", type=float, default=0.5, help="this share of the questions of chains.py is among the turns, too")
     p.add_argument("--further", type=float, default=0.33, help="and this share of the further chains")
     p.add_argument("--plan", type=float, default=0.7, help="so often a later turn comes as in a plan")
+    p.add_argument("--people", default="", help="with --learn: it practises both steps of questions that people wrote, too (people.py)")
+    p.add_argument("--share", type=float, default=0.5, help="with --people: so many of the turns are theirs")
     p.add_argument("--steps", type=int, default=3000)
     p.add_argument("--turns", type=int, default=3, help="so many turns at once")
     p.add_argument("--whole", type=int, default=1, help="and so many whole questions")

@@ -17,6 +17,8 @@ for the two:
     python3 -I threads.py --out runs/threads-alone-names-and-signs --alone runs/alone --with-words --modes plan --width 1 --ways "names and signs"      # from one look: it searches with its words and its 24 signs, as the two do
     python3 -I threads.py --out runs/threads-alone-a-sentence --alone runs/alone --modes plan --width 1 --ways "a sentence"                          # with sentences that it writes for itself
     python3 -I alone.py --out runs/alone-step --start runs/alone --step --steps 1500                  # further practice: it is told at which step of its plan it is
+    python3 -I alone.py --out runs/people-alone --start runs/alone --people runs/people --steps 1000  # further practice with both steps of questions that people wrote (people.py)
+    python3 -I alone.py --out runs/success-alone --run runs/converse-success --start runs/people-alone --people runs/people --success runs/success --fresh runs/people-more:6000:6000 --share 0.67 --steps 2000  # the same further practice as the two (onelook.py --success), with what it points at itself
     python3 -I alone.py --out runs/borrowed --start runs/alone --step --steps 1500 --memory S:Q:runs/soup-book/maps-trained.pt     # the same, but it does not read: SmolLM2's memory stands in the place of every passage (borrow.py)
     python3 -I alone.py --out runs/borrowed-quotes --start runs/borrowed --quotes --step --one-way --steps 1500 --memory …     # what it says has to stand in the passage (quote.py): so it practises to choose, and not to spell
     python3 -I pace_sure.py --out runs/pace-sure-alone --alone runs/alone --with-words --ways "a sentence;names and signs" --sure runs/threads-alone-a-sentence,runs/threads-alone-names-and-signs
@@ -77,6 +79,10 @@ def main():
     p.add_argument("--places", default="", help="it practises to look only where another one points (threads.py --looks-up): so many places in one view and so many sentences at each (0: the whole passage), such as 1:0,1:2,3:2; one of these at a time, in turn")
     p.add_argument("--pointed", default="", help="with --places: a run of pointed.py. Two of three views of single places are such at which SmolLM2 has really pointed, right or wrong")
     p.add_argument("--quotes", action="store_true", help="an answer has to stand in the passage, word for word (quote.py): in practice only what may be said counts, so it learns to choose and not to spell")
+    p.add_argument("--people", default="", help="it practises both steps of questions that people wrote, too (people.py)")
+    p.add_argument("--share", type=float, default=0.5, help="with --people: so many of the turns are theirs")
+    p.add_argument("--success", default="", help="a run of onelook.py --success: what stands beside its question are ways of saying a step that have led to the right answer there")
+    p.add_argument("--fresh", default="", help="further questions that people wrote, for which nobody has written down the questions in between. RUN:SKIP:MANY (success.py). Then it does not practise the English sentence")
     p.add_argument("--steps", type=int, default=4000)
     p.add_argument("--turns", type=int, default=3, help="so many turns at once")
     p.add_argument("--whole", type=int, default=1, help="and so many whole questions")
@@ -122,16 +128,38 @@ def main():
     watch = [watch[i] for i in sorted(random.Random(7).sample(range(len(watch)), min(len(watch), args.watched)))]
     w = torch.load(Path(args.questions) / "questions.pt", weights_only=False)
     whole = [x for x in w["practice"] if "whole" not in x and not x["watched"]]
-    whole = [{"q": x["q"], "name": x["name"], "short": x["short"], "text": w["texts"][x["end"]], "gold": x["gold"][0], "wrong": [w["texts"][t] for t in x["wrong"]]} for x in random.Random(6).sample(whole, min(len(whole), args.many_whole))]
+    whole = [{"q": x["q"], "name": x["name"], "short": x["short"], "text": w["texts"][x["end"]], "gold": x["gold"][0], "wrong": [w["texts"][t] for t in x["wrong"]], "two": x["start"] is not None} for x in random.Random(6).sample(whole, min(len(whole), args.many_whole))]
     del w, more
+    if args.people:
+        from people import steps
+        need, theirs = args.steps * args.gather_steps * args.turns, steps(args.people, "practice")
+        if args.fresh:
+            from success import fresh
+            run_, skip, many_ = args.fresh.split(":")
+            theirs += fresh(run_, int(skip), int(many_), rng)
+        mine = min(len(theirs), round(need * args.share))
+        rest = rng.sample(rest, min(len(rest), need - mine)) + rng.sample(theirs, mine)
+        watch += steps(args.people, "watched")
+        print(f"{mine} of {len(rest)} turns are steps of questions that people wrote", flush=True)
+        del theirs
+    whose = list(dict.fromkeys(x.get("whose", "") for x in watch))   # (--people: their steps are watched as well, each kind for itself)
     if args.few:
         rest, watch, whole = rng.sample(rest, args.few), watch[:: max(1, len(watch) // args.few)], whole[:args.few]
+    if args.success:
+        tried = {(o["q"], *o["known"]): o for o in torch.load(Path(args.success) / "success.pt", weights_only=False)}
+        for x in rest:
+            o = tried.get((x["q"], *x["known"]))
+            if o:
+                x["ways"] = o["said"], np.cumsum(o["share"]).tolist()
+        before, rest = len(rest), [x for x in rest if "ways" in x or x["ask"]]
+        print(f"{sum('ways' in x for x in rest)} of {len(rest)} steps come as they have led to the right answer, the others as they were taught; {before - len(rest)} that were neither tried nor taught are left out", flush=True)
+        del tried
     A = Asker(SimpleNamespace(rank=16, cpu=args.cpu), torch.load(Path(args.run) / "asker.pt"))   # what it points at in its plans for the watched questions; it stays as it is
     for x, g in zip(watch, A.looks([(x["q"], [f"#{j}" for j in range(1, len(x["known"]) + 1)]) for x in watch])):
         x["now"] = {k: filled(g[k], x["known"]) for k in ("names", "words")}
     del A
     gc.collect()
-    who, start = SimpleNamespace(who=args.who, ways=(OWN_STEP if args.one_way else f"{OWN_STEP};{OWN}") if args.step else f"{OWN};{ASK}", into="", rank=16, cpu=args.cpu), torch.load(Path(args.start) / "answerer.pt") if args.start else None
+    who, start = SimpleNamespace(who=args.who, ways=(OWN_STEP if args.one_way else f"{OWN_STEP};{OWN}") if args.step else OWN if args.fresh else f"{OWN};{ASK}", into="", rank=16, cpu=args.cpu), torch.load(Path(args.start) / "answerer.pt") if args.start else None
     if args.memory:
         from borrow import Borrowing
         B = Borrowing(who, {"texts": [], "library": [], "practice": []}, start, args.memory, args.front)
@@ -203,7 +231,8 @@ def main():
                         right[part] = torch.zeros(len(part), many, device=dev).index_put_((i, k), (~fares(s, goal, rows)[1]).float(), accumulate=True).cpu().numpy() == 0
                 if dev.type == "mps":
                     torch.mps.empty_cache()
-        return {w: {"word for word": float(right[:, k].mean()), "nothing, behind the right passage": float(silent[0, :, k].mean()), "behind a wrong one": float(silent[1, :, k].mean())} for k, w in enumerate(B.ways)}
+        of = {g: i for g in whose if (i := [i for i, x in enumerate(watch) if x.get("whose", "") == g])}
+        return {f"{w}, {g}" if g else w: {"word for word": float(right[i, k].mean()), "nothing, behind the right passage": float(silent[0, i, k].mean()), "behind a wrong one": float(silent[1, i, k].mean())} for g, i in of.items() for k, w in enumerate(B.ways)}
     tell = lambda told: "; ".join(f"{w}: {v['word for word']:.1%} (nothing: {v['nothing, behind the right passage']:.0%}, {v['behind a wrong one']:.0%})" for w, v in told.items())
 
     def pieces(t):
@@ -240,7 +269,8 @@ def main():
         _, i, t = shelf[wrong][min(len(shelf[wrong]) - 1, rng.randrange(a, max(b, a + 40)))]
         others = rng.sample(whole[i]["wrong"], min(len(whole[i]["wrong"]), those[0] + 1)) if those != (1, 0) else []
         t, a = view(*those, None if wrong else t, [t] * wrong + others, whole[i]["gold"], rng, 0.1)
-        return {"q": whole[i]["q"], "name": whole[i]["name"], "short": whole[i]["short"], "whole": whole[i]["q"], "known": [], "of": 1}, t, a
+        led = [whole[i]["name"]] if args.people and whole[i]["two"] else []   # (what had to be found first is known then)
+        return {"q": whole[i]["q"], "name": whole[i]["name"], "short": whole[i]["short"], "whole": whole[i]["q"], "known": led, "of": 1 + len(led)}, t, a
     at, begin = None, 0
     if args.resume_every:
         from goes_on import keep_all, kept_all, put_back
@@ -271,7 +301,11 @@ def main():
                 rows, hand = [pointed(those[1]) for _ in range(args.turns + args.whole)], []
             for i, text in hand:
                 x = rest[i]
-                names, words, asks = x["once"] if "once" in x and rng.random() < 0.5 else (spelled(x, "names"), spelled(x, "words"), x["ask"])
+                if "ways" in x:
+                    names = words = x["ways"][0][min(bisect(x["ways"][1], rng.random()), len(x["ways"][0]) - 1)]
+                    asks = x["ask"]
+                else:
+                    names, words, asks = x["once"] if "once" in x and rng.random() < 0.5 else (spelled(x, "names"), spelled(x, "words"), x["ask"])
                 known = list(x["known"])
                 if known and rng.random() < args.nothing:   # (in a plan nobody asks again when there was nothing: it goes on without)
                     known[rng.randrange(len(known))] = NOTHING

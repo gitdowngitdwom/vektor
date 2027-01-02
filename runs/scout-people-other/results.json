@@ -1,0 +1,118 @@
+{
+ "every20": {
+  "questions": 30,
+  "groups": 30,
+  "right, word for word, half right counts half, pieces": {
+   "the two small ones": [
+    0.5667,
+    0.5667,
+    0.7111,
+    null
+   ],
+   "clock-7B-shots-all": [
+    0.5667,
+    0.5667,
+    0.6778,
+    1421.0
+   ],
+   "clock-7B-shots-finds": [
+    0.6333,
+    0.6333,
+    0.7508,
+    348.0
+   ]
+  },
+  "points against the whole folder (right), and their range": {
+   "the two small ones - clock-7B-shots-all": [
+    0.0,
+    -16.67,
+    16.67
+   ],
+   "clock-7B-shots-finds - clock-7B-shots-all": [
+    6.67,
+    -6.67,
+    20.0
+   ]
+  }
+ },
+ "every4": {
+  "questions": 150,
+  "groups": 150,
+  "right, word for word, half right counts half, pieces": {
+   "the two small ones": [
+    0.6467,
+    0.5933,
+    0.7263,
+    null
+   ],
+   "7B-shots-all": [
+    0.5,
+    0.46,
+    0.6184,
+    1463.4
+   ],
+   "7B-shots-finds": [
+    0.5667,
+    0.5067,
+    0.6815,
+    341.4
+   ],
+   "7B-shots-gold": [
+    0.6267,
+    0.5733,
+    0.7446,
+    289.8
+   ],
+   "7B-shots-nothing": [
+    0.06,
+    0.0467,
+    0.1143,
+    54.6
+   ],
+   "7B-shots-ranked-5": [
+    0.5467,
+    0.4867,
+    0.6638,
+    725.6
+   ],
+   "7B-shots-sentences-8": [
+    0.4733,
+    0.4333,
+    0.5917,
+    424.9
+   ]
+  },
+  "points against the whole folder (right), and their range": {
+   "the two small ones - 7B-shots-all": [
+    14.67,
+    6.0,
+    23.33
+   ],
+   "7B-shots-finds - 7B-shots-all": [
+    6.67,
+    0.0,
+    14.0
+   ],
+   "7B-shots-gold - 7B-shots-all": [
+    12.67,
+    6.67,
+    19.33
+   ],
+   "7B-shots-nothing - 7B-shots-all": [
+    -44.0,
+    -52.67,
+    -35.33
+   ],
+   "7B-shots-ranked-5 - 7B-shots-all": [
+    4.67,
+    -1.33,
+    10.67
+   ],
+   "7B-shots-sentences-8 - 7B-shots-all": [
+    -2.67,
+    -8.67,
+    3.33
+   ]
+  }
+ }
+}

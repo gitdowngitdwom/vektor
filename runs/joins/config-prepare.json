@@ -1,0 +1,19 @@
+{
+ "out": "runs/joins",
+ "prepare": true,
+ "look": false,
+ "learn": false,
+ "run": "runs/converse-3",
+ "people": "runs/people",
+ "asker": "runs/people-both/asker.pt",
+ "chains": 3000,
+ "most": 5,
+ "model": "../qwen7b/four-bit",
+ "ridge": 3000.0,
+ "rank": 64,
+ "rounds": 6,
+ "lr": 0.001,
+ "drop": 0.2,
+ "few": 0,
+ "cpu": true
+}

@@ -16,7 +16,7 @@ import modal
 GPU = os.environ.get("VEKTOR_GPU", "A10")   # two trainings side by side on an A10 cost less per step than five on an A100, and each is faster
 MODELS = ("Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-360M-Instruct", "LiquidAI/LFM2-350M", "Qwen/Qwen2.5-1.5B-Instruct",
           "sentence-transformers/all-MiniLM-L6-v2", "BAAI/bge-small-en-v1.5", "Qwen/Qwen3-Embedding-0.6B")
-image = modal.Image.debian_slim(python_version="3.13").uv_pip_install("torch==2.11.0", "transformers==5.5.4", "numpy==2.4.4", "scipy==1.17.1")
+image = modal.Image.debian_slim(python_version="3.13").uv_pip_install("torch==2.11.0", "transformers==5.5.4", "numpy==2.4.4", "scipy==1.17.1", "accelerate")   # (accelerate: a model of 65 GB goes straight onto the card, study.py)
 if modal.is_local():   # what is sent along; runs/ stays at home
     here = Path(__file__).resolve().parent
     for f in sorted(here.glob("*.py")):

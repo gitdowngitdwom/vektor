@@ -1,0 +1,4 @@
+# January, on a rented card: SmolLM2 reads, and Qwen2.5-7B remembers it (real.py; on the Mac a smaller version of the same: big_memory.py). First the maps in closed form from 3,000 texts, then they practise on SQuAD's training questions; only questions and answers run through the big one
+#   VEKTOR_GPU=H100 VEKTOR_GB=32 modal run --detach cloud.py --jobs jobs/seven-memory.txt --at-once 1 --hours 1.5 --more Qwen/Qwen2.5-7B-Instruct
+#   for d in real-su-fit real-su; do modal volume get --force vektor runs/$d runs/; done
+real.py --out runs/real-su-fit --float32 --sender S --receiver U --fit 3000 --wide 1,near-5,near,near+5,wnear,wnear+5,book,book2,book3,book4 --routes memory,text,none && real.py --out runs/real-su --sender S --receiver U --maps runs/real-su-fit/maps.pt --mix 4 --train-steps 6000 --eval-every 500 --lr 1e-4 --average 0.998 --resume-every 250 --micro 1 --rows 8 --routes memory,other --order 0

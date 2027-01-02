@@ -1,0 +1,5 @@
+{
+ "make": "runs/threads-study-4",
+ "side": "test",
+ "around": 2
+}

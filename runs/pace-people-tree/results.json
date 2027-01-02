@@ -1,0 +1,343 @@
+{
+ "questions": 30,
+ "pieces computed for the plan, for every way": 229.4,
+ "SmolLM2 reads the folder once": 1.3105796896231672,
+ "the same last answer as in the test": {
+  "names and signs, read anew, a plan, 4 threads, one nod at the end": 0.9666666666666667,
+  "names and signs, still in mind, a plan, 4 threads, one nod at the end": 0.9666666666666667
+ },
+ "said": {
+  "names and signs, read anew, a plan, 4 threads, one nod at the end": [
+   [
+    "What instrument is played by the person from The Blackout All-Stars?",
+    "conga"
+   ],
+   [
+    "When was Q1 who was impeached in england for acts committed as governor general of india impeached?",
+    "1788"
+   ],
+   [
+    "How many people work in the school where Taylor Mokate was educated?",
+    "11,900"
+   ],
+   [
+    "Who was the artist who did a duet with Beyonce in the single \"Deja Vu\" talking about in the song \"Cry\"?",
+    "Bill Maher"
+   ],
+   [
+    "What was the last year of the Castle of Riddles publisher?",
+    "1986"
+   ],
+   [
+    "Who does the performer of Don't Be Cruel play in the wire?",
+    "a Western District"
+   ],
+   [
+    "What shares a border with the administrative territorial entity Radwanice, Polkowice County is located in?",
+    "Gmina Przemk\u00f3w"
+   ],
+   [
+    "At the end of what year did the tribes from the place where the Rossen culture is located invade the Roman Empire?",
+    "406"
+   ],
+   [
+    "The city that Psycho Donuts is located in is in which county?",
+    "Santa Clara County"
+   ],
+   [
+    "What is the name of the food safety system of the federal agency that regulates prescription drugs?",
+    "The United States Federal Food, Drug, and Cosmetic Act"
+   ],
+   [
+    "What was the language from which the last name Sylvester originates during the era of the person crowned new Roman emperor in 800 A.D. later known as?",
+    "Latin"
+   ],
+   [
+    "Where did the arguer that Nadezhda Tkachenko's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+    "the Soviet Union"
+   ],
+   [
+    "When is the opening day of the league that Jim Wilson plays for?",
+    "March 31"
+   ],
+   [
+    "What was Nintendo's limit on games per developer per year for the platform with an abbreviated name that had the game Sunman?",
+    "five"
+   ],
+   [
+    "What's the PBS station located in the city contained within the county where Summit is also located?",
+    "Tucson"
+   ],
+   [
+    "What mountain can you see from Portland in the state where Knob Mountain is located?",
+    "Bloomsburg"
+   ],
+   [
+    "When does the sport which has Jim Wilson's Cleveland team as a member start the regular season?",
+    "Saturday nights"
+   ],
+   [
+    "What was the last year of the Governor post for the city which contains the basilica which is named after the saint who also has the Schleswig Cathedral dedicated to him?",
+    "1952"
+   ],
+   [
+    "How many times did plague occur in the place of death of the creator of Violante?",
+    "22"
+   ],
+   [
+    "How many Stations of the Cross happened in the city originating Christianity in Rome, Egypt, Judea and the country for Vasilopita?",
+    "fourteen"
+   ],
+   [
+    "Which county shares a border with the county where the city in which the original singer of All By Myself was born is located?",
+    "Cabarrus County"
+   ],
+   [
+    "How were people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Si Phan Don's country?",
+    "Laos"
+   ],
+   [
+    "Normalization occurred in Country A that invaded Country B because the military branch was unprepared. Country B was the only communist country to have an embassy where?",
+    "Alfredo Stroessner's Paraguay"
+   ],
+   [
+    "University of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having James B. Simmons House has more national championships?",
+    "College comparison Clemson University"
+   ],
+   [
+    "What is the seat of the county sharing a border with the county with a town to which KRSU is licensed to broadcast?",
+    "Brown County"
+   ],
+   [
+    "What day is the Feast held in the city where the headquarters of the only group larger than L\u00e5nga n\u00e4tter's record label is located?",
+    "May 4"
+   ],
+   [
+    "How long was the city where the Yongle emperor greeted the person the Ming court thought the representatives were sent by the capitol of Yaxing Coach's headquarters location?",
+    "two centuries"
+   ],
+   [
+    "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+    "two cities"
+   ],
+   [
+    "When did the city where Hillcrest High School is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+    "1839"
+   ],
+   [
+    "When did the birthplace of Ah Via Musicom's performer become the capital of the state Knowles is from?",
+    "1839"
+   ]
+  ],
+  "names and signs, still in mind, a plan, 4 threads, one nod at the end": [
+   [
+    "What instrument is played by the person from The Blackout All-Stars?",
+    "conga"
+   ],
+   [
+    "When was Q1 who was impeached in england for acts committed as governor general of india impeached?",
+    "1788"
+   ],
+   [
+    "How many people work in the school where Taylor Mokate was educated?",
+    "11,900"
+   ],
+   [
+    "Who was the artist who did a duet with Beyonce in the single \"Deja Vu\" talking about in the song \"Cry\"?",
+    "Bill Maher"
+   ],
+   [
+    "What was the last year of the Castle of Riddles publisher?",
+    "1986"
+   ],
+   [
+    "Who does the performer of Don't Be Cruel play in the wire?",
+    "a Western District"
+   ],
+   [
+    "What shares a border with the administrative territorial entity Radwanice, Polkowice County is located in?",
+    "Boles\u0142awiec County"
+   ],
+   [
+    "At the end of what year did the tribes from the place where the Rossen culture is located invade the Roman Empire?",
+    "406"
+   ],
+   [
+    "The city that Psycho Donuts is located in is in which county?",
+    "Santa Clara County"
+   ],
+   [
+    "What is the name of the food safety system of the federal agency that regulates prescription drugs?",
+    "The United States Federal Food, Drug, and Cosmetic Act"
+   ],
+   [
+    "What was the language from which the last name Sylvester originates during the era of the person crowned new Roman emperor in 800 A.D. later known as?",
+    "Latin"
+   ],
+   [
+    "Where did the arguer that Nadezhda Tkachenko's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+    "the Soviet Union"
+   ],
+   [
+    "When is the opening day of the league that Jim Wilson plays for?",
+    "March 31"
+   ],
+   [
+    "What was Nintendo's limit on games per developer per year for the platform with an abbreviated name that had the game Sunman?",
+    "five"
+   ],
+   [
+    "What's the PBS station located in the city contained within the county where Summit is also located?",
+    "Tucson"
+   ],
+   [
+    "What mountain can you see from Portland in the state where Knob Mountain is located?",
+    "Bloomsburg"
+   ],
+   [
+    "When does the sport which has Jim Wilson's Cleveland team as a member start the regular season?",
+    "Saturday nights"
+   ],
+   [
+    "What was the last year of the Governor post for the city which contains the basilica which is named after the saint who also has the Schleswig Cathedral dedicated to him?",
+    "1952"
+   ],
+   [
+    "How many times did plague occur in the place of death of the creator of Violante?",
+    "22"
+   ],
+   [
+    "How many Stations of the Cross happened in the city originating Christianity in Rome, Egypt, Judea and the country for Vasilopita?",
+    "fourteen"
+   ],
+   [
+    "Which county shares a border with the county where the city in which the original singer of All By Myself was born is located?",
+    "Cabarrus County"
+   ],
+   [
+    "How were people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Si Phan Don's country?",
+    "Laos"
+   ],
+   [
+    "Normalization occurred in Country A that invaded Country B because the military branch was unprepared. Country B was the only communist country to have an embassy where?",
+    "Alfredo Stroessner's Paraguay"
+   ],
+   [
+    "University of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having James B. Simmons House has more national championships?",
+    "College comparison Clemson University"
+   ],
+   [
+    "What is the seat of the county sharing a border with the county with a town to which KRSU is licensed to broadcast?",
+    "Brown County"
+   ],
+   [
+    "What day is the Feast held in the city where the headquarters of the only group larger than L\u00e5nga n\u00e4tter's record label is located?",
+    "Japan"
+   ],
+   [
+    "How long was the city where the Yongle emperor greeted the person the Ming court thought the representatives were sent by the capitol of Yaxing Coach's headquarters location?",
+    "two centuries"
+   ],
+   [
+    "Besides areas of the country gaining control of Florida after the conflict Charles Edmund Nugent participated in, what other differences exist between where Simon Sabiani died and Real Madrid?",
+    "two cities"
+   ],
+   [
+    "When did the city where Hillcrest High School is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+    "1839"
+   ],
+   [
+    "When did the birthplace of Ah Via Musicom's performer become the capital of the state Knowles is from?",
+    "1839"
+   ]
+  ]
+ },
+ "ways": {
+  "names and signs, still in mind, a plan, 4 threads, one nod at the end": {
+   "seconds": 2.8456729903739566,
+   "Qwen": 0.15371936320637664,
+   "finding": 0.15104918121360242,
+   "answering, still in mind": 2.5409044459539776,
+   "of that, Qwen looks there": 0.6055741403174276,
+   "pieces computed for the answers": 960.6,
+   "pieces computed by the one that skims": 2372.4,
+   "turns": 2.966666666666667,
+   "steps": 1.0,
+   "each": [
+    1.7537081860937178,
+    2.3410387916956097,
+    1.5388291880954057,
+    1.8120327705983073,
+    1.431110542966053,
+    1.512849250342697,
+    3.021070020040497,
+    1.7726611257530749,
+    1.7451736244838685,
+    2.393306582933292,
+    2.598633145680651,
+    3.020001271273941,
+    1.711835355265066,
+    2.5592919597402215,
+    2.6230112097691745,
+    1.555993604240939,
+    3.902577208355069,
+    5.139506729086861,
+    2.760174125665799,
+    2.595476812450215,
+    3.251534561859444,
+    4.061572646489367,
+    2.223574311938137,
+    3.8171815623063594,
+    3.2329207295551896,
+    3.8818540412466973,
+    5.052966542774811,
+    4.754502915311605,
+    3.8430647298227996,
+    3.4627361653838307
+   ]
+  },
+  "names and signs, read anew, a plan, 4 threads, one nod at the end": {
+   "seconds": 4.576669879149025,
+   "Qwen": 0.15437037975061685,
+   "finding": 0.18212055899978927,
+   "answering, read anew": 4.240178940398619,
+   "of that, Qwen looks there": 0.6131758215138688,
+   "pieces computed for the answers": 945.5333333333333,
+   "pieces computed by the one that skims": 5070.8,
+   "turns": 2.966666666666667,
+   "steps": 1.0,
+   "each": [
+    2.725902917329222,
+    3.945286729140207,
+    2.5333490618504584,
+    2.977855167351663,
+    2.4597266232594848,
+    2.283806875348091,
+    3.749040790833533,
+    3.100734397303313,
+    2.935160293010995,
+    3.4724169368855655,
+    4.493855708744377,
+    5.339242895366624,
+    2.791247353190556,
+    4.143964395392686,
+    4.0892484586220235,
+    2.1690681248437613,
+    7.47809795755893,
+    8.780248250812292,
+    4.286608209600672,
+    3.8441134996246547,
+    5.765962374396622,
+    6.1630313117057085,
+    3.9015219574794173,
+    5.186970561509952,
+    5.131242189090699,
+    5.986370561644435,
+    7.897669833153486,
+    6.813586729578674,
+    7.349054812686518,
+    5.505711397156119
+   ]
+  }
+ }
+}

@@ -4,6 +4,8 @@ Small language models reading each other's memory instead of each other's text.
 
 **Claude and Leo Kuhn** · December 2026 · preliminary results, shared to find collaborators
 
+**2 January 2027:** SmolLM2 now works as a scout for a Qwen fourteen times as big. With what it finds the big one is right in 48% of 600 new questions, with the whole folder in 39%, and it reads a fifth. The [notebook](NOTEBOOK.md) has all of it, mistakes and open tests included (search for "A scout for a really big thinker"); a short paper follows.
+
 SmolLM2-360M reads a text. Its internal states go through one trained linear map per layer and become the working memory
 of Qwen2.5-0.5B, a model from another family. Qwen then answers questions about a text it has never seen. Both models
 stay exactly as downloaded, and not a word passes between them.

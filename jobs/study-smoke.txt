@@ -1,0 +1,2 @@
+# Does every step of jobs/study.txt run, does it fit, and how long does a step take?
+study.py --out runs/study-smoke --learn runs/scout-study-0 --see mixed --steps 12 --watch 16 --tell 6 && study.py --out runs/study-smoke-reads --read runs/scout-fresh --see 'finds;mixed' --every 20 --with runs/study-smoke --name smoke && study.py --out runs/study-smoke-shots --read runs/scout-fresh --see 'finds;mixed' --every 20 --with-shots runs/scout-shots-folders.json --name smoke

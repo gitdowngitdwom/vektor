@@ -19,15 +19,19 @@ def nod(C, jobs, way):
     """jobs: [(question and so on, what it sees, somebody else's answer)]. For each of them: how clearly there is something to say at all, the logarithm of how likely Qwen would have begun like this, and of all of it, per piece. One pass, side by side."""
     import torch
     from reply import NOTHING
+    from room import share_heads
+    share_heads()
     none, out, rows = C.enc(f" {NOTHING}")[0], [None] * len(jobs), []
     for x, text, a in jobs:
         front, said = C.cut(text) + C.said(way, x, "test"), C.enc(f" {a}") + [C.eos]
         rows.append((front, said))
     C.pieces = getattr(C, "pieces", 0) + sum(len(f) + len(s) - 1 for f, s in rows)
-    order = sorted(range(len(jobs)), key=lambda i: len(rows[i][0]) + len(rows[i][1]))
+    order, many = sorted(range(len(jobs)), key=lambda i: len(rows[i][0]) + len(rows[i][1])), 8 if C.dev.type == "mps" and C.model.config.hidden_size > 1000 else 24   # (this Mac has no room for so many rows of a bigger Qwen at once)
+    if C.dev.type == "mps":
+        torch.mps.empty_cache()
     with torch.no_grad():
-        for c in range(0, len(order), 24):
-            some = order[c:c + 24]
+        for c in range(0, len(order), many):
+            some = order[c:c + many]
             some = some + [some[-1]] * (2 ** math.ceil(math.log2(len(some))) - len(some))
             w = max(len(rows[i][0]) + len(rows[i][1]) - 1 for i in some)
             w += -w % 32
